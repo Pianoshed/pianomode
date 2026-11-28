@@ -996,6 +996,505 @@
    ]
   },
   {
+   "id": "drop-2-voicings",
+   "title": "Drop 2, drop 3 and drop 2+4 voicings",
+   "level": "advanced",
+   "summary": "Open up a seventh chord by dropping one note an octave, and keep the melody note on top.",
+   "objectives": [
+    "Build a drop 2 voicing from a close-position seventh chord.",
+    "Say which chord tone is lowest and which is on top in a voicing.",
+    "Compare drop 2, drop 3 and drop 2+4, and use drop 2 through a ii-V-I."
+   ],
+   "prerequisites": [
+    "seventh-chords",
+    "inversions",
+    "voice-leading"
+   ],
+   "sections": [
+    {
+     "heading": "Close position, then drop the second note",
+     "body": [
+      "A seventh chord has four notes. Stacked as tightly as possible they make a close-position voicing, and each inversion puts a different chord tone on top. Close position is easy to find, but it can sound crowded, especially low on the piano.",
+      "To make a drop 2 voicing, start from close position, count down from the top, and move the second note from the top down one octave. The four notes are the same and the top note does not change, so the melody stays where it was, but the chord opens up.",
+      "Under each example the buttons show the chord tones from lowest to highest as numbers: 1 is the root, 3 the third, 5 the fifth and 7 the seventh. Read them to see which note is lowest and which is on top."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Cmaj7",
+        "Cmaj7"
+       ],
+       "recipe": [
+        "close",
+        "drop2"
+       ],
+       "caption": "C major seventh in close position, then drop 2. The top note is the same; the second note from the top has moved down an octave.",
+       "inversion": [
+        0,
+        0
+       ],
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Four drop 2 shapes of one chord",
+     "body": [
+      "Each inversion of close position has a different note on top, so one seventh chord has four drop 2 shapes. Choose the shape whose top note is the melody note you want.",
+      "The lowest note of each shape is the note that was second from the top in close position. That is why the root is not always the lowest note of a drop 2 chord."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Cmaj7",
+        "Cmaj7",
+        "Cmaj7",
+        "Cmaj7"
+       ],
+       "recipe": "drop2",
+       "caption": "Four drop 2 shapes of C major seventh. Each has a different chord tone on top: the seventh, the root, the third and the fifth in turn.",
+       "inversion": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "octave": 3
+      }
+     ]
+    },
+    {
+     "heading": "Drop 3 and drop 2+4",
+     "body": [
+      "Dropping a different note gives a different voicing. In drop 3 the third note from the top goes down an octave, which leaves a wide gap above the lowest note. It is easiest to play with the lowest note in the left hand and the other three in the right.",
+      "Drop 2+4 moves both the second and the fourth note from the top down an octave. It is the widest of the three, spread over about two octaves, so it is usually shared between the hands.",
+      "Wider voicings suit the lower half of the piano, where close voicings turn muddy."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Cmaj7",
+        "Cmaj7",
+        "Cmaj7"
+       ],
+       "recipe": [
+        "close",
+        "drop3",
+        "drop2and4"
+       ],
+       "caption": "C major seventh in close position, then drop 3, then drop 2+4. The top note stays the same and the chord opens downward.",
+       "inversion": [
+        0,
+        0,
+        0
+       ],
+       "octave": 3
+      }
+     ]
+    },
+    {
+     "heading": "Drop 2 through a ii-V-I",
+     "body": [
+      "Drop 2 voicings link well from chord to chord. Every chord has four notes in a similar shape, so you can choose the shape of the next chord that keeps notes still and moves the others by a step.",
+      "In the example each chord is the drop 2 shape that moves least from the chord before it. If you have a MIDI keyboard connected, press Play it yourself under an example and play the highlighted keys."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "recipe": "drop2",
+       "caption": "A ii-V-I in C with a drop 2 voicing for each chord. Two notes stay put at each change and the others move by a semitone or a whole step.",
+       "octave": 3
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "seventh_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "jazz",
+    "voicings",
+    "chords"
+   ],
+   "movement_template": "ii_v_i"
+  },
+  {
+   "id": "parallel-voicings",
+   "title": "Parallel voicings",
+   "level": "advanced",
+   "summary": "Slide one chord shape along the keyboard so every note travels the same way.",
+   "objectives": [
+    "Explain how parallel motion differs from smooth voice leading.",
+    "Play the same shape on a run of chords, in real and diatonic parallel.",
+    "Say when parallel motion adds colour and when it blurs the harmony."
+   ],
+   "prerequisites": [
+    "drop-2-voicings",
+    "diatonic-harmony"
+   ],
+   "sections": [
+    {
+     "heading": "Every note moves the same way",
+     "body": [
+      "In parallel voicing a chord shape slides along the keyboard. Every note moves in the same direction as every other note, and the shape keeps its inner pattern. The chords change, but your hand does not change shape.",
+      "This is the opposite of the voice leading you met earlier, where notes shared by two chords stay still and the rest move as little as possible. Parallel motion gives up that smoothness for a gliding line and a distinct colour."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Emaj7",
+        "Dmaj7",
+        "Cmaj7",
+        "Bbmaj7"
+       ],
+       "recipe": "drop2",
+       "caption": "Real parallel motion: a drop 2 shape of a major seventh moving down by whole steps. All four chords have the same quality, so the gaps inside the shape never change.",
+       "inversion": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "motion": "parallel_down",
+       "octave": 3
+      }
+     ]
+    },
+    {
+     "heading": "Parallel inside a key",
+     "body": [
+      "When the chords all belong to one key the qualities change as you move: major sevenths, minor sevenths and a dominant. The shape is still the same drop 2 voicing in the same inversion, so every note still moves the same way, but the gaps inside the shape shift slightly from chord to chord. This is called diatonic parallel motion.",
+      "Here the root-position drop 2 shape climbs through the first five seventh chords of the C major scale, then comes back down."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Cmaj7",
+        "Dm7",
+        "Em7",
+        "Fmaj7",
+        "G7"
+       ],
+       "recipe": "drop2",
+       "caption": "Diatonic parallel motion: the drop 2 shape of each seventh chord on the C major scale, climbing from the first chord to the fifth. Every note rises.",
+       "inversion": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "motion": "parallel_up",
+       "octave": 3
+      },
+      {
+       "type": "voicing",
+       "chords": [
+        "G7",
+        "Fmaj7",
+        "Em7",
+        "Dm7",
+        "Cmaj7"
+       ],
+       "recipe": "drop2",
+       "caption": "The same five chords going down. Every note falls.",
+       "inversion": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "motion": "parallel_down",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "When to use it",
+     "body": [
+      "Parallel chords suit a melody that moves by step, an intro or a bridge, and passages where you want colour more than a clear key. They blur the sense of a root, so use them for a few bars and then return to voice leading that settles on a resolution.",
+      "A good test is to play the run, then the same chords with each one in its nearest voicing, and hear which glides and which resolves."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "voicings",
+    "parallel motion",
+    "chords"
+   ]
+  },
+  {
+   "id": "quartal-voicings",
+   "title": "Quartal voicings",
+   "level": "advanced",
+   "summary": "Stack perfect fourths instead of thirds for an open sound that does not point at a key.",
+   "objectives": [
+    "Build a quartal voicing by stacking perfect fourths.",
+    "Name each note of a quartal voicing as a degree of the chord under it.",
+    "Move a quartal shape in parallel along a line of minor seventh chords."
+   ],
+   "prerequisites": [
+    "extensions",
+    "drop-2-voicings"
+   ],
+   "sections": [
+    {
+     "heading": "Fourths instead of thirds",
+     "body": [
+      "The chords you have met so far are built by stacking thirds. A quartal voicing stacks perfect fourths, five semitones from each note to the next. Three notes make a small stack and four make a fuller one.",
+      "The sound is open and unresolved because there is no third to say major or minor. McCoy Tyner is the jazz pianist most associated with quartal voicings."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "Dm7",
+        "Dm7"
+       ],
+       "recipe": "quartal",
+       "caption": "Three quartal voicings that suit D minor seventh, built on the root, the fifth and the ninth. Each note is a perfect fourth above the one below it.",
+       "start": [
+        "P1",
+        "P5",
+        "M9"
+       ],
+       "count": [
+        3,
+        3,
+        4
+       ],
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Reading the numbers",
+     "body": [
+      "Under each shape the buttons number the notes as degrees of the chord. The shape built on the fifth reads 5, 1, 11: the fifth, the root and the eleventh. The shape built on the ninth adds one more fourth on top and reads 9, 5, 1, 11.",
+      "All of these notes belong to D minor seventh or its usual extensions, which is why the shapes sound right over that chord."
+     ]
+    },
+    {
+     "heading": "Quartal shapes in parallel",
+     "body": [
+      "A quartal shape is easy to move in parallel, because every shape has the same inside intervals: all fourths. On a line of minor seventh chords the same stack fits each one.",
+      "Play the example with the same fingering each time and let your hand slide."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "Em7",
+        "Gm7",
+        "Am7"
+       ],
+       "recipe": "quartal",
+       "caption": "The same three-note stack of fourths on D, E, G and A minor seventh, each time the fifth, root and eleventh of its chord. Every note rises.",
+       "start": "P5",
+       "count": 3,
+       "motion": "parallel_up",
+       "octave": 3
+      }
+     ]
+    },
+    {
+     "heading": "Where they fit",
+     "body": [
+      "With no third, quartal voicings suit minor seventh and suspended sounds best. On a major or dominant chord the same stack can hide the quality, so check that the notes still say what you mean.",
+      "Keep the root in the bass, listen to how the stack sits against it, and keep the other hand simple."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "extension_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "voicings",
+    "jazz",
+    "quartal"
+   ]
+  },
+  {
+   "id": "bill-evans-voicings",
+   "title": "Bill Evans rootless voicings",
+   "level": "expert",
+   "summary": "Leave the root to the bass and play the third, seventh and two colour notes in Type A and Type B shapes.",
+   "objectives": [
+    "Explain what a rootless voicing leaves out and what it keeps.",
+    "Build Type A (third on the bottom) and Type B (seventh on the bottom) on common seventh chords.",
+    "Link Type A and Type B through a ii-V-I with small steps."
+   ],
+   "prerequisites": [
+    "drop-2-voicings",
+    "voice-leading",
+    "extensions"
+   ],
+   "sections": [
+    {
+     "heading": "Leave out the root",
+     "body": [
+      "A bass player, or your left hand, already plays the root. The right hand can then spend its four notes on the ones that give the chord its character: the third and the seventh, plus two colour notes. These are rootless voicings, and the two shapes pianists learn are called Type A and Type B. They are closely associated with the playing of Bill Evans.",
+      "On a minor seventh or a major seventh the colour notes are the fifth and the ninth. On a dominant seventh the usual choice is the thirteenth in place of the fifth.",
+      "In the examples the left-hand root is the lowest note, and the numbers under the shape show the right-hand notes."
+     ]
+    },
+    {
+     "heading": "Type A and Type B",
+     "body": [
+      "Type A has the third on the bottom. Type B has the seventh on the bottom. Both use the same four notes of the chord, in a different order, so one chord can be played in either shape and your hand stays in the same area."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "Dm7"
+       ],
+       "recipe": [
+        "rootless_a",
+        "rootless_b"
+       ],
+       "caption": "D minor seventh as Type A and then Type B, each with the root in the left hand. The same four notes in a different order.",
+       "left_root": true,
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Link them through a ii-V-I",
+     "body": [
+      "Alternate the two types and the right hand hardly moves. Start the ii chord with Type A, play the V chord in Type B, then land on the I chord with Type A.",
+      "From the ii chord to the V chord three notes stay still and one moves down a semitone. From the V chord to the I chord one note stays and the others fall by a semitone or a whole step."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "recipe": [
+        "rootless_a",
+        "rootless_b",
+        "rootless_a"
+       ],
+       "caption": "A ii-V-I with Type A, then Type B, then Type A, each with its root in the left hand. The right hand moves by a semitone or a whole step at most.",
+       "left_root": true,
+       "octave": 4
+      },
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "recipe": [
+        "rootless_b",
+        "rootless_a",
+        "rootless_b"
+       ],
+       "caption": "The same ii-V-I starting from Type B: Type B, Type A, Type B. Again the right hand barely moves.",
+       "left_root": true,
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "In a minor key",
+     "body": [
+      "In a minor ii-V-i the ii chord is a half-diminished seventh. Its rootless voicing uses the flat third, the flat fifth, the flat seventh and the ninth."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7b5",
+        "G7",
+        "Cm7"
+       ],
+       "recipe": [
+        "rootless_a",
+        "rootless_b",
+        "rootless_a"
+       ],
+       "caption": "A minor ii-V-i in C: D half-diminished with Type A, G dominant with Type B, C minor seventh with Type A.",
+       "left_root": true,
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Practise it",
+     "body": [
+      "Play the left-hand root, count a beat, then add the right-hand shape. Do each example again in the other type, then play the whole sequence in other keys.",
+      "If a MIDI keyboard is connected, use Play it yourself under an example to check the notes you play."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "expert",
+     "goal": 3
+    },
+    {
+     "kind": "extension_identify",
+     "difficulty": "expert",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "voicings",
+    "jazz",
+    "rootless"
+   ],
+   "movement_template": "ii_v_i"
+  },
+  {
    "id": "substitution",
    "title": "Harmonic substitution",
    "level": "expert",

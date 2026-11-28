@@ -23,10 +23,10 @@ _SCALAR = (str, int, float, bool)
 class ExampleIn(Req):
     """`type` and `caption` plus the fields that type needs, for example `symbol`/`octave` for a
     chord, `root`/`scale` for a scale, `lower`/`upper` for an interval, `chords`/`key` for a
-    sequence."""
+    sequence, `chords`/`recipe` for a voicing."""
 
     model_config = ConfigDict(extra="allow")
-    type: Literal["chord", "scale", "interval", "sequence"]
+    type: Literal["chord", "scale", "interval", "sequence", "voicing"]
     caption: Annotated[str, Field(min_length=1, max_length=200)]
 
     @model_validator(mode="after")

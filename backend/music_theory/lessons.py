@@ -31,6 +31,7 @@ from music_theory.notes import parse_note
 from music_theory.roman import analyze_chord
 from music_theory.scales import make_scale
 from music_theory.validation import parse_key
+from music_theory.voicing_recipes import build_voicings
 
 LESSON_SCHEMA_VERSION: Final = 1
 DATA_FILE: Final = Path(__file__).parent / "data" / "lessons.json"
@@ -55,7 +56,7 @@ def _bad(message: str, code: str = "invalid_lesson") -> LessonError:
 
 @dataclass(frozen=True)
 class ExampleSpec:
-    type: Literal["chord", "scale", "interval", "sequence"]
+    type: Literal["chord", "scale", "interval", "sequence", "voicing"]
     caption: str
     data: dict[str, Any]
 
@@ -145,6 +146,54 @@ def _chord_item(symbol: str, octave: int, key: Key | None, where: str) -> Exampl
     )
 
 
+def _per_chord(value: Any, n: int, kind: type, name: str, where: str) -> list[Any] | None:
+    """A single value applies to every chord; a list gives one value per chord."""
+    if value is None:
+        return None
+    items = [value] * n if not isinstance(value, list) else value
+    if len(items) != n or not all(isinstance(v, kind) and not isinstance(v, bool) for v in items):
+        raise _bad(f"{where}: {name} must be one value, or one for each chord.", "invalid_example")
+    return items
+
+
+def _build_voicing_example(spec: ExampleSpec, where: str) -> BuiltExample:
+    """Named voicings (drop 2, quartal, Bill Evans rootless, ...) of a list of chords, built by
+    `voicing_recipes`. The data names chords and a recipe; it never contains notes."""
+    d = spec.data
+    symbols = _need(d, "chords", list, where)
+    if not symbols or len(symbols) > 12 or not all(isinstance(s, str) for s in symbols):
+        raise _bad(f"{where}: chords must be 1 to 12 chord symbols.", "invalid_example")
+    n = len(symbols)
+    recipes = _per_chord(d.get("recipe", "close"), n, str, "recipe", where)
+    inversions = _per_chord(d.get("inversion"), n, int, "inversion", where)
+    starts = _per_chord(d.get("start"), n, str, "start", where)
+    counts = _per_chord(d.get("count"), n, int, "count", where)
+    motion, left_root = d.get("motion", "nearest"), d.get("left_root", False)
+    if not isinstance(motion, str):
+        raise _bad(f"{where}: motion must be text.", "invalid_example")
+    if not isinstance(left_root, bool):
+        raise _bad(f"{where}: left_root must be true or false.", "invalid_example")
+    try:
+        voiced = build_voicings(
+            symbols, recipes or [], inversions=inversions, motion=motion,
+            octave=_octave(d, where), left_root=left_root, starts=starts, counts=counts,
+        )  # fmt: skip
+    except TheoryError as exc:
+        raise _bad(f"{where}: {exc}", "invalid_example") from exc
+    items = tuple(
+        ExampleItem(
+            label=v.label,
+            notes=tuple(str(x.name) for x in v.sounding),
+            midi=tuple(x.midi for x in v.sounding),
+            detail=v.detail,
+        )
+        for v in voiced
+    )
+    length = 3.0 if n == 1 else 2.0
+    steps = tuple(PlayStep(it.midi, i * length, length, i) for i, it in enumerate(items))
+    return BuiltExample("sequence", spec.caption, items, steps, tempo=72)
+
+
 def build_example(spec: ExampleSpec) -> BuiltExample:
     """Build one example with the engine. Raises LessonError if the spec cannot be built."""
     where = f"example {spec.caption!r}"
@@ -185,6 +234,8 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         items = tuple(_chord_item(s, o, key, where) for s, o in zip(symbols, octaves, strict=True))
         steps = tuple(PlayStep(it.midi, i * 2.0, 2.0, i) for i, it in enumerate(items))
         return BuiltExample("sequence", spec.caption, items, steps, tempo=72)
+    if spec.type == "voicing":
+        return _build_voicing_example(spec, where)
     if spec.type == "scale":
         octave = _octave(d, where)
         try:
@@ -266,7 +317,7 @@ def _parse_lesson(raw: dict[str, Any]) -> Lesson:
         examples = []
         for e in s.get("examples", []):
             etype = e.get("type")
-            if etype not in ("chord", "scale", "interval", "sequence"):
+            if etype not in ("chord", "scale", "interval", "sequence", "voicing"):
                 raise _bad(f"{sw}: unknown example type {etype!r}.", "invalid_example")
             data = {k: v for k, v in e.items() if k not in ("type", "caption")}
             examples.append(ExampleSpec(etype, _text(e, "caption", sw, limit=200), data))

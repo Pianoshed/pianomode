@@ -296,6 +296,24 @@ def section_with(example: dict) -> dict:
         {"type": "sequence", "caption": "c", "chords": ["C", "G"], "key": "H major"},
         {"type": "sequence", "caption": "c", "chords": ["C", "G"], "octaves": [4]},
         {"type": "sequence", "caption": "c", "chords": ["C", "G"], "octaves": [4, 9]},
+        {"type": "voicing", "caption": "c"},  # no chords
+        {"type": "voicing", "caption": "c", "chords": []},
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj7"], "recipe": "nonsense"},
+        {"type": "voicing", "caption": "c", "chords": ["C"], "recipe": "drop2"},  # a triad
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj7", "Dm7"], "recipe": ["drop2"]},
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj7"], "inversion": 9},
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj7"], "inversion": True},
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj7"], "motion": "sideways"},
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj7"], "left_root": "yes"},
+        {
+            "type": "voicing",
+            "caption": "c",
+            "chords": ["Cmaj7"],
+            "recipe": "quartal",
+            "start": "no",
+        },
+        {"type": "voicing", "caption": "c", "chords": ["C6"], "recipe": "rootless_a"},
+        {"type": "voicing", "caption": "c", "chords": ["Cmaj"], "recipe": "close"},
         {"type": "wizard", "caption": "c"},
         {"type": "chord", "symbol": "C"},  # no caption
     ],
@@ -386,3 +404,135 @@ def test_captions_about_a_notes_semitone_size_are_true():
                 assert high - low == semis, (lid, ex.caption)
                 checked += 1
     assert checked == 4
+
+
+# ------------------------------------------------------------------ voicing lessons
+
+VOICING_LESSONS = (
+    "drop-2-voicings",
+    "parallel-voicings",
+    "quartal-voicings",
+    "bill-evans-voicings",
+)
+
+
+def built(lesson_id: str, section: int, index: int = 0):
+    return build_example(get_lesson(lesson_id).sections[section].examples[index])
+
+
+def test_the_voicing_lessons_are_shipped_and_advanced():
+    levels = {lid: get_lesson(lid).level for lid in VOICING_LESSONS}
+    assert levels == {
+        "drop-2-voicings": "advanced",
+        "parallel-voicings": "advanced",
+        "quartal-voicings": "advanced",
+        "bill-evans-voicings": "expert",
+    }
+    assert {"drop-2-voicings", "voice-leading"} <= set(
+        get_lesson("bill-evans-voicings").prerequisites
+    )
+
+
+def test_voicing_examples_come_out_as_chord_sequences_the_page_already_plays():
+    for lid in VOICING_LESSONS:
+        for section in get_lesson(lid).sections:
+            for ex in section.examples:
+                assert ex.type == "voicing"
+                b = build_example(ex)
+                assert b.type == "sequence" and len(b.play) == len(b.items)
+                assert all(it.detail and ":" in it.detail for it in b.items)
+
+
+def test_drop_2_caption_is_true_of_the_notes():
+    close, drop2 = built("drop-2-voicings", 0).items
+    assert drop2.midi[-1] == close.midi[-1]  # same top note
+    assert sorted(drop2.midi) == sorted(
+        [close.midi[0], close.midi[1], close.midi[2] - 12, close.midi[3]]
+    )
+    assert (close.detail, drop2.detail) == ("close: 1 3 5 7", "drop 2: 5 1 3 7")
+
+
+def test_four_drop_2_shapes_have_the_tops_the_caption_names():
+    items = built("drop-2-voicings", 1).items
+    tops = [it.notes[-1] for it in items]
+    assert tops == ["B", "C", "E", "G"]  # seventh, root, third, fifth
+    assert all({n for n in it.notes} == {"C", "E", "G", "B"} for it in items)
+
+
+def test_drop_3_and_drop_2_plus_4_keep_the_top_note_and_open_downward():
+    close, drop3, drop24 = built("drop-2-voicings", 2).items
+    assert close.midi[-1] == drop3.midi[-1] == drop24.midi[-1]
+    assert drop3.midi[0] < close.midi[0] and drop24.midi[0] < drop3.midi[0]
+
+
+def test_drop_2_ii_v_i_keeps_two_notes_still_and_moves_the_rest_a_step_or_less():
+    items = built("drop-2-voicings", 3).items
+    for a, b in zip(items, items[1:], strict=False):
+        moves = [abs(x - y) for x, y in zip(a.midi, b.midi, strict=True)]
+        assert moves.count(0) == 2 and max(moves) <= 2, (a.label, b.label, moves)
+
+
+def test_real_parallel_example_moves_by_whole_steps_and_keeps_its_shape():
+    items = built("parallel-voicings", 0).items
+    assert [i.label for i in items] == ["Emaj7", "Dmaj7", "Cmaj7", "Bbmaj7"]
+    gaps = {tuple(y - x for x, y in zip(i.midi, i.midi[1:], strict=False)) for i in items}
+    assert len(gaps) == 1
+    for a, b in zip(items, items[1:], strict=False):
+        assert {x - y for x, y in zip(a.midi, b.midi, strict=True)} == {2}
+
+
+def test_diatonic_parallel_examples_rise_and_fall_with_every_note():
+    section = get_lesson("parallel-voicings").sections[1]
+    up, down = (build_example(e).items for e in section.examples)
+    for a, b in zip(up, up[1:], strict=False):
+        assert all(y > x for x, y in zip(a.midi, b.midi, strict=True))
+    for a, b in zip(down, down[1:], strict=False):
+        assert all(y < x for x, y in zip(a.midi, b.midi, strict=True))
+    assert [i.label for i in up] == ["Cmaj7", "Dm7", "Em7", "Fmaj7", "G7"]
+
+
+def test_quartal_lesson_stacks_perfect_fourths_and_reads_the_degrees_it_says():
+    items = built("quartal-voicings", 0).items
+    for it in items:
+        assert {b - a for a, b in zip(it.midi, it.midi[1:], strict=False)} == {5}
+    assert [it.detail for it in items] == [
+        "quartal: 1 11 ♭7",
+        "quartal: 5 1 11",
+        "quartal: 9 5 1 11",
+    ]
+    assert items[2].notes == ("E", "A", "D", "G")
+
+
+def test_quartal_planing_example_is_the_same_stack_rising_on_every_chord():
+    items = built("quartal-voicings", 2).items
+    assert {it.detail for it in items} == {"quartal: 5 1 11"}
+    for a, b in zip(items, items[1:], strict=False):
+        assert all(y > x for x, y in zip(a.midi, b.midi, strict=True))
+
+
+def test_rootless_types_share_notes_and_the_ii_v_i_barely_moves():
+    a, b = built("bill-evans-voicings", 1).items
+    assert {m % 12 for m in a.midi[1:]} == {m % 12 for m in b.midi[1:]}
+    assert a.midi[0] == b.midi[0] and a.midi[0] % 12 == 2  # the left-hand D is the same in both
+    assert (
+        a.midi[1] % 12 == 5 and b.midi[1] % 12 == 0
+    )  # Type A starts on F (third), Type B on C (seventh)
+    for section_example in (0, 1):
+        items = built("bill-evans-voicings", 2, section_example).items
+        for x, y in zip(items, items[1:], strict=False):
+            moves = [abs(p - q) for p, q in zip(x.midi[1:], y.midi[1:], strict=True)]
+            assert max(moves) <= 2, (x.label, y.label, moves)
+    first = built("bill-evans-voicings", 2, 0).items
+    still = sum(p == q for p, q in zip(first[0].midi[1:], first[1].midi[1:], strict=True))
+    assert still == 3  # "three notes stay still": the ii to V claim in the lesson text
+
+
+def test_the_dominant_in_the_evans_lesson_has_a_thirteenth_not_a_fifth():
+    g7 = built("bill-evans-voicings", 2, 0).items[1]
+    assert g7.detail == "Type B: root + ♭7 9 3 13"
+    assert "D" not in g7.notes  # the fifth is left out
+
+
+def test_the_minor_ii_v_i_uses_the_half_diminished_voicing_the_text_describes():
+    items = built("bill-evans-voicings", 3).items
+    assert items[0].label == "Dm7b5" and items[0].detail == "Type A: root + ♭3 ♭5 ♭7 9"

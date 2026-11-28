@@ -265,6 +265,98 @@
       "goals_total": 1
     },
     {
+      "id": "drop-2-voicings",
+      "title": "Drop 2, drop 3 and drop 2+4 voicings",
+      "level": "advanced",
+      "summary": "Open up a seventh chord by dropping one note an octave, and keep the melody note on top.",
+      "tags": [
+        "jazz",
+        "voicings",
+        "chords"
+      ],
+      "prerequisites": [
+        "seventh-chords",
+        "inversions",
+        "voice-leading"
+      ],
+      "unmet_prerequisites": [
+        "seventh-chords",
+        "inversions",
+        "voice-leading"
+      ],
+      "status": "not_started",
+      "goals_met": 0,
+      "goals_total": 2
+    },
+    {
+      "id": "parallel-voicings",
+      "title": "Parallel voicings",
+      "level": "advanced",
+      "summary": "Slide one chord shape along the keyboard so every note travels the same way.",
+      "tags": [
+        "voicings",
+        "parallel motion",
+        "chords"
+      ],
+      "prerequisites": [
+        "drop-2-voicings",
+        "diatonic-harmony"
+      ],
+      "unmet_prerequisites": [
+        "drop-2-voicings",
+        "diatonic-harmony"
+      ],
+      "status": "not_started",
+      "goals_met": 0,
+      "goals_total": 2
+    },
+    {
+      "id": "quartal-voicings",
+      "title": "Quartal voicings",
+      "level": "advanced",
+      "summary": "Stack perfect fourths instead of thirds for an open sound that does not point at a key.",
+      "tags": [
+        "voicings",
+        "jazz",
+        "quartal"
+      ],
+      "prerequisites": [
+        "extensions",
+        "drop-2-voicings"
+      ],
+      "unmet_prerequisites": [
+        "extensions",
+        "drop-2-voicings"
+      ],
+      "status": "not_started",
+      "goals_met": 0,
+      "goals_total": 1
+    },
+    {
+      "id": "bill-evans-voicings",
+      "title": "Bill Evans rootless voicings",
+      "level": "expert",
+      "summary": "Leave the root to the bass and play the third, seventh and two colour notes in Type A and Type B shapes.",
+      "tags": [
+        "voicings",
+        "jazz",
+        "rootless"
+      ],
+      "prerequisites": [
+        "drop-2-voicings",
+        "voice-leading",
+        "extensions"
+      ],
+      "unmet_prerequisites": [
+        "drop-2-voicings",
+        "voice-leading",
+        "extensions"
+      ],
+      "status": "not_started",
+      "goals_met": 0,
+      "goals_total": 2
+    },
+    {
       "id": "substitution",
       "title": "Harmonic substitution",
       "level": "expert",

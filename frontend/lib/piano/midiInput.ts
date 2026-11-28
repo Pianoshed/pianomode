@@ -61,3 +61,24 @@ export async function connectMidi(handlers: MidiHandlers): Promise<() => void> {
     });
   };
 }
+
+/** True when the browser has already been allowed to use MIDI on this site, so connecting again
+ *  will not show a prompt. Used to reconnect a returning learner without another click. Where the
+ *  Permissions API cannot answer (Firefox, Safari) this is false and the learner clicks Connect. */
+export async function midiAlreadyAllowed(): Promise<boolean> {
+  try {
+    if (typeof navigator === "undefined" || typeof navigator.requestMIDIAccess !== "function" || !navigator.permissions) return false;
+    const status = await navigator.permissions.query({ name: "midi" as PermissionName });
+    return status.state === "granted";
+  } catch {
+    return false;
+  }
+}
+
+/** One line saying what is connected, for any screen. */
+export function midiStatusText(s: MidiStatus | null): string {
+  if (!s) return "Not connected.";
+  if (s.state === "unsupported") return "This browser cannot use a MIDI keyboard. Try Chrome or Edge on a computer or Android phone.";
+  if (s.state === "denied") return "The browser blocked MIDI. Allow it in the site settings (the icon beside the address), then try again.";
+  return s.devices.length ? `Connected: ${s.devices.join(", ")}.` : "Ready, but no keyboard found. Plug it in and switch it on; it appears here by itself.";
+}

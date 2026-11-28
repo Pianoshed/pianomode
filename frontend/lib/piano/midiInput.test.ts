@@ -27,3 +27,15 @@ describe("MIDI messages", () => {
     expect(parseMidiMessage([0x90, 60])).toEqual({ type: "other" });
   });
 });
+
+import { midiStatusText } from "./midiInput";
+
+describe("MIDI status text", () => {
+  it("says what is happening in each state", () => {
+    expect(midiStatusText(null)).toMatch(/Not connected/);
+    expect(midiStatusText({ state: "unsupported" })).toMatch(/Chrome or Edge/);
+    expect(midiStatusText({ state: "denied" })).toMatch(/blocked/);
+    expect(midiStatusText({ state: "ready", devices: [] })).toMatch(/no keyboard found/);
+    expect(midiStatusText({ state: "ready", devices: ["Roland FP-30X", "Port 2"] })).toBe("Connected: Roland FP-30X, Port 2.");
+  });
+});

@@ -11,9 +11,12 @@
 
 **Strict loader.** Loading refuses duplicate ids, unknown prerequisites, prerequisite cycles, unknown exercise kinds, malformed or unbuildable examples, empty objectives and unknown movement templates. Tests also require that every exercise kind is practised by some lesson, that prerequisites come earlier in the curriculum and are not harder, and that practice never uses a harder difficulty than the lesson.
 
+**Voicing examples.** A fifth example type, `voicing`, names chords and a recipe (`close`, `drop2`, `drop3`, `drop2and4`, `quartal`, `rootless_a`, `rootless_b`) plus a motion (`nearest`, `parallel_up`, `parallel_down`). `music_theory/voicing_recipes.py` builds the notes, spelling and degree labels, so the Bill Evans, drop 2, parallel and quartal lessons contain no notes either. It is delivered to the page as an ordinary chord sequence, so the API and the player needed no new type. Tests check the claims the captions make (the top note stays, every voice moves the same way, three notes stay still from ii to V).
+
 ## Limits
-- 16 lessons in English only. Lessons that need a worked analysis of a full piece, or recorded audio, are not covered.
+- 20 lessons in English only. Lessons that need a worked analysis of a full piece, or recorded audio, are not covered.
 - "Practised" counts practice answers. It is not a measure of understanding.
 - Examples are built at one octave chosen by the author; a sequence can set an octave per chord when close voicings are the point (an inversion sits above its root-position octave).
+- Voicing recipes build one named shape each; they do not judge which voicing sounds best, and drop and rootless recipes need a four-note chord.
 - Lesson content is edited in the JSON file, not through the admin screen.
 - Lessons link to the movement library by progression template; the link appears only when a matching movement is published.

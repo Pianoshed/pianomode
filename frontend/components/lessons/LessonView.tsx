@@ -12,6 +12,7 @@ import { failureText } from "@/lib/api";
 import { type LessonDetail, type LessonStatus, getLesson } from "@/lib/lessons/api";
 import { LEVEL_LABEL, STATUS_LABEL, goalText, practiceHref } from "@/lib/lessons/lesson";
 import { ExamplePlayer } from "./ExamplePlayer";
+import { LessonMidiBar, LessonMidiProvider } from "./LessonMidi";
 
 export function StatusBadge({ status }: { status: LessonStatus }) {
   const Icon = status === "practised" ? CheckCircle2 : status === "in_progress" ? CircleDot : Circle;
@@ -64,6 +65,7 @@ export function LessonView({ id }: { id: string }) {
   return (
     <>
     <PageHeader title={lesson.title} />
+    <LessonMidiProvider>
     <article className="max-w-3xl space-y-8">
       <header className="space-y-2">
         <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
@@ -72,6 +74,8 @@ export function LessonView({ id }: { id: string }) {
         </p>
         <p className="text-base">{lesson.summary}</p>
       </header>
+
+      <LessonMidiBar />
 
       {unmet.length ? (
         <Notice>
@@ -143,6 +147,7 @@ export function LessonView({ id }: { id: string }) {
       ) : null}
       <Link href="/learn" className={buttonStyles({ variant: "ghost" })}>← All lessons</Link>
     </article>
+    </LessonMidiProvider>
     </>
   );
 }
