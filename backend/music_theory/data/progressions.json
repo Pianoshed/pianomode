@@ -721,6 +721,643 @@
      "beats": 8
     }
    ]
+  },
+  {
+   "id": "jazz_iii_vi_ii_v_i",
+   "name": "iii–VI7–ii–V–I",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A chain of fifths in which every chord leads to the next: iii goes to VI7, the dominant of ii, which goes to ii, then V and home to I. The only note outside the key is the C# in A7.",
+   "practice": "Follow the seventh of each chord to the third of the next: D falls to C#, G to F, C to B and F to E. Those small steps are what make the chain sound smooth.",
+   "chords": [
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 4
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "tritone_sub_ii_v_i",
+   "name": "ii–bII7–I",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The tritone substitution. Db7 can stand in for G7 because both chords share the same two notes that matter, the third and the seventh (B and F in G7, spelled Cb and F in Db7). The bass now slides down by a half step into the tonic.",
+   "practice": "Play Dm7, G7, Cmaj7, then swap G7 for Db7. Listen for the bass falling D, Db, C and keep the same right-hand shape for both versions.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "tadd_dameron_turnaround",
+   "name": "I–bIII7–bVI–bII7",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "bebop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A turnaround that borrows chords from outside the key. Eb7 and Db7 are dominant chords that lead down to Abmaj7 and back round to C, so the bass moves by half steps and fourths rather than by the scale.",
+   "practice": "Play the bass line alone first: C, Eb, Ab, Db. Then add a close right-hand chord and move it by the smallest distance each time.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIII7",
+     "beats": 4
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "rhythm_changes_bridge",
+   "name": "Rhythm changes bridge",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "bebop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Four dominant sevenths, each a fifth above the one it leads to: E7 to A7 to D7 to G7. No chord is allowed to settle, so the whole section keeps moving until the last bar returns to the tonic.",
+   "practice": "Keep your right hand almost still and move only the third and seventh of each chord. Each chord lasts two bars, so use the time to listen to the pull of every resolution.",
+   "chords": [
+    {
+     "triads": "V/vi",
+     "sevenths": "V7/vi",
+     "beats": 8
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 8
+    },
+    {
+     "triads": "V/V",
+     "sevenths": "V7/V",
+     "beats": 8
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "jazz_blues_turnarounds",
+   "name": "Jazz blues with turnarounds",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "blues"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A twelve-bar blues with the jazz additions: a ii–V into IV in bar four, a passing diminished chord in bar six, a second-inversion tonic in bar seven and ii–V turnarounds to finish.",
+   "practice": "Learn the plain twelve-bar blues first. Then add one extra chord at a time, starting with the ii–V in bar four, until all the changes are in place.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "ii/IV",
+     "sevenths": "ii7/IV",
+     "beats": 2
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 2
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "#iv°",
+     "sevenths": "#iv°7",
+     "beats": 4
+    },
+    {
+     "triads": "I6/4",
+     "sevenths": "I4/3",
+     "beats": 4
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 2
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "id": "plagal_minor_iv",
+   "name": "I–IV–iv–I",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "pop",
+    "film"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Modal mixture. The minor iv chord is borrowed from the parallel minor, so the Ab in Fm replaces the A in F. That one note changes the mood from bright to bittersweet before the return to I.",
+   "practice": "Play IV and iv one after the other and move only one finger: A drops to Ab. Listen for the colour change.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "cinematic_mediants",
+   "name": "I–bVI–bIII–bVII",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "film",
+    "rock"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Three major chords borrowed from the parallel minor: Ab, Eb and Bb. Their roots are not in C major, but each chord is a neighbour of the next, which gives the wide, heroic sound used in film music and rock anthems.",
+   "practice": "Play the four roots in the left hand and a simple triad in the right. Then add the seventh and compare how the sound changes.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bVII",
+     "sevenths": "bVIImaj7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "lydian_vamp",
+   "name": "I–II (Lydian vamp)",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "film",
+    "modal",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Imaj7 and II7 share one important note, the raised fourth (F#), which gives Lydian its floating sound. The two chords are a whole step apart and the music does not try to resolve anywhere.",
+   "practice": "Play the two chords slowly and repeat them for a full minute. Add a melody that uses F#, and notice how it sounds different from a melody using F natural.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 8
+    },
+    {
+     "triads": "II",
+     "sevenths": "II7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "coltrane_changes",
+   "name": "Coltrane changes (major-third cycle)",
+   "mode": "major",
+   "difficulty": "expert",
+   "styles": [
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The harmony passes through three tonal centres a major third apart (C, Ab and E), each approached by its own dominant. One bar can hold three or four key changes, which is why this is among the hardest harmonic patterns to play fluently.",
+   "practice": "Learn the three keys as a triangle first: C, Ab, E. Then play each dominant and resolution as a pair before joining the whole bar together at a slow tempo.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 2
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIII7",
+     "beats": 2
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVImaj7",
+     "beats": 2
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 2
+    },
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 2
+    },
+    {
+     "triads": "bvii",
+     "sevenths": "bvii7",
+     "beats": 1
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIII7",
+     "beats": 1
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVImaj7",
+     "beats": 2
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "id": "minor_ii_v_i_altered",
+   "name": "iiø7–V7b9–i",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The minor ii–V–i with an altered dominant. The b9 (F against E7) adds tension that the tonic chord resolves. The half-diminished ii chord contains the same notes as a minor sixth chord a third higher.",
+   "practice": "Play iiø7, V7b9 and i7 with a close right-hand shape. Find the three notes that move by a half step and say them aloud.",
+   "chords": [
+    {
+     "triads": "ii°",
+     "sevenths": "iiø7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7b9",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "minor_circle_of_fifths",
+   "name": "Minor circle of fifths",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Every root falls by a fourth or rises by a fifth: iv, VII, III, VI, ii°, V, i. The chords from III to VI are all diatonic to the relative major, and the last three are a ii°–V–i in the minor key.",
+   "practice": "Play the roots only first (D, G, C, F, B, E, A), then add sevenths. Notice where the tune switches from the relative major to the home minor.",
+   "chords": [
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "ii°",
+     "sevenths": "iiø7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "minor_bridge_via_bII",
+   "name": "Minor bridge via bII",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "latin"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A short move to the key a half step above the tonic. Cm7 to F7 to Bbmaj7 is a ii–V–I in Bb, a Neapolitan key, before the harmony returns with ii°–V–i in A minor. Both ii–V–I patterns use the same shape a half step apart.",
+   "practice": "Play the first three chords as a ii–V–I in Bb, then the last three as a ii°–V–i in A minor. Compare them and notice which voicing shape you can reuse.",
+   "chords": [
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VI7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bIImaj7",
+     "beats": 8
+    },
+    {
+     "triads": "ii°",
+     "sevenths": "iiø7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "neapolitan_cadence",
+   "name": "Neapolitan cadence",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "classical"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The Neapolitan sixth is a major chord on the lowered second degree, played in first inversion (Bb/D in A minor). It leads to V by a pull of a half step in the bass and gives a dramatic, dark colour before the final i.",
+   "practice": "Play i, then Bb/D, then V7, then i. Notice that the Bb moves down a half step to A in the last two chords.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 4
+    },
+    {
+     "triads": "bII6",
+     "sevenths": "bII6",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "dorian_vamp",
+   "name": "i7–IV7 (Dorian vamp)",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "modal",
+    "jazz",
+    "latin"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A two-chord vamp in the Dorian mode. The IV7 chord contains F#, the raised sixth that separates Dorian from natural minor, so the major IV chord sounds bright against the dark tonic.",
+   "practice": "Vamp the two chords for several minutes and improvise with the A Dorian scale (A B C D E F# G). Keep the F# at the centre of your phrases.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "so_what_vamp",
+   "name": "Modal jazz vamp (i–bii)",
+   "mode": "minor",
+   "difficulty": "expert",
+   "styles": [
+    "jazz",
+    "modal"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Two Dorian chords a half step apart: the harmony rests on the tonic, shifts up a half step, and then comes back. There is no dominant, so the colour comes from the voicings (stacked fourths in the original style) and the contrast between the two areas.",
+   "practice": "Voice each chord in fourths, with a perfect fourth between neighbouring notes, then slide the whole shape up a half step and back. Listen to how the shape stays the same while the colour changes.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    },
+    {
+     "triads": "bii",
+     "sevenths": "bii7",
+     "beats": 8
+    }
+   ]
   }
  ]
 }

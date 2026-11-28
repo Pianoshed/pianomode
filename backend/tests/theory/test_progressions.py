@@ -111,7 +111,13 @@ def test_every_template_realises_validly_in_every_standard_key(
         p = realize(t, key, vocabulary)  # type: ignore[arg-type]
         report = validate_progression(p)
         assert report.ok, (template, key, report.issues)
-        assert report.issues == (), (template, vocabulary, str(key), report.issues)
+        # Advanced and expert templates use chromatic chords on purpose (tritone substitutes,
+        # the Neapolitan, chords borrowed from further afield). The engine flags those as
+        # warnings; everything else, and every beginner/intermediate template, must be clean.
+        allowed = ("chromatic_chord",) if t.difficulty in ("advanced", "expert") else ()
+        unexpected = [i for i in report.issues if i.code not in allowed]
+        assert unexpected == [], (template, vocabulary, str(key), unexpected)
+        assert all(i.severity == "warning" for i in report.issues)
 
 
 def test_realising_checks_mode_and_vocabulary() -> None:
