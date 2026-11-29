@@ -8,7 +8,8 @@ import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { failureText } from "@/lib/api";
 import { type Built, LEVELS, type Level, type MovementSummary, type Step, getMovement, listMovements } from "@/lib/movements/api";
-import { BOTH_HANDS, type Hands as HandFlags, centreMidi, overlayFromStep, stepAtBeat, stepEvent } from "@/lib/movements/playback";
+import { barLengths, countInLength } from "@/lib/movements/count";
+import { BOTH_HANDS, type Hands as HandFlags, centreMidi, compingOf, overlayFromStep, stepAtBeat, stepEvent } from "@/lib/movements/playback";
 import { type Playback, PianoAudio } from "@/lib/piano/audio";
 import { WHITE_COUNT, keyFor } from "@/lib/piano/keys";
 import { connectMidi } from "@/lib/piano/midiInput";
@@ -151,12 +152,12 @@ export function PracticeRoom() {
   // ---- the plan
   const plan: PracticePlan | null = useMemo(() => {
     if (!movement || !version) return null;
-    const beatsPerBar = Math.max(1, Math.round(version.time_signature[0] ?? 4));
+    const beatsPerBar = countInLength(version); // the first bar's length, from `bar_beats`
     const loop = loopOn ? loopFromSteps(version.steps, loopFrom, loopTo, version.total_beats) : null;
     return defaultPlan(
       { tempo: movement.tempo, time_signature: version.time_signature, total_beats: version.total_beats },
       {
-        percent, countInBeats: countBars * beatsPerBar, countInEachPass: countEach, loop,
+        percent, beatsPerBar, barBeats: barLengths(version), countInBeats: countBars * beatsPerBar, countInEachPass: countEach, loop,
         passes: loop ? passes : null,
         ramp: loop && rampOn ? { startPercent: ramp.start, stepPercent: ramp.step, everyPasses: ramp.every, targetPercent: ramp.target } : null,
       },
@@ -229,7 +230,7 @@ export function PracticeRoom() {
     const scheduleThrough = (pass: number) => {
       while (scheduled < Math.min(pass, total - 1)) {
         scheduled += 1;
-        playbacks.push(a.scheduleAt(sched.startedAt ?? ctx.currentTime, notesForPass(plan, scheduled, version.playback, computer), live.current.layers));
+        playbacks.push(a.scheduleAt(sched.startedAt ?? ctx.currentTime, notesForPass(plan, scheduled, compingOf(version), computer), live.current.layers));
       }
     };
     const r: Run = { sched, recorder: new Recorder(), plan, role, playbacks, ui: 0, sessionId: uuid(), hands: mine, level: version.level, slug: movement.slug, key: tonic || undefined, window: WINDOW_BY_LEVEL[windowLevel], latency, octave, save: saveResults };

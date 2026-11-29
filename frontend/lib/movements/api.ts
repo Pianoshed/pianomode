@@ -44,6 +44,9 @@ export type PlaybackEvent = {
   chord_index: number;
   velocity: number;
 };
+/** One metronome tick from the server. A bare number is the beat; an object may also say whether it
+ *  is the accented first beat of a bar. (Shape assumed: normalised in lib/movements/count.ts.) */
+export type ClickMark = number | { beat?: number; start_beat?: number; accent?: boolean };
 export type Version = {
   level: Level;
   voicing_type: string;
@@ -59,7 +62,13 @@ export type Version = {
   time_signature: number[];
   total_beats: number;
   steps: Step[];
-  playback: PlaybackEvent[];
+  /** The notes to play (the accompaniment). Older responses only have `playback`. */
+  comping?: PlaybackEvent[];
+  playback?: PlaybackEvent[];
+  /** Metronome ticks for the piece, in the same beat units as `steps`. */
+  click?: ClickMark[];
+  /** Beats in each bar: one number for every bar, or a list with one entry per bar. */
+  bar_beats?: number | number[];
 };
 export type Built = {
   schema_version: number;

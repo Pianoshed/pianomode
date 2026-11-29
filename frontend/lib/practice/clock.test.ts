@@ -344,3 +344,10 @@ describe("hand-off to scoring", () => {
     }
   });
 });
+
+describe("uneven bars", () => {
+  it("accents the start of each bar from barBeats", () => {
+    const plan = defaultPlan({ tempo: 60, time_signature: [4, 4], total_beats: 7 }, { countInBeats: 0, barBeats: [3, 4], beatsPerBar: 3 });
+    expect(clicksForPass(plan, 0).filter((c) => c.accent).map((c) => c.beat)).toEqual([0, 3]);
+  });
+});

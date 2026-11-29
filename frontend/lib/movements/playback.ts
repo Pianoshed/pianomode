@@ -3,7 +3,7 @@
 
 import type { ScheduledEvent } from "@/lib/piano/audio";
 import { type Mark, type Overlay, nameToPc } from "@/lib/piano/highlight";
-import type { Hand, Step, Version } from "./api";
+import type { Hand, PlaybackEvent, Step, Version } from "./api";
 
 export type Hands = { L: boolean; R: boolean };
 export const BOTH_HANDS: Hands = { L: true, R: true };
@@ -20,11 +20,14 @@ export function stepAtBeat(version: Pick<Version, "steps">, beat: number): numbe
   return 0;
 }
 
+/** The notes a version plays: `comping`, or `playback` for responses from an older server. */
+export const compingOf = (version: Pick<Version, "comping" | "playback">): PlaybackEvent[] => version.comping ?? version.playback ?? [];
+
 /** Notes to schedule, starting from `fromBeat` (0 = from the top). Notes already finished are
  *  dropped; a note that is mid-way keeps only its remaining length. Muted hands are left out. */
-export function eventsFrom(version: Pick<Version, "playback">, fromBeat: number, hands: Hands): ScheduledEvent[] {
+export function eventsFrom(version: Pick<Version, "comping" | "playback">, fromBeat: number, hands: Hands): ScheduledEvent[] {
   const groups = new Map<string, { notes: number[]; start: number; duration: number }>();
-  for (const e of version.playback) {
+  for (const e of compingOf(version)) {
     if (!hands[e.hand]) continue;
     const end = e.start_beat + e.duration_beats;
     if (end <= fromBeat + EPS) continue;
@@ -82,4 +85,12 @@ export function centreMidi(step: Step): number | null {
 export function resumeBeat(beat: number, version: Pick<Version, "total_beats">): number {
   if (version.total_beats <= 0) return 0;
   return Math.min(Math.max(0, beat), Math.max(0, version.total_beats - EPS * 10));
+}
+
+/** The same notes as `eventsFrom`, placed in seconds for `PianoAudio.scheduleAt`. */
+export function notesFrom(version: Pick<Version, "comping" | "playback">, fromBeat: number, hands: Hands, tempo: number) {
+  const spb = beatSeconds(tempo);
+  return eventsFrom(version, fromBeat, hands).flatMap((e) =>
+    e.notes.map((midi) => ({ midi, startSeconds: e.start * spb, durationSeconds: e.duration * spb })),
+  );
 }

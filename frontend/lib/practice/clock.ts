@@ -34,6 +34,9 @@ export type PracticePlan = {
   baseTempo: number; // the piece's own tempo, in beats per minute
   percent: number; // practice speed as a percentage of the base tempo (ignored when `ramp` is set)
   beatsPerBar: number;
+  /** Optional length of every bar when bars differ (from the server's `bar_beats`); bar lines are
+   *  accented where these bars start. Without it every bar is `beatsPerBar` long. */
+  barBeats?: number[];
   totalBeats: number;
   countInBeats: number; // 0 for none; clicked before the first pass
   countInEachPass: boolean; // repeat the count-in before every pass of a loop
@@ -233,6 +236,19 @@ export type Click = {
   pass: number;
 };
 
+/** Whether `beat` is the first beat of a bar. */
+function isBarLine(plan: PracticePlan, beat: number): boolean {
+  const bars = plan.barBeats;
+  if (!bars?.length) return ((beat % plan.beatsPerBar) + plan.beatsPerBar) % plan.beatsPerBar === 0;
+  let at = 0;
+  for (const len of bars) {
+    if (Math.abs(at - beat) < EPS) return true;
+    at += len;
+    if (at > beat + EPS) return false;
+  }
+  return false;
+}
+
 /** Clicks for one pass: its count-in, then a click on every whole beat of the music. */
 export function clicksForPass(plan: PracticePlan, pass: number): Click[] {
   const p = passTiming(plan, pass);
@@ -243,7 +259,7 @@ export function clicksForPass(plan: PracticePlan, pass: number): Click[] {
     out.push({ time: p.startSeconds + i * spb, beat: p.startBeat - (p.countInBeats - i), accent: i % bar === 0, countIn: true, pass });
   }
   for (let b = Math.ceil(p.startBeat - EPS) + 0; b < p.endBeat - EPS; b++) {  // + 0 turns -0 into 0
-    out.push({ time: p.musicStartSeconds + (b - p.startBeat) * spb, beat: b, accent: ((b % bar) + bar) % bar === 0, countIn: false, pass });
+    out.push({ time: p.musicStartSeconds + (b - p.startBeat) * spb, beat: b, accent: isBarLine(plan, b), countIn: false, pass });
   }
   return out;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play, Repeat } from "lucide-react";
+import { Pause, Play, Repeat, Timer } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SaveToLibrary } from "@/components/library/SaveToLibrary";
@@ -27,13 +27,15 @@ import {
   type Hands,
   beatSeconds,
   centreMidi,
-  eventsFrom,
+  notesFrom,
   overlayFromStep,
   resumeBeat,
   stepAtBeat,
   stepEvent,
 } from "@/lib/movements/playback";
+import { clicksFor, countInLength } from "@/lib/movements/count";
 import { type Playback, PianoAudio } from "@/lib/piano/audio";
+import { ClickScheduler, createClicker } from "@/lib/practice/metronome";
 import { WHITE_COUNT, keyFor } from "@/lib/piano/keys";
 import { DEFAULT_PREFS, type Prefs, STORAGE_KEY, loadPrefs } from "@/lib/piano/prefs";
 import { useStickyScrollPadding } from "@/lib/useStickyScrollPadding";
@@ -85,6 +87,9 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const [handMode, setHandMode] = useState<HandMode>(initial?.hands ?? "both");
   const [tempo, setTempo] = useState(initial?.tempo ?? 80);
   const [loop, setLoop] = useState(true);
+  const [metronome, setMetronome] = useState(true);
+  const [countIn, setCountIn] = useState(true);
+  const [countNum, setCountNum] = useState<number | null>(null); // which count-in beat is sounding
   const [playing, setPlaying] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [picked, setPicked] = useState(0);
@@ -96,7 +101,8 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<PianoAudio | null>(null);
-  const run = useRef<{ pb: Playback; startedAt: number; fromBeat: number; tempo: number; raf: number } | null>(null);
+  // `musicAt` is the audio-clock time at which `fromBeat` sounds; before it the count-in is clicking.
+  const run = useRef<{ pb: Playback; sched: ClickScheduler; musicAt: number; lead: number; fromBeat: number; tempo: number; raf: number } | null>(null);
 
   const versions = useMemo(() => new Map<Level, Version>((movement?.versions ?? []).map((v) => [v.level, v])), [movement]);
   const available = LEVELS.filter((l) => versions.has(l));
@@ -104,8 +110,8 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const hands = HANDS[handMode];
 
   // What the loop callbacks need, kept in a ref so they never read stale values.
-  const live = useRef({ version, hands, tempo, loop, layers: prefs.layers });
-  live.current = { version, hands, tempo, loop, layers: prefs.layers };
+  const live = useRef({ version, hands, tempo, loop, layers: prefs.layers, metronome, countIn });
+  live.current = { version, hands, tempo, loop, layers: prefs.layers, metronome, countIn };
 
   const audio = useCallback(() => (audioRef.current ??= new PianoAudio()), []);
 
@@ -138,6 +144,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
     if (r) {
       cancelAnimationFrame(r.raf);
       r.pb.stop();
+      r.sched.stop();
       run.current = null;
     }
     audioRef.current?.allNotesOff();
@@ -146,27 +153,50 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const stop = useCallback(() => {
     stopSound();
     setPlaying(false);
+    setCountNum(null);
     if (progressRef.current) progressRef.current.style.width = "0%";
   }, [stopSound]);
 
   const startFrom = useCallback(
-    async (fromBeat: number) => {
+    async (fromBeat: number, withCountIn = false) => {
       const a = audio();
-      if (!(await a.resume())) {
+      if (!(await a.resume()) || !a.context) {
         setAudioProblem("This browser could not start sound. The chords are still shown on the keyboard.");
         return;
       }
       setAudioProblem(null);
       stopSound();
+      const ctx = a.context;
       const { version: v, hands: h, tempo: t, layers } = live.current;
       if (!v) return;
-      const pb = a.schedule(eventsFrom(v, fromBeat, h), t, layers);
-      const startedAt = performance.now();
+      const spb = beatSeconds(t);
+      const lead = withCountIn && live.current.countIn && fromBeat <= 1e-6 ? countInLength(v) : 0;
+      // Clicks and notes share one origin on the audio clock, so they cannot drift apart.
+      const clicker = createClicker(ctx, () => 0.6);
+      const sched = new ClickScheduler({
+        now: () => ctx.currentTime,
+        // The count-in always sounds; the Metronome switch (read live) governs the clicks after it.
+        play: (at, click) => (click.countIn || live.current.metronome ? clicker(at, click) : undefined),
+        setTimer: (fn, ms) => window.setTimeout(fn, ms),
+        clearTimer: (id) => window.clearTimeout(id as number),
+      });
+      const clicks = clicksFor(v, fromBeat, t, lead > 0);
+      sched.start(clicks[Symbol.iterator](), {});
+      const origin = sched.startedAt ?? ctx.currentTime;
+      const musicAt = origin + lead * spb;
+      const pb = a.scheduleAt(musicAt, notesFrom(v, fromBeat, h, t), layers);
       const tick = () => {
         const cur = run.current;
         const lv = live.current.version;
         if (!cur || !lv) return;
-        const beat = cur.fromBeat + (performance.now() - cur.startedAt) / 1000 / beatSeconds(cur.tempo);
+        const beat = cur.fromBeat + (ctx.currentTime - cur.musicAt) / beatSeconds(cur.tempo);
+        if (beat < cur.fromBeat - 1e-6) {
+          // Counting in: show 1, 2, 3 … and keep the first chord on screen.
+          setCountNum(Math.min(cur.lead, Math.max(0, Math.floor(beat - cur.fromBeat + cur.lead)) + 1));
+          cur.raf = requestAnimationFrame(tick);
+          return;
+        }
+        setCountNum(null);
         if (beat >= lv.total_beats) {
           if (live.current.loop) void startFrom(0);
           else stop();
@@ -176,7 +206,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
         if (progressRef.current) progressRef.current.style.width = `${(beat / lv.total_beats) * 100}%`;
         cur.raf = requestAnimationFrame(tick);
       };
-      run.current = { pb, startedAt, fromBeat, tempo: t, raf: 0 };
+      run.current = { pb, sched, musicAt, lead, fromBeat, tempo: t, raf: 0 };
       setActiveStep(stepAtBeat(v, fromBeat));
       setPlaying(true);
       run.current.raf = requestAnimationFrame(tick);
@@ -184,9 +214,11 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
     [audio, stop, stopSound],
   );
 
+  /** The beat sounding now; negative while the count-in clicks. */
   const beatNow = (): number => {
     const r = run.current;
-    return r ? r.fromBeat + (performance.now() - r.startedAt) / 1000 / beatSeconds(r.tempo) : 0;
+    const ctx = audioRef.current?.context;
+    return r && ctx ? r.fromBeat + (ctx.currentTime - r.musicAt) / beatSeconds(r.tempo) : 0;
   };
 
   // Changing the version, the hands or the tempo while playing carries on from the same place.
@@ -195,7 +227,10 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   useEffect(() => {
     if (lastRestart.current === restartKey) return;
     lastRestart.current = restartKey;
-    if (run.current && version) void startFrom(resumeBeat(beatNow(), version));
+    if (run.current && version) {
+      const b = beatNow();
+      void startFrom(resumeBeat(b, version), b < 0); // still counting in: count in again
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [restartKey]);
 
@@ -250,7 +285,8 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             <div className="min-h-9 text-sm" aria-live="polite">
               {overlay ? (
                 <span>
-                  <span className="text-muted">{playing ? "Playing " : "Showing "}</span>
+                  {countNum !== null ? <span className="mr-2 text-2xl font-extrabold" aria-label={`Count ${countNum}`}>{countNum}</span> : null}
+                  <span className="text-muted">{countNum !== null ? "Count-in · " : playing ? "Playing " : "Showing "}</span>
                   <span className="font-semibold">{prettyNote(overlay.title)}</span>
                   {step ? <span className="text-muted"> · {step.inversion}</span> : null}
                 </span>
@@ -259,7 +295,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => (playing ? stop() : void startFrom(0))}
+                onClick={() => (playing ? stop() : void startFrom(0, true))}
                 className={buttonStyles({ variant: "primary" })}
               >
                 {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
@@ -272,6 +308,22 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
                 className={`${buttonStyles({ variant: "secondary" })} ${loop ? "border-accent" : ""}`}
               >
                 <Repeat aria-hidden className="h-4 w-4" /> Loop
+              </button>
+              <button
+                type="button"
+                aria-pressed={metronome}
+                onClick={() => setMetronome((m) => !m)}
+                className={`${buttonStyles({ variant: "secondary" })} ${metronome ? "border-accent" : ""}`}
+              >
+                <Timer aria-hidden className="h-4 w-4" /> Metronome
+              </button>
+              <button
+                type="button"
+                aria-pressed={countIn}
+                onClick={() => setCountIn((c) => !c)}
+                className={`${buttonStyles({ variant: "secondary" })} ${countIn ? "border-accent" : ""}`}
+              >
+                Count-in
               </button>
             </div>
           </div>
