@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/ui/Notice";
+import { PianoLoader } from "@/components/ui/PianoLoader";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { LevelTag, StartHereTag, levelBlurb, levelFrom } from "@/components/ui/Tags";
 import { buttonStyles } from "@/components/ui/button";
 import { failureText } from "@/lib/api";
 import { type LessonList as Data, listLessons } from "@/lib/lessons/api";
@@ -27,7 +29,7 @@ export function LessonList() {
   }, []);
 
   if (error) return <Notice tone="error">{error}</Notice>;
-  if (!data) return <div className="space-y-4" aria-busy="true" aria-label="Loading lessons"><Skeleton className="h-24" /><Skeleton className="h-48" /></div>;
+  if (!data) return <div className="space-y-4" aria-busy="true"><PianoLoader label="Loading lessons" /><Skeleton className="h-24" /><Skeleton className="h-48" /></div>;
 
   const next = suggestNext(data.items);
   const { practised, total } = summaryCounts(data.items);
@@ -48,16 +50,25 @@ export function LessonList() {
         )}
       </div>
 
-      {groupByLevel(data.items).map((g) => (
+      {groupByLevel(data.items).map((g) => {
+        const lv = levelFrom(`${g.level} ${LEVEL_LABEL[g.level]}`);
+        return (
         <section key={g.level} aria-labelledby={`lv-${g.level}`}>
-          <h2 id={`lv-${g.level}`} className="mb-3 text-lg font-bold">{LEVEL_LABEL[g.level]}</h2>
+          <h2 id={`lv-${g.level}`} className="text-lg font-bold">{LEVEL_LABEL[g.level]}</h2>
+          {lv ? <p className="mb-3 mt-0.5 text-sm text-muted">{levelBlurb(lv)}</p> : <div className="mb-3" />}
           <ul className="grid gap-4 sm:grid-cols-2">
-            {g.lessons.map((l) => (
-              <li key={l.id}>
+            {g.lessons.map((l, i) => (
+              <li key={l.id} className="ks-rise" style={{ animationDelay: `${i * 60}ms` }}>
                 <Link
                   href={`/learn/${l.id}`}
-                  className="flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
+                  className="ks-card flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
                 >
+                  {lv || (next?.id === l.id && practised === 0) ? (
+                    <span className="flex flex-wrap items-center gap-2">
+                      {lv ? <LevelTag level={lv} compact /> : null}
+                      {next?.id === l.id && practised === 0 ? <StartHereTag /> : null}
+                    </span>
+                  ) : null}
                   <span className="text-base font-bold">{l.title}</span>
                   <span className="text-sm text-muted">{l.summary}</span>
                   <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -72,7 +83,8 @@ export function LessonList() {
             ))}
           </ul>
         </section>
-      ))}
+        );
+      })}
       <p className="text-xs text-muted">{data.note}</p>
     </div>
   );

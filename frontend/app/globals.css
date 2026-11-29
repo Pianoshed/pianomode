@@ -88,7 +88,7 @@
 .ks-d3 { animation-delay: 210ms; } .ks-d4 { animation-delay: 280ms; }
 
 /* Cards: soft border/shadow response, no layout movement. */
-.ks-card { transition: border-color 200ms var(--ks-ease-soft), box-shadow 200ms var(--ks-ease-soft); }
+.ks-card { transition: border-color 200ms var(--ks-ease-soft), box-shadow 200ms var(--ks-ease-soft), background-color 200ms var(--ks-ease-soft); }
 .ks-card:hover { border-color: rgb(var(--c-accent) / 0.35); box-shadow: 0 6px 20px -12px rgb(var(--c-fg) / 0.25); }
 
 /* Skeletons get a gentle sweep instead of a hard pulse. */
@@ -120,3 +120,87 @@ body::before {
 .ks-details[open] > summary .ks-chev { transform: rotate(180deg); }
 .ks-chev { transition: transform 240ms var(--ks-ease); }
 .ks-details[open] > .ks-details-body { animation: ks-rise 360ms var(--ks-ease) backwards; }
+
+/* ===== MIDI console (piano stage) =====
+   The console is hardware-styled and stays dark in both themes, like the keys inside it. */
+.ks-console {
+  overflow: hidden; border-radius: 0.875rem; border: 1px solid rgb(var(--c-border));
+  background: rgb(var(--c-surface)); box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.55);
+}
+.ks-console-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.6rem 0.8rem;
+  color: #e6e9e4; border-bottom: 1px solid #000;
+  background: linear-gradient(180deg, #2a2f33 0%, #181b1e 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.ks-console-keys { padding: 0.65rem 0.8rem 0.8rem; background: linear-gradient(180deg, #0d0f11, #16191c); }
+.ks-console-foot { padding: 0.7rem 0.8rem 0.8rem; background: rgb(var(--c-surface)); }
+
+.ks-leds { display: flex; align-items: center; gap: 0.9rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; color: #9aa3a0; }
+.ks-leds li { display: flex; align-items: center; gap: 0.4rem; }
+.ks-led { width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: #2b3331; box-shadow: inset 0 1px 2px #000; transition: background-color 200ms, box-shadow 200ms; }
+.ks-led-on { background: #34d399; box-shadow: 0 0 8px 1px #34d39988; animation: ks-glow 2.4s ease-in-out infinite; }
+.ks-led-amber { background: #fbbf24; box-shadow: 0 0 8px 1px #fbbf2488; }
+.ks-led-bad { background: #f87171; box-shadow: 0 0 8px 1px #f8717188; }
+@keyframes ks-glow { 50% { box-shadow: 0 0 3px 0 #34d39955; } }
+
+.ks-lcd {
+  flex: 1 1 15rem; min-height: 2.35rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1.1rem;
+  padding: 0.3rem 0.75rem; border-radius: 0.4rem; border: 1px solid #1c2925; background: #0a110f;
+  box-shadow: inset 0 2px 8px #000c; color: #86f2c4; text-shadow: 0 0 8px #34d39955;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; letter-spacing: 0.02em;
+}
+.ks-lcd-k { margin-right: 0.45rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; color: #4f8f78; text-shadow: none; }
+.ks-lcd-idle { color: #5fae92; }
+.ks-lcd-val { animation: ks-fade 180ms ease-out backwards; }
+
+.ks-hw-group { display: flex; gap: 0.35rem; }
+.ks-hw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 2.35rem; min-width: 2.35rem;
+  padding: 0 0.7rem; border-radius: 0.45rem; border: 1px solid #000; color: #dfe4df;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: linear-gradient(180deg, #3a4044, #25292c); box-shadow: 0 2px 0 #000, inset 0 1px 0 rgb(255 255 255 / 0.1);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, filter 150ms;
+}
+.ks-hw-btn:hover { filter: brightness(1.15); }
+.ks-hw-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #000, inset 0 1px 3px #000a; }
+.ks-hw-btn:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }
+
+/* ===== Tags, helpers, loaders ===== */
+.ks-tag { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 9999px; border: 1px solid rgb(var(--c-border)); padding: 0.1rem 0.6rem; font-size: 0.72rem; font-weight: 600; line-height: 1.2rem; }
+.ks-tag-beginner { color: rgb(var(--c-accent)); background: rgb(var(--c-accentsoft)); border-color: rgb(var(--c-accent) / 0.35); }
+.ks-tag-intermediate { color: rgb(var(--c-fg)); background: rgb(var(--c-surface2)); }
+.ks-tag-advanced { color: rgb(var(--c-bg)); background: rgb(var(--c-fg)); border-color: transparent; }
+.ks-tag-start { color: rgb(var(--c-accentfg)); background: rgb(var(--c-accent)); border-color: transparent; }
+.ks-tag-topic { color: rgb(var(--c-muted)); background: transparent; }
+.ks-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 0.7rem; }
+.ks-meter i { width: 3px; border-radius: 1px; background: currentColor; opacity: 0.3; }
+.ks-meter i:nth-child(1) { height: 40%; } .ks-meter i:nth-child(2) { height: 70%; } .ks-meter i:nth-child(3) { height: 100%; }
+.ks-meter i.on { opacity: 1; }
+
+.ks-help-wrap { position: relative; display: inline-flex; }
+.ks-help { display: inline-flex; height: 1.5rem; width: 1.5rem; align-items: center; justify-content: center; border-radius: 9999px; color: rgb(var(--c-muted)); transition: color 150ms, background-color 150ms; }
+.ks-help:hover, .ks-help:focus-visible { color: rgb(var(--c-accent)); background: rgb(var(--c-accentsoft)); }
+.ks-tip {
+  position: absolute; z-index: 30; left: 0; top: calc(100% + 6px); width: min(18rem, calc(100vw - 3rem));
+  padding: 0.65rem 0.8rem; border-radius: 0.6rem; font-size: 0.8rem; line-height: 1.45; font-weight: 400;
+  color: rgb(var(--c-fg)); background: rgb(var(--c-surface)); border: 1px solid rgb(var(--c-border));
+  box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.35);
+  opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity 160ms ease-out, transform 160ms var(--ks-ease);
+}
+.ks-help-wrap:hover .ks-tip, .ks-help-wrap:focus-within .ks-tip { opacity: 1; transform: none; }
+
+.ks-loader { display: inline-flex; align-items: flex-end; gap: 3px; height: 1.4rem; }
+.ks-loader i { width: 5px; height: 100%; border-radius: 2px; background: rgb(var(--c-accent)); transform-origin: bottom; animation: ks-wave 1s ease-in-out infinite; }
+@keyframes ks-wave { 0%, 100% { transform: scaleY(0.3); opacity: 0.45; } 50% { transform: scaleY(1); opacity: 1; } }
+.ks-spinner { display: inline-block; height: 1em; width: 1em; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: ks-spin 700ms linear infinite; }
+@keyframes ks-spin { to { transform: rotate(360deg); } }
+.ks-topbar { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 2px; overflow: hidden; pointer-events: none; }
+.ks-topbar > span { display: block; height: 100%; width: 35%; background: rgb(var(--c-accent)); animation: ks-topbar 1.1s var(--ks-ease-soft) infinite; }
+@keyframes ks-topbar { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+/* Looping animations stop (not flicker) for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ks-loader i, .ks-shimmer, .ks-ping, .ks-spinner, .ks-led-on, .ks-topbar > span { animation: none !important; }
+  .ks-loader i { transform: scaleY(0.7); }
+  .ks-topbar > span { width: 100%; }
+}

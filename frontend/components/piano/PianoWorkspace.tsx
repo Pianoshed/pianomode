@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Piano } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { HandLegendItems } from "@/components/ui/HandIcon";
+import { LevelTag } from "@/components/ui/Tags";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { PianoAudio } from "@/lib/piano/audio";
@@ -29,6 +30,11 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "scale", label: "Scale" },
   { id: "identify", label: "What am I playing?" },
 ];
+const TAB_HELP: Record<Tab, string> = {
+  chord: "Choose a root note and chord type to see which keys to press, with bass and right-hand notes marked.",
+  scale: "Choose a key and scale to see its notes on the keyboard and the suggested fingering for each hand.",
+  identify: "Play keys on screen or on your piano and Keystudy names the chord you are holding.",
+};
 const LABEL_CHOICES: { value: LabelMode; label: string }[] = [
   { value: "c", label: "C keys with octave" },
   { value: "names", label: "All note names" },
@@ -297,40 +303,62 @@ export function PianoWorkspace() {
         ? "no clear chord"
         : `${prettyNote(heard.symbol)}${heard.others.length ? `, or ${heard.others.map(prettyNote).join(" / ")}` : ""}`;
 
+  const midiDevice = midi?.state === "ready" ? (midi.devices[0] ?? null) : null;
+  const midiLive = midiDevice !== null;
+
   return (
     <div className="space-y-6">
       {/* The stage stays in view while the panels below are used, so every change shows on the keys. */}
       <div ref={stageRef} className="sticky top-[3.6rem] z-10 lg:top-2 [@media(max-height:620px)]:static">
-        <div className="ks-rise rounded-xl border border-line bg-surface p-3 shadow-md">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <div className="flex min-h-9 min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-live="polite">
+        <div className="ks-rise ks-console">
+          <div className="ks-console-top">
+            <ul className="ks-leds" aria-label="Status">
+              <li>
+                <span aria-hidden className={`ks-led ${midiLive ? "ks-led-on" : ""}`} /> MIDI
+                <span className="sr-only">{midiLive ? " connected" : " not connected"}</span>
+              </li>
+              <li>
+                <span aria-hidden className={`ks-led ${audioProblem ? "ks-led-bad" : "ks-led-on"}`} /> AUDIO
+                <span className="sr-only">{audioProblem ? " problem" : " ready"}</span>
+              </li>
+              <li>
+                <span aria-hidden className={`ks-led ${sustain ? "ks-led-amber" : ""}`} /> SUSTAIN
+                <span className="sr-only">{sustain ? " on" : " off"}</span>
+              </li>
+            </ul>
+
+            <div className="ks-lcd" aria-live="polite">
               {overlay ? (
-                <span>
-                  <span className="text-muted">Showing </span>
-                  <span className="font-semibold">{prettyNote(overlay.title)}</span>
+                <span key={`o-${overlay.title}`} className="ks-lcd-val">
+                  <span className="ks-lcd-k">SHOWING</span>
+                  {prettyNote(overlay.title)}
                 </span>
               ) : null}
               {heardText ? (
-                <span>
-                  <span className="text-muted">You played </span>
-                  <span className="font-semibold">{heardText}</span>
+                <span key={`h-${heardText}`} className="ks-lcd-val">
+                  <span className="ks-lcd-k">PLAYED</span>
+                  {heardText}
                 </span>
               ) : null}
-              {!overlay && !heardText ? <span className="text-muted">Play a key, or choose a chord below.</span> : null}
+              {!overlay && !heardText ? (
+                <span className="ks-lcd-idle">{midiDevice ? `Listening · ${midiDevice}` : "Ready · play a key, or choose a chord below"}</span>
+              ) : null}
             </div>
-            <div className="flex items-center">
-              <button type="button" onClick={() => scrollBy(-1)} aria-label="Move the keyboard down one octave" className={buttonStyles({ variant: "ghost" })}>
-                <ChevronLeft aria-hidden className="h-4 w-4" />
+
+            <div className="ks-hw-group" role="group" aria-label="Keyboard position">
+              <button type="button" onClick={() => scrollBy(-1)} aria-label="Move the keyboard down one octave" className="ks-hw-btn">
+                <ChevronLeft aria-hidden className="h-4 w-4" /> Oct
               </button>
-              <button type="button" onClick={goToMiddleC} className={buttonStyles({ variant: "ghost" })}>
+              <button type="button" onClick={goToMiddleC} className="ks-hw-btn">
                 Middle C
               </button>
-              <button type="button" onClick={() => scrollBy(1)} aria-label="Move the keyboard up one octave" className={buttonStyles({ variant: "ghost" })}>
-                <ChevronRight aria-hidden className="h-4 w-4" />
+              <button type="button" onClick={() => scrollBy(1)} aria-label="Move the keyboard up one octave" className="ks-hw-btn">
+                Oct <ChevronRight aria-hidden className="h-4 w-4" />
               </button>
             </div>
           </div>
 
+          <div className="ks-console-keys">
           <PianoKeyboard
             keyWidth={prefs.keyWidth}
             held={heldSet}
@@ -340,6 +368,9 @@ export function PianoWorkspace() {
             onKeyDown={(n, v) => pressNote(n, v, "pointer")}
             onKeyUp={(n) => releaseNote(n, "pointer")}
           />
+          </div>
+
+          <div className="ks-console-foot">
           <KeyboardOverview scrollRef={scrollRef} keyWidth={prefs.keyWidth} marks={overlay?.marks} held={heldSet} />
 
           {overlay ? (
@@ -353,12 +384,13 @@ export function PianoWorkspace() {
               ) : null}
             </ul>
           ) : null}
+          </div>
         </div>
       </div>
 
       <MidiConnectGuide />
 
-      <Card title="Keyboard settings">
+      <Card title="Keyboard settings" help="Adjust key size, how notes are labelled and where your computer keyboard starts playing. The defaults suit most people.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Labelled label="Key labels">
             <select className={selectClass} value={prefs.labels} onChange={(e) => update({ labels: e.target.value as LabelMode })}>
@@ -449,7 +481,7 @@ export function PianoWorkspace() {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Card title="Theory on the keys">
+        <Card title="Theory on the keys" tag={<LevelTag level="beginner" compact />} help="Pick a chord or scale to see exactly which keys to press, or play keys and let Keystudy name them.">
           <div role="tablist" aria-label="Theory tools" className="mb-5 flex flex-wrap gap-1 border-b border-line">
             {TABS.map((t, i) => (
               <button
@@ -468,6 +500,7 @@ export function PianoWorkspace() {
               </button>
             ))}
           </div>
+          <p className="mb-4 max-w-[64ch] text-sm text-muted">{TAB_HELP[tab]}</p>
           <div id="panel-chord" role="tabpanel" aria-labelledby="tab-chord" hidden={tab !== "chord"}>
             <ChordPanel active={tab === "chord"} onOverlay={setChord} onPlay={playChord} />
           </div>
@@ -486,7 +519,7 @@ export function PianoWorkspace() {
           </div>
         </Card>
 
-        <Card title="Sound">
+        <Card title="Sound" help="Choose the instrument layers, set the volume and use the sustain pedal. If you hear nothing, click the page once: browsers wait for a click before playing sound.">
           <SoundPanel
             layers={prefs.layers}
             volume={prefs.volume}

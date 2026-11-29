@@ -1,8 +1,11 @@
+import { PianoLoader } from "@/components/ui/PianoLoader";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function Loading() {
   return (
-    <div role="status" aria-label="Loading">
+    <div aria-busy="true">
+      <div aria-hidden className="ks-topbar"><span /></div>
+      <div className="mb-6"><PianoLoader label="Loading" /></div>
       <Skeleton className="mb-3 h-10 w-64" />
       <Skeleton className="mb-8 h-5 w-96 max-w-full" />
       <div className="grid gap-4 md:grid-cols-2">
