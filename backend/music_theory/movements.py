@@ -20,6 +20,7 @@ Heuristic limits are listed in docs/music-theory.md ("Movement library").
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
@@ -53,7 +54,7 @@ from music_theory.voicings import (
 )
 
 MOVEMENT_SCHEMA_VERSION: Final = 1
-GENERATOR_VERSION: Final = 1  # bump when what `build_movement` produces for a definition changes
+GENERATOR_VERSION: Final = 2  # bump when what `build_movement` produces for a definition changes
 Level = Literal["beginner", "intermediate", "advanced", "expert"]
 LEVELS: Final[tuple[Level, ...]] = ("beginner", "intermediate", "advanced", "expert")
 
@@ -263,6 +264,115 @@ class PlaybackEvent:
     velocity: int = 80
 
 
+# ------------------------------------------------------------------ meter and comping
+
+
+def meter_groups(num: int, den: int) -> tuple[int, ...]:
+    """How a bar is felt, in pulses (quarters for x/4, eighths for x/8): 6/8 -> 3+3, 12/8 ->
+    3+3+3+3, 5/4 -> 3+2, 7/8 -> 2+2+3, 3/4 -> 1+1+1, 4/4 -> 1+1+1+1."""
+    if den <= 4:
+        if num == 5:
+            return (3, 2)
+        if num == 7:
+            return (4, 3)
+        return (1,) * num
+    if num % 3 == 0:
+        return (3,) * (num // 3)
+    if num == 5:
+        return (3, 2)
+    if num == 7:
+        return (2, 2, 3)
+    return (2,) * (num // 2) + ((3,) if num % 2 else ())
+
+
+def bar_length(num: int, den: int) -> float:
+    return num * 4.0 / den
+
+
+def click_pattern(num: int, den: int) -> tuple[tuple[float, bool], ...]:
+    """One metronome click per pulse of a bar; the first pulse of each group is accented."""
+    unit = 4.0 / den
+    out: list[tuple[float, bool]] = []
+    pulse = 0
+    for g in meter_groups(num, den):
+        for k in range(g):
+            out.append((round(pulse * unit, 4), k == 0))
+            pulse += 1
+    return tuple(out)
+
+
+def _group_starts(num: int, den: int) -> list[float]:
+    unit = 4.0 / den
+    starts, pulse = [], 0
+    for g in meter_groups(num, den):
+        starts.append(pulse * unit)
+        pulse += g
+    return starts
+
+
+def comping_events(
+    chords: Sequence[tuple[float, float, tuple[int, ...], tuple[int, ...]]],
+    num: int,
+    den: int,
+) -> tuple[PlaybackEvent, ...]:
+    """A left-hand bass and right-hand comping pattern for the meter, for each (beat, duration,
+    left, right) chord. Audio only: it is not what a learner is scored against.
+
+    3/4 -> bass on 1, chords on 2 and 3. 4/4 -> bass on 1 and 3, chords on 2 and 4. 6/8 and 12/8
+    -> bass on each big beat, rolling chords on every eighth with the big beats stressed.
+    5/4 -> bass on 1 and 4, chords on the rest. 7/8 -> bass on 1, chords on the 2 and 3 groups."""
+    bar = bar_length(num, den)
+    groups = meter_groups(num, den)
+    starts = _group_starts(num, den)
+    n = len(groups)
+    compound = den > 4 and all(g == 3 for g in groups)
+    if n == 2:
+        low = {0, 1}
+    elif len(set(groups)) == 1 and n % 2 == 0:
+        low = {0, n // 2}
+    else:
+        low = {0}
+    low_at = sorted(starts[i] for i in low)
+    if compound:
+        step = 4.0 / den
+        high_at = [round(k * step, 4) for k in range(int(round(bar / step)))]
+        strong = set(starts)
+    elif den <= 4:
+        pulses = [round(k * 4.0 / den, 4) for k in range(num)]
+        high_at = [x for x in pulses if x not in low_at]
+        strong = set()
+    else:
+        high_at = [x for x in starts if x not in low_at]
+        strong = set()
+    unit = 4.0 / den
+    if compound or den <= 4:
+        high_len = {at: unit for at in high_at}
+    else:  # a group lasts until the next group starts
+        bounds = [*starts[1:], bar]
+        high_len = {a: b - a for a, b in zip(starts, bounds, strict=True)}
+    events: list[PlaybackEvent] = []
+    for i, (beat, duration, left, right) in enumerate(chords):
+        end = beat + duration
+        bar_start = beat
+        while bar_start < end - 1e-9:
+            for k, at in enumerate(low_at):
+                nxt = low_at[k + 1] if k + 1 < len(low_at) else bar
+                t0, t1 = bar_start + at, min(bar_start + nxt, end)
+                if t0 < end - 1e-9:
+                    for m in left:
+                        events.append(PlaybackEvent(m, "L", t0, round((t1 - t0) * 0.98, 4), i, 78))
+            for at in high_at:
+                t0, t1 = bar_start + at, min(bar_start + at + high_len[at], end)
+                if t0 >= end - 1e-9:
+                    continue
+                length = (t1 - t0) * (0.9 if compound or den <= 4 else 0.95)
+                vel = 70 if at in strong else 62
+                for m in right:
+                    events.append(PlaybackEvent(m, "R", t0, round(length, 4), i, vel))
+            bar_start += bar
+    return tuple(sorted(events, key=lambda e: (e.start_beat, e.hand, e.midi)))
+
+
 @dataclass(frozen=True)
 class MovementVersion:
     level: Level
@@ -278,6 +388,9 @@ class MovementVersion:
     warnings: tuple[str, ...]  # voice-leading notes (relaxed leap limit etc.)
     validation_errors: tuple[str, ...]
     validation_warnings: tuple[str, ...]
+    comping: tuple[PlaybackEvent, ...] = ()  # rhythmic vamp/comp audio; `playback` stays the scored notes
+    bar_beats: float = 4.0  # one bar, in quarter-note beats
+    click: tuple[tuple[float, bool], ...] = ()  # (offset in the bar, accented) for a metronome
 
 
 @dataclass(frozen=True)
@@ -427,6 +540,10 @@ def _build_version(
             for m in notes:
                 events.append(PlaybackEvent(m, hand, pc.beat, pc.duration, i))  # type: ignore[arg-type]
     report = validate_progression(voiced_prog, constraints=constraints)
+    num, den = voiced_prog.time_signature
+    comping = comping_events(
+        [(st.beat, st.duration, st.left, st.right) for st in steps], num, den
+    )
     return MovementVersion(
         level=level,
         progression=voiced_prog,
@@ -441,6 +558,9 @@ def _build_version(
         warnings=voiced.warnings,
         validation_errors=tuple(f"{i.code}: {i.message}" for i in report.errors),
         validation_warnings=tuple(f"{i.code}: {i.message}" for i in report.warnings),
+        comping=comping,
+        bar_beats=bar_length(num, den),
+        click=click_pattern(num, den),
     )
 
 
@@ -670,6 +790,16 @@ def version_to_dict(v: MovementVersion) -> dict[str, Any]:
                 "velocity": e.velocity,
             }
             for e in v.playback
+        ],
+        "bar_beats": v.bar_beats,
+        "click": [{"at": a, "accent": acc} for a, acc in v.click],
+        "comping": [
+            {
+                "midi": e.midi, "hand": e.hand, "start_beat": e.start_beat,
+                "duration_beats": e.duration_beats, "chord_index": e.chord_index,
+                "velocity": e.velocity,
+            }
+            for e in v.comping
         ],
     }  # fmt: skip
 

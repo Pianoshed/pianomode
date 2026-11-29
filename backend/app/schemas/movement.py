@@ -77,6 +77,11 @@ class PlaybackEventOut(Resp):
     velocity: int
 
 
+class ClickOut(Resp):
+    at: float
+    accent: bool
+
+
 class VersionOut(Resp):
     level: Level
     voicing_type: str
@@ -93,6 +98,9 @@ class VersionOut(Resp):
     total_beats: float
     steps: list[StepOut]
     playback: list[PlaybackEventOut]
+    bar_beats: float = 4.0
+    click: list[ClickOut] = []
+    comping: list[PlaybackEventOut] = []
 
 
 class BuiltOut(Resp):
