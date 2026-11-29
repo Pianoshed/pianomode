@@ -4080,6 +4080,1029 @@
      "beats": 4
     }
    ]
+  },
+  {
+   "id": "worship_sus_resolve_loop",
+   "name": "I–Vsus4–V–vi–IV (suspension loop)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "worship",
+    "pop",
+    "ambient"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The familiar worship loop with one expressive change: the V chord arrives suspended and resolves halfway through the bar. The sus4 note (C over G) is a tiny passing tension that falls onto the third (B). The sevenths version swaps in open, pad-like chords: maj9, 7sus4, 9 and maj9.",
+   "practice": "Hold a soft open voicing in the right hand (root, fifth and ninth) and play the sus-to-resolve step as one note moving: C falls to B while the other notes stay. In the left hand play roots and fifths only. Keep the pedal down until each chord change.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 4
+    },
+    {
+     "triads": "Vsus4",
+     "sevenths": "V7sus4",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi9",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj9",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "diatonic_circle_of_fifths",
+   "name": "Diatonic circle of fifths",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "jazz",
+    "standards",
+    "classical"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Every chord is a fifth below the one before: I, IV, vii°, iii, vi, ii, V, I. It uses only notes of the key, so it is the backbone of countless standards. The seventh chords connect smoothly because the third of each chord usually lands on the seventh of the next, so the guide tones barely move.",
+   "practice": "Play only the thirds and sevenths of each chord in the right hand (guide tones) and watch them slide by half or whole steps. Then add roots in the left hand, and finally play drop 2 voicings with the same guide tones on top.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 2
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 2
+    },
+    {
+     "triads": "vii°",
+     "sevenths": "viiø7",
+     "beats": 2
+    },
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 2
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "id": "gospel_two_five_to_four",
+   "name": "Gospel ii–V into IV",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "gospel",
+    "worship",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Before moving to IV, the music takes a short ii–V (Gm7 to C7) aimed at F. It makes a simple I–IV move feel like an arrival. A normal ii–V–I then closes the phrase.",
+   "practice": "Treat the second bar as a small ii–V–I in F. Play the guide tones (B♭ and F, then B♭ and E) in the right hand and notice how only one note moves. Then play the same shape in two other keys.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "ii/IV",
+     "sevenths": "ii7/IV",
+     "beats": 2
+    },
+    {
+     "triads": "V/IV",
+     "sevenths": "V7/IV",
+     "beats": 2
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "bittersweet_one_five_six_minor_four",
+   "name": "I–V–vi–iv (bittersweet loop)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "pop",
+    "cinematic",
+    "ballad"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The usual pop loop with its last chord turned minor. IV becomes iv (F to Fm), borrowed from the parallel minor, and the A that was bright becomes A♭: a single note changes and the mood goes from hope to ache.",
+   "practice": "Play the loop once with IV, once with iv, and listen to the one note that moves. Voice the last chord with the A♭ on top so it sounds like a sigh before the tonic.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "gospel_inner_voice_cliche",
+   "name": "Inner-voice line cliché on I",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "gospel",
+    "jazz",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "One chord, four colours. The fifth of C moves up by half steps (G, G♯, A, B♭) while the other notes stay. The augmented, sixth and dominant-seventh chords are passing chords created by that moving line, and the last one leans into IV.",
+   "practice": "Hold C and E and move only the top inner note: G, G♯, A, B♭. When it sounds smooth, add the left-hand root, then play the same line in F and G.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 2
+    },
+    {
+     "triads": "I+",
+     "sevenths": "I+",
+     "beats": 2
+    },
+    {
+     "triads": "Iadd6",
+     "sevenths": "Iadd6",
+     "beats": 2
+    },
+    {
+     "triads": "V/IV",
+     "sevenths": "V7/IV",
+     "beats": 2
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "chain_of_dominants",
+   "name": "Chain of dominants III7–VI7–II7–V7–I",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "swing",
+    "ragtime"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Each dominant seventh resolves down a fifth to the next dominant: E7 to A7 to D7 to G7 and home to C. Every chord in the chain is a secondary dominant (V7/vi, V7/ii, V7/V) except the last two.",
+   "practice": "Play only the thirds and sevenths of each chord in the right hand: the third of each chord (G♯ in E7) falls by a half step to become the seventh of the next (G in A7). Then add shell voicings in the left hand (root and seventh) and drop 2 chords on top.",
+   "chords": [
+    {
+     "triads": "V/vi",
+     "sevenths": "V7/vi",
+     "beats": 4
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 4
+    },
+    {
+     "triads": "V/V",
+     "sevenths": "V7/V",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "neo_soul_extended_cycle",
+   "name": "Neo-soul ii9–V13–Imaj9–vi11",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "neo-soul",
+    "r&b",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A familiar ii–V–I–vi with rich extensions. Second time around, the V is replaced by its tritone substitute (D♭), a passing colour that shares the third and seventh with G7. Wide, ambiguous voicings are the heart of the style.",
+   "practice": "Voice each chord with a rootless shape: for Dm9 try F A C E, for G13 B E F A (guide tones plus the 13th), for Cmaj9 E G B D. Leave the root to the left hand and let the pedal blend the changes.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V13",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi11",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII13",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "descending_ii_v_cascade",
+   "name": "Descending ii–V cascade",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "bebop",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Each ii–V lands on the next ii instead of on a tonic. Dm7–G7 resolves to Cm7, Cm7–F7 resolves to B♭m7, and B♭m7–E♭7 finally resolves to A♭maj7. The first dominants are passing chords: they keep the music stepping down by whole steps until the last one arrives.",
+   "practice": "Play the shape of one ii–V with guide tones, then slide the whole shape down a whole step and play it again. Aim for a steady stream of smooth half steps.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 2
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 2
+    },
+    {
+     "triads": "bvii",
+     "sevenths": "bvii7",
+     "beats": 2
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIII7",
+     "beats": 2
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVImaj7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "secondary_dominant_staircase",
+   "name": "Secondary-dominant staircase",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "gospel",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Each destination chord is preceded by its own dominant: E7 leads to Am, A7 leads to Dm and D7 leads to G7. The dominants are passing chords that point at the next destination, so the harmony keeps stepping around the key.",
+   "practice": "Play the destination chords alone first (I, vi, ii, V). Then add the dominant before each one and listen for the pull. Voice them with the seventh in the right-hand top note.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "V/vi",
+     "sevenths": "V7/vi",
+     "beats": 2
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 2
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V/V",
+     "sevenths": "V7/V",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "id": "bird_blues_changes",
+   "name": "Bird blues changes",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "bebop",
+    "blues"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A twelve-bar blues reharmonised in the bebop manner: ii–V connections in nearly every bar, a minor iv–bVII7 in bar six and, in bar eight, E♭m7–A♭7 which resolves down a half step to Dm7. The passing ii–Vs are what make this form feel busy and flowing.",
+   "practice": "Learn the plain blues first. Then add the ii–V motion one bar at a time. Practise the guide tones with rootless Type A and Type B voicings so the hand stays in one area.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "vii°",
+     "sevenths": "viiø7",
+     "beats": 2
+    },
+    {
+     "triads": "V/vi",
+     "sevenths": "V7/vi",
+     "beats": 2
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 2
+    },
+    {
+     "triads": "V/V",
+     "sevenths": "V7/V",
+     "beats": 2
+    },
+    {
+     "triads": "v",
+     "sevenths": "v7",
+     "beats": 2
+    },
+    {
+     "triads": "V/IV",
+     "sevenths": "V7/IV",
+     "beats": 2
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 2
+    },
+    {
+     "triads": "bVII",
+     "sevenths": "bVII7",
+     "beats": 2
+    },
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 4
+    },
+    {
+     "triads": "biii",
+     "sevenths": "biii7",
+     "beats": 2
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVI7",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 2
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "id": "altered_ii_v_i_upper_structure",
+   "name": "Altered ii–V–I with upper structures",
+   "mode": "major",
+   "difficulty": "expert",
+   "styles": [
+    "jazz",
+    "modern"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A ii–V–I where V7 is fully altered (b9, #9, b5, #5) and the tonic is a 6/9 chord. The altered chord is the most tense dominant colour, which then relaxes into a still, stacked tonic.",
+   "practice": "Play G and B in the left hand for the V7alt, and the D♭ major triad in the right hand (D♭, F, A♭ gives the ♭5, ♭7 and ♭9). Voice the tonic as a 6/9 with the sixth and ninth (A and D) on top. Move by the smallest steps you can.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7alt",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I6/9",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "minor_canon_loop",
+   "name": "Minor canon loop i–VII–VI–III–iv–i–iv–V",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "pop",
+    "cinematic"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The canon pattern in a minor key: the bass zigzags down the scale and the harmony carries a darker, more dramatic colour. It ends on the dominant, so the loop pulls back to the start.",
+   "practice": "Play the left-hand roots alone: A G F C D A D E. Then add a right-hand triad, and keep the top note as still as possible.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "minor_picardy_third",
+   "name": "Picardy third i–iv–V–I",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "baroque",
+    "choral"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A minor progression that ends on a major tonic chord. Raising the third of the last chord (C to C♯) is the picardy third: a bright ending after a minor phrase.",
+   "practice": "Play the whole phrase in minor and then raise only the third of the last chord. Listen to how that one note changes the mood.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "minor_phrygian_half_cadence",
+   "name": "Phrygian half cadence i–VI–iv6–V",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "baroque",
+    "cinematic"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The first-inversion iv chord (Dm over F) has F in the bass, which falls a half step to E when V arrives. That half-step fall into the dominant is the Phrygian half cadence: a dramatic phrase ending on a held dominant chord.",
+   "practice": "Play the bass line alone: A F F E. Then add chords above it with the first-inversion iv on the third step, keeping the right hand near one position.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "iv6",
+     "sevenths": "iv6/5",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "minor_line_cliche",
+   "name": "Minor line cliché i–i(maj7)–i7–i6",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "film",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The root stays while one inner note slides down by half steps: A, G♯, G, F♯. The result is a minor chord, a minor-major seventh, a minor seventh and a minor sixth, played over the same bass note. The changing chords are passing chords created by the moving line.",
+   "practice": "Hold A in the left hand and play C and E in the right hand with A on top. Lower only the top note through G♯, G and F♯, then resolve to VI and V.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 2
+    },
+    {
+     "triads": "i",
+     "sevenths": "i(maj7)",
+     "beats": 2
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 2
+    },
+    {
+     "triads": "i",
+     "sevenths": "iadd6",
+     "beats": 2
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "minor_turnaround_i_VI_ii_V",
+   "name": "Minor turnaround i9–VImaj7–iiø7–V7b9",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "soul",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A four-chord minor loop with jazz colour. A minor ninth, the major-seventh VI, a half-diminished ii and a dominant with a flat ninth lead the ear round the circle and back to i. The flat nine is a passing tension that resolves to the root.",
+   "practice": "Play guide tones only (third and seventh of each chord) and see how they move by step. Add the left-hand roots, then a rootless right-hand shape on top.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i9",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "ii°",
+     "sevenths": "iiø7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7b9",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "phrygian_bii_vamp",
+   "name": "Phrygian vamp i–bII",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "modal",
+    "flamenco",
+    "film"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Moving between the tonic and the chord a half step above it. The flat second gives the Phrygian sound, from Spanish music to film scores. The pull of one half step is enough to create drama.",
+   "practice": "Keep a drone on A in the left hand and move only the right-hand chord between A minor and B♭. Try quartal voicings (stacks of fourths) for a more modern colour.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bIImaj7",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "bossa_nova_turnaround",
+   "name": "Bossa nova turnaround I6/9–#i°7–ii9–V7b9",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "bossa",
+    "latin",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A soft tonic 6/9 slides up through a passing diminished chord to ii9 and a V7 with a flat ninth, then settles on a maj9 tonic. The passing diminished chord is a half step below the ii and moves the harmony with almost no effort.",
+   "practice": "Play the tonic as a 6/9 with the root in the left hand and the third, sixth and ninth (E, A and D) in the right hand. Move one note at a time through the passing chord and keep the touch light and even, as in a bossa guitar part.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I6/9",
+     "beats": 4
+    },
+    {
+     "triads": "#i°",
+     "sevenths": "#i°7",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7b9",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 4
+    }
+   ]
+  },
+  {
+   "id": "rhythm_changes_a_passing",
+   "name": "Rhythm changes A with passing chords",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "bebop",
+    "swing"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A bright turnaround at two beats per chord: I, a passing diminished chord, ii and V, then iii, a secondary dominant on the way to ii, and ii and V again. The passing chords make the usual I–vi–ii–V pattern feel as if it never stops moving.",
+   "practice": "Play the bass roots alone first: C C♯ D G E A D G. Then add shell voicings in the left hand and a guide-tone line in the right. Finish with drop 2 chords at a medium swing.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 2
+    },
+    {
+     "triads": "#i°",
+     "sevenths": "#i°7",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    },
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 2
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 2
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    }
+   ]
+  },
+  {
+   "id": "quartal_ii_v_i",
+   "name": "Quartal ii–V–I",
+   "mode": "major",
+   "difficulty": "expert",
+   "styles": [
+    "jazz",
+    "modal",
+    "modern"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A ii–V–I whose chords are suspended and extended so they can be voiced in stacked fourths. Dm11 and G7sus4 avoid the strong third, and the resolution to Cmaj9 is soft and open. It is the sound of modern modal jazz.",
+   "practice": "Stack perfect fourths in the right hand: for Dm11 try A D G, for G7sus4 try G C F, and for Cmaj9 try B E A. Move the same shape stepwise and add roots in the left hand. Listen for the open sound.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii11",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7sus4",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 8
+    }
+   ]
+  },
+  {
+   "id": "minor_tritone_ii_v_i",
+   "name": "Minor ii°–bII7–i (tritone substitute)",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "latin",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "In A minor the usual dominant is E7. B♭7 has the same tritone (G♯/A♭ and D) with the third and seventh swapped, and its root a half step above the tonic, so the bass slides down into i. The B♭7 is a substitution chord and its pull to A is just as strong.",
+   "practice": "Play the bass line B E A, then B B♭ A and hear the half-step slide. Voice both dominants with the same two guide tones in the right hand and change only the bass.",
+   "chords": [
+    {
+     "triads": "ii°",
+     "sevenths": "iiø7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i9",
+     "beats": 8
+    }
+   ]
   }
  ]
 }
