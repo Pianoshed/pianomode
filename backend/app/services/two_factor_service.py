@@ -7,12 +7,15 @@
 - Administrators must have it on before they can open admin tools (see `require_roles`).
 """
 
+import hashlib
+import hmac
 import time
 from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
 
 from app.core import crypto, totp
+from app.core.config import get_settings
 from app.core.errors import AppError, ConflictError
 from app.core.security import hash_token, verify_password
 from app.models.base import utcnow
@@ -59,9 +62,16 @@ def begin_setup(session: Session, user: User) -> Setup:
     return Setup(secret=secret, uri=totp.otpauth_uri(secret, user.email, ISSUER))
 
 
+def _recovery_hash(code: str) -> str:
+    """Keyed hash of a recovery code. A code carries about 49 bits, so a plain SHA-256 of it could
+    be guessed offline from a leaked database; without the server's key this cannot."""
+    key = hashlib.sha256(b"piano-recovery-v1:" + get_settings().secret_key.encode()).digest()
+    return "v2:" + hmac.new(key, code.strip().lower().encode(), hashlib.sha256).hexdigest()
+
+
 def _new_recovery_codes(user: User) -> list[str]:
     codes = [totp.recovery_code() for _ in range(RECOVERY_CODES)]
-    user.recovery_codes = [hash_token(c) for c in codes]
+    user.recovery_codes = [_recovery_hash(c) for c in codes]
     return codes
 
 
@@ -94,12 +104,19 @@ def check_code(session: Session, user: User, code: str, now: float | None = None
             user.totp_last_step = step
             session.commit()
             return True
-    hashed = hash_token(code.lower())
-    if hashed in user.recovery_codes:
-        user.recovery_codes = [h for h in user.recovery_codes if h != hashed]
+    # Codes made before the keyed hash was introduced are plain SHA-256 and still work.
+    used = {_recovery_hash(code), hash_token(code.lower())}
+    if any(h in used for h in user.recovery_codes):
+        user.recovery_codes = [h for h in user.recovery_codes if h not in used]
         session.commit()
         return True
     return False
+
+
+def require_code(session: Session, user: User, otp: str | None) -> None:
+    """For sensitive actions: when two-factor is on, a current code is needed as well as the password."""
+    if is_enabled(user) and not (otp and check_code(session, user, otp)):
+        raise InvalidCodeError("Enter a current two-factor code to continue.")
 
 
 def disable(session: Session, user: User, password: str, code: str) -> None:

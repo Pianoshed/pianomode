@@ -1640,6 +1640,4082 @@
    "tags": [
     "ear training"
    ]
+  },
+  {
+   "id": "chord-symbols-and-lead-sheets",
+   "title": "Chord symbols and lead sheets",
+   "level": "beginner",
+   "summary": "Read the chord symbols on a lead sheet and know what to play for each one.",
+   "objectives": [
+    "Read major, minor, dominant seventh, major seventh, diminished and augmented symbols.",
+    "Read slash chords and know what the note after the slash means.",
+    "Follow a lead sheet: melody, chord symbols, bar lines and repeats."
+   ],
+   "prerequisites": [
+    "triads"
+   ],
+   "sections": [
+    {
+     "heading": "Reading the symbol",
+     "body": [
+      "A chord symbol has a root letter followed by a quality. A capital letter alone (C) is a major triad. A small m (Cm) means minor. 7 means a dominant seventh (C7), maj7 means a major seventh (Cmaj7), dim is diminished and aug is augmented.",
+      "Seventh chords add one more note on top of the triad. m7b5 is a half-diminished chord, a minor seventh with a flat fifth. Numbers such as 9 and 13 add more notes above the seventh; you will meet them again in the extensions lesson."
+     ],
+     "examples": [
+      {
+       "type": "chord",
+       "symbol": "C",
+       "caption": "C: a major triad, C-E-G.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "Cm",
+       "caption": "Cm: a minor triad, C-Eb-G.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "C7",
+       "caption": "C7: a dominant seventh, C-E-G-Bb.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "Cmaj7",
+       "caption": "Cmaj7: a major seventh, C-E-G-B.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "Cm7b5",
+       "caption": "Cm7b5: a half-diminished chord, C-Eb-Gb-Bb.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Slash chords",
+     "body": [
+      "A slash chord such as C/E or G/B means: play the chord on the left of the slash, with the note on the right in the bass. C/E is a C chord with E as the lowest note, which is a first-inversion C chord.",
+      "Slash chords are often used to make a bass line move by step. You will see them in many pop and worship songs."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "C/E",
+        "F",
+        "G/B",
+        "C"
+       ],
+       "caption": "The bass line is C, E, F, B, C. The slash chords put E and B in the bass, so two of the four moves (E to F and B to C) are by step.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        4,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Following a lead sheet",
+     "body": [
+      "A lead sheet gives the melody and the chord symbols above it. Each bar is separated by a vertical line. A chord symbol applies until the next one appears, so if there is one symbol in a bar, play it for the whole bar. Two symbols in a bar share the beats equally.",
+      "Repeat signs and endings tell you to play a section again. As you play, start with a simple left-hand root and a right-hand triad. Once that is comfortable, add the melody or a richer voicing."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G"
+       ],
+       "caption": "A four-bar lead sheet in C major: one chord per bar.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "triad_identify",
+     "difficulty": "beginner",
+     "goal": 4
+    },
+    {
+     "kind": "seventh_identify",
+     "difficulty": "beginner",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "chords",
+    "reading",
+    "lead sheets"
+   ]
+  },
+  {
+   "id": "circle-of-fifths",
+   "title": "The circle of fifths",
+   "level": "beginner",
+   "summary": "Use the circle of fifths to find key signatures, related keys and common chord movement.",
+   "objectives": [
+    "Name the sharps or flats of any major key from the circle.",
+    "Find the closely related keys of a given key.",
+    "Explain why chords that move by a fifth sound strongly connected."
+   ],
+   "prerequisites": [
+    "key-signatures"
+   ],
+   "sections": [
+    {
+     "heading": "Going around the circle",
+     "body": [
+      "Start at C, which has no sharps or flats. Moving up a fifth adds one sharp: G has one (F#), D has two, A three, E four, B five and F# six. Moving down a fifth, or up a fourth, adds one flat: F has one (Bb), Bb two, Eb three, Ab four, Db five and Gb six.",
+      "The sharps appear in the order F C G D A E B and the flats in the order B E A D G C F. The order of flats is the order of sharps backwards."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "D",
+        "A",
+        "E"
+       ],
+       "caption": "The tonic chords of five keys, each a fifth above the last. Each key has one more sharp than the one before.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Related keys",
+     "body": [
+      "Keys that are next to each other on the circle share six of their seven notes, so they are closely related. C major and G major differ by one note (F against F#). The relative minor of each major key (the sixth degree) sits on the inside of the circle.",
+      "These neighbours are the keys composers modulate to most often: the dominant (a fifth up), the subdominant (a fifth down) and the relative minor."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "G",
+       "scale": "major",
+       "caption": "G major: the same notes as C major except F is raised to F#.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "The circle and chord movement",
+     "body": [
+      "Chords whose roots move down by a fifth sound strongly connected: V to I, ii to V, vi to ii. A chain of these moves is called a circle progression. The progression I-IV-vii°-iii-vi-ii-V-I uses every chord of the key in turn.",
+      "Practise by playing a series of seventh chords whose roots fall by a fifth: Am7, Dm7, G7, Cmaj7. Learn the circle as a tool for finding the next chord."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "caption": "A circle progression in C major: vi7, ii7, V7, Imaj7. Each root falls by a fifth.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "key_signature",
+     "difficulty": "beginner",
+     "goal": 5
+    },
+    {
+     "kind": "scale_construct",
+     "difficulty": "beginner",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "keys",
+    "circle of fifths"
+   ]
+  },
+  {
+   "id": "minor-scales",
+   "title": "Minor scales: natural, harmonic and melodic",
+   "level": "beginner",
+   "summary": "Build the three minor scales and know when each is used.",
+   "objectives": [
+    "Build the natural, harmonic and melodic minor scales on any note.",
+    "Explain why the harmonic and melodic forms raise the seventh and sixth degrees.",
+    "Name the relative major and the parallel major of a minor key."
+   ],
+   "prerequisites": [
+    "major-scale",
+    "key-signatures"
+   ],
+   "sections": [
+    {
+     "heading": "Natural minor",
+     "body": [
+      "The natural minor scale has the pattern whole, half, whole, whole, half, whole, whole. It has the same notes as the major scale that starts a minor third above it, so A minor has no sharps or flats because it shares its notes with C major. The two are called relative keys.",
+      "Compared with the major scale of the same name, natural minor has a lowered third, sixth and seventh. C major and C minor are parallel keys."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "natural_minor",
+       "caption": "A natural minor: the white keys from A to A.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Harmonic minor",
+     "body": [
+      "The seventh note of natural minor is a whole step below the tonic, which makes the V chord a minor chord and weakens the pull to the tonic. Harmonic minor raises the seventh by a semitone. This creates a leading tone, a major V chord and a V7 chord.",
+      "The raised seventh leaves an augmented second (three semitones) between the sixth and seventh degrees. That gap gives harmonic minor its exotic sound."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "harmonic_minor",
+       "caption": "A harmonic minor: G is raised to G#. Hear the large step from F to G#.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Melodic minor",
+     "body": [
+      "Melodic minor removes the augmented second by raising the sixth as well as the seventh. In classical music it is used going up, and the descending form returns to natural minor. Jazz players use the ascending form in both directions.",
+      "As a rule: use natural minor for the key signature and the chords, harmonic minor for the V chord, and melodic minor for smooth melodic lines that rise to the tonic."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "melodic_minor",
+       "caption": "A melodic minor ascending: F# and G# are both raised.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "beginner",
+     "goal": 4
+    },
+    {
+     "kind": "key_signature",
+     "difficulty": "beginner",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "minor"
+   ]
+  },
+  {
+   "id": "scale-fingering",
+   "title": "Scale fingering",
+   "level": "beginner",
+   "summary": "Learn the standard fingerings for major and minor scales and the reasons behind them.",
+   "objectives": [
+    "Explain how the thumb passes under the hand and why the thumb avoids black keys.",
+    "Play the C major scale with correct fingering in both hands.",
+    "Name the keys whose fingering differs from the C major pattern."
+   ],
+   "prerequisites": [
+    "major-scale"
+   ],
+   "sections": [
+    {
+     "heading": "Why fingering matters",
+     "body": [
+      "A scale spans more notes than you have fingers on one hand, so the hand has to move. In a standard scale fingering the thumb passes under the other fingers (or the fingers cross over the thumb) so the hand can keep going in one direction without stopping.",
+      "Good fingering makes scales even and fast. It also prepares you for arpeggios and for passages in real pieces, which use the same patterns."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "major",
+       "caption": "C major, right hand: 1 2 3 1 2 3 4 5. Left hand: 5 4 3 2 1 3 2 1. The thumb plays C and F in the right hand.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "The groups of keys",
+     "body": [
+      "C, G, D, A and E major all use the same right-hand fingering (1 2 3 1 2 3 4 5) and the same left-hand fingering (5 4 3 2 1 3 2 1). F major is the exception in the right hand (1 2 3 4 1 2 3 4) because Bb falls under the thumb otherwise.",
+      "B major has the same right hand as C but a different left hand (4 3 2 1 4 3 2 1). The flat keys Db, Eb, Ab and Bb and F# major have their own patterns, which put the thumbs on white keys and the long fingers on the black keys."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "F",
+       "scale": "major",
+       "caption": "F major, right hand: 1 2 3 4 1 2 3 4. The fourth finger plays Bb so the thumb can land on C, a white key.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "Bb",
+       "scale": "major",
+       "caption": "Bb major, right hand: 4 1 2 3 1 2 3 4. The thumb always lands on a white key. Left hand: 3 2 1 4 3 2 1 3.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Minor scale fingering",
+     "body": [
+      "A, E, D, G and C minor use the same fingering as C major. F minor takes the right-hand pattern of F major, and B minor takes the left-hand pattern of B major. The black-key minors (F#, C#, G#, Eb and Bb) each have their own pattern, which the app shows when you open the scale.",
+      "Melodic minor uses the same fingering as natural minor, with two exceptions in the right hand: F# and C# melodic minor. In those the raised sixth would put the thumb on a black key, so the fingering moves."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "natural_minor",
+       "caption": "A minor: right hand 1 2 3 1 2 3 4 5, the same as C major.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "How to practise",
+     "body": [
+      "Start slowly with each hand alone and keep the notes even in tone and timing. The passing of the thumb should be invisible: prepare it early by turning the hand slightly towards the next note and keep the wrist level.",
+      "Once each hand is easy, play hands together in the same direction, then in contrary motion starting from the tonic. Play one octave first, then two."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "beginner",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "fingering",
+    "technique"
+   ]
+  },
+  {
+   "id": "rhythm-and-meter",
+   "title": "Rhythm and meter",
+   "level": "beginner",
+   "summary": "Count in common time signatures and feel the pulse that holds a progression together.",
+   "objectives": [
+    "Explain what the top and bottom numbers of a time signature mean.",
+    "Count 4/4, 3/4, 6/8 and 12/8.",
+    "Recognise an odd meter such as 5/4 and count it in groups."
+   ],
+   "prerequisites": [
+    "notes-and-keyboard"
+   ],
+   "sections": [
+    {
+     "heading": "Beats and bars",
+     "body": [
+      "Music is organised into bars, and each bar holds a fixed number of beats. A time signature says how many beats there are and what kind of note counts as a beat. In 4/4 there are four quarter-note beats in a bar, in 3/4 there are three.",
+      "The first beat of the bar is the strongest. The chords of most progressions change on beat 1, so counting the bar tells you when to move."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "One chord per bar in 4/4: count '1 2 3 4' on each chord and change on beat 1.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Simple and compound time",
+     "body": [
+      "In simple time such as 4/4 and 3/4 each beat divides into two. In compound time each beat divides into three. 6/8 has two beats per bar, each split into three eighth notes ('1 2 3, 4 5 6'). 12/8 has four beats of three, which gives the triplet feel of slow ballads, doo-wop and soul.",
+      "Waltzes are in 3/4: a strong beat followed by two lighter beats."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "C"
+       ],
+       "caption": "The same chords can be played in 3/4, 6/8 or 12/8. The meter changes the feel, not the harmony.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Odd meters",
+     "body": [
+      "Bars of five or seven beats are felt as groups of two and three. 5/4 is counted '1 2 3, 1 2' or '1 2, 1 2 3'. A well-known jazz tune in 5/4, 'Take Five', is counted 3 + 2. Counting in groups gives each bar an internal shape.",
+      "When you meet a new meter, clap or tap the pulse first and count aloud before you add the chords."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "beginner",
+     "goal": 2
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "rhythm",
+    "meter",
+    "time signature"
+   ]
+  },
+  {
+   "id": "modes",
+   "title": "The modes of the major scale",
+   "level": "intermediate",
+   "summary": "Play the seven modes and describe the sound of each.",
+   "objectives": [
+    "Name the seven modes and the scale degree each begins on.",
+    "Describe what distinguishes each mode from the major or minor scale.",
+    "Play any mode starting on a given note."
+   ],
+   "prerequisites": [
+    "major-scale",
+    "minor-scales"
+   ],
+   "sections": [
+    {
+     "heading": "Seven scales from one",
+     "body": [
+      "Take the notes of a major scale and start on a different note: you get a mode. The seven modes are Ionian (the major scale), Dorian, Phrygian, Lydian, Mixolydian, Aeolian (natural minor) and Locrian. On the white keys, they begin on C, D, E, F, G, A and B in that order.",
+      "Each mode has its own set of steps and therefore its own colour. To learn a mode, compare it with the major or minor scale that has the same starting note, which is called the parallel scale."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "D",
+       "scale": "dorian",
+       "caption": "D Dorian: the white keys from D to D.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "E",
+       "scale": "phrygian",
+       "caption": "E Phrygian: the white keys from E to E.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "F",
+       "scale": "lydian",
+       "caption": "F Lydian: the white keys from F to F.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "G",
+       "scale": "mixolydian",
+       "caption": "G Mixolydian: the white keys from G to G.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Comparing with major and minor",
+     "body": [
+      "Three modes sound major: Ionian, Lydian (raised fourth) and Mixolydian (lowered seventh). Three sound minor: Dorian (raised sixth), Aeolian and Phrygian (lowered second). Locrian is diminished in character, with a lowered second and fifth.",
+      "Each mode has a characteristic note that sets it apart: raised sixth for Dorian, lowered second for Phrygian, raised fourth for Lydian, lowered seventh for Mixolydian, lowered second and fifth for Locrian."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "dorian",
+       "caption": "C Dorian: C minor with a raised sixth (A natural).",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "mixolydian",
+       "caption": "C Mixolydian: C major with a lowered seventh (Bb).",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Modes and chords",
+     "body": [
+      "A mode sounds best over the chord built on its first note. Dorian fits a minor seventh chord, Mixolydian a dominant seventh chord and Lydian a major seventh chord. Chords that bring out the characteristic note make the mode clear: IV in Dorian, bVII in Mixolydian, II in Lydian, bII in Phrygian.",
+      "Modal music usually stays on one or two chords for a long time rather than moving in cadences. This is why modal harmony and vamps go together."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7"
+       ],
+       "caption": "Dm7 to G7: the IV7 chord in the key of D Dorian contains the raised sixth (B).",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "modal_interchange",
+     "difficulty": "intermediate",
+     "goal": 2
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "modes",
+    "modal"
+   ]
+  },
+  {
+   "id": "pentatonic-and-blues-scales",
+   "title": "Pentatonic and blues scales",
+   "level": "intermediate",
+   "summary": "Play the major and minor pentatonic and the blues scale, and use them to improvise.",
+   "objectives": [
+    "Build major and minor pentatonic scales from the major and natural minor scales.",
+    "Add the blue note to make a blues scale.",
+    "Use the correct scale over a major or a minor chord."
+   ],
+   "prerequisites": [
+    "major-scale",
+    "minor-scales"
+   ],
+   "sections": [
+    {
+     "heading": "Five-note scales",
+     "body": [
+      "A pentatonic scale has five notes per octave. The major pentatonic is the major scale without the fourth and seventh (C D E G A). The minor pentatonic is the natural minor scale without the second and sixth (A C D E G).",
+      "Because the notes that clash with chords are left out, both scales sound good over almost any chord of the right type. This is why they are a favourite scale for beginner improvisers."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "major_pentatonic",
+       "caption": "C major pentatonic: C D E G A. Bright and open.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "minor_pentatonic",
+       "caption": "A minor pentatonic: A C D E G. The backbone of blues and rock melody.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Blue notes",
+     "body": [
+      "Add the flat fifth to the minor pentatonic to get the blues scale. The flat fifth is the 'blue note', and it is usually a passing note: slide through it, do not rest on it. A major blues scale adds a passing flat third to the major pentatonic and gives a brighter, gospel-flavoured sound.",
+      "Another typical blues gesture is bending a minor third towards a major third. On the piano, you imitate it by playing both notes together or sliding from the black key to the white key."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "blues",
+       "caption": "A blues scale: the minor pentatonic with the blue note, Eb.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "major_blues",
+       "caption": "C major blues: the major pentatonic with a passing Eb.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Which scale over which chord?",
+     "body": [
+      "Use the minor pentatonic and blues scales over minor chords and, in blues, over dominant chords too, since the clash between the minor third and the major third is part of the blues sound. Use the major pentatonic over major chords.",
+      "For soulful, country and gospel styles, the dominant pentatonic (major pentatonic with a flat seven) and the major blues scale are good choices over a dominant chord."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "dominant_pentatonic",
+       "caption": "C dominant pentatonic: C D E G Bb. Bright, with a flat seven.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "intermediate",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "pentatonic",
+    "blues",
+    "improvisation"
+   ]
+  },
+  {
+   "id": "melodic-minor-modes-and-altered-scale",
+   "title": "Melodic minor modes and the altered scale",
+   "level": "advanced",
+   "summary": "Use the modes of the ascending melodic minor scale over jazz chords.",
+   "objectives": [
+    "Name the modes of melodic minor and the chords they fit.",
+    "Choose lydian dominant for a bII7 or 7#11 chord and altered for a V7alt chord.",
+    "Use locrian natural 2 over a half-diminished chord."
+   ],
+   "prerequisites": [
+    "modes",
+    "seventh-chords",
+    "minor-scales"
+   ],
+   "sections": [
+    {
+     "heading": "Seven new scales",
+     "body": [
+      "Play the ascending melodic minor scale and then start on each of its notes in turn. You get seven modes, and four of them are widely used in jazz: lydian dominant (fourth mode), locrian natural 2 (sixth mode), altered (seventh mode) and lydian augmented (third mode).",
+      "Jazz players use melodic minor going up and down. The same scale starting from different notes gives the colour that suits each chord."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "melodic_minor",
+       "caption": "C melodic minor: C D Eb F G A B.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Lydian dominant",
+     "body": [
+      "Lydian dominant is a major scale with a raised fourth and a lowered seventh. It fits a dominant chord with a sharp eleventh, and it is the usual scale for a tritone substitute, such as Db7 in place of G7 in a ii-V-I in C.",
+      "The raised fourth avoids the clash between the natural fourth and the major third of a dominant chord, so the scale sounds smooth over an unresolved dominant."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "Db",
+       "scale": "lydian_dominant",
+       "caption": "Db lydian dominant: the sound of a tritone substitute over Dm7 - Db7 - Cmaj7.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Altered and locrian natural 2",
+     "body": [
+      "The altered scale is the seventh mode of melodic minor. Played on G it gives G Ab Bb B Db Eb F, which contains the flat ninth, sharp ninth, flat fifth and flat thirteenth of a G7 chord. Use it over a V7alt chord, especially when it resolves to a minor chord.",
+      "Locrian natural 2 is the sixth mode of melodic minor. On D it gives D E F G Ab Bb C, which fits the Dm7b5 of a minor ii-V-i. The natural second (E) avoids the clash that the flat second of ordinary locrian makes with the chord."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "G",
+       "scale": "altered",
+       "caption": "G altered: all the tensions of a G7 chord are altered.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "D",
+       "scale": "locrian_nat2",
+       "caption": "D locrian natural 2: use it over Dm7b5.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "C7b9",
+       "caption": "C7b9: the dominant chord whose tensions match the altered scale.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "C7#9",
+       "caption": "C7#9: the 'Hendrix chord', a dominant with a sharp ninth.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "extension_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "jazz",
+    "melodic minor",
+    "altered"
+   ]
+  },
+  {
+   "id": "symmetric-and-exotic-scales",
+   "title": "Symmetric and exotic scales",
+   "level": "advanced",
+   "summary": "Learn the whole tone, diminished and augmented scales, and a set of colourful exotic scales.",
+   "objectives": [
+    "Describe how a symmetric scale repeats its pattern inside the octave.",
+    "Choose a scale for a diminished, augmented or dominant 7b9 chord.",
+    "Play phrygian dominant, double harmonic and Hungarian minor."
+   ],
+   "prerequisites": [
+    "modes",
+    "minor-scales"
+   ],
+   "sections": [
+    {
+     "heading": "Scales that repeat",
+     "body": [
+      "A symmetric scale divides the octave into equal parts. The whole tone scale is six whole steps, so it has only two different versions. The diminished scale alternates whole and half steps and has three versions. The augmented scale alternates a minor third and a half step and has four versions.",
+      "Because the pattern repeats, the scale has no clear tonic. This gives the music a floating quality, which composers use to suggest dreams, mystery and uncertainty."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "whole_tone",
+       "caption": "C whole tone: six notes, each a whole step apart.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "augmented",
+       "caption": "C augmented: C Eb E G Ab B, built from two augmented triads.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "The diminished scale",
+     "body": [
+      "The whole-half diminished scale (whole, half, whole, half...) fits a diminished seventh chord. The half-whole diminished scale (half, whole, half, whole...) is the standard choice for a dominant chord with a flat ninth, such as C7b9.",
+      "Both scales have eight notes, and the same notes appear in the same pattern every minor third. This is why a diminished seventh chord can resolve in four different directions."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "diminished_whole_half",
+       "caption": "C whole-half diminished.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "diminished_half_whole",
+       "caption": "C half-whole diminished: use it over C7b9.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Exotic scales",
+     "body": [
+      "Phrygian dominant (the fifth mode of harmonic minor) has a major third and a flat second. It is the sound of flamenco and of a dominant chord resolving to minor. Double harmonic has two augmented seconds and a strong Middle Eastern flavour. Hungarian minor is harmonic minor with a raised fourth.",
+      "These scales are best learned by ear. Play each one over a drone on the tonic until its character is clear, then try a simple melody."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "E",
+       "scale": "phrygian_dominant",
+       "caption": "E phrygian dominant: the fifth mode of A harmonic minor.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "double_harmonic",
+       "caption": "C double harmonic: two augmented seconds.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "hungarian_minor",
+       "caption": "A Hungarian minor: harmonic minor with a raised fourth.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "advanced",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "symmetric",
+    "exotic"
+   ]
+  },
+  {
+   "id": "bebop-scales",
+   "title": "Bebop scales",
+   "level": "advanced",
+   "summary": "Add a passing note to a scale so that the chord tones land on the beat.",
+   "objectives": [
+    "Explain why the bebop scales have eight notes.",
+    "Play the bebop dominant, major and dorian scales.",
+    "Start a line on a chord tone so that chord tones fall on the strong beats."
+   ],
+   "prerequisites": [
+    "modes",
+    "seventh-chords"
+   ],
+   "sections": [
+    {
+     "heading": "The passing-note idea",
+     "body": [
+      "A bebop scale is an ordinary seven-note scale with one chromatic passing note added. The result has eight notes, which fit evenly into a bar of eighth notes. If you start on a chord tone on a strong beat, every chord tone falls on a strong beat and the passing note falls on a weak beat.",
+      "That makes the scale sound like it spells the chord, even when you run it up or down."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "G",
+       "scale": "bebop_dominant",
+       "caption": "G bebop dominant: Mixolydian with a passing F#, between F and G.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Which bebop scale?",
+     "body": [
+      "The bebop dominant scale adds the natural seventh to Mixolydian and is used over dominant seventh chords. The bebop major scale adds a flat sixth to the major scale and suits major sixth chords. The bebop dorian scale adds a major third and suits minor seventh chords.",
+      "Use a descending line starting on a chord tone (the root, third, fifth or seventh) on a downbeat. Eight notes later you arrive at the next chord tone on a downbeat."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "bebop_major",
+       "caption": "C bebop major: the major scale with a passing Ab.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "D",
+       "scale": "bebop_dorian",
+       "caption": "D bebop dorian: Dorian with a passing F#.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Using bebop scales over a ii-V-I",
+     "body": [
+      "In a ii-V-I in C, play D bebop dorian over Dm7, G bebop dominant over G7 and C bebop major over Cmaj7. Practise each line descending and starting on a different chord tone each time.",
+      "Always practise the scale in all keys and in both directions, then use short fragments of it in improvisation."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "caption": "The ii-V-I in C: one bebop scale for each chord.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "scale_construct",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "scales",
+    "bebop",
+    "jazz",
+    "improvisation"
+   ],
+   "movement_template": "ii_v_i"
+  },
+  {
+   "id": "transposition-and-nashville-numbers",
+   "title": "Transposition and Nashville numbers",
+   "level": "intermediate",
+   "summary": "Move a progression to any key using Roman numerals or Nashville numbers.",
+   "objectives": [
+    "Convert a chord chart to Roman numerals and transpose it to a new key.",
+    "Read a Nashville number chart.",
+    "Transpose a song by choosing a new tonic and keeping the numerals."
+   ],
+   "prerequisites": [
+    "diatonic-harmony"
+   ],
+   "sections": [
+    {
+     "heading": "Why transpose?",
+     "body": [
+      "Singers often need a different key. Players also need to move patterns to all 12 keys to master them. The easiest method is to think in Roman numerals: I-IV-V-I is the same progression in every key, and you only change the starting note.",
+      "To transpose, write the chords as numerals, choose the new tonic and build each chord on the matching note of the new scale."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "C"
+       ],
+       "caption": "I-IV-V-I in C.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "G",
+        "C",
+        "D",
+        "G"
+       ],
+       "caption": "I-IV-V-I in G: the same progression a fifth higher.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Bb",
+        "Eb",
+        "F",
+        "Bb"
+       ],
+       "caption": "I-IV-V-I in Bb.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Nashville numbers",
+     "body": [
+      "Nashville session players write chords as numbers 1 to 7 for the scale degrees. A minor chord has a dash or a lowercase m: 6- or 6m is the vi chord. Seventh chords are written as 57 or 5(7). In a key chart, 1 is the tonic and the key is called out at the top, so the band can play the chart in any key.",
+      "In C, the chart 1 - 4 - 5 - 1 means C - F - G - C. In D, the same chart means D - G - A - D. The numbers tell you the relationship, not the note."
+     ]
+    },
+    {
+     "heading": "Practice routine",
+     "body": [
+      "Take a progression you know in C and play it in every key around the circle of fifths. Start with the keys that have few accidentals and work towards the difficult ones. Write out the chords in each key if you need to.",
+      "Playing in all 12 keys is the best way to learn the keyboard, because each key has a different shape of black and white notes under your hand."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "roman_to_chord",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "key_signature",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "harmony",
+    "transposition",
+    "roman numerals",
+    "nashville"
+   ]
+  },
+  {
+   "id": "song-forms",
+   "title": "Song forms",
+   "level": "intermediate",
+   "summary": "Understand how progressions fit inside the common song forms.",
+   "objectives": [
+    "Recognise verse, chorus, bridge and the 12-bar blues form.",
+    "Describe AABA and 32-bar jazz forms.",
+    "Count the length of a section in bars."
+   ],
+   "prerequisites": [
+    "progressions"
+   ],
+   "sections": [
+    {
+     "heading": "Pop and worship forms",
+     "body": [
+      "Most pop and worship songs are built from a verse, a chorus and a bridge. The verse tells the story, the chorus holds the main idea and the bridge gives a contrast, often with new chords. A short intro and an outro frame the whole.",
+      "Each section usually lasts four or eight bars, and a progression such as I-V-vi-IV repeats to fill it. Knowing the form tells you when to change texture, for example playing softly in the verse and fuller in the chorus."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "A four-bar loop that could underlie a verse or a chorus.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Blues and jazz forms",
+     "body": [
+      "The 12-bar blues is a fixed form of 12 bars: four bars of I, two of IV, two of I, then V, IV, I and a turnaround. The 8-bar and 16-bar blues are variations. In jazz, many standards use 32 bars in an AABA form: two identical A sections, a contrasting B section (the bridge) and a last A.",
+      "'Rhythm changes' is a famous AABA form built on I-vi-ii-V, with a bridge on a chain of dominants."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C7",
+        "F7",
+        "C7",
+        "G7"
+       ],
+       "caption": "The skeleton of a blues: I7, IV7, I7, V7.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Counting bars",
+     "body": [
+      "To learn a form, count the bars aloud. Mark where a section starts and use the first beat of the section as a cue to change texture or add a fill. Be especially careful with the last bar of a section, which often has a turnaround.",
+      "Playing for a congregation or a band means that you must be ready to repeat sections. Know where you can loop and where you must move on."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "form",
+    "structure",
+    "progressions"
+   ]
+  },
+  {
+   "id": "ear-training-progressions",
+   "title": "Hearing progressions",
+   "level": "intermediate",
+   "summary": "Recognise common progressions and cadences by ear.",
+   "objectives": [
+    "Listen for the bass line to identify a progression.",
+    "Tell major from minor and recognise the main cadences by ear.",
+    "Recognise I-IV-V, I-V-vi-IV and ii-V-I when you hear them."
+   ],
+   "prerequisites": [
+    "ear-training",
+    "progressions",
+    "cadences"
+   ],
+   "sections": [
+    {
+     "heading": "Start with the bass",
+     "body": [
+      "The bass line is the easiest part of a progression to hear. Sing the bass note of each chord and compare its position with the tonic: up a fourth, up a fifth, down a step. Then write down the scale degrees.",
+      "Roman numerals tell you the scale degree of the bass for each chord in root position. If you recognise the pattern of the bass notes, you can name the progression."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "C"
+       ],
+       "caption": "Bass line: 1 4 5 1. The first three notes outline the 'home, away, tension, home' shape.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Typical patterns",
+     "body": [
+      "I-IV-V-I sounds strong and square. I-V-vi-IV sounds like many pop songs, with a sad shade from the vi chord. ii-V-I sounds like a smooth jazz resolution. A minor progression such as i-VII-VI-V descends by step.",
+      "Listen to songs and name the progression. Over time, you will recognise the shape of the progression before you identify the notes."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "I-V-vi-IV.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "caption": "ii-V-I.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "G",
+        "F",
+        "E"
+       ],
+       "caption": "i-VII-VI-V: the Andalusian cadence.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "A practice method",
+     "body": [
+      "Play a progression on the piano and then close your eyes and play another. Name the first chord, then the movement of the bass to the next, then the quality (major, minor or seventh). Repeat until each step is quick.",
+      "Hearing progressions also helps you in everyday playing, because you can pick up a song by ear."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "ear_cadence",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "ear_chord_quality",
+     "difficulty": "intermediate",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "ear training",
+    "progressions"
+   ]
+  },
+  {
+   "id": "chord-placement-on-the-keyboard",
+   "title": "Chord placement on the keyboard",
+   "level": "beginner",
+   "summary": "Decide where on the keyboard to play a chord so that it sounds clear and the hand moves as little as possible.",
+   "objectives": [
+    "Explain why chords sound muddy low on the keyboard.",
+    "Choose a register for the left and right hands.",
+    "Use inversions to keep the right hand in one small area."
+   ],
+   "prerequisites": [
+    "triads",
+    "inversions"
+   ],
+   "sections": [
+    {
+     "heading": "Where do chords sound best?",
+     "body": [
+      "A chord is made of intervals, and low notes are close together in pitch. Thirds and other small intervals played low on the piano blur into a rumble. As a rule of thumb, avoid playing thirds below the C two octaves under middle C. Low in the register, play single notes, octaves or fifths. Put the full chords in the middle of the keyboard.",
+      "The area around middle C, from the G below it to the G above it, is the sweet spot for the right hand. The left hand sits about an octave lower."
+     ],
+     "examples": [
+      {
+       "type": "chord",
+       "symbol": "C",
+       "caption": "C major with its root two octaves below middle C. The third (E) is too close to the root and the chord rumbles.",
+       "octave": 2
+      },
+      {
+       "type": "chord",
+       "symbol": "C",
+       "caption": "C major around middle C. Clear and full.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Stay in one place",
+     "body": [
+      "A beginner's habit is to play every chord in root position and jump the hand up and down the keyboard. A better habit is to keep the hand in one place and choose the inversion of each chord that is closest to the last one.",
+      "Moving to the nearest inversion means that notes shared by two chords stay where they are, and the others move by a step. The hand barely moves and the progression sounds smoother."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "C"
+       ],
+       "caption": "Root position for every chord: the hand has to travel up and down the keyboard.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F/C",
+        "G/B",
+        "C"
+       ],
+       "caption": "The same progression with the nearest inversions: the right hand stays in one small area.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        3,
+        4
+       ],
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Choosing a register for the song",
+     "body": [
+      "In a band, the bass and the guitar fill the low and middle register, so the piano usually plays higher and sparser. When you play alone, you fill the whole range: a bass note and a chord in the left hand, and a melody in the right hand.",
+      "In a quiet song, play a little higher for a delicate sound. In a loud song, spread to both hands and add octaves."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "inversion_identify",
+     "difficulty": "beginner",
+     "goal": 4
+    },
+    {
+     "kind": "triad_build",
+     "difficulty": "beginner",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "chords",
+    "placement",
+    "technique"
+   ]
+  },
+  {
+   "id": "two-hand-chord-placement",
+   "title": "Two-hand chord placement",
+   "level": "intermediate",
+   "summary": "Share a chord between the hands so the left hand supplies the foundation and the right hand supplies the colour.",
+   "objectives": [
+    "Choose a left-hand pattern: root, root and fifth, or root and octave.",
+    "Choose a right-hand voicing that suits the style.",
+    "Decide who plays the root when you play alone and in a band."
+   ],
+   "prerequisites": [
+    "chord-placement-on-the-keyboard",
+    "inversions"
+   ],
+   "sections": [
+    {
+     "heading": "What the left hand does",
+     "body": [
+      "The left hand is the foundation. The simplest foundation is a single root. An octave makes it stronger. A root and a fifth gives an open sound that does not tell you if the chord is major or minor, which leaves the right hand free to colour the harmony.",
+      "For jazz and ballads, the left hand plays the root and a shell: root with the third and seventh above it. For gospel and worship, the left hand may walk between chord roots with a bass line."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G"
+       ],
+       "caption": "Left hand: roots only, on the first beat of each bar. Right hand: triads.",
+       "octave": 4,
+       "octaves": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "What the right hand does",
+     "body": [
+      "The right hand plays the notes that give the chord its quality. In pop and worship, it plays a triad, often with an added ninth or a suspended fourth. In jazz, it plays the third and seventh with extensions on top (a rootless voicing).",
+      "Keep the top note of the chord in mind: it is the melody of your accompaniment. If the top notes of consecutive chords move by step, the right hand sounds like a tune."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "recipe": [
+        "rootless_a",
+        "rootless_b",
+        "rootless_a"
+       ],
+       "caption": "A ii-V-I with the root in the left hand and a rootless voicing in the right hand. The right hand moves by a step at most.",
+       "octave": 4,
+       "left_root": true
+      }
+     ]
+    },
+    {
+     "heading": "Playing alone or with a band",
+     "body": [
+      "When you play alone, you are the bass player and the pianist: play the root in the left hand and the rest in the right hand. When you play with a bass player, drop the root from the left hand and play an open voicing instead, so you do not clash with the bass.",
+      "Decide before you play: who has the root? If both of you play low, the sound gets muddy."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "intermediate",
+     "goal": 3
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "chords",
+    "placement",
+    "voicings",
+    "technique"
+   ]
+  },
+  {
+   "id": "slash-chords-and-pedal-points",
+   "title": "Slash chords and pedal points",
+   "level": "intermediate",
+   "summary": "Use a chord over a different bass note to make smooth bass lines and sustained tension.",
+   "objectives": [
+    "Read and play a slash chord such as C/E.",
+    "Build a stepwise bass line using slash chords.",
+    "Explain what a pedal point is and use one in a vamp."
+   ],
+   "prerequisites": [
+    "inversions",
+    "voice-leading"
+   ],
+   "sections": [
+    {
+     "heading": "Slash chords",
+     "body": [
+      "In a slash chord the letter after the slash is the bass note. C/E is a C chord with E in the bass. When the bass note belongs to the chord, the slash chord is an inversion. When it does not, the chord has a bass note from outside the chord: the sound is richer.",
+      "Slash chords are useful because they let the bass line move by step even when the chords change. They are also used to keep one note in the bass while the chords above it change."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G/B",
+        "Am/C",
+        "F/C"
+       ],
+       "caption": "A bass line that moves by step or stays: C, B, C, C. The chords change above the bass.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        3,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Walking the bass",
+     "body": [
+      "Try this pattern in C: C, G/B, Am, C/G, F. The bass walks down C-B-A-G-F and connects the chords by step. You can walk down from the tonic or up to it.",
+      "The walk-down is common in gospel and in pop ballads. Play the bass line alone first, then add the chords."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G/B",
+        "Am",
+        "C/G",
+        "F"
+       ],
+       "caption": "A bass line walking down: C, B, A, G, F.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        3,
+        3,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Pedal points",
+     "body": [
+      "A pedal point is a note held in the bass while the chords above it change. The most common pedal is the tonic (a tonic pedal) or the dominant (a dominant pedal). The tension builds because the chords move away from the pedal note and then back.",
+      "In a vamp, a tonic pedal under two chords makes the music grow without changing the bass. Use it with a I and IV chord, or a minor i and bVII."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F/C",
+        "C",
+        "G/C"
+       ],
+       "caption": "A tonic pedal on C under the chords C, F, C and G.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        4,
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "inversion_identify",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "chords",
+    "slash chords",
+    "pedal",
+    "bass lines"
+   ]
+  },
+  {
+   "id": "shell-voicings",
+   "title": "Shell voicings",
+   "level": "intermediate",
+   "summary": "Play a seventh chord with just three notes: the root, third and seventh.",
+   "objectives": [
+    "Name the three notes of a shell voicing.",
+    "Play a ii-V-I with shell voicings in the left hand.",
+    "Explain why the third and seventh are the guide tones."
+   ],
+   "prerequisites": [
+    "seventh-chords",
+    "inversions"
+   ],
+   "sections": [
+    {
+     "heading": "Three notes are enough",
+     "body": [
+      "The third tells you if a chord is major or minor and the seventh tells you if it is a dominant, major seventh or minor seventh. The fifth adds little to the identity of the chord. A shell voicing keeps the root, third and seventh and drops the fifth.",
+      "The shell is usually played in the left hand, which leaves the right hand free for melody and colour notes."
+     ],
+     "examples": [
+      {
+       "type": "interval",
+       "lower": "D3",
+       "upper": "C4",
+       "caption": "The root and seventh of Dm7 form a minor seventh: D up to C."
+      },
+      {
+       "type": "interval",
+       "lower": "G3",
+       "upper": "F4",
+       "caption": "The root and seventh of G7 form a minor seventh: G up to F."
+      },
+      {
+       "type": "interval",
+       "lower": "C3",
+       "upper": "B3",
+       "caption": "The root and seventh of Cmaj7 form a major seventh: C up to B."
+      }
+     ]
+    },
+    {
+     "heading": "Guide tones",
+     "body": [
+      "The third and seventh are called guide tones because they show where the harmony is going. In a ii-V-I, the seventh of the ii chord (C in Dm7) falls a half step to the third of the V chord (B in G7). The seventh of the V chord (F) falls a half step to the third of the I chord (E).",
+      "Learning these half-step resolutions makes the voicings easy to find. There are two usual shell shapes: root with the seventh below the third (R-7-3), and root with the third below the seventh (R-3-7). Pick whichever shape moves least from the previous chord."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "caption": "A ii-V-I in C. Follow the guide tones: C to B, then F to E.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Adding the right hand",
+     "body": [
+      "With the shell in the left hand, add a triad or a colour note on top in the right hand. Over a dominant chord you can add the ninth or the thirteenth. Over a minor seventh you can add the ninth or the eleventh.",
+      "Practise the shells in the left hand only, then add one note at a time on top."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "recipe": "drop2",
+       "caption": "The same ii-V-I with a full drop 2 voicing. Compare it with the shells above.",
+       "octave": 3
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "seventh_build",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "chords",
+    "sevenths",
+    "voicings",
+    "jazz"
+   ],
+   "movement_template": "ii_v_i"
+  },
+  {
+   "id": "accompaniment-patterns",
+   "title": "Accompaniment patterns",
+   "level": "intermediate",
+   "summary": "Play a progression with a steady pattern in the left hand.",
+   "objectives": [
+    "Play block, broken-chord and Alberti-bass patterns.",
+    "Play a boom-chick pattern and a waltz pattern.",
+    "Match a pattern to the style of a song."
+   ],
+   "prerequisites": [
+    "triads",
+    "rhythm-and-meter",
+    "chord-placement-on-the-keyboard"
+   ],
+   "sections": [
+    {
+     "heading": "Block and broken chords",
+     "body": [
+      "In a block-chord pattern, all the notes of the chord are played at once. It is clear and strong, and a good starting point. In a broken-chord (or arpeggio) pattern, the notes are played one at a time. A common ballad pattern plays the root, fifth and third (1-5-3) in eighth notes.",
+      "Broken chords sound flowing and gentle. Block chords sound firm and rhythmic. Many songs mix both."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G"
+       ],
+       "caption": "Use these four chords to practise block chords and broken chords.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Alberti bass, boom-chick and the waltz",
+     "body": [
+      "The Alberti bass is a classical pattern: lowest note, highest note, middle note, highest note (1-5-3-5). Boom-chick is the pattern of country and folk: a bass note on beats 1 and 3, and the chord on beats 2 and 4. The waltz pattern, in 3/4, is 'oom-pah-pah': a bass note on beat 1 and a chord on beats 2 and 3.",
+      "For gospel and worship ballads, a common pattern is the rolling pattern: a left-hand octave and a right-hand chord repeated in a steady rhythm."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "C",
+        "G"
+       ],
+       "caption": "Alternating root and fifth is the key to a boom-chick pattern.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "6/8 and 12/8 patterns",
+     "body": [
+      "In 6/8 and 12/8 the pattern is divided into triplets. A typical pattern plays the chord as a triplet figure in the right hand: root, third, fifth, repeated on each beat. In the left hand, play the root on beat 1 and an octave on beat 3.",
+      "Always set the pattern before you add the melody. The pattern is the engine of the song."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "accompaniment",
+    "patterns",
+    "rhythm"
+   ]
+  },
+  {
+   "id": "comping-and-rhythmic-feel",
+   "title": "Comping and rhythmic feel",
+   "level": "intermediate",
+   "summary": "Play chords rhythmically so the harmony supports a band or a soloist.",
+   "objectives": [
+    "Explain what comping means.",
+    "Play anticipations and off-beat chords.",
+    "Choose between straight and swung eighth notes."
+   ],
+   "prerequisites": [
+    "accompaniment-patterns",
+    "seventh-chords"
+   ],
+   "sections": [
+    {
+     "heading": "What is comping?",
+     "body": [
+      "To comp is to accompany, and also to complement the soloist. A good comper plays short chords with rests between them. The rests leave space for the soloist and give the music a pulse.",
+      "Comping is mostly about rhythm. Pick a rhythm and keep it going, and the chords themselves can be simple."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7",
+        "Cmaj7"
+       ],
+       "caption": "A ii-V-I-I in C. Practise it in different rhythms.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Syncopation and anticipation",
+     "body": [
+      "To syncopate is to put the chord on a weak beat. An anticipation puts the chord a half beat early: the next chord arrives on the 'and' of the beat before the bar line. This pushes the music forward and is a hallmark of jazz, funk, Latin and gospel comping.",
+      "A well-known jazz rhythm is the Charleston: a chord on beat 1 and on the 'and' of 2. Try it on every chord of a blues."
+     ]
+    },
+    {
+     "heading": "Straight and swung",
+     "body": [
+      "In swung music the eighth notes are played unevenly, in a long-short pattern close to triplets. In straight music the eighth notes are even. Swing is used in jazz and blues. Straight eighths are used in pop, rock, Latin and funk.",
+      "Listen to a recording and decide which one it is. Using the wrong feel is a common mistake."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "rhythm",
+    "comping",
+    "jazz",
+    "feel"
+   ]
+  },
+  {
+   "id": "vamping-basics",
+   "title": "Vamping basics",
+   "level": "intermediate",
+   "summary": "Play a short repeating chord pattern that can last as long as the moment needs.",
+   "objectives": [
+    "Explain what a vamp is and when it is used.",
+    "Play a two-chord vamp with a steady rhythm and common tones.",
+    "Choose a vamp that suits the mood of the moment."
+   ],
+   "prerequisites": [
+    "triads",
+    "progressions",
+    "chord-placement-on-the-keyboard"
+   ],
+   "sections": [
+    {
+     "heading": "What is a vamp?",
+     "body": [
+      "A vamp is a short chord pattern, usually one or two chords or four at most, that you can repeat for as long as you need. Pianists use vamps to introduce a song, fill time while the leader speaks or prays, and underscore a moment in a service or a show. In jazz and Latin music, a vamp is also the pattern behind a solo.",
+      "The key to a good vamp is repetition with variation. The harmony repeats, and the texture, rhythm and dynamics change slowly so the music does not become dull."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "C",
+        "F"
+       ],
+       "caption": "The simplest vamp: I and IV alternating.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Two-chord vamps",
+     "body": [
+      "Choose two chords that are easy to move between. The best vamps use chords that share notes: I and IV, I and vi, IV and I, I and bVII, or in minor, i and VII, i and VI or i and iv. Shared notes keep the hand quiet while the harmony shifts underneath.",
+      "Each chord usually lasts one or two bars. If you want the vamp to feel settled, end each pass on the chord of the key, I. If you want it to hover, end on the second chord."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "C",
+        "Am"
+       ],
+       "caption": "I and vi share two notes (C and E).",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "G",
+        "Am",
+        "G"
+       ],
+       "caption": "i and VII: the minor tonic and the flat seven.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Dm7",
+        "G7"
+       ],
+       "caption": "A ii-V vamp that never resolves.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Making the vamp work",
+     "body": [
+      "Keep the right hand in one small area and move to the nearest inversion. Put a steady pulse in the left hand: root and fifth in quarter notes, or root on beat 1 and an octave on beat 3. Hold the common tones and move only the notes that change.",
+      "Practise a vamp for two full minutes without stopping. Count the bars and change the dynamics: start softly and rise or fall slowly. Practise the way you will play: with your eyes up, listening, and ready to stop on a cue."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7"
+       ],
+       "recipe": [
+        "rootless_a",
+        "rootless_b"
+       ],
+       "caption": "A rootless ii-V vamp: Type A on the ii chord and Type B on the V chord keep the right hand almost still.",
+       "octave": 4,
+       "left_root": true
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "vamping",
+    "vamps",
+    "chords",
+    "worship",
+    "gospel"
+   ]
+  },
+  {
+   "id": "vamping-building-and-endings",
+   "title": "Building a vamp and ending it",
+   "level": "intermediate",
+   "summary": "Grow a vamp from quiet to full, and end it on a cue without losing the feel.",
+   "objectives": [
+    "Build intensity using dynamics, register, density and rhythm.",
+    "Follow cues to change or end a vamp.",
+    "Use a turnaround, a tag or a modulation to leave the vamp."
+   ],
+   "prerequisites": [
+    "vamping-basics",
+    "cadences"
+   ],
+   "sections": [
+    {
+     "heading": "The four layers",
+     "body": [
+      "A vamp grows by adding layers. Start with a single left-hand note or a soft pad of two notes. Add the full chord in the right hand. Add a rhythm, such as steady quarter notes or a pattern. Finally, add octaves in both hands and a fill at the end of the phrase.",
+      "To make the vamp grow, also raise the register slightly and play louder. To make it shrink, take the layers away in reverse."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "C",
+        "F"
+       ],
+       "caption": "Play the same two chords four times, adding one layer each time.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Following a cue",
+     "body": [
+      "In a live setting, a vamp lasts until a cue arrives. The cue might be a nod from the leader, a spoken phrase or a gesture. Watch the person leading the music at the end of every phrase, so you can move to the ending at the next bar line.",
+      "Agree on the ending before you play. If there is no agreement, a safe ending is to hold the I chord, slow down and let it fade."
+     ]
+    },
+    {
+     "heading": "Ending and moving on",
+     "body": [
+      "There are three standard ways out of a vamp. For a strong ending, play V7 and then I. For a gentle ending, play IV and then I (the plagal or 'amen' ending). To move to the next song or section, finish the vamp on the dominant of the new key.",
+      "To raise the energy, move the whole vamp up a half step or a whole step. Use the V7 of the new key to lead there. For example, to move from C to Db, play Ab7 and then Db."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G7",
+        "C"
+       ],
+       "caption": "A strong ending: V7 then I.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "C"
+       ],
+       "caption": "A gentle plagal ending: IV then I.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Ab7",
+        "Db"
+       ],
+       "caption": "A modulation up a half step: Ab7 is the V7 of Db.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "cadence_identify",
+     "difficulty": "intermediate",
+     "goal": 3
+    },
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "vamping",
+    "vamps",
+    "cadences",
+    "endings"
+   ]
+  },
+  {
+   "id": "vamping-in-styles",
+   "title": "Vamping in different styles",
+   "level": "advanced",
+   "summary": "Play a vamp in the style of gospel, worship, Latin, funk, jazz and neo-soul.",
+   "objectives": [
+    "Choose the chords, the voicing and the rhythm of a vamp in each style.",
+    "Improvise a melody over a vamp with the right scale.",
+    "Switch styles by changing rhythm and voicing, not chords."
+   ],
+   "prerequisites": [
+    "vamping-basics",
+    "modes",
+    "extensions"
+   ],
+   "sections": [
+    {
+     "heading": "Gospel and worship",
+     "body": [
+      "A gospel vamp often uses dominant sevenths on I and IV, with a strong left-hand bass line and rolling right-hand chords in a call-and-response rhythm. A worship vamp is gentler: a pad with an added ninth or a suspended fourth, played with sustain.",
+      "Gospel vamps rise in intensity with each repeat, through louder dynamics, a walk-up in the bass and a modulation. A worship vamp stays steady and lets the singer lead."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C7",
+        "F7",
+        "C7",
+        "G7"
+       ],
+       "caption": "A gospel shout vamp: I7, IV7, I7, V7.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "A worship loop: I, V, vi, IV with a held pad.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Latin and funk",
+     "body": [
+      "A Latin vamp, called a montuno, repeats a pattern of syncopated chords over a clave rhythm. The harmony is often two to four chords, such as i-iv-V-i in minor or I-IV-V-IV in major. The right hand plays a repeated rhythmic pattern, and the left hand plays the tumbao bass.",
+      "A funk vamp may stay on a single minor seventh chord. The groove comes from short chords on weak beats and rests that leave room for the rest of the band."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "Dm7",
+        "E7",
+        "Am7"
+       ],
+       "caption": "A minor montuno vamp: i7, iv7, V7, i7.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "Am9"
+       ],
+       "caption": "A one-chord funk vamp: Am7 and Am9 share the same root and move by only one note.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Jazz and neo-soul",
+     "body": [
+      "A modal jazz vamp sits on a minor seventh chord (Dorian) or alternates between two. The pattern i7-IV7 is Dorian; so is the quartal-voiced 'So What' vamp, which shifts the whole voicing up a half step. In neo-soul, the vamp is a pair of extended chords such as Imaj9 and ii9, played with a laid-back feel.",
+      "The scale makes the vamp work. Over Dm7 to G7 use D Dorian. Over Cmaj9 to Dm9 use C major. Keep the characteristic note (the raised sixth in Dorian) in your melody."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "Dm7",
+        "Dm7"
+       ],
+       "recipe": "quartal",
+       "caption": "A quartal voicing for a Dorian vamp: three different stacks of fourths on Dm7.",
+       "octave": 4,
+       "start": [
+        "P1",
+        "P5",
+        "M9"
+       ],
+       "count": [
+        3,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "scale",
+       "root": "D",
+       "scale": "dorian",
+       "caption": "D Dorian: the scale for a Dm7 to G7 vamp.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj9",
+        "Dm9"
+       ],
+       "caption": "A neo-soul vamp: Imaj9 and ii9.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "extension_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "vamping",
+    "vamps",
+    "gospel",
+    "worship",
+    "latin",
+    "funk",
+    "jazz",
+    "neo-soul"
+   ]
+  },
+  {
+   "id": "pop-and-rock-progressions",
+   "title": "Pop and rock progressions",
+   "level": "beginner",
+   "summary": "Play the loops behind most pop, rock, folk and country songs.",
+   "objectives": [
+    "Play I-V-vi-IV and its rotations.",
+    "Play the 1950s progression and the rock cadence with borrowed chords.",
+    "Recognise a Mixolydian rock loop."
+   ],
+   "prerequisites": [
+    "progressions",
+    "chord-placement-on-the-keyboard"
+   ],
+   "sections": [
+    {
+     "heading": "The four-chord loop",
+     "body": [
+      "I-V-vi-IV is the most common loop in pop music. Its rotations vi-IV-I-V, IV-I-V-vi and I-IV-vi-V use the same chords from a different starting point and change the mood: starting on vi sounds reflective, starting on IV sounds open.",
+      "Play the loop in several keys. Keep the right hand in one area and use the nearest inversion for each chord."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "I-V-vi-IV.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "F",
+        "C",
+        "G"
+       ],
+       "caption": "vi-IV-I-V: the same chords starting on the minor.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "F",
+        "C",
+        "G",
+        "Am"
+       ],
+       "caption": "IV-I-V-vi.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "The 1950s and folk progressions",
+     "body": [
+      "The 1950s progression, I-vi-IV-V, is the sound of doo-wop and early rock and roll. Folk and country use I-IV-I-V and I-V-IV-I, often with a boom-chick pattern. Rock uses I-IV-V-IV (the 'Louie Louie' progression), which ends on IV so it never sounds finished.",
+      "These progressions use only the primary chords of the key, so they are good for learning to change chords in time."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G"
+       ],
+       "caption": "I-vi-IV-V: the 1950s progression.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "F"
+       ],
+       "caption": "I-IV-V-IV: a rock riff progression.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Borrowed chords and Mixolydian rock",
+     "body": [
+      "Rock borrows chords from the parallel minor. The bVI and bVII chords lead to the tonic in the 'rock cadence', bVI-bVII-I. A loop of I, bVII and IV is Mixolydian: the flat seven chord gives it a rock-and-roll flavour.",
+      "Practise the loops with power chords (root and fifth) and with full triads. Hold the last chord for a bar to hear it settle."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Ab",
+        "Bb",
+        "C"
+       ],
+       "caption": "I-bVI-bVII-I: the rock cadence.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Bb",
+        "F",
+        "C"
+       ],
+       "caption": "I-bVII-IV-I: Mixolydian rock.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "beginner",
+     "goal": 5
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "beginner",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "pop",
+    "rock",
+    "folk",
+    "country",
+    "progressions"
+   ]
+  },
+  {
+   "id": "worship-piano",
+   "title": "Worship piano",
+   "level": "intermediate",
+   "summary": "Play the pads, loops and builds that carry a contemporary worship set.",
+   "objectives": [
+    "Play a pad with added ninth or suspended chords.",
+    "Play I-V-vi-IV style loops with smooth voicing.",
+    "Build a song from a quiet verse to a full chorus."
+   ],
+   "prerequisites": [
+    "pop-and-rock-progressions",
+    "vamping-basics"
+   ],
+   "sections": [
+    {
+     "heading": "The worship sound",
+     "body": [
+      "Contemporary worship is built on a small number of progressions, mostly I-V-vi-IV and its rotations, played slowly with a lot of space. The piano often plays a sustained pad: long chords with the pedal, with notes added above the triad to make it shimmer.",
+      "Two colours are typical: the added ninth (the second degree added above the triad) and the suspended fourth, which resolves to the third. A I chord that moves from sus4 to the major triad gives a feeling of arrival."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "A worship loop in C: I-V-vi-IV.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G"
+       ],
+       "caption": "I-vi-IV-V.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Voicing and register",
+     "body": [
+      "Keep the left hand simple: a root, or a root and a fifth. Put the right hand in the middle of the keyboard and keep the notes close. Use the nearest inversion so the voice leading is smooth. Add a high melody note or a held top note for a bright sound.",
+      "In a band with a guitarist and a bassist, play higher and leave out the root. Play fewer notes in the verse and more in the chorus."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G/B",
+        "Am",
+        "F"
+       ],
+       "caption": "The same loop with a stepwise bass line: C, B, A, F.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        3,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Building a song",
+     "body": [
+      "Think of the song as a build: the verse is soft and spare, the pre-chorus adds movement and the chorus is full. The bridge is often the peak, followed by a drop back to a quiet ending. Add layers, not notes: octaves, a rhythm in the right hand, a bass line.",
+      "Learn to vamp, too. Worship leaders often repeat a section until the moment ends. See the vamping lessons for how to build and end a vamp."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 4
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "worship",
+    "progressions",
+    "pads",
+    "vamping"
+   ]
+  },
+  {
+   "id": "gospel-progressions",
+   "title": "Gospel progressions",
+   "level": "intermediate",
+   "summary": "Play the basic gospel progressions: the rising I-iii-IV-V, the 2-5-1 and the backdoor.",
+   "objectives": [
+    "Play I-iii-IV-V with a climbing top line.",
+    "Use IV to iv and bVII to IV for gospel colour.",
+    "Use the 7-3-6 progression."
+   ],
+   "prerequisites": [
+    "progressions",
+    "seventh-chords",
+    "cadences"
+   ],
+   "sections": [
+    {
+     "heading": "Rising and climbing",
+     "body": [
+      "Gospel progressions often climb. I-iii-IV-V moves up one step at a time, and the iii chord is a soft version of I. Voice the right hand so that the top note climbs by step too: E, G, A, B above the chords C, Em, F, G.",
+      "The bass can also climb: C, E, F, G. These simple climbing lines are the basis of the gospel walk-up, which you can learn in the next gospel lesson."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Em",
+        "F",
+        "G"
+       ],
+       "caption": "I-iii-IV-V: the top line can climb E, G, A, B.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Plagal and backdoor",
+     "body": [
+      "The plagal motion IV-I is the 'amen' ending. The minor iv, borrowed from the parallel minor, adds a bittersweet colour before I (IV-iv-I). The 'backdoor' bVII-IV-I leads to the tonic from the flat seven, and sounds relaxed instead of tense.",
+      "Gospel players love the dominant seventh chord on I and IV, which gives a bluesy, soulful sound."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "Fm",
+        "C"
+       ],
+       "caption": "IV-iv-I: the plagal motion with a minor iv.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Bb",
+        "F",
+        "C"
+       ],
+       "caption": "bVII-IV-I: the backdoor ending.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "7-3-6 and the circle",
+     "body": [
+      "The '7-3-6' is a gospel and jazz pattern: vii° - V7/vi - vi. A diminished chord on the seventh degree leads to a dominant chord on the third and then to the minor sixth. It is a quick way to turn the minor vi into a destination. Extend it with ii-V-I to make a full turnaround.",
+      "The gospel walk-down, I-V6-vi-iii6-IV-I6-ii-V, steps down through the bass line C, B, A, G, F, E, D, G. Play the bass line alone before you add the chords."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Bdim",
+        "E7",
+        "Am"
+       ],
+       "caption": "vii° - V7/vi - vi in C: the 7-3-6.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G/B",
+        "Am",
+        "Em/G",
+        "F",
+        "C/E",
+        "Dm",
+        "G"
+       ],
+       "caption": "The walk-down: the bass line steps down C B A G F E D, then ends on G.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "secondary_dominant",
+     "difficulty": "intermediate",
+     "goal": 2
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "gospel",
+    "progressions",
+    "chords"
+   ]
+  },
+  {
+   "id": "blues-piano",
+   "title": "Blues piano",
+   "level": "intermediate",
+   "summary": "Play the 12-bar blues form and its main variations.",
+   "objectives": [
+    "Play the 12-bar form from memory.",
+    "Play a quick-change blues, an 8-bar blues and a minor blues.",
+    "Use a turnaround and a blues scale in the right hand."
+   ],
+   "prerequisites": [
+    "progressions",
+    "seventh-chords",
+    "pentatonic-and-blues-scales"
+   ],
+   "sections": [
+    {
+     "heading": "The 12-bar form",
+     "body": [
+      "The 12-bar blues is the most important form in popular music. It uses the three main chords of the key, usually all as dominant sevenths. The form is four bars of I, two of IV, two of I, one of V, one of IV, and two of I with a turnaround on V.",
+      "Say the form aloud as you play: 'one, one, one, one, four, four, one, one, five, four, one, five'."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C7",
+        "F7",
+        "C7",
+        "C7",
+        "F7",
+        "F7",
+        "C7",
+        "C7",
+        "G7",
+        "F7",
+        "C7",
+        "G7"
+       ],
+       "caption": "The 12-bar blues in C.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Variations",
+     "body": [
+      "The quick-change blues goes to IV in bar 2. The 8-bar blues is shorter and moves faster. The slow blues is often in 12/8 with a triplet feel. The jazz blues adds a diminished passing chord in bar 6 and a ii-V in bars 9 and 10.",
+      "A minor blues uses i, iv and V in the same pattern, and often a ii-V-i turnaround."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Cm7",
+        "Fm7",
+        "Cm7",
+        "G7"
+       ],
+       "caption": "The skeleton of a minor blues: i7, iv7, i7, V7.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Playing the blues",
+     "body": [
+      "Left hand: a rolling bass line in eighth notes (boogie-woogie): root, third, fifth, sixth. Right hand: short chords on off beats, or a melody on the blues scale with bent notes between the minor and major third.",
+      "Finish each chorus with a turnaround: the last two bars of the form that lead back to the top. Play V7 in bar 12 to set up the repeat."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "blues",
+       "caption": "C blues scale: C Eb F Gb G Bb.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "blues",
+    "progressions",
+    "form"
+   ]
+  },
+  {
+   "id": "minor-key-progressions",
+   "title": "Minor-key progressions",
+   "level": "intermediate",
+   "summary": "Play the most common progressions in a minor key.",
+   "objectives": [
+    "Play i-iv-V-i and i-VI-III-VII.",
+    "Use the Andalusian and aeolian rock progressions.",
+    "Use the Picardy third and the harmonic minor V chord."
+   ],
+   "prerequisites": [
+    "minor-scales",
+    "progressions",
+    "cadences"
+   ],
+   "sections": [
+    {
+     "heading": "The minor chords",
+     "body": [
+      "In a natural minor key the chords are i, ii°, III, iv, v, VI and VII. The raised seventh of harmonic minor turns v into V, a major chord (or V7), which gives a strong pull to i. Most minor progressions use a mix of these.",
+      "The three main chords in minor are i, iv and V. In A minor they are Am, Dm and E."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "Dm",
+        "E",
+        "Am"
+       ],
+       "caption": "i-iv-V-i in A minor.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Loops and descending lines",
+     "body": [
+      "The Andalusian cadence i-VII-VI-V descends by step in the bass and is the sound of flamenco and of many rock songs. The loop i-VI-III-VII is another favourite. The i-VII-VI-VII loop is the Aeolian rock sound.",
+      "Play the bass line first: A, G, F, E for the Andalusian."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "G",
+        "F",
+        "E"
+       ],
+       "caption": "i-VII-VI-V: the Andalusian cadence.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "F",
+        "C",
+        "G"
+       ],
+       "caption": "i-VI-III-VII.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Picardy third",
+     "body": [
+      "Ending a minor piece on a major tonic chord is called a Picardy third. It is common in Baroque music: the last chord is a major chord, which changes the mood from sadness to hope.",
+      "Compare the ending i-iv-V-i with i-iv-V-I and listen to the difference."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "Dm",
+        "E",
+        "A"
+       ],
+       "caption": "i-iv-V-I with a Picardy third.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "minor",
+    "progressions",
+    "harmony"
+   ]
+  },
+  {
+   "id": "classical-and-baroque-progressions",
+   "title": "Classical and Baroque progressions",
+   "level": "intermediate",
+   "summary": "Play the progressions and cadences that organise classical phrases.",
+   "objectives": [
+    "Play the cadential six-four and the deceptive cadence.",
+    "Play the Pachelbel progression and the Romanesca.",
+    "Use the circle of fifths in a Baroque sequence."
+   ],
+   "prerequisites": [
+    "cadences",
+    "voice-leading",
+    "progressions"
+   ],
+   "sections": [
+    {
+     "heading": "Cadences close the phrase",
+     "body": [
+      "Classical phrases end with cadences. The authentic cadence V-I is the strongest, the half cadence ends on V and the plagal cadence IV-I is the 'amen'. The deceptive cadence goes from V to vi and creates a surprise.",
+      "The cadential six-four is the most common way to approach V: the tonic chord in second inversion (I6/4) acts as a decoration over V, then resolves to V and I."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "C/G",
+        "G7",
+        "C"
+       ],
+       "caption": "I-IV-I6/4-V7-I: the cadential six-four.",
+       "octave": 4,
+       "octaves": [
+        4,
+        4,
+        3,
+        3,
+        4
+       ],
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G7",
+        "Am"
+       ],
+       "caption": "A deceptive cadence: V7 goes to vi.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Pachelbel and sequences",
+     "body": [
+      "Pachelbel's Canon is built on the progression I-V-vi-iii-IV-I-IV-V. The bass line descends by step and then leaps: D, A, B, F#, G, D, G, A in the original key. Baroque composers also used sequences that descend by fifths: vi-ii-V-I and the longer circle I-IV-vii°-iii-vi-ii-V-I.",
+      "Play the bass line first, then the chords."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "Em",
+        "F",
+        "C",
+        "F",
+        "G"
+       ],
+       "caption": "The Pachelbel progression in C: I-V-vi-iii-IV-I-IV-V.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "The Romanesca and the lament bass",
+     "body": [
+      "The Romanesca is a ground bass from the 16th century. In minor, it uses III-VII-i-V (in A minor: C, G, A, E). The lament bass descends from i to V by step: i-VII-VI-V (A, G, F, E). Both were used as the foundation for variations.",
+      "Play the bass line in the left hand and improvise a melody over it in the right hand."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "E"
+       ],
+       "caption": "The Romanesca in A minor: III-VII-i-V.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "G",
+        "F",
+        "E"
+       ],
+       "caption": "The lament bass: i-VII-VI-V.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "cadence_identify",
+     "difficulty": "intermediate",
+     "goal": 4
+    },
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "classical",
+    "baroque",
+    "cadences",
+    "progressions"
+   ]
+  },
+  {
+   "id": "jazz-standards-progressions",
+   "title": "Jazz standards progressions",
+   "level": "advanced",
+   "summary": "Learn the progressions that recur in jazz standards: ii-V-I, turnarounds, the cycle and rhythm changes.",
+   "objectives": [
+    "Play ii-V-I in major and minor keys.",
+    "Play the turnaround I-vi-ii-V and its variations.",
+    "Recognise the cycle of fifths, the backdoor and the tritone substitution."
+   ],
+   "prerequisites": [
+    "seventh-chords",
+    "secondary-dominants",
+    "cadences",
+    "voice-leading"
+   ],
+   "sections": [
+    {
+     "heading": "ii-V-I",
+     "body": [
+      "The ii-V-I is the most important progression in jazz. In major it is ii7-V7-Imaj7. In minor it is iiø7-V7-i7, with a half-diminished ii chord. Many standards are strings of ii-V-I progressions in different keys.",
+      "Play each chord with a shell or a rootless voicing and make the guide tones move by half step."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "caption": "A major ii-V-I in C.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7b5",
+        "G7",
+        "Cm7"
+       ],
+       "caption": "A minor ii-V-i in C minor.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Turnarounds",
+     "body": [
+      "A turnaround is a short progression that leads from the end of a section to the start: I-vi-ii-V, iii-vi-ii-V or I-bIII-bVI-bII. Variations add a secondary dominant or a tritone substitute. The progression I-V/ii-ii-V is the 'turnaround with the secondary dominant'.",
+      "Practise in all 12 keys. Start with the shortest, I-vi-ii-V."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj7",
+        "Am7",
+        "Dm7",
+        "G7"
+       ],
+       "caption": "I-vi-ii-V in C.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj7",
+        "A7",
+        "Dm7",
+        "G7"
+       ],
+       "caption": "I-V7/ii-ii-V: the secondary dominant version.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Cycles and rhythm changes",
+     "body": [
+      "The cycle of fifths is a chain of ii-V and V-I movements. 'Autumn Leaves' is built on it. 'Rhythm changes' is a 32-bar AABA form built on I-vi-ii-V, with a bridge made of a chain of dominants: III7-VI7-II7-V7.",
+      "The backdoor ii-V, iv7-bVII7, resolves to I from the flat seven. Replace V7 with bII7 for a tritone substitution."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "Db7",
+        "Cmaj7"
+       ],
+       "caption": "A tritone substitution: Db7 replaces G7.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Fm7",
+        "Bb7",
+        "Cmaj7"
+       ],
+       "caption": "The backdoor ii-V: iv7-bVII7-I.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 4
+    },
+    {
+     "kind": "substitution",
+     "difficulty": "advanced",
+     "goal": 2
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "jazz",
+    "standards",
+    "progressions",
+    "ii-V-I"
+   ],
+   "movement_template": "ii_v_i"
+  },
+  {
+   "id": "altered-dominants",
+   "title": "Altered dominant chords",
+   "level": "advanced",
+   "summary": "Colour the V chord of a ii-V-I with flat or sharp ninths and thirteenths.",
+   "objectives": [
+    "Name the alterations b9, #9, b5, #5 and b13.",
+    "Choose a dominant chord for a major or a minor ii-V-I.",
+    "Play a V7alt chord with a half-step resolution."
+   ],
+   "prerequisites": [
+    "extensions",
+    "jazz-standards-progressions",
+    "melodic-minor-modes-and-altered-scale"
+   ],
+   "sections": [
+    {
+     "heading": "Altering the V chord",
+     "body": [
+      "A dominant chord can be altered by raising or lowering the fifth or the ninth. The alterations create tension that the I chord resolves. The most common are the flat ninth (b9), the sharp ninth (#9), the flat thirteenth (b13) and the sharp fifth (#5).",
+      "Dominant chords with a flat ninth and a flat thirteenth are most common before a minor chord. Dominant chords with a sharp ninth are common in blues and funk."
+     ],
+     "examples": [
+      {
+       "type": "chord",
+       "symbol": "C7b9",
+       "caption": "C7b9: the flat ninth is a half step above the root.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "C7#9",
+       "caption": "C7#9: the sharp ninth sits next to the major third.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Resolving the altered chord",
+     "body": [
+      "The altered notes move by half step to chord tones of the next chord. In G7b9 to Cmaj7, Ab falls to G and B rises to C. A good voicing of V7alt keeps the altered notes in the top voices where they can be heard.",
+      "Over V7alt, play the altered scale or the half-whole diminished scale."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7b9",
+        "Cmaj7"
+       ],
+       "caption": "A ii-V-I with a flat nine on the dominant.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7#9",
+        "Cmaj7"
+       ],
+       "caption": "The same progression with a sharp nine.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Upper-structure thinking",
+     "body": [
+      "An easy way to find colourful dominant voicings is to play a triad in the right hand over a root and shell in the left. Over C7, a D major triad gives the ninth, sharp eleventh and thirteenth. An Eb major triad gives the sharp ninth, fifth and seventh, which is a C7#9 sound.",
+      "Start with one altered chord, learn the sound, then add more."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "G",
+       "scale": "altered",
+       "caption": "G altered: the scale for G7alt.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "extension_identify",
+     "difficulty": "advanced",
+     "goal": 4
+    },
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "jazz",
+    "altered",
+    "dominants",
+    "extensions"
+   ],
+   "movement_template": "ii_v_i"
+  },
+  {
+   "id": "line-cliches-and-inner-voices",
+   "title": "Line clichés and inner voices",
+   "level": "advanced",
+   "summary": "Keep the chord the same and let one inner note move by step.",
+   "objectives": [
+    "Play a minor line cliché: i, i(maj7), i7, i6.",
+    "Play a major line cliché and a sus shimmer.",
+    "Use an augmented climb in a gospel I chord."
+   ],
+   "prerequisites": [
+    "voice-leading",
+    "seventh-chords"
+   ],
+   "sections": [
+    {
+     "heading": "The minor line cliché",
+     "body": [
+      "In a line cliché the chord stays the same, and one voice moves by step. In the minor version, the top voice descends chromatically: A, G#, G, F#, over an A minor chord. The harmony changes names with each note: Am, Am(maj7), Am7, Am6 or F#m7b5.",
+      "Play the left hand as an A in the bass and the right hand as a triad with the moving note on top."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "Am7",
+        "Am6"
+       ],
+       "caption": "A minor line cliché: the line moves A, G, F#.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Major clichés and suspensions",
+     "body": [
+      "A major line cliché uses a rising or falling inner voice over a major chord: C, C+ (augmented), C6. The augmented chord gives a sense of climbing to IV: I-I+-I6-IV. A sus shimmer moves a suspended fourth or second down to the third and back: I, Isus2, Isus4, I.",
+      "These small movements are a good way to keep a vamp interesting."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Caug",
+        "C6",
+        "F"
+       ],
+       "caption": "I-I+-I6-IV: the inner line climbs G, G#, A on the way to IV.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Using clichés in a piece",
+     "body": [
+      "Use a line cliché on a long chord: four bars of one chord. Play the moving line in the top voice or an inner voice, and keep the bass steady. Resolve with a normal cadence, such as iv-V-i.",
+      "The effect is of a slow, deliberate pull in the harmony."
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "seventh_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "voice leading",
+    "line cliche",
+    "inner voice"
+   ]
+  },
+  {
+   "id": "diminished-passing-chords",
+   "title": "Diminished passing chords",
+   "level": "advanced",
+   "summary": "Connect two chords with a diminished chord that fills the gap in the bass.",
+   "objectives": [
+    "Add a diminished seventh chord between I and ii, ii and iii, and IV and V.",
+    "Explain why a diminished chord resolves up by half step.",
+    "Use the Barry Harris sixth-diminished idea."
+   ],
+   "prerequisites": [
+    "seventh-chords",
+    "diatonic-harmony",
+    "voice-leading"
+   ],
+   "sections": [
+    {
+     "heading": "Passing diminished chords",
+     "body": [
+      "A diminished seventh chord built on the note between two chords acts as a passing chord. Between I and ii in C, play C#dim7: the bass moves C, C#, D. Between ii and iii play D#dim7, and between IV and V play F#dim7. Each diminished chord resolves up by a half step to the next chord.",
+      "A diminished seventh chord has four notes, a minor third apart. Each note is a possible leading tone, so the chord can resolve in several directions."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj7",
+        "C#dim7",
+        "Dm7",
+        "G7"
+       ],
+       "caption": "I - #i°7 - ii7 - V7: a bossa-style turnaround.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "chord",
+       "symbol": "Cdim7",
+       "caption": "A diminished seventh chord: four notes a minor third apart.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Common-tone and rootless dominant",
+     "body": [
+      "A diminished chord can also share a note with the chord it leaves. In a common-tone diminished chord, the root of the tonic stays in the diminished chord, and the other notes move around it. The chord sounds like a quick 'wobble' that returns to the tonic.",
+      "A diminished seventh chord is also a rootless dominant 7b9: Bdim7 contains the notes of G7b9 without the root. So vii°7 is a substitute for V7."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Cdim7",
+        "C",
+        "G7",
+        "C"
+       ],
+       "caption": "A common-tone diminished chord: I - i°7 - I - V - I.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Barry Harris's sixth-diminished",
+     "body": [
+      "Barry Harris taught that the major sixth chord and the diminished chord from the same scale can be alternated: C6 and D dim (D F Ab B) share the notes of the C major sixth scale with a diminished passing note. Alternating them gives a moving-line sound with little effort.",
+      "Practise C6 to Ddim7 and back, then play the same pattern in all 12 keys."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C6",
+        "Ddim7",
+        "C6",
+        "Ddim7"
+       ],
+       "caption": "C6 and a diminished chord a step above: the sixth-diminished idea.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "seventh_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "jazz",
+    "diminished",
+    "passing chords",
+    "barry harris"
+   ]
+  },
+  {
+   "id": "latin-bossa-and-montuno",
+   "title": "Latin, bossa nova and montuno",
+   "level": "advanced",
+   "summary": "Play the harmony and rhythm of bossa nova, salsa and flamenco-style progressions.",
+   "objectives": [
+    "Play a bossa nova progression with its off-beat rhythm.",
+    "Play a montuno vamp in major or minor.",
+    "Play a Phrygian progression in the style of flamenco."
+   ],
+   "prerequisites": [
+    "jazz-standards-progressions",
+    "vamping-basics",
+    "rhythm-and-meter"
+   ],
+   "sections": [
+    {
+     "heading": "Bossa nova",
+     "body": [
+      "Bossa nova harmony is jazz harmony in a soft Brazilian groove. A typical phrase moves from Imaj7 to II7 to ii7 to bII7 and back to I, with secondary dominants and tritone substitutes. The chords are voiced softly and the right hand plays an off-beat rhythm over a steady bass.",
+      "The left hand plays a steady bass pattern of root and fifth on the strong beats, and the right hand plays syncopated chords that leave the downbeats clear."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj7",
+        "D7",
+        "Dm7",
+        "Db7",
+        "Cmaj7"
+       ],
+       "caption": "A bossa phrase: Imaj7, II7, ii7, bII7, Imaj7.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj7",
+        "Dm7",
+        "Cmaj7",
+        "Dm7"
+       ],
+       "caption": "A bossa vamp: Imaj7 and ii7.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Montuno and salsa",
+     "body": [
+      "In salsa and Afro-Cuban music, the piano plays a montuno: a repeating pattern of syncopated chords or broken chords in the right hand, locked into the clave. The harmony is simple and repeats: i-iv-V-i in minor or I-IV-V-IV in major.",
+      "Practise the pattern on one chord until it is steady, then add the chord changes."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "Dm7",
+        "E7",
+        "Am7"
+       ],
+       "caption": "A minor montuno: i7-iv7-V7-i7.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G7",
+        "F"
+       ],
+       "caption": "A major montuno: I-IV-V-IV.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Flamenco and the Phrygian progression",
+     "body": [
+      "Flamenco uses the Phrygian mode: i-bII-bIII-bII, in A: Am, Bb, C, Bb. The half step between the tonic and bII is the sound of Spain. The Phrygian dominant scale (A Bb C# D E F G) gives a melody its character.",
+      "Play the chords with a strong strum or tremolo and add melodic ornaments on the scale."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "Bb",
+        "C",
+        "Bb"
+       ],
+       "caption": "The Phrygian progression: i-bII-bIII-bII.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "A",
+       "scale": "phrygian_dominant",
+       "caption": "A phrygian dominant: the flamenco scale.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "roman_numeral",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "latin",
+    "bossa",
+    "montuno",
+    "flamenco",
+    "vamps"
+   ]
+  },
+  {
+   "id": "film-and-cinematic-harmony",
+   "title": "Film and cinematic harmony",
+   "level": "advanced",
+   "summary": "Use mediant relationships, borrowed chords and modal colours for an epic sound.",
+   "objectives": [
+    "Play chords a third apart (mediant relationships).",
+    "Use bVI, bVII and bIII from the parallel minor.",
+    "Create an ambient mood with a pedal and open voicings."
+   ],
+   "prerequisites": [
+    "modal-interchange",
+    "modes",
+    "progressions"
+   ],
+   "sections": [
+    {
+     "heading": "Mediants",
+     "body": [
+      "Film music often moves between chords a third apart, such as I to bIII or I to bVI. The notes of the chords are different but the relationship sounds natural and surprising at the same time. A mediant shift is a quick way to create wonder.",
+      "In C: C to Eb or C to Ab. Play the left-hand root and a wide right-hand triad."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Eb",
+        "Ab",
+        "Bb"
+       ],
+       "caption": "I-bIII-bVI-bVII: cinematic mediants.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Epic loops in minor and major",
+     "body": [
+      "In minor, the loop i-III-VII-VI climbs to III and then falls through VII and VI. In major, I-bIII-bVII-IV borrows three chords from the parallel minor. Both loops are triumphant and wide.",
+      "Play them with octaves in the left hand and wide triads in the right hand."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "C",
+        "G",
+        "F"
+       ],
+       "caption": "i-III-VII-VI in A minor.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Eb",
+        "Bb",
+        "F"
+       ],
+       "caption": "I-bIII-bVII-IV in C.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Ambient and modal colours",
+     "body": [
+      "A tonic pedal under changing chords sounds still and ambient. Lydian (a major scale with a raised fourth) gives a feeling of wonder: I to II, with the raised fourth in the II chord. Phrygian gives a feeling of threat.",
+      "Use sparse voicings (fifths and fourths), long pedal and slow movement for an ambient style."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "lydian",
+       "caption": "C Lydian: the raised fourth (F#) is the colour of wonder.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "D"
+       ],
+       "caption": "I-II: the Lydian vamp.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "modal_interchange",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "film",
+    "cinematic",
+    "modal",
+    "borrowed chords"
+   ]
+  },
+  {
+   "id": "neo-soul-and-rnb-harmony",
+   "title": "Neo-soul and R&B harmony",
+   "level": "advanced",
+   "summary": "Play rich extended chords in slow loops with a laid-back feel.",
+   "objectives": [
+    "Voice ninth, eleventh and thirteenth chords for a neo-soul loop.",
+    "Play the descending loop Imaj9-iii7-vi9-ii9.",
+    "Play behind the beat."
+   ],
+   "prerequisites": [
+    "extensions",
+    "drop-2-voicings",
+    "vamping-basics"
+   ],
+   "sections": [
+    {
+     "heading": "Extended chords",
+     "body": [
+      "Neo-soul and R&B use seventh, ninth and thirteenth chords in place of simple triads. A major ninth chord adds the second degree above the major seventh. A minor ninth adds the ninth to a minor seventh chord. A dominant thirteenth adds the sixth degree.",
+      "Voice each chord with the root in the left hand and the rest in the right, with the ninth or the thirteenth on top."
+     ],
+     "examples": [
+      {
+       "type": "chord",
+       "symbol": "Cmaj9",
+       "caption": "Cmaj9: C-E-G-B-D.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "Dm9",
+       "caption": "Dm9: D-F-A-C-E.",
+       "octave": 4
+      },
+      {
+       "type": "chord",
+       "symbol": "C13",
+       "caption": "C13: C-E-Bb-A.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "The loops",
+     "body": [
+      "A typical neo-soul loop is Imaj9-iii7-vi9-ii9: after the first step, each chord is a fifth below the previous one (iii to vi to ii). Another is ii9-V13-Imaj9-vi9. A descending loop is IVmaj9-iii7-ii9-Imaj9.",
+      "Slow tempos and long chords give the music space. Use the pedal and let the chords ring."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Cmaj9",
+        "Em7",
+        "Am9",
+        "Dm9"
+       ],
+       "caption": "Imaj9-iii7-vi9-ii9.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm9",
+        "G13",
+        "Cmaj9",
+        "Am9"
+       ],
+       "caption": "ii9-V13-Imaj9-vi9.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Feel",
+     "body": [
+      "Play slightly behind the beat. Keep the left hand simple and let the right hand float. Add a note and take it away: variation in a loop comes from small changes in the voicing, not from new chords.",
+      "Voice lead smoothly: move each note by the smallest possible step."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "G7",
+        "Cmaj7"
+       ],
+       "recipe": [
+        "rootless_a",
+        "rootless_b",
+        "rootless_a"
+       ],
+       "caption": "Rootless voicings: a good starting point for neo-soul.",
+       "octave": 4,
+       "left_root": true
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "extension_identify",
+     "difficulty": "advanced",
+     "goal": 4
+    },
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "neo-soul",
+    "r&b",
+    "extensions",
+    "voicings"
+   ]
+  },
+  {
+   "id": "modal-harmony",
+   "title": "Modal harmony",
+   "level": "advanced",
+   "summary": "Write and play harmony that stays in one mode.",
+   "objectives": [
+    "Use the characteristic chord of each mode.",
+    "Play Dorian, Mixolydian, Lydian and Phrygian vamps.",
+    "Explain why modal music avoids a strong V-I cadence."
+   ],
+   "prerequisites": [
+    "modes",
+    "vamping-basics",
+    "extensions"
+   ],
+   "sections": [
+    {
+     "heading": "Characteristic chords",
+     "body": [
+      "To show a mode, use the chord that contains its characteristic note. Dorian: i with IV (the raised sixth). Mixolydian: I with bVII (the lowered seventh). Lydian: I with II (the raised fourth). Phrygian: i with bII (the lowered second).",
+      "Avoid the V7-I cadence in modal music, since it would pull the music towards the major scale."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "D7"
+       ],
+       "caption": "A Dorian vamp: i7-IV7.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "G",
+        "F"
+       ],
+       "caption": "A Mixolydian vamp: I-bVII.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "D"
+       ],
+       "caption": "A Lydian vamp: I-II.",
+       "octave": 4
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "Bb"
+       ],
+       "caption": "A Phrygian vamp: i-bII.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "Quartal voicings",
+     "body": [
+      "Modal jazz often uses quartal voicings: stacks of perfect fourths. They have no strong third, so they do not point to any particular key. The voicing for 'So What' alternates between two Dorian chords a half step apart, and moves the whole shape.",
+      "Play the same stack up a half step and back to hear how the colour changes while the shape stays the same."
+     ],
+     "examples": [
+      {
+       "type": "voicing",
+       "chords": [
+        "Dm7",
+        "Dm7",
+        "Dm7"
+       ],
+       "recipe": "quartal",
+       "caption": "Three quartal voicings that suit D minor seventh.",
+       "octave": 4,
+       "start": [
+        "P1",
+        "P5",
+        "M9"
+       ],
+       "count": [
+        3,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Improvising",
+     "body": [
+      "Over a modal vamp, improvise with the mode. Keep the characteristic note near the centre of your phrases. Use space and repeat short ideas rather than playing fast scales.",
+      "Take one mode at a time and play it over a drone for ten minutes."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "D",
+       "scale": "dorian",
+       "caption": "D Dorian: the mode for a Dm7 vamp.",
+       "octave": 4
+      },
+      {
+       "type": "scale",
+       "root": "G",
+       "scale": "mixolydian",
+       "caption": "G Mixolydian: the mode for a G to F vamp.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "modal_interchange",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "extension_identify",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "modal",
+    "modes",
+    "vamps",
+    "jazz"
+   ]
+  },
+  {
+   "id": "waltz-and-compound-time-progressions",
+   "title": "Waltz and compound-time progressions",
+   "level": "intermediate",
+   "summary": "Play progressions in 3/4, 6/8, 12/8 and 5/4.",
+   "objectives": [
+    "Play a waltz with a bass-chord-chord pattern.",
+    "Play a progression in 6/8 and in 12/8.",
+    "Play a minor vamp in 5/4."
+   ],
+   "prerequisites": [
+    "rhythm-and-meter",
+    "accompaniment-patterns",
+    "progressions"
+   ],
+   "sections": [
+    {
+     "heading": "Waltz in 3/4",
+     "body": [
+      "A waltz has three beats per bar. Play the bass note on beat 1 and the chord on beats 2 and 3. Keep the bass light and make the top of the chord sing. The progression I-IV-V-I in 3/4 is a good place to start.",
+      "A minor waltz, i-iv-V-i, has a bittersweet sound. A jazz waltz uses ii-V-I with seventh chords in 3/4."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G7",
+        "C"
+       ],
+       "caption": "I-IV-V-I: one chord per bar in 3/4.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "Dm",
+        "E7",
+        "Am"
+       ],
+       "caption": "i-iv-V-i: a minor waltz.",
+       "octave": 4
+      }
+     ]
+    },
+    {
+     "heading": "6/8 and 12/8",
+     "body": [
+      "In 6/8, count two beats per bar, each divided in three: '1 2 3, 4 5 6'. In 12/8, count four beats of three. Play the chord as a triplet figure or hold it and play the bass on the main beats. Doo-wop, slow gospel and soul ballads often use 12/8.",
+      "The 12-bar blues in 12/8 is the slow blues. Each chord is played in a rolling triplet pattern."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G"
+       ],
+       "caption": "I-vi-IV-V in 12/8: the doo-wop progression with a triplet feel.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "Am",
+        "F"
+       ],
+       "caption": "I-V-vi-IV in 6/8: a ballad.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Odd meters: 5/4",
+     "body": [
+      "In 5/4, count '1 2 3, 1 2' and let the groups decide where to put the chord changes. A two-chord minor vamp, such as i7 and v7 at two bars each, is a classic example of the 5/4 jazz vamp.",
+      "First tap the groups of 3 + 2, then add the left hand on the strong beats, and finally the chords."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Ebm7",
+        "Bbm7"
+       ],
+       "caption": "A 5/4 vamp: i7 and v7.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "intermediate",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "rhythm",
+    "meter",
+    "waltz",
+    "compound time",
+    "vamps"
+   ]
+  },
+  {
+   "id": "gospel-walkups-and-runs",
+   "title": "Gospel walk-ups and runs",
+   "level": "advanced",
+   "summary": "Connect chords with a chromatic or diatonic bass line that leads to the next chord.",
+   "objectives": [
+    "Play a diatonic and a chromatic walk-up from I to IV or I to V.",
+    "Use diminished passing chords in a walk-up.",
+    "Use the IV-#iv°-I6/4-V-I ending."
+   ],
+   "prerequisites": [
+    "gospel-progressions",
+    "diminished-passing-chords"
+   ],
+   "sections": [
+    {
+     "heading": "Walking up",
+     "body": [
+      "A walk-up is a bass line that climbs by step from one chord to the next. The simplest is diatonic: I, ii, iii, IV, climbing through the scale. The chromatic version fills every note: C, C#, D, D#, E, F.",
+      "Each bass note carries a chord. In the chromatic walk-up, the chords on the sharp notes are diminished chords, which sound like a pull towards the next chord."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Dm",
+        "Em",
+        "F"
+       ],
+       "caption": "A diatonic walk-up from I to IV.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "C#dim",
+        "Dm",
+        "D#dim",
+        "Em",
+        "F"
+       ],
+       "caption": "A chromatic walk-up from I to IV: diminished chords fill the half steps.",
+       "octave": 4,
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "To the dominant",
+     "body": [
+      "To walk up to V, climb from I to V through the scale and pass through the raised fourth. The typical ending is IV, #iv°, I6/4 and then V and I. The diminished chord on the raised fourth leads up to the 6/4 chord, which resolves to V.",
+      "This pattern ends a song with drama and is a staple of the gospel and soul closing."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "Dm",
+        "Em",
+        "F",
+        "F#dim",
+        "C/G",
+        "G",
+        "C"
+       ],
+       "caption": "The walk-up to V and its ending: I, ii, iii, IV, #iv°, I6/4, V, I.",
+       "octave": 4,
+       "octaves": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+       ],
+       "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Runs and fills",
+     "body": [
+      "A run is a quick stepwise line in the right hand that connects two notes or two chords. Play the run on a scale of the key, or use the blues scale for a gospel colour. Start and end the run on chord tones so it lands where you want.",
+      "Keep the run in time: use the rhythm of the song and land on the next downbeat."
+     ],
+     "examples": [
+      {
+       "type": "scale",
+       "root": "C",
+       "scale": "major_blues",
+       "caption": "A run on the C major blues scale: a gospel favourite.",
+       "octave": 4
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "kind": "progression_build",
+     "difficulty": "advanced",
+     "goal": 3
+    },
+    {
+     "kind": "voice_leading_choice",
+     "difficulty": "advanced",
+     "goal": 3
+    }
+   ],
+   "revision": 1,
+   "tags": [
+    "gospel",
+    "walk-up",
+    "runs",
+    "diminished"
+   ]
   }
  ]
 }

@@ -10,6 +10,7 @@ class DeleteAccountIn(BaseModel):
 class ChangeEmailIn(BaseModel):
     new_email: EmailStr
     password: str = Field(min_length=1, max_length=128)
+    otp: str | None = Field(default=None, max_length=32)  # needed when two-factor is on
 
 
 class ConfirmEmailChangeIn(BaseModel):

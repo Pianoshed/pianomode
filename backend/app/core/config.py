@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     session_cookie_name: str = "piano_session"
     session_ttl_days: int = 14
     session_idle_days: int = 7
+    # One device at a time: signing in signs out the account's other devices. Institution seats
+    # always behave this way regardless of this setting.
+    single_session: bool = True
     secure_cookies: bool | None = None  # None = secure in production only
     # How many reverse proxies sit between the internet and the API (0 = none, 1 = Caddy).
     trusted_proxies: int = 0
@@ -73,7 +76,8 @@ class Settings(BaseSettings):
 
     @property
     def is_production(self) -> bool:
-        return self.env == "production"
+        # A staging server on the internet needs the same protections as production.
+        return self.env in {"production", "staging"}
 
     @property
     def cookie_secure(self) -> bool:
@@ -100,6 +104,16 @@ def get_settings() -> Settings:
             raise RuntimeError(
                 "PIANO_REDIS_URL must include a password in production "
                 "(redis://:PASSWORD@redis:6379/0)"
+            )
+        if ":piano@" in settings.database_url or "@localhost" in settings.database_url:
+            raise RuntimeError("PIANO_DATABASE_URL still points at the development database")
+        bad_origins = [
+            o for o in settings.cors_origins if o == "*" or not o.startswith("https://")
+        ]
+        if bad_origins:
+            raise RuntimeError(
+                "PIANO_CORS_ORIGINS must list only https:// origins in production "
+                f"(found: {', '.join(bad_origins)})"
             )
         if settings.secure_cookies is False:
             raise RuntimeError("PIANO_SECURE_COOKIES must not be false in production")

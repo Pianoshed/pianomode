@@ -15,7 +15,8 @@
    "family": "diatonic",
    "aliases": [
     "ionian"
-   ]
+   ],
+   "description": "The bright, stable scale at the centre of Western harmony. Pattern: whole, whole, half, whole, whole, whole, half."
   },
   {
    "id": "natural_minor",
@@ -33,7 +34,8 @@
    "aliases": [
     "minor",
     "aeolian"
-   ]
+   ],
+   "description": "The dark, settled minor sound. It shares its notes with the major scale a minor third above (A minor = C major)."
   },
   {
    "id": "harmonic_minor",
@@ -48,7 +50,8 @@
     "M7"
    ],
    "family": "minor",
-   "aliases": []
+   "aliases": [],
+   "description": "Natural minor with a raised seventh, which creates a leading tone and a strong V chord. Note the augmented step between the sixth and seventh degrees."
   },
   {
    "id": "melodic_minor",
@@ -72,7 +75,8 @@
     "m7"
    ],
    "family": "minor",
-   "aliases": []
+   "aliases": [],
+   "description": "Raised sixth and seventh going up, natural minor coming down in classical practice. Jazz players use the ascending form both ways."
   },
   {
    "id": "dorian",
@@ -87,7 +91,12 @@
     "m7"
    ],
    "family": "mode",
-   "aliases": []
+   "aliases": [],
+   "description": "Minor with a raised sixth. Cool and soulful; the sound of many jazz, funk and modal vamps.",
+   "parent": {
+    "scale": "major",
+    "degree": 2
+   }
   },
   {
    "id": "phrygian",
@@ -102,7 +111,12 @@
     "m7"
    ],
    "family": "mode",
-   "aliases": []
+   "aliases": [],
+   "description": "Minor with a lowered second. Dark and Spanish-sounding; the home of the i-bII vamp.",
+   "parent": {
+    "scale": "major",
+    "degree": 3
+   }
   },
   {
    "id": "lydian",
@@ -117,7 +131,12 @@
     "M7"
    ],
    "family": "mode",
-   "aliases": []
+   "aliases": [],
+   "description": "Major with a raised fourth. Bright and floating; common in film music.",
+   "parent": {
+    "scale": "major",
+    "degree": 4
+   }
   },
   {
    "id": "mixolydian",
@@ -132,7 +151,12 @@
     "m7"
    ],
    "family": "mode",
-   "aliases": []
+   "aliases": [],
+   "description": "Major with a lowered seventh. The sound of blues-rock, folk and dominant chords.",
+   "parent": {
+    "scale": "major",
+    "degree": 5
+   }
   },
   {
    "id": "locrian",
@@ -147,7 +171,12 @@
     "m7"
    ],
    "family": "mode",
-   "aliases": []
+   "aliases": [],
+   "description": "Minor with a lowered second and fifth. Unstable; it fits half-diminished chords.",
+   "parent": {
+    "scale": "major",
+    "degree": 7
+   }
   },
   {
    "id": "harmonic_major",
@@ -162,7 +191,8 @@
     "M7"
    ],
    "family": "major",
-   "aliases": []
+   "aliases": [],
+   "description": "Major with a lowered sixth, giving a minor iv and a diminished-flavoured colour."
   },
   {
    "id": "major_pentatonic",
@@ -175,7 +205,8 @@
     "M6"
    ],
    "family": "pentatonic",
-   "aliases": []
+   "aliases": [],
+   "description": "Five notes: the major scale without the fourth and seventh. Bright, open and almost impossible to play wrong over major chords."
   },
   {
    "id": "minor_pentatonic",
@@ -188,7 +219,8 @@
     "m7"
    ],
    "family": "pentatonic",
-   "aliases": []
+   "aliases": [],
+   "description": "Five notes: the natural minor scale without the second and sixth. The backbone of rock and blues melody."
   },
   {
    "id": "blues",
@@ -204,7 +236,8 @@
    "family": "blues",
    "aliases": [
     "minor_blues"
-   ]
+   ],
+   "description": "The minor pentatonic plus the flat fifth, the 'blue note'."
   },
   {
    "id": "major_blues",
@@ -218,7 +251,8 @@
     "M6"
    ],
    "family": "blues",
-   "aliases": []
+   "aliases": [],
+   "description": "The major pentatonic plus a passing flat third. A brighter, country and gospel blues colour."
   },
   {
    "id": "chromatic",
@@ -238,7 +272,8 @@
     "M7"
    ],
    "family": "symmetric",
-   "aliases": []
+   "aliases": [],
+   "description": "All twelve semitones. Used for runs, passing notes and ear training."
   },
   {
    "id": "whole_tone",
@@ -252,7 +287,8 @@
     "m7"
    ],
    "family": "symmetric",
-   "aliases": []
+   "aliases": [],
+   "description": "Six notes, all a whole step apart. Dreamy and directionless; it fits augmented and 7#5 chords."
   },
   {
    "id": "diminished_whole_half",
@@ -270,7 +306,8 @@
    "family": "symmetric",
    "aliases": [
     "octatonic_wh"
-   ]
+   ],
+   "description": "Eight notes alternating whole and half steps. Fits diminished seventh chords."
   },
   {
    "id": "diminished_half_whole",
@@ -289,7 +326,714 @@
    "aliases": [
     "octatonic_hw",
     "dominant_diminished"
-   ]
+   ],
+   "description": "Eight notes alternating half and whole steps. The standard scale for dominant 7b9 chords."
+  },
+  {
+   "id": "dorian_b2",
+   "name": "Dorian b2",
+   "formula": [
+    "P1",
+    "m2",
+    "m3",
+    "P4",
+    "P5",
+    "M6",
+    "m7"
+   ],
+   "family": "melodic_minor_mode",
+   "aliases": [
+    "phrygian_natural6"
+   ],
+   "description": "Dorian with a lowered second. Dark yet with a bright sixth; fits sus4(b9) chords.",
+   "parent": {
+    "scale": "melodic_minor",
+    "degree": 2
+   }
+  },
+  {
+   "id": "lydian_augmented",
+   "name": "Lydian augmented",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "A4",
+    "A5",
+    "M6",
+    "M7"
+   ],
+   "family": "melodic_minor_mode",
+   "aliases": [],
+   "description": "Lydian with a raised fifth. Shimmering and unresolved; fits maj7#5 chords.",
+   "parent": {
+    "scale": "melodic_minor",
+    "degree": 3
+   }
+  },
+  {
+   "id": "lydian_dominant",
+   "name": "Lydian dominant",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "A4",
+    "P5",
+    "M6",
+    "m7"
+   ],
+   "family": "melodic_minor_mode",
+   "aliases": [
+    "overtone",
+    "acoustic",
+    "mixolydian_sharp4"
+   ],
+   "description": "Mixolydian with a raised fourth. The standard scale for tritone-substitute dominants (bII7) and 7#11 chords.",
+   "parent": {
+    "scale": "melodic_minor",
+    "degree": 4
+   }
+  },
+  {
+   "id": "mixolydian_b6",
+   "name": "Mixolydian b6",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "P4",
+    "P5",
+    "m6",
+    "m7"
+   ],
+   "family": "melodic_minor_mode",
+   "aliases": [
+    "hindu",
+    "aeolian_dominant"
+   ],
+   "description": "Mixolydian with a lowered sixth. Fits dominant chords that resolve to minor (V7b13).",
+   "parent": {
+    "scale": "melodic_minor",
+    "degree": 5
+   }
+  },
+  {
+   "id": "locrian_nat2",
+   "name": "Locrian natural 2",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "P4",
+    "d5",
+    "m6",
+    "m7"
+   ],
+   "family": "melodic_minor_mode",
+   "aliases": [
+    "half_diminished",
+    "aeolian_b5"
+   ],
+   "description": "Locrian with a natural second. The usual choice for minor 7b5 chords because the ninth is not clashing.",
+   "parent": {
+    "scale": "melodic_minor",
+    "degree": 6
+   }
+  },
+  {
+   "id": "altered",
+   "name": "Altered scale",
+   "formula": [
+    "P1",
+    "m2",
+    "m3",
+    "M3",
+    "d5",
+    "m6",
+    "m7"
+   ],
+   "family": "melodic_minor_mode",
+   "aliases": [
+    "super_locrian",
+    "diminished_whole_tone"
+   ],
+   "description": "Every tension on the dominant is altered: b9, #9, b5 and b13. The go-to scale for V7alt chords.",
+   "parent": {
+    "scale": "melodic_minor",
+    "degree": 7
+   }
+  },
+  {
+   "id": "locrian_nat6",
+   "name": "Locrian natural 6",
+   "formula": [
+    "P1",
+    "m2",
+    "m3",
+    "P4",
+    "d5",
+    "M6",
+    "m7"
+   ],
+   "family": "harmonic_minor_mode",
+   "aliases": [],
+   "description": "Locrian with a natural sixth, the second mode of harmonic minor.",
+   "parent": {
+    "scale": "harmonic_minor",
+    "degree": 2
+   }
+  },
+  {
+   "id": "ionian_sharp5",
+   "name": "Ionian #5",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "P4",
+    "A5",
+    "M6",
+    "M7"
+   ],
+   "family": "harmonic_minor_mode",
+   "aliases": [
+    "augmented_ionian"
+   ],
+   "description": "Major with a raised fifth, the third mode of harmonic minor.",
+   "parent": {
+    "scale": "harmonic_minor",
+    "degree": 3
+   }
+  },
+  {
+   "id": "dorian_sharp4",
+   "name": "Dorian #4",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "A4",
+    "P5",
+    "M6",
+    "m7"
+   ],
+   "family": "harmonic_minor_mode",
+   "aliases": [
+    "ukrainian_dorian",
+    "romanian_minor"
+   ],
+   "description": "Dorian with a raised fourth, the fourth mode of harmonic minor. Common in Eastern European folk music.",
+   "parent": {
+    "scale": "harmonic_minor",
+    "degree": 4
+   }
+  },
+  {
+   "id": "phrygian_dominant",
+   "name": "Phrygian dominant",
+   "formula": [
+    "P1",
+    "m2",
+    "M3",
+    "P4",
+    "P5",
+    "m6",
+    "m7"
+   ],
+   "family": "harmonic_minor_mode",
+   "aliases": [
+    "spanish_phrygian",
+    "freygish"
+   ],
+   "description": "Phrygian with a major third. The sound of flamenco and a dominant chord with a b9 resolving to minor.",
+   "parent": {
+    "scale": "harmonic_minor",
+    "degree": 5
+   }
+  },
+  {
+   "id": "lydian_sharp2",
+   "name": "Lydian #2",
+   "formula": [
+    "P1",
+    "m3",
+    "M3",
+    "A4",
+    "P5",
+    "M6",
+    "M7"
+   ],
+   "family": "harmonic_minor_mode",
+   "aliases": [],
+   "description": "Lydian with a raised second, the sixth mode of harmonic minor.",
+   "parent": {
+    "scale": "harmonic_minor",
+    "degree": 6
+   }
+  },
+  {
+   "id": "ultralocrian",
+   "name": "Ultralocrian",
+   "formula": [
+    "P1",
+    "m2",
+    "m3",
+    "M3",
+    "d5",
+    "m6",
+    "M6"
+   ],
+   "family": "harmonic_minor_mode",
+   "aliases": [
+    "super_locrian_bb7"
+   ],
+   "description": "The seventh mode of harmonic minor: Locrian with a doubly-lowered seventh.",
+   "parent": {
+    "scale": "harmonic_minor",
+    "degree": 7
+   }
+  },
+  {
+   "id": "hungarian_minor",
+   "name": "Hungarian minor",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "A4",
+    "P5",
+    "m6",
+    "M7"
+   ],
+   "family": "exotic",
+   "aliases": [
+    "gypsy_minor",
+    "double_harmonic_minor"
+   ],
+   "description": "Harmonic minor with a raised fourth. Dramatic and Eastern European in flavour."
+  },
+  {
+   "id": "double_harmonic",
+   "name": "Double harmonic",
+   "formula": [
+    "P1",
+    "m2",
+    "M3",
+    "P4",
+    "P5",
+    "m6",
+    "M7"
+   ],
+   "family": "exotic",
+   "aliases": [
+    "byzantine",
+    "arabic",
+    "gypsy_major"
+   ],
+   "description": "Two augmented seconds (between the 2nd and 3rd, and between the 6th and 7th). Strongly Middle Eastern in colour."
+  },
+  {
+   "id": "neapolitan_minor",
+   "name": "Neapolitan minor",
+   "formula": [
+    "P1",
+    "m2",
+    "m3",
+    "P4",
+    "P5",
+    "m6",
+    "M7"
+   ],
+   "family": "exotic",
+   "aliases": [],
+   "description": "Harmonic minor with a lowered second. It contains the Neapolitan bII chord."
+  },
+  {
+   "id": "neapolitan_major",
+   "name": "Neapolitan major",
+   "formula": [
+    "P1",
+    "m2",
+    "m3",
+    "P4",
+    "P5",
+    "M6",
+    "M7"
+   ],
+   "family": "exotic",
+   "aliases": [],
+   "description": "Melodic minor with a lowered second."
+  },
+  {
+   "id": "hungarian_major",
+   "name": "Hungarian major",
+   "formula": [
+    "P1",
+    "m3",
+    "M3",
+    "A4",
+    "P5",
+    "M6",
+    "m7"
+   ],
+   "family": "exotic",
+   "aliases": [],
+   "description": "A major-third scale with a raised second and fourth, and a flat seventh."
+  },
+  {
+   "id": "persian",
+   "name": "Persian",
+   "formula": [
+    "P1",
+    "m2",
+    "M3",
+    "P4",
+    "d5",
+    "m6",
+    "M7"
+   ],
+   "family": "exotic",
+   "aliases": [],
+   "description": "Double harmonic with a lowered fifth. Exotic and unstable."
+  },
+  {
+   "id": "enigmatic",
+   "name": "Enigmatic",
+   "formula": [
+    "P1",
+    "m2",
+    "M3",
+    "A4",
+    "A5",
+    "m7",
+    "M7"
+   ],
+   "family": "exotic",
+   "aliases": [],
+   "description": "Verdi's 'scala enigmatica'. Hard to harmonise, so best used as a melodic colour."
+  },
+  {
+   "id": "prometheus",
+   "name": "Prometheus",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "A4",
+    "M6",
+    "m7"
+   ],
+   "family": "exotic",
+   "aliases": [
+    "mystic"
+   ],
+   "description": "Scriabin's 'mystic chord' scale: a six-note whole-tone-like scale built on fourths."
+  },
+  {
+   "id": "lydian_minor",
+   "name": "Lydian minor",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "A4",
+    "P5",
+    "m6",
+    "m7"
+   ],
+   "family": "exotic",
+   "aliases": [
+    "lydian_b6_b7"
+   ],
+   "description": "Lydian with flattened sixth and seventh. A bright start with a dark finish."
+  },
+  {
+   "id": "major_locrian",
+   "name": "Major Locrian",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "P4",
+    "d5",
+    "m6",
+    "m7"
+   ],
+   "family": "exotic",
+   "aliases": [
+    "arabian"
+   ],
+   "description": "Locrian with a major second and major third. Fits dominant chords with b5 and b13."
+  },
+  {
+   "id": "tritone_scale",
+   "name": "Tritone scale",
+   "formula": [
+    "P1",
+    "m2",
+    "M3",
+    "d5",
+    "P5",
+    "m7"
+   ],
+   "family": "symmetric",
+   "aliases": [],
+   "description": "Two major triads a tritone apart (such as C and F#) joined into one scale."
+  },
+  {
+   "id": "augmented",
+   "name": "Augmented scale",
+   "formula": [
+    "P1",
+    "m3",
+    "M3",
+    "P5",
+    "A5",
+    "M7"
+   ],
+   "family": "symmetric",
+   "aliases": [
+    "hexatonic_augmented"
+   ],
+   "description": "Alternating minor third and half step. Built from two augmented triads a half step apart."
+  },
+  {
+   "id": "messiaen_mode_3",
+   "name": "Messiaen mode 3",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "M3",
+    "A4",
+    "P5",
+    "m6",
+    "m7",
+    "M7"
+   ],
+   "family": "symmetric",
+   "aliases": [],
+   "description": "Nine notes in a repeating whole-half-half pattern; one of Messiaen's modes of limited transposition."
+  },
+  {
+   "id": "bebop_dominant",
+   "name": "Bebop dominant",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "P4",
+    "P5",
+    "M6",
+    "m7",
+    "M7"
+   ],
+   "family": "bebop",
+   "aliases": [
+    "bebop_mixolydian"
+   ],
+   "description": "Mixolydian with a passing natural seventh. Eight notes mean chord tones land on the beat when you start on a downbeat and play eighth notes."
+  },
+  {
+   "id": "bebop_major",
+   "name": "Bebop major",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "P4",
+    "P5",
+    "m6",
+    "M6",
+    "M7"
+   ],
+   "family": "bebop",
+   "aliases": [],
+   "description": "Major with a passing flat sixth. Common over major sixth and major seventh chords."
+  },
+  {
+   "id": "bebop_dorian",
+   "name": "Bebop dorian",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "M3",
+    "P4",
+    "P5",
+    "M6",
+    "m7"
+   ],
+   "family": "bebop",
+   "aliases": [],
+   "description": "Dorian with a passing major third. Works over minor seventh chords."
+  },
+  {
+   "id": "bebop_melodic_minor",
+   "name": "Bebop melodic minor",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "P4",
+    "P5",
+    "m6",
+    "M6",
+    "M7"
+   ],
+   "family": "bebop",
+   "aliases": [],
+   "description": "Melodic minor with a passing flat sixth, for minor-major and minor sixth chords."
+  },
+  {
+   "id": "bebop_harmonic_minor",
+   "name": "Bebop harmonic minor",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "P4",
+    "P5",
+    "m6",
+    "m7",
+    "M7"
+   ],
+   "family": "bebop",
+   "aliases": [],
+   "description": "Harmonic minor with a passing flat seventh."
+  },
+  {
+   "id": "dominant_pentatonic",
+   "name": "Dominant pentatonic",
+   "formula": [
+    "P1",
+    "M2",
+    "M3",
+    "P5",
+    "m7"
+   ],
+   "family": "pentatonic",
+   "aliases": [],
+   "description": "Major pentatonic with the sixth replaced by a flat seventh. Bluesy and bright over dominant chords."
+  },
+  {
+   "id": "suspended_pentatonic",
+   "name": "Suspended pentatonic",
+   "formula": [
+    "P1",
+    "M2",
+    "P4",
+    "P5",
+    "m7"
+   ],
+   "family": "pentatonic",
+   "aliases": [
+    "egyptian"
+   ],
+   "description": "No thirds at all, so it floats over major, minor and sus chords alike."
+  },
+  {
+   "id": "minor6_pentatonic",
+   "name": "Minor 6 pentatonic",
+   "formula": [
+    "P1",
+    "m3",
+    "P4",
+    "P5",
+    "M6"
+   ],
+   "family": "pentatonic",
+   "aliases": [],
+   "description": "Minor pentatonic with a major sixth instead of a flat seventh. Dorian-flavoured."
+  },
+  {
+   "id": "man_gong",
+   "name": "Man gong",
+   "formula": [
+    "P1",
+    "m3",
+    "P4",
+    "m6",
+    "m7"
+   ],
+   "family": "pentatonic",
+   "aliases": [],
+   "description": "A minor pentatonic with a lowered sixth: a darker, Phrygian-leaning five-note scale."
+  },
+  {
+   "id": "hirajoshi",
+   "name": "Hirajoshi",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "P5",
+    "m6"
+   ],
+   "family": "pentatonic",
+   "aliases": [],
+   "description": "A Japanese pentatonic scale with a dark, delicate colour."
+  },
+  {
+   "id": "kumoi",
+   "name": "Kumoi",
+   "formula": [
+    "P1",
+    "M2",
+    "m3",
+    "P5",
+    "M6"
+   ],
+   "family": "pentatonic",
+   "aliases": [],
+   "description": "A Japanese pentatonic scale, close to Dorian."
+  },
+  {
+   "id": "in_sen",
+   "name": "In sen",
+   "formula": [
+    "P1",
+    "m2",
+    "P4",
+    "P5",
+    "m7"
+   ],
+   "family": "pentatonic",
+   "aliases": [
+    "insen"
+   ],
+   "description": "A Japanese pentatonic scale with a lowered second."
+  },
+  {
+   "id": "iwato",
+   "name": "Iwato",
+   "formula": [
+    "P1",
+    "m2",
+    "P4",
+    "d5",
+    "m7"
+   ],
+   "family": "pentatonic",
+   "aliases": [],
+   "description": "A Japanese pentatonic scale built on a half step and a tritone."
+  },
+  {
+   "id": "yo",
+   "name": "Yo",
+   "formula": [
+    "P1",
+    "M2",
+    "P4",
+    "P5",
+    "M6"
+   ],
+   "family": "pentatonic",
+   "aliases": [
+    "ritusen"
+   ],
+   "description": "A pentatonic scale with no thirds, open and folk-like."
   }
  ]
 }

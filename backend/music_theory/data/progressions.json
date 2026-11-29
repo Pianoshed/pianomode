@@ -38,7 +38,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "blues-piano"
   },
   {
    "id": "pop_i_v_vi_iv",
@@ -77,7 +79,9 @@
      "sevenths": "IVmaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "worship-piano"
   },
   {
    "id": "fifties_i_vi_iv_v",
@@ -115,7 +119,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
   },
   {
    "id": "pop_vi_iv_i_v",
@@ -153,7 +159,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "worship-piano"
   },
   {
    "id": "gospel_i_iii_iv_v",
@@ -191,7 +199,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "ii_v_i",
@@ -223,7 +233,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "ii_v_i_vi",
@@ -261,7 +273,9 @@
      "sevenths": "vi7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "i_vi_ii_v",
@@ -299,7 +313,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "iii_vi_ii_v",
@@ -336,7 +352,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "twelve_bar_blues",
@@ -414,7 +432,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
   },
   {
    "id": "minor_i_iv_v_i",
@@ -452,7 +472,9 @@
      "sevenths": "i7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "minor-key-progressions"
   },
   {
    "id": "minor_ii_v_i",
@@ -484,7 +506,9 @@
      "sevenths": "i7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "minor_andalusian",
@@ -523,7 +547,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "latin-bossa-and-montuno"
   },
   {
    "id": "minor_i_vi_iii_vii",
@@ -561,7 +587,9 @@
      "sevenths": "VII7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "minor-key-progressions"
   },
   {
    "id": "jazz_turnaround_secondary",
@@ -598,7 +626,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "jazz_turnaround_diminished",
@@ -635,7 +665,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "jazz_backdoor",
@@ -667,7 +699,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "gospel_walkup",
@@ -720,7 +754,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "jazz_iii_vi_ii_v_i",
@@ -762,7 +798,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "tritone_sub_ii_v_i",
@@ -794,7 +832,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "tadd_dameron_turnaround",
@@ -832,7 +872,9 @@
      "sevenths": "bII7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "rhythm_changes_bridge",
@@ -870,7 +912,9 @@
      "sevenths": "V7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "jazz_blues_turnarounds",
@@ -963,7 +1007,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
   },
   {
    "id": "plagal_minor_iv",
@@ -1001,7 +1047,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
   },
   {
    "id": "cinematic_mediants",
@@ -1039,7 +1087,9 @@
      "sevenths": "bVIImaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "film-and-cinematic-harmony"
   },
   {
    "id": "lydian_vamp",
@@ -1068,7 +1118,9 @@
      "sevenths": "II7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
   },
   {
    "id": "coltrane_changes",
@@ -1130,7 +1182,9 @@
      "sevenths": "VII7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "minor_ii_v_i_altered",
@@ -1162,7 +1216,9 @@
      "sevenths": "i7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "minor_circle_of_fifths",
@@ -1215,7 +1271,9 @@
      "sevenths": "i7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "minor_bridge_via_bII",
@@ -1263,7 +1321,9 @@
      "sevenths": "i7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "latin-bossa-and-montuno"
   },
   {
    "id": "neapolitan_cadence",
@@ -1300,7 +1360,9 @@
      "sevenths": "i",
      "beats": 4
     }
-   ]
+   ],
+   "category": "cadence",
+   "lesson": "classical-and-baroque-progressions"
   },
   {
    "id": "dorian_vamp",
@@ -1329,7 +1391,9 @@
      "sevenths": "IV7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
   },
   {
    "id": "so_what_vamp",
@@ -1357,7 +1421,9 @@
      "sevenths": "bii7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
   },
   {
    "id": "gospel_diatonic_climb_1_to_4",
@@ -1396,7 +1462,9 @@
      "sevenths": "IVmaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_chromatic_1_to_4",
@@ -1445,7 +1513,9 @@
      "sevenths": "IVmaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_chromatic_1_to_5",
@@ -1509,7 +1579,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_diatonic_1_to_5",
@@ -1568,7 +1640,9 @@
      "sevenths": "Imaj7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_short_3_4_sharp4_5",
@@ -1617,7 +1691,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_plagal_amen",
@@ -1661,7 +1737,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_to_relative_minor",
@@ -1710,7 +1788,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_walkup_2_to_5",
@@ -1764,7 +1844,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_i7_iv_minor_cadence",
@@ -1817,7 +1899,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "cadence",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "gospel_walkdown_bass",
@@ -1876,7 +1960,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-walkups-and-runs"
   },
   {
    "id": "gospel_backdoor_plagal",
@@ -1910,7 +1996,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "seven_three_six",
@@ -1944,7 +2032,9 @@
      "sevenths": "vi7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "seven_three_six_two_five_one",
@@ -1993,7 +2083,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "diatonic_cycle_7_3_6_2_5_1",
@@ -2042,7 +2134,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "dim_run_ii_to_vi",
@@ -2102,7 +2196,9 @@
      "sevenths": "vi7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "dim_run_descending_iii_to_I",
@@ -2146,7 +2242,9 @@
      "sevenths": "Imaj7",
      "beats": 6
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "dim_chain_ii_v_vi",
@@ -2200,7 +2298,9 @@
      "sevenths": "vi7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "dim_common_tone_tonic",
@@ -2244,7 +2344,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "dim_rootless_dominant",
@@ -2284,7 +2386,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "minor_dim_i_iv_sharp_iv_v",
@@ -2324,7 +2428,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "minor_dim_passing_i_to_ii",
@@ -2368,7 +2474,9 @@
      "sevenths": "i7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_major_6th_dim_tonic",
@@ -2407,7 +2515,9 @@
      "sevenths": "ii°7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_major_6th_dim_to_dominant",
@@ -2446,7 +2556,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_minor_6th_dim_tonic",
@@ -2485,7 +2597,9 @@
      "sevenths": "ii°7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_minor_ii_v_i6",
@@ -2519,7 +2633,9 @@
      "sevenths": "iadd6",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_dim_passing_turnaround",
@@ -2563,7 +2679,9 @@
      "sevenths": "Iadd6",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_ii_v_i6_with_dim_return",
@@ -2607,7 +2725,9 @@
      "sevenths": "ii7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_dominant_via_diminished",
@@ -2641,7 +2761,9 @@
      "sevenths": "Iadd6",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "bh_6th_chord_diminished_run",
@@ -2701,7 +2823,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "diminished-passing-chords"
   },
   {
    "id": "inner_minor_line_cliche",
@@ -2740,7 +2864,9 @@
      "sevenths": "iadd6",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_minor_line_cliche_cadence",
@@ -2794,7 +2920,9 @@
      "sevenths": "i7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "cadence",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_major_line_cliche",
@@ -2832,7 +2960,9 @@
      "sevenths": "Iadd6",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_major_line_cliche_to_iv",
@@ -2870,7 +3000,9 @@
      "sevenths": "IV",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_augmented_climb",
@@ -2914,7 +3046,9 @@
      "sevenths": "IVmaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_sus_shimmer",
@@ -2954,7 +3088,9 @@
      "sevenths": "Iadd9",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_sus_resolution_dominant",
@@ -3004,7 +3140,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_vi_line_cliche",
@@ -3058,7 +3196,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "inner_tonic_inversions",
@@ -3098,7 +3238,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "altered_ii_v_i_b9",
@@ -3131,7 +3273,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_ii_v_i_sharp9",
@@ -3165,7 +3309,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "blues-piano"
   },
   {
    "id": "altered_ii_v_i_alt",
@@ -3198,7 +3344,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_ii_v_i_b13",
@@ -3231,7 +3379,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_ii_v_i_sharp5",
@@ -3264,7 +3414,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_ii_vsus_alt_i",
@@ -3302,7 +3454,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "extended_ii_v_i_9_13",
@@ -3335,7 +3489,9 @@
      "sevenths": "Imaj9",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "altered_tritone_lydian_dominant",
@@ -3369,7 +3525,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_backdoor_sharp11",
@@ -3403,7 +3561,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "tritone_sub_chromatic_walkdown",
@@ -3447,7 +3607,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_turnaround_b9",
@@ -3485,7 +3647,9 @@
      "sevenths": "V7b9",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_secondary_chain",
@@ -3538,7 +3702,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "altered_cycle_alt_dominants",
@@ -3581,7 +3747,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "dominant_planing_down",
@@ -3620,7 +3788,9 @@
      "sevenths": "V7alt",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "minor_ii_v_i_sharp9",
@@ -3653,7 +3823,9 @@
      "sevenths": "i7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "minor_ii_v_i_b13",
@@ -3686,7 +3858,9 @@
      "sevenths": "i7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "minor_ii_v_i_alt",
@@ -3719,7 +3893,9 @@
      "sevenths": "i7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "minor_deceptive_alt",
@@ -3752,7 +3928,9 @@
      "sevenths": "VImaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "altered-dominants"
   },
   {
    "id": "pachelbel_canon",
@@ -3810,7 +3988,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "classical-and-baroque-progressions"
   },
   {
    "id": "royal_road_iv_v_iii_vi",
@@ -3848,7 +4028,9 @@
      "sevenths": "vi7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
   },
   {
    "id": "rhythm_changes_a_section",
@@ -3907,7 +4089,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "jazz_autumn_leaves_cycle",
@@ -3961,7 +4145,9 @@
      "sevenths": "vi7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "minor_twelve_bar_blues",
@@ -4040,7 +4226,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
   },
   {
    "id": "mixolydian_i_bvii_iv",
@@ -4079,7 +4267,9 @@
      "sevenths": "Iadd9",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "modal-harmony"
   },
   {
    "id": "worship_sus_resolve_loop",
@@ -4123,7 +4313,9 @@
      "sevenths": "IVmaj9",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "worship-piano"
   },
   {
    "id": "diatonic_circle_of_fifths",
@@ -4182,7 +4374,9 @@
      "sevenths": "Imaj7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "classical-and-baroque-progressions"
   },
   {
    "id": "gospel_two_five_to_four",
@@ -4236,7 +4430,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "bittersweet_one_five_six_minor_four",
@@ -4275,7 +4471,9 @@
      "sevenths": "iv7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
   },
   {
    "id": "gospel_inner_voice_cliche",
@@ -4324,7 +4522,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "chain_of_dominants",
@@ -4368,7 +4568,9 @@
      "sevenths": "Imaj7",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "neo_soul_extended_cycle",
@@ -4422,7 +4624,9 @@
      "sevenths": "Imaj9",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "neo-soul-and-rnb-harmony"
   },
   {
    "id": "descending_ii_v_cascade",
@@ -4476,7 +4680,9 @@
      "sevenths": "bVImaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "secondary_dominant_staircase",
@@ -4530,7 +4736,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
   },
   {
    "id": "bird_blues_changes",
@@ -4644,7 +4852,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
   },
   {
    "id": "altered_ii_v_i_upper_structure",
@@ -4677,7 +4887,9 @@
      "sevenths": "I6/9",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "minor_canon_loop",
@@ -4736,7 +4948,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "minor-key-progressions"
   },
   {
    "id": "minor_picardy_third",
@@ -4775,7 +4989,9 @@
      "sevenths": "Imaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "minor-key-progressions"
   },
   {
    "id": "minor_phrygian_half_cadence",
@@ -4814,7 +5030,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "cadence",
+   "lesson": "minor-key-progressions"
   },
   {
    "id": "minor_line_cliche",
@@ -4863,7 +5081,9 @@
      "sevenths": "V7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "line-cliches-and-inner-voices"
   },
   {
    "id": "minor_turnaround_i_VI_ii_V",
@@ -4902,7 +5122,9 @@
      "sevenths": "V7b9",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "neo-soul-and-rnb-harmony"
   },
   {
    "id": "phrygian_bii_vamp",
@@ -4931,7 +5153,9 @@
      "sevenths": "bIImaj7",
      "beats": 4
     }
-   ]
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
   },
   {
    "id": "bossa_nova_turnaround",
@@ -4975,7 +5199,9 @@
      "sevenths": "Imaj9",
      "beats": 4
     }
-   ]
+   ],
+   "category": "turnaround",
+   "lesson": "latin-bossa-and-montuno"
   },
   {
    "id": "rhythm_changes_a_passing",
@@ -5034,7 +5260,9 @@
      "sevenths": "V7",
      "beats": 2
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
   },
   {
    "id": "quartal_ii_v_i",
@@ -5068,7 +5296,9 @@
      "sevenths": "Imaj9",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "modal-harmony"
   },
   {
    "id": "minor_tritone_ii_v_i",
@@ -5102,7 +5332,2468 @@
      "sevenths": "i9",
      "beats": 8
     }
-   ]
+   ],
+   "category": "loop",
+   "lesson": "latin-bossa-and-montuno"
+  },
+  {
+   "id": "vamp_i_iv_worship",
+   "name": "I–IV (worship vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "worship",
+    "pop",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Two chords that trade places every two bars. The shared notes (C and E over F and C) mean the move is gentle, so the vamp can run for minutes while a leader speaks, prays or sings.",
+   "practice": "Play a left-hand root and a right-hand triad in the same area. Hold one common tone between the chords. Repeat for two full minutes, changing only the dynamics.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Iadd9",
+     "beats": 8
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVadd9",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-basics"
+  },
+  {
+   "id": "vamp_i_v_pedal",
+   "name": "I–V (open vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "folk",
+    "country",
+    "worship",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "I and V are the two most stable chords. Alternating them gives an open, unhurried sound that suits folk, country and quiet worship.",
+   "practice": "Keep the left-hand root on the beat and play the right-hand chord on beats 2 and 4. Try an open fifth instead of a full triad.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 8
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-basics"
+  },
+  {
+   "id": "vamp_i_vi",
+   "name": "I–vi (relative minor vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "pop",
+    "worship",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The tonic and its relative minor share two notes. The vamp moves between bright and reflective without ever sounding unstable.",
+   "practice": "Play both chords in root position, then in the closest inversions. Notice how only one note changes.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Iadd9",
+     "beats": 8
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-basics"
+  },
+  {
+   "id": "vamp_vi_iv",
+   "name": "vi–IV (reflective vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "pop",
+    "worship",
+    "film",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Starting on the minor chord gives a more serious mood. The IV chord lifts without resolving, so the loop never feels finished.",
+   "practice": "Use a sustained right-hand pad and a repeating left-hand octave. Let the melody use the notes of both chords.",
+   "chords": [
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 8
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_iv_i_plagal",
+   "name": "IV–I (plagal vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "gospel",
+    "worship",
+    "classical",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The 'amen' motion repeated as a vamp. It sounds settled and grateful, and the call-and-response feel works well in gospel.",
+   "practice": "Play IV for two beats and I for two beats at first, then stretch each to one bar. Add a left-hand walk-up into the I chord.",
+   "chords": [
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_i_bvii_mixolydian",
+   "name": "I–bVII (Mixolydian vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "rock",
+    "modal",
+    "folk",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The flat seven chord is a whole step below the tonic. The pair is the signature sound of Mixolydian rock and many worship and folk songs.",
+   "practice": "Play the two chords with a pedal tone on the tonic in the left hand. Improvise with the Mixolydian scale (major with a flat seventh).",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 8
+    },
+    {
+     "triads": "bVII",
+     "sevenths": "bVIImaj7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_gospel_shout_i_iv_i_v",
+   "name": "I–IV–I–V (gospel shout vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "gospel",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A fast four-chord loop for the high point of a service. All the chords are dominant sevenths, a gospel and blues colour. The loop drives rhythmically, and the last V sets up the repeat.",
+   "practice": "Play two chords per bar at first, then one per bar. Fill the end of each phrase with a quick walk-up in the left hand.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_ii_v_jazz",
+   "name": "ii7–V7 (jazz vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "jazz",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A ii-V that never resolves to I. The tension never fully releases, which makes it a flexible vamp for improvising or for waiting on a cue.",
+   "practice": "Voice the two chords with rootless shapes so the right hand barely moves. Improvise with the Dorian scale over ii and the Mixolydian over V.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_bossa_imaj7_ii7",
+   "name": "Imaj7–ii7 (bossa vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "bossa",
+    "latin",
+    "jazz",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A soft two-chord bossa nova loop. The shared notes keep the harmony smooth so the rhythm and melody take centre stage.",
+   "practice": "Play the left hand on beats 1 and 3 and the right-hand chord on the off-beats. Keep the dynamics soft.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 8
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_funk_i7_iv7",
+   "name": "I7–IV7 (dominant funk vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "funk",
+    "blues",
+    "soul",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Two dominant chords, no resolution. The groove comes from the rhythm, not the harmony: short stabs, rests and syncopation.",
+   "practice": "Play the right hand as short chords on the 'and' of 2 and the 'and' of 4. Leave space and keep the left hand locked to the kick drum.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_one_chord_funk_minor",
+   "name": "One-chord funk vamp (i7)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "funk",
+    "soul",
+    "jazz",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Funk often sits on a single minor chord. Interest comes from rhythm, voicing changes (i7 to i9) and the melody over it.",
+   "practice": "Choose a two-bar rhythm pattern and repeat it exactly. Swap between i7 and i9 by moving only one note.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i9",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_aeolian_i_vii",
+   "name": "i–VII (Aeolian vamp)",
+   "mode": "minor",
+   "difficulty": "beginner",
+   "styles": [
+    "rock",
+    "film",
+    "pop",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The tonic minor and the major chord a whole step below it. A standard minor-key rock and film loop with a wide, heroic feel.",
+   "practice": "Keep the left-hand root changing between the tonic and the flat seven while the right hand holds common tones.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_minor_i_VI",
+   "name": "i–VI (minor vamp)",
+   "mode": "minor",
+   "difficulty": "beginner",
+   "styles": [
+    "pop",
+    "film",
+    "worship",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The minor tonic and the major chord a major third above it. The VI chord feels like a brief lift of light in a minor key.",
+   "practice": "Play both chords in root position, then use the nearest inversion for the second. Repeat slowly, then speed up.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_minor_i_iv",
+   "name": "i–iv (minor plagal vamp)",
+   "mode": "minor",
+   "difficulty": "beginner",
+   "styles": [
+    "soul",
+    "blues",
+    "pop",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A pair of minor chords a fourth apart. It sounds dark and bluesy and works as a slow-burn backdrop.",
+   "practice": "Play rolled chords and let the sustain pedal blur the changes slightly. Add a small melody on the minor pentatonic scale.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_latin_montuno_minor",
+   "name": "i–iv–V7–i (minor montuno)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "latin",
+    "salsa",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A four-chord loop in a minor key, the harmonic base of many montuno patterns. The V7 leads strongly back to the tonic every four bars.",
+   "practice": "Play the right hand as a syncopated pattern of repeated chords. Keep the left hand on the tumbao rhythm (beat 2 and the 'and' of 3).",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_latin_montuno_major",
+   "name": "I–IV–V–IV (salsa montuno)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "latin",
+    "salsa",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The classic major-key montuno loop. It ends on IV, not I, so it keeps pulling forward and never sounds finished.",
+   "practice": "Play the chord changes in a steady pattern, then add the montuno rhythm on top. Keep the left-hand bass pattern the same on every chord.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_neosoul_imaj9_ii9",
+   "name": "Imaj9–ii9 (neo-soul vamp)",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "neo-soul",
+    "r&b",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Two rich extended chords that share most of their notes. The slow pulse and rich voicings give the neo-soul sound.",
+   "practice": "Voice each chord with a ninth on top. Play behind the beat and let the notes ring with the sustain pedal.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 8
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_neosoul_ii9_V13",
+   "name": "ii9–V13 (neo-soul turnaround vamp)",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "neo-soul",
+    "r&b",
+    "jazz",
+    "vamp"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A ii-V loop built from extended chords. The 13th on the dominant adds sweetness without sounding as tense as an altered chord.",
+   "practice": "Voice ii9 with the ninth on top and V13 with the thirteenth on top; the top note then moves down by a half step.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 8
+    },
+    {
+     "triads": "V",
+     "sevenths": "V13",
+     "beats": 8
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_five_four_minor",
+   "name": "i7–v7 (5/4 vamp)",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "odd-meter",
+    "vamp"
+   ],
+   "time_signature": [
+    5,
+    4
+   ],
+   "explanation": "A two-chord minor vamp in five beats per bar, in the style of 'Take Five'. Each chord lasts two bars, and the lilt comes from feeling the bar as 3 + 2.",
+   "practice": "Count 1-2-3, 1-2 and stress beats 1 and 4. Play the left hand on those two beats and the right hand on the off-beats.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 10
+    },
+    {
+     "triads": "v",
+     "sevenths": "v7",
+     "beats": 10
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "worship_i_iv_vi_v",
+   "name": "I–IV–vi–V",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "worship",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A close relative of I-V-vi-IV. The V at the end of the bar sets up the repeat, so the loop feels like it is always about to resolve.",
+   "practice": "Play the right hand in the same area and use the nearest inversion each time. Say the chord names aloud as you play.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Iadd9",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "worship-piano"
+  },
+  {
+   "id": "pop_iv_i_v_vi",
+   "name": "IV–I–V–vi",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "pop",
+    "worship",
+    "rock"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The same four chords as I-V-vi-IV, rotated to start on IV. The loop starts away from home and gives a wide, anthemic feel.",
+   "practice": "Compare it with I-V-vi-IV in the same key. Same chords, different starting point.",
+   "chords": [
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "worship-piano"
+  },
+  {
+   "id": "pop_i_vi_iii_iv",
+   "name": "I–vi–iii–IV",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "pop",
+    "ballad",
+    "worship"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A gentle ballad progression that descends and then rises. The iii chord is a soft colour between vi and IV.",
+   "practice": "Move the right hand by step: C-A-E-F in the top voice if the chords are C, Am, Em, F. Play slowly with the pedal.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 4
+    },
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "worship-piano"
+  },
+  {
+   "id": "pop_i_iv_ii_v",
+   "name": "I–IV–ii–V",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "pop",
+    "gospel"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A pop loop that moves in the circle of fifths from IV to ii and then to V. The ii adds a minor shade before the V.",
+   "practice": "Play in C: C F Dm G. Compare the sound of ii with the sound of vi in the same place.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "gospel-progressions"
+  },
+  {
+   "id": "rock_i_bvi_bvii_i",
+   "name": "I–bVI–bVII–I (rock cadence)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "rock",
+    "film",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Two borrowed chords from the parallel minor lead back to the tonic. The bVI-bVII-I motion is a staple of rock endings.",
+   "practice": "Play with power chords (root and fifth) and then with full triads. Hold the last I chord for two bars.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "bVI",
+     "sevenths": "bVImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bVII",
+     "sevenths": "bVII7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
+  },
+  {
+   "id": "rock_i_iv_v_iv",
+   "name": "I–IV–V–IV (Louie Louie)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "rock",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The three-chord riff loop of early rock and roll. It ends on IV, so it keeps going without a strong cadence.",
+   "practice": "Play with a rhythm of eighth notes in the left hand and short chords in the right.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
+  },
+  {
+   "id": "country_i_iv_i_v",
+   "name": "I–IV–I–V (country)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "country",
+    "folk",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The basic country and folk pattern. The IV is a gentle departure, and the V leads back to I.",
+   "practice": "Play a boom-chick pattern: bass note on 1 and 3, chord on 2 and 4. Alternate root and fifth in the bass.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
+  },
+  {
+   "id": "folk_i_v_iv_i",
+   "name": "I–V–IV–I (folk)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "folk",
+    "country",
+    "rock"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A common folk and singer-songwriter loop. It returns to I through the plagal motion IV-I.",
+   "practice": "Strum the chords in a steady rhythm on the piano with a left-hand bass note on each beat 1.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "pop-and-rock-progressions"
+  },
+  {
+   "id": "classic_vi_v_iv_iii",
+   "name": "vi–V–IV–III (Andalusian in the relative major)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "pop",
+    "rock",
+    "flamenco"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The descending tetrachord vi-V-IV-iii borrowed from the Andalusian cadence. The last chord is major (III), borrowed from harmonic minor.",
+   "practice": "Play the left hand as a stepwise descending bass line, and keep the right hand triads close.",
+   "chords": [
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    },
+    {
+     "triads": "III",
+     "sevenths": "III",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "latin-bossa-and-montuno"
+  },
+  {
+   "id": "minor_i_iv_vii_iii",
+   "name": "i–iv–VII–III",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "pop",
+    "rock",
+    "film"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A natural minor loop moving by fourths: i to iv, then VII to III. It sounds like a downward spiral in the circle of fifths.",
+   "practice": "Play in A minor: Am Dm G C. Notice how each chord resolves to the next.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "minor-key-progressions"
+  },
+  {
+   "id": "minor_i_vii_vi_vii",
+   "name": "i–VII–VI–VII",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "rock",
+    "film",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The Aeolian rock loop. The chords rock back and forth between VI and VII, and the loop never settles.",
+   "practice": "Play in A minor: Am G F G. Keep the right-hand top note constant (E or A) and move the lower notes.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "minor-key-progressions"
+  },
+  {
+   "id": "minor_vi_vii_i",
+   "name": "VI–VII–i",
+   "mode": "minor",
+   "difficulty": "beginner",
+   "styles": [
+    "film",
+    "rock",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A rising stepwise approach to the tonic in a minor key. The bVI-bVII-i motion is a cinematic favourite.",
+   "practice": "Play in A minor: F G Am. Hold the last chord for twice as long.",
+   "chords": [
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 8
+    }
+   ],
+   "category": "loop",
+   "lesson": "film-and-cinematic-harmony"
+  },
+  {
+   "id": "flamenco_phrygian_i_bii_biii_bii",
+   "name": "i–bII–bIII–bII (Phrygian)",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "flamenco",
+    "latin",
+    "modal"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A four-chord Phrygian loop. The bII chord provides the characteristic Spanish half-step above the tonic.",
+   "practice": "Play in A: Am Bb C Bb. Add an arpeggiated right-hand rhythm, then play the melody in the Phrygian dominant scale.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bIImaj7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "latin-bossa-and-montuno"
+  },
+  {
+   "id": "twelve_bar_quick_change",
+   "name": "12-bar blues (quick change)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "blues",
+    "rock"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The standard 12-bar blues with a quick change to IV in bar 2. It adds a small harmonic step early in the form.",
+   "practice": "Learn the form with 4 bars of I (with a quick IV in bar 2), 2 bars of IV, 2 bars of I, then V-IV-I-V.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
+  },
+  {
+   "id": "eight_bar_blues",
+   "name": "8-bar blues",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "blues",
+    "rock",
+    "folk"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A compact blues form (as in 'Key to the Highway'). The harmony moves faster than the 12-bar blues, with V early in the form.",
+   "practice": "Count the bars: I, V, IV, IV, I, V, I, V. Play a walking bass in the left hand.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
+  },
+  {
+   "id": "jazz_blues_basic",
+   "name": "Jazz blues",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "blues",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A 12-bar blues with jazz harmony: a diminished passing chord in bar 6, and a ii-V turnaround that leads in bars 8 to 10.",
+   "practice": "Play with shell voicings in the left hand (root, third, seventh) and add right-hand extensions. Count the 12 bars aloud.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "#iv°",
+     "sevenths": "#iv°7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V/ii",
+     "sevenths": "V7/ii",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
+  },
+  {
+   "id": "minor_blues_ii_v",
+   "name": "Minor blues with ii–V",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "blues",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A minor 12-bar blues in the jazz style. The ii-V in bars 9 and 10 leads back to the tonic, and the final V returns to the top.",
+   "practice": "Play with rootless voicings in the right hand and a bass line in the left. Use the minor blues scale for the melody.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "ii°",
+     "sevenths": "iiø7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "form",
+   "lesson": "blues-piano"
+  },
+  {
+   "id": "twelve_eight_slow_blues",
+   "name": "Slow 12/8 blues",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "blues",
+    "soul",
+    "gospel"
+   ],
+   "time_signature": [
+    12,
+    8
+   ],
+   "explanation": "The 12-bar blues in a slow compound feel. Each bar has four beats divided into triplets, which gives the 'rocking' soul sound.",
+   "practice": "Count each bar '1-trip-let, 2-trip-let, 3-trip-let, 4-trip-let'. Play the right hand as triplet chords and the left hand on 1 and 3.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 12
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 12
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 12
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 12
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 12
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 12
+    }
+   ],
+   "category": "form",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "blues_boogie_i_iv_i_v",
+   "name": "Boogie turnaround I7–IV7–I7–V7",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "blues",
+    "rock",
+    "ragtime"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A four-bar boogie-woogie pattern over I, IV, I and V. Many piano blues solos repeat this pattern again and again.",
+   "practice": "Play the left hand as a rolling pattern of root, third, fifth and sixth in eighth notes, and add short right-hand chords.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "blues-piano"
+  },
+  {
+   "id": "classical_cadential_64",
+   "name": "Cadential six-four (I–IV–I6/4–V–I)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "baroque"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The most common ending in classical music. The second-inversion tonic delays the dominant and sounds like a suspension over V.",
+   "practice": "Play I6/4 over the V bass note, then resolve to V7 and I. The top note moves down by step as the 6/4 resolves.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "I6/4",
+     "sevenths": "I6/4",
+     "beats": 2
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 2
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    }
+   ],
+   "category": "cadence",
+   "lesson": "classical-and-baroque-progressions"
+  },
+  {
+   "id": "classical_i_ii6_v_i",
+   "name": "I–ii6–V–I",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "baroque"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A basic phrase with a pre-dominant chord, ii in first inversion. The bass line moves F-G-C, which makes a smooth approach to V.",
+   "practice": "Write out the bass line and the top line separately. Check that the bass moves by step into V.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "ii6",
+     "sevenths": "ii6/5",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "classical-and-baroque-progressions"
+  },
+  {
+   "id": "classical_deceptive_cadence",
+   "name": "Deceptive cadence (V–vi)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "pop"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The dominant leads to vi instead of I. It sounds like a surprise because the ear expects the tonic.",
+   "practice": "Play I-IV-V-vi in C: C F G Am. Then try I-IV-V-I and compare the effect.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi",
+     "beats": 4
+    }
+   ],
+   "category": "cadence",
+   "lesson": "classical-and-baroque-progressions"
+  },
+  {
+   "id": "classical_amen_plagal",
+   "name": "Plagal cadence (I–IV–I)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "classical",
+    "worship",
+    "gospel"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "The 'amen' cadence: IV to I. It is gentler than a V-I cadence and often ends hymns.",
+   "practice": "Play in C: C F C. Add a pedal tone on C in the left hand and hold the last chord for two bars.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 8
+    }
+   ],
+   "category": "cadence",
+   "lesson": "gospel-progressions"
+  },
+  {
+   "id": "classical_romanesca",
+   "name": "Romanesca (III–VII–i–V)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "baroque",
+    "folk"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A Renaissance and Baroque ground bass. The bass descends by thirds and fourths, and the pattern repeats as a theme for variations.",
+   "practice": "Play the bass line alone, then add the chords. Repeat the pattern twice, as in a theme with variations.",
+   "chords": [
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "classical-and-baroque-progressions"
+  },
+  {
+   "id": "film_minor_i_iii_vii_vi",
+   "name": "i–III–VII–VI (epic minor)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "film",
+    "cinematic",
+    "rock"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A heroic minor loop that climbs to III and then descends through VII and VI. Every chord is a natural minor chord, which gives a unified sound.",
+   "practice": "Play in A minor: Am C G F. Use octaves in the left hand and wide triads in the right.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 4
+    },
+    {
+     "triads": "III",
+     "sevenths": "IIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 4
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VImaj7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "film-and-cinematic-harmony"
+  },
+  {
+   "id": "film_major_i_biii_bvii_iv",
+   "name": "I–bIII–bVII–IV (epic Mixolydian)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "film",
+    "cinematic",
+    "rock"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "Chords borrowed from the parallel minor give a wide, triumphant sound. The bIII and bVII are the main colour.",
+   "practice": "Play in C: C Eb Bb F. Hear the lift in the bVII-IV movement.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 4
+    },
+    {
+     "triads": "bIII",
+     "sevenths": "bIIImaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bVII",
+     "sevenths": "bVII7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "film-and-cinematic-harmony"
+  },
+  {
+   "id": "neosoul_i_iii_vi_ii",
+   "name": "Imaj9–iii7–vi9–ii9",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "neo-soul",
+    "r&b",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A rich neo-soul loop of extended chords descending around the circle of fifths. Each chord leads naturally to the next.",
+   "practice": "Voice every chord with the ninth on top. Keep the left hand on the root and play the right hand behind the beat.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 4
+    },
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi9",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "neo-soul-and-rnb-harmony"
+  },
+  {
+   "id": "rnb_ii9_V13_Imaj9_vi9",
+   "name": "ii9–V13–Imaj9–vi9",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "r&b",
+    "neo-soul",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A smooth R&B turnaround. The vi9 chord at the end of the bar leads back to ii9 and keeps the loop going.",
+   "practice": "Voice each chord with guide tones (third and seventh) in the left hand and colours in the right.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V13",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi9",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "neo-soul-and-rnb-harmony"
+  },
+  {
+   "id": "rnb_descending_iv_iii_ii_i",
+   "name": "IVmaj9–iii7–ii9–Imaj9",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "r&b",
+    "soul",
+    "neo-soul"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A descending bass line in four steps. The extended chords soften the line and the movement sounds like a gentle slide home.",
+   "practice": "Play the root of each chord in the left hand, F-E-D-C in C major, and voice the right hand in the same register.",
+   "chords": [
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj9",
+     "beats": 4
+    },
+    {
+     "triads": "iii",
+     "sevenths": "iii7",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii9",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj9",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "neo-soul-and-rnb-harmony"
+  },
+  {
+   "id": "bossa_ipanema_style",
+   "name": "Bossa nova with II7 and tritone sub",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "bossa",
+    "latin",
+    "jazz"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "An 8-bar bossa phrase in the style of 'The Girl from Ipanema'. The II7 is a secondary dominant that leads to V, and the bII7 chords add chromatic colour.",
+   "practice": "Play the left hand on beats 1 and 3 and the right-hand chord on the off-beats. Practise slowly to keep the bossa rhythm steady.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 8
+    },
+    {
+     "triads": "II",
+     "sevenths": "II7",
+     "beats": 8
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII7",
+     "beats": 4
+    }
+   ],
+   "category": "form",
+   "lesson": "latin-bossa-and-montuno"
+  },
+  {
+   "id": "jazz_i_vi_ii_bii",
+   "name": "I–vi–ii–bII7 (tritone turnaround)",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "tritone-sub",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A turnaround that replaces V7 with bII7. The bass line moves chromatically: ii to bII to I.",
+   "practice": "Play the left hand as a chromatic bass: C A D Db. Use shell voicings in the right hand.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 4
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "bII",
+     "sevenths": "bII7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
+  },
+  {
+   "id": "jazz_ii_v_i_iv",
+   "name": "ii–V–I–IV",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "jazz",
+    "standards"
+   ],
+   "time_signature": [
+    4,
+    4
+   ],
+   "explanation": "A ii-V-I that continues to IV, the start of a move to another key. Many standards use this idea to modulate.",
+   "practice": "Play in C: Dm7 G7 Cmaj7 Fmaj7. Then try going to Fm7 Bb7 to see the key change.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 4
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 4
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 4
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 4
+    }
+   ],
+   "category": "loop",
+   "lesson": "jazz-standards-progressions"
+  },
+  {
+   "id": "waltz_i_iv_v_i",
+   "name": "I–IV–V–I (waltz)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "classical",
+    "folk",
+    "waltz"
+   ],
+   "time_signature": [
+    3,
+    4
+   ],
+   "explanation": "A basic waltz progression, one chord per bar. The feel is oom-pah-pah: a low bass note on beat 1 and two light chords on beats 2 and 3.",
+   "practice": "Count '1-2-3' and play the root on 1 and the chord on 2 and 3. Keep the left hand light and play the melody over it.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 3
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 3
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 3
+    },
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 3
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "waltz_i_vi_ii_v",
+   "name": "I–vi–ii–V (waltz)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "pop",
+    "waltz"
+   ],
+   "time_signature": [
+    3,
+    4
+   ],
+   "explanation": "The circle-of-fifths turnaround in 3/4. Each chord gets one bar, which gives a graceful waltz feel.",
+   "practice": "Play the bass on beat 1 and the chord on beats 2 and 3. Practise changing chords on the first beat of each bar.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 3
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi",
+     "beats": 3
+    },
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 3
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 3
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "waltz_minor_i_iv_v_i",
+   "name": "i–iv–V–i (minor waltz)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "folk",
+    "waltz"
+   ],
+   "time_signature": [
+    3,
+    4
+   ],
+   "explanation": "A minor-key waltz built on the three main chords. The raised seventh in the V chord pulls strongly back to i.",
+   "practice": "Play oom-pah-pah with a root in the left hand and a triad in the right. Add a melody in the harmonic minor scale.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 3
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv",
+     "beats": 3
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 3
+    },
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 3
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "jazz_waltz_ii_v_i",
+   "name": "ii–V–I (jazz waltz)",
+   "mode": "major",
+   "difficulty": "advanced",
+   "styles": [
+    "jazz",
+    "waltz",
+    "standards"
+   ],
+   "time_signature": [
+    3,
+    4
+   ],
+   "explanation": "A ii-V-I in 3/4. The I chord lasts two bars, and the chords change on the first beat of each bar.",
+   "practice": "Play the left hand on beat 1 and the right hand on the off-beats. Use rootless voicings.",
+   "chords": [
+    {
+     "triads": "ii",
+     "sevenths": "ii7",
+     "beats": 3
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 3
+    },
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 6
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "six_eight_i_v_vi_iv",
+   "name": "I–V–vi–IV (6/8 ballad)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "pop",
+    "worship",
+    "ballad"
+   ],
+   "time_signature": [
+    6,
+    8
+   ],
+   "explanation": "The pop and worship loop in 6/8. Count two big beats per bar, each divided into three: '1-2-3, 4-5-6'.",
+   "practice": "Play the left hand on 1 and 4 and the right-hand chord on all six counts. Keep it gentle and flowing.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Imaj7",
+     "beats": 6
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 6
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 6
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 6
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "six_eight_minor_i_vii_vi_v",
+   "name": "i–VII–VI–V (6/8 lament)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "classical",
+    "film",
+    "folk"
+   ],
+   "time_signature": [
+    6,
+    8
+   ],
+   "explanation": "The Andalusian lament bass in compound time. Each chord lasts one bar and the descending line feels like a slow rocking.",
+   "practice": "Play the descending bass A-G-F-E in the left hand on count 1 of each bar.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i",
+     "beats": 6
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII",
+     "beats": 6
+    },
+    {
+     "triads": "VI",
+     "sevenths": "VI",
+     "beats": 6
+    },
+    {
+     "triads": "V",
+     "sevenths": "V",
+     "beats": 6
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "twelve_eight_doowop_i_vi_iv_v",
+   "name": "I–vi–IV–V (12/8 doo-wop)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "doo-wop",
+    "soul",
+    "pop"
+   ],
+   "time_signature": [
+    12,
+    8
+   ],
+   "explanation": "The 1950s progression in 12/8. The triplet feel (3 notes per beat) gives the classic doo-wop pulse.",
+   "practice": "Play triplet chords in the right hand on every beat and the root on beat 1 in the left hand.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I",
+     "beats": 12
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi",
+     "beats": 12
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV",
+     "beats": 12
+    },
+    {
+     "triads": "V",
+     "sevenths": "V",
+     "beats": 12
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
+  },
+  {
+   "id": "twelve_eight_worship_i_v_vi_iv",
+   "name": "I–V–vi–IV (12/8 worship ballad)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "worship",
+    "gospel",
+    "ballad"
+   ],
+   "time_signature": [
+    12,
+    8
+   ],
+   "explanation": "A slow worship ballad in 12/8. The triplet feel gives a gentle, swaying pulse.",
+   "practice": "Play broken chords in triplets with the right hand: root, third, fifth, repeated on each beat.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Iadd9",
+     "beats": 12
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 12
+    },
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 12
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 12
+    }
+   ],
+   "category": "loop",
+   "lesson": "waltz-and-compound-time-progressions"
   }
  ]
 }

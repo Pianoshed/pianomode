@@ -222,6 +222,7 @@ def change_password(
         ctx=ctx,
         current_password=body.current_password,
         new_password=body.new_password,
+        otp=body.otp,
     )
     return MessageResponse(message="Password changed. Other devices were signed out.")
 
@@ -234,7 +235,7 @@ def change_password(
 def deactivate(
     body: DeactivateRequest, user: CurrentUser, session: SessionDep, settings: SettingsDep
 ) -> Response:
-    auth_service.deactivate_account(session, user=user, password=body.password)
+    auth_service.deactivate_account(session, user=user, password=body.password, otp=body.otp)
     response = Response(status_code=204)
     response.delete_cookie(**_cookie_args(settings))  # type: ignore[arg-type]
     return response

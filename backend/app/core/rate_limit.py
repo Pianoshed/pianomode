@@ -2,7 +2,7 @@ import threading
 import time
 from collections.abc import Callable
 from functools import lru_cache
-from typing import Annotated, Protocol, cast
+from typing import Annotated, Any, Protocol, cast
 
 import redis
 from fastapi import Depends, Request
@@ -43,6 +43,7 @@ class InMemoryRateLimiter:
 class _RedisLike(Protocol):
     def set(self, name: str, value: int, ex: int, nx: bool) -> object: ...
     def incr(self, name: str) -> int: ...
+    def pipeline(self, transaction: bool = True) -> Any: ...
 
 
 class RedisRateLimiter:
@@ -54,8 +55,17 @@ class RedisRateLimiter:
     def hit(self, key: str, limit: int, window_seconds: int) -> bool:
         name = f"rl:{key}"
         try:
-            self._r.set(name, 0, ex=window_seconds, nx=True)  # creates the key with a TTL, once
-            return self._r.incr(name) <= limit
+            # Both commands run as one transaction. Sent separately, the key could expire between
+            # them and INCR would recreate it with no expiry, blocking that caller for good.
+            pipeline = getattr(self._r, "pipeline", None)
+            if pipeline is None:  # a minimal client (tests)
+                self._r.set(name, 0, ex=window_seconds, nx=True)
+                return self._r.incr(name) <= limit
+            with pipeline(transaction=True) as pipe:
+                pipe.set(name, 0, ex=window_seconds, nx=True)  # creates the key with a TTL, once
+                pipe.incr(name)
+                _, count = pipe.execute()
+            return int(count) <= limit
         except redis.RedisError as exc:
             raise ServiceUnavailableError(
                 "Rate limiting is unavailable. Try again shortly.", code="rate_limiter_unavailable"

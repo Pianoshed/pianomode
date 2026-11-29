@@ -4,6 +4,7 @@ Design notes (see docs/adr/0003-authentication.md):
 - Responses never reveal whether an email is registered (register, login, reset request).
 - Session cookies and one-time tokens are random; only their SHA-256 hashes are stored.
 - Changing or resetting a password revokes other sessions.
+- With `single_session` on (the default), signing in revokes every other session of that account.
 """
 
 import logging
@@ -32,6 +33,8 @@ from app.services.email import EmailMessage, EmailSender
 
 logger = logging.getLogger("app.auth")
 
+# Stored on a session ended because the account signed in somewhere else.
+REASON_REPLACED = "signed_in_elsewhere"
 PURPOSE_VERIFY = "verify_email"
 PURPOSE_RESET = "password_reset"
 PURPOSE_EMAIL_CHANGE = "email_change"
@@ -232,10 +235,13 @@ def login(
             raise two_factor_service.InvalidCodeError("That code is not right or was already used.")
     if needs_rehash(user.password_hash):
         user.password_hash = hash_password(password)
-    if user.login_id is not None:
-        # Institution seats are one person each: signing in here signs out any other device, so
-        # a shared password cannot be used by two people at once.
-        revoke_all_sessions(session, user.id)
+    if settings.single_session or user.login_id is not None:
+        # One device at a time: signing in here signs out every other device. Institution seats
+        # always work this way, so a shared password cannot be used by two people at once.
+        # The user row is locked first so two sign-ins at the same moment cannot both keep a
+        # session; the second waits, then signs the first out.
+        session.execute(select(User.id).where(User.id == user.id).with_for_update())
+        revoke_all_sessions(session, user.id, reason=REASON_REPLACED)
     raw = new_token()
     now = utcnow()
     session.add(
@@ -283,15 +289,28 @@ def revoke_session(session: Session, raw_token: str) -> None:
     session.commit()
 
 
+def session_revoked_reason(session: Session, raw_token: str) -> str | None:
+    """Why this cookie's session was ended, if it was ended with a reason worth telling."""
+    return session.scalar(
+        select(UserSession.revoked_reason).where(
+            UserSession.token_hash == hash_token(raw_token), UserSession.revoked_at.is_not(None)
+        )
+    )
+
+
 def revoke_all_sessions(
-    session: Session, user_id: uuid.UUID, *, except_session_id: uuid.UUID | None = None
+    session: Session,
+    user_id: uuid.UUID,
+    *,
+    except_session_id: uuid.UUID | None = None,
+    reason: str | None = None,
 ) -> None:
     stmt = update(UserSession).where(
         UserSession.user_id == user_id, UserSession.revoked_at.is_(None)
     )
     if except_session_id is not None:
         stmt = stmt.where(UserSession.id != except_session_id)
-    session.execute(stmt.values(revoked_at=utcnow()))
+    session.execute(stmt.values(revoked_at=utcnow(), revoked_reason=reason))
 
 
 def request_password_reset(
@@ -346,10 +365,12 @@ def change_password(
     ctx: AuthContext,
     current_password: str,
     new_password: str,
+    otp: str | None = None,
 ) -> None:
     user = ctx.user
     if not verify_password(user.password_hash, current_password):
         raise InvalidCredentialsError("Current password is incorrect.", code="wrong_password")
+    two_factor_service.require_code(session, user, otp)
     validate_password(new_password, user.email)
     user.password_hash = hash_password(new_password)
     revoke_all_sessions(session, user.id, except_session_id=ctx.session_id)
@@ -362,13 +383,16 @@ def update_display_name(session: Session, user: User, display_name: str) -> User
     return user
 
 
-def deactivate_account(session: Session, *, user: User, password: str) -> None:
+def deactivate_account(
+    session: Session, *, user: User, password: str, otp: str | None = None
+) -> None:
     if user.login_id is not None:
         raise ForbiddenError(
             "Your institution manages this login. Ask them to close it.", code="seat_managed"
         )
     if not verify_password(user.password_hash, password):
         raise InvalidCredentialsError("Password is incorrect.", code="wrong_password")
+    two_factor_service.require_code(session, user, otp)
     user.is_active = False
     revoke_all_sessions(session, user.id)
     session.commit()

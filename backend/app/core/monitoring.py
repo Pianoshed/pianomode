@@ -22,6 +22,8 @@ def init_monitoring(settings: Settings) -> bool:
         environment=settings.env,
         send_default_pii=False,
         traces_sample_rate=0.0,
+        # Request bodies can hold passwords and two-factor or recovery codes.
+        max_request_body_size="never",
     )
     logger.info("Error reporting is on")
     return True

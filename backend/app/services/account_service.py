@@ -245,6 +245,7 @@ def request_email_change(
     password: str,
     settings: Settings,
     sender: EmailSender,
+    otp: str | None = None,
 ) -> None:
     """Send a link to the NEW address. The email changes only when the link is opened.
 
@@ -255,6 +256,7 @@ def request_email_change(
         raise ForbiddenError("This login has no email to change.", code="seat_managed")
     if not verify_password(user.password_hash, password):
         raise auth_service.InvalidCredentialsError("Password is incorrect.", code="wrong_password")
+    two_factor_service.require_code(session, user, otp)
     new = auth_service.normalize_email(new_email)
     if new == user.email:
         raise ConflictError("That is already your email.", code="same_email")

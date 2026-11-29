@@ -47,8 +47,18 @@ def get_auth_context(
 OptionalAuth = Annotated[AuthContext | None, Depends(get_auth_context)]
 
 
-def require_auth(ctx: OptionalAuth) -> AuthContext:
+def require_auth(
+    ctx: OptionalAuth, request: Request, session: SessionDep, settings: SettingsDep
+) -> AuthContext:
     if ctx is None:
+        raw = request.cookies.get(settings.session_cookie_name)
+        if raw and len(raw) <= 200:
+            reason = auth_service.session_revoked_reason(session, raw)
+            if reason == auth_service.REASON_REPLACED:
+                raise UnauthorizedError(
+                    "You were signed out because your account was used on another device.",
+                    code="session_replaced",
+                )
         raise UnauthorizedError("Sign in to continue.")
     return ctx
 

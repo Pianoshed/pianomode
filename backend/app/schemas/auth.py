@@ -42,9 +42,13 @@ class PasswordResetConfirm(BaseModel):
     new_password: Password
 
 
+Otp = Annotated[str, StringConstraints(strip_whitespace=True, max_length=32)]
+
+
 class ChangePasswordRequest(BaseModel):
     current_password: Password
     new_password: Password
+    otp: Otp | None = None  # needed when two-factor is on
 
 
 class UpdateProfileRequest(BaseModel):
@@ -57,6 +61,7 @@ class UpdatePreferencesRequest(BaseModel):
 
 class DeactivateRequest(BaseModel):
     password: Password
+    otp: Otp | None = None  # needed when two-factor is on
 
 
 class MessageResponse(BaseModel):

@@ -64,6 +64,7 @@ def change_email(
         password=body.password,
         settings=settings,
         sender=sender,
+        otp=body.otp,
     )
     return MessageResponse(
         message="If that address can be used, we sent a link to it. "
