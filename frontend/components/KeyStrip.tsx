@@ -9,10 +9,13 @@ export function KeyStrip({
   octaves = 1,
   highlight = [],
   className = "",
+  animate = false,
 }: {
   octaves?: number;
   highlight?: readonly number[];
   className?: string;
+  /** Keys drop in one after another. Used on the landing page only. */
+  animate?: boolean;
 }) {
   const whiteCount = octaves * 7;
   const w = 100 / whiteCount;
@@ -27,7 +30,8 @@ export function KeyStrip({
         width={w - 0.6}
         height={100}
         rx={2}
-        className={highlight.includes(pc) ? "fill-accent" : "fill-surface stroke-line"}
+        className={`${highlight.includes(pc) ? "fill-accent" : "fill-surface stroke-line"}${animate ? " ks-key-in" : ""}`}
+        style={animate ? { animationDelay: `${i * 45}ms` } : undefined}
         strokeWidth={0.6}
       />,
     );
@@ -43,7 +47,8 @@ export function KeyStrip({
         width={w * 0.6}
         height={62}
         rx={1.5}
-        className={highlight.includes(pc) ? "fill-accent" : "fill-fg"}
+        className={`${highlight.includes(pc) ? "fill-accent" : "fill-fg"}${animate ? " ks-key-in" : ""}`}
+        style={animate ? { animationDelay: `${300 + i * 45}ms` } : undefined}
       />,
     );
   }

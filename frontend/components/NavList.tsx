@@ -29,13 +29,13 @@ export function NavList({
                   href={href}
                   onClick={onNavigate}
                   aria-current={current ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-3 rounded-lg border-l-4 px-3 text-sm font-medium transition-colors ${
+                  className={`group flex min-h-11 items-center gap-3 rounded-lg border-l-4 px-3 text-sm font-medium transition-[background-color,color,border-color] duration-200 ${
                     current
                       ? "border-accent bg-accent-soft text-fg"
                       : "border-transparent text-muted hover:bg-surface-2 hover:text-fg"
                   }`}
                 >
-                  <NavIcon name={item.icon} />
+                  <NavIcon name={item.icon} className="h-5 w-5 transition-transform duration-200 ease-out group-hover:scale-110" />
                   {item.label}
                 </Link>
               </li>

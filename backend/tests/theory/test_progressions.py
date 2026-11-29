@@ -563,3 +563,137 @@ def test_walking_bass_errors() -> None:
     assert err.value.code == "walking_bass_unsupported"
     with pytest.raises(TheoryError):
         walking_bass(base(), low=50, high=40)
+
+
+# ------------------------------------------------------------ expanded library
+# Gospel walk-ups, diminished runs, Barry Harris movements, inner-voice lines, altered
+# dominants and 7-3-6 turnarounds.
+
+FAMILY_TAGS = {
+    "walk-up", "walk-down", "diminished", "barry-harris", "inner-voice", "line-cliche",
+    "altered", "tritone-sub", "seven-three-six",
+}  # fmt: skip
+
+
+def test_expanded_library_covers_every_requested_family() -> None:
+    ids = LIB.ids()
+    assert len(ids) == len(set(ids)) >= 90
+    styles = {s for i in ids for s in LIB.get(i).styles}
+    assert FAMILY_TAGS <= styles
+    for tag, minimum in [
+        ("walk-up", 8), ("diminished", 6), ("barry-harris", 6), ("inner-voice", 6),
+        ("altered", 10), ("seven-three-six", 3),
+    ]:  # fmt: skip
+        assert len(LIB.search(style=tag)) >= minimum, tag
+    for i in ids:
+        t = LIB.get(i)
+        bars = sum(c.beats for c in t.chords) / (t.time_signature[0] * 4 / t.time_signature[1])
+        assert bars == int(bars), (i, "is not a whole number of bars")
+        assert len(t.chords) <= 16, (i, "is too long for the exercise generator")
+
+
+@pytest.mark.parametrize(
+    ("template", "key", "vocabulary", "expected"),
+    [
+        ("gospel_walkup_chromatic_1_to_4", C, "sevenths", "Cmaj7 C#dim7 Dm7 D#dim7 Em7 Fmaj7"),
+        ("gospel_walkup_chromatic_1_to_5", C, "triads", "C C#dim Dm D#dim Em F F#dim G C"),
+        ("gospel_walkup_short_3_4_sharp4_5", C, "triads", "C C/E F F#dim G C"),
+        ("gospel_walkup_plagal_amen", C, "sevenths", "Fmaj7 F#dim7 C/G G7 Cmaj7"),
+        ("gospel_walkup_to_relative_minor", C, "sevenths", "Fmaj7 C/G G#dim7 Am7 Dm7 G7"),
+        ("gospel_i7_iv_minor_cadence", C, "sevenths", "Cmaj7 C7 Fmaj7 Fm7 C/G G7 Cmaj7"),
+        ("gospel_walkdown_bass", C, "triads", "C G/B Am Em/G F C/E Dm G"),
+        ("seven_three_six", C, "sevenths", "Bm7b5 E7b9 Am7"),
+        ("seven_three_six_two_five_one", C, "sevenths", "Bm7b5 E7b9 Am7 Dm7 G7 Cmaj7"),
+        ("diatonic_cycle_7_3_6_2_5_1", C, "sevenths", "Bm7b5 Em7 Am7 Dm7 G7 Cmaj7"),
+        ("dim_run_ii_to_vi", C, "sevenths", "Dm7 D#dim7 Em7 Fmaj7 F#dim7 G7 G#dim7 Am7"),
+        ("dim_rootless_dominant", C, "sevenths", "Cmaj7 G7 Bdim7 Cmaj7"),
+        ("bh_major_6th_dim_tonic", C, "sevenths", "C6 Ddim7 C6 Ddim7"),
+        ("bh_minor_6th_dim_tonic", A_MINOR, "sevenths", "Am6 Bdim7 Am6 Bdim7"),
+        ("bh_dominant_via_diminished", C, "sevenths", "G7 Bdim7 C6"),
+        ("inner_minor_line_cliche", A_MINOR, "sevenths", "Am AmMaj7 Am7 Am6"),
+        ("inner_major_line_cliche", C, "sevenths", "C Cmaj7 C7 C6"),
+        ("inner_sus_resolution_dominant", C, "sevenths", "Cmaj7 Csus4 Cmaj7 G7sus4 G7 Cmaj7"),
+        ("altered_ii_v_i_alt", C, "sevenths", "Dm7 G7alt Cmaj7"),
+        ("altered_ii_v_i_sharp5", C, "sevenths", "Dm7 G7#5 Cmaj7"),
+        ("tritone_sub_chromatic_walkdown", C, "sevenths", "Em7 Eb7 Dm7 Db7 Cmaj7"),
+        ("minor_ii_v_i_b13", A_MINOR, "sevenths", "Bm7b5 E7b13 Am7"),
+        ("jazz_autumn_leaves_cycle", C, "sevenths", "Dm7 G7 Cmaj7 Fmaj7 Bm7b5 E7b9 Am7"),
+        ("pachelbel_canon", C, "triads", "C G Am Em F C F G"),
+        ("minor_twelve_bar_blues", A_MINOR, "sevenths",
+         "Am7 Am7 Am7 Am7 Dm7 Dm7 Am7 Am7 F7 E7 Am7 E7"),
+    ],
+)  # fmt: skip
+def test_expanded_progressions_realise_as_expected(
+    template: str, key: Key, vocabulary: str, expected: str
+) -> None:
+    assert " ".join(symbols(generate_progression(template, key, vocabulary))) == expected  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    "template",
+    [
+        "gospel_walkup_chromatic_1_to_4", "gospel_walkup_chromatic_1_to_5", "gospel_walkup_2_to_5",
+        "gospel_walkup_diatonic_1_to_5", "gospel_walkup_short_3_4_sharp4_5",
+        "gospel_walkup_plagal_amen", "gospel_walkup_to_relative_minor", "dim_run_ii_to_vi",
+        "dim_chain_ii_v_vi", "bh_dim_passing_turnaround", "bh_6th_chord_diminished_run",
+    ],
+)  # fmt: skip
+@pytest.mark.parametrize("key", KEYS["major"])
+def test_passing_diminished_chords_sit_a_half_step_below_their_target(
+    template: str, key: Key
+) -> None:
+    p = generate_progression(template, key, "sevenths")
+    found = 0
+    for here, nxt in zip(p.chords, p.chords[1:], strict=False):
+        if here.chord.type.id == "diminished7":
+            found += 1
+            assert (nxt.chord.bass_name.pitch_class - here.chord.root.pitch_class) % 12 == 1, (
+                template, str(key), str(here.chord), str(nxt.chord)
+            )  # fmt: skip
+    assert found >= 1
+
+
+@pytest.mark.parametrize("key", KEYS["major"])
+def test_descending_diminished_run_shares_two_notes_with_the_chord_it_falls_to(key: Key) -> None:
+    p = generate_progression("dim_run_descending_iii_to_I", key, "sevenths")
+    for here, nxt in zip(p.chords, p.chords[1:], strict=False):
+        if here.chord.type.id == "diminished7":
+            shared = set(here.chord.pitch_classes()) & set(nxt.chord.pitch_classes())
+            assert len(shared) >= 2, (str(key), str(here.chord), str(nxt.chord))
+
+
+@pytest.mark.parametrize(
+    ("template", "key"), [("bh_major_6th_dim_tonic", C), ("bh_minor_6th_dim_tonic", A_MINOR)]
+)
+def test_barry_harris_pair_covers_the_whole_six_diminished_scale(template: str, key: Key) -> None:
+    """Tonic 6th chord plus the diminished seventh on the 2nd degree use all eight scale notes."""
+    p = generate_progression(template, key, "sevenths")
+    pcs = {pc for c in p.chords for pc in c.chord.pitch_classes()}
+    tonic = key.tonic.pitch_class
+    if key.mode == "major":
+        expected = {(tonic + s) % 12 for s in (0, 2, 4, 5, 7, 8, 9, 11)}
+    else:
+        expected = {(tonic + s) % 12 for s in (0, 2, 3, 5, 7, 8, 9, 11)}
+    assert pcs == expected, (str(key), sorted(pcs), sorted(expected))
+
+
+@pytest.mark.parametrize(
+    "template", ["inner_minor_line_cliche", "inner_major_line_cliche", "inner_vi_line_cliche"]
+)
+def test_line_cliches_keep_the_root_and_walk_one_voice_down_by_half_steps(template: str) -> None:
+    key = A_MINOR if LIB.get(template).mode == "minor" else C
+    p = generate_progression(template, key, "sevenths")
+    chords = [c.chord for c in p.chords][:4]
+    assert len({ch.root.pitch_class for ch in chords}) == 1
+    # root, major 7th, minor 7th, 6th: 0, 11, 10, 9 semitones above the root
+    top = [(ch.root.pitch_class + off) % 12 for ch, off in zip(chords, (0, 11, 10, 9), strict=True)]
+    assert all(t in ch.pitch_classes() for t, ch in zip(top, chords, strict=True))
+
+
+def test_seven_three_six_is_a_minor_two_five_aimed_at_vi() -> None:
+    p = generate_progression("seven_three_six", C, "sevenths")
+    vii, three, vi = (c.chord for c in p.chords)
+    assert str(vii) == "Bm7b5" and str(three) == "E7b9" and str(vi) == "Am7"
+    # the dominant's root is a fifth above vi and its third is the leading tone of vi
+    assert (three.root.pitch_class - vi.root.pitch_class) % 12 == 7
+    assert (vi.root.pitch_class - 1) % 12 in three.pitch_classes()

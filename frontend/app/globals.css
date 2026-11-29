@@ -59,3 +59,64 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
+
+/* ===== Motion system =====
+   Only transform and opacity are animated (GPU-friendly). Entrance animations use fill-mode
+   "backwards", so no transform is left on the element afterwards (keeps sticky/fixed children
+   working). prefers-reduced-motion is handled by the global rule above. */
+:root {
+  --ks-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ks-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes ks-fade { from { opacity: 0; } }
+@keyframes ks-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ks-pop { from { opacity: 0; transform: scale(0.96); } }
+@keyframes ks-grow-y { from { transform: scaleY(0); } }
+@keyframes ks-grow-x { from { transform: scaleX(0); } }
+@keyframes ks-key-in { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes ks-ping { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes ks-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.ks-page { animation: ks-fade 260ms var(--ks-ease-soft) backwards; }
+.ks-rise { animation: ks-rise 480ms var(--ks-ease) backwards; }
+.ks-pop { animation: ks-pop 320ms var(--ks-ease) backwards; }
+.ks-grow-y { transform-origin: bottom; animation: ks-grow-y 650ms var(--ks-ease) backwards; }
+.ks-grow-x { transform-origin: left; animation: ks-grow-x 800ms var(--ks-ease) backwards; }
+.ks-key-in { animation: ks-key-in 520ms var(--ks-ease) backwards; }
+.ks-ping { animation: ks-ping 1.6s var(--ks-ease-soft) infinite; }
+.ks-d1 { animation-delay: 70ms; } .ks-d2 { animation-delay: 140ms; }
+.ks-d3 { animation-delay: 210ms; } .ks-d4 { animation-delay: 280ms; }
+
+/* Cards: soft border/shadow response, no layout movement. */
+.ks-card { transition: border-color 200ms var(--ks-ease-soft), box-shadow 200ms var(--ks-ease-soft); }
+.ks-card:hover { border-color: rgb(var(--c-accent) / 0.35); box-shadow: 0 6px 20px -12px rgb(var(--c-fg) / 0.25); }
+
+/* Skeletons get a gentle sweep instead of a hard pulse. */
+.ks-shimmer {
+  background-image: linear-gradient(100deg, transparent 30%, rgb(var(--c-fg) / 0.06) 50%, transparent 70%);
+  background-size: 200% 100%; animation: ks-shimmer 1.6s linear infinite;
+}
+
+/* Hand colours: one place, used by HandBadge and the key markers. */
+.ks-hand-left { --hand: var(--c-left); }
+.ks-hand-right { --hand: var(--c-right); }
+.ks-hand-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 9999px;
+  padding: 0.125rem 0.6rem 0.125rem 0.35rem; font-size: 0.75rem; font-weight: 600; line-height: 1.25rem;
+  color: rgb(var(--hand)); background: rgb(var(--hand) / 0.12); border: 1px solid rgb(var(--hand) / 0.35);
+  transition: background-color 180ms var(--ks-ease-soft), transform 180ms var(--ks-ease);
+}
+.ks-hand-chip:hover { background: rgb(var(--hand) / 0.2); transform: translateY(-1px); }
+
+/* Faint ambient wash behind the app. Fixed, non-interactive, behind everything. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 28rem at 85% -10%, rgb(var(--c-accent) / 0.07), transparent 70%);
+}
+
+/* Guide (<details>) chevron turns smoothly. */
+.ks-details > summary { list-style: none; cursor: pointer; }
+.ks-details > summary::-webkit-details-marker { display: none; }
+.ks-details[open] > summary .ks-chev { transform: rotate(180deg); }
+.ks-chev { transition: transform 240ms var(--ks-ease); }
+.ks-details[open] > .ks-details-body { animation: ks-rise 360ms var(--ks-ease) backwards; }

@@ -4,6 +4,7 @@ import { FileMusic, Pause, Play, Upload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PianoKeyboard } from "@/components/piano/PianoKeyboard";
 import { prettyNote, selectClass } from "@/components/piano/shared";
+import { HandLegendItems } from "@/components/ui/HandIcon";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { failureText } from "@/lib/api";
@@ -513,8 +514,7 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
                 onKeyUp={(n) => audio().noteOff(n)}
               />
               <ul className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted" aria-label="What the colours mean">
-                <li className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-4 bg-hand-left" /> Left hand</li>
-                <li className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-4 bg-hand-right" /> Right hand</li>
+                <HandLegendItems />
                 <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dot bg-dot" /> Chord root</li>
                 <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dot bg-dot-soft" /> Chord tone</li>
                 <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dashed border-muted" /> Extra note</li>

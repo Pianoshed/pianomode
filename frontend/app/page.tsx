@@ -12,14 +12,14 @@ export default function LandingPage() {
       </header>
       <main className="flex flex-1 flex-col justify-center gap-8 py-16">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="ks-rise text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
             See the notes. Hear them. Play them again.
           </h1>
-          <p className="mt-5 max-w-[56ch] text-lg text-muted">
+          <p className="ks-rise ks-d1 mt-5 max-w-[56ch] text-lg text-muted">
             A piano practice workspace that puts chords and melodies on a keyboard, so you can learn
             by watching and listening.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="ks-rise ks-d2 mt-8 flex flex-wrap gap-3">
             <Link href="/dashboard" className={buttonStyles({ size: "lg" })}>
               Open the app
             </Link>
@@ -28,7 +28,7 @@ export default function LandingPage() {
             </Link>
           </div>
         </div>
-        <KeyStrip octaves={3} highlight={[0, 4, 7]} className="h-40 w-full sm:h-56" />
+        <KeyStrip octaves={3} highlight={[0, 4, 7]} animate className="h-40 w-full sm:h-56" />
       </main>
       <footer className="pt-6"><LegalLinks /></footer>
     </div>

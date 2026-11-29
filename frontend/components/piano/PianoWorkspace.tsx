@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Piano } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import { HandLegendItems } from "@/components/ui/HandIcon";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { PianoAudio } from "@/lib/piano/audio";
@@ -16,6 +17,7 @@ import { DEFAULT_PREFS, KEY_WIDTH_MAX, KEY_WIDTH_MIN, type Prefs, STORAGE_KEY, l
 import { ChordPanel } from "./ChordPanel";
 import { type HeardSummary, IdentifyPanel } from "./IdentifyPanel";
 import { KeyboardOverview } from "./KeyboardOverview";
+import { MidiConnectGuide } from "./MidiConnectGuide";
 import { PianoKeyboard } from "./PianoKeyboard";
 import { ScalePanel } from "./ScalePanel";
 import { SoundPanel } from "./SoundPanel";
@@ -299,7 +301,7 @@ export function PianoWorkspace() {
     <div className="space-y-6">
       {/* The stage stays in view while the panels below are used, so every change shows on the keys. */}
       <div ref={stageRef} className="sticky top-[3.6rem] z-10 lg:top-2 [@media(max-height:620px)]:static">
-        <div className="rounded-xl border border-line bg-surface p-3 shadow-md">
+        <div className="ks-rise rounded-xl border border-line bg-surface p-3 shadow-md">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <div className="flex min-h-9 min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-live="polite">
               {overlay ? (
@@ -347,15 +349,14 @@ export function PianoWorkspace() {
               {hasExtra ? <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dashed border-muted bg-key-white" /> Extra note</li> : null}
               {hasBass ? <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-sm border-2 border-dot bg-dot-soft" /> Bass note (square)</li> : null}
               {hasHands ? (
-                <>
-                  <li className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-4 bg-hand-left" /> Left hand</li>
-                  <li className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-4 bg-hand-right" /> Right hand</li>
-                </>
+                <HandLegendItems />
               ) : null}
             </ul>
           ) : null}
         </div>
       </div>
+
+      <MidiConnectGuide />
 
       <Card title="Keyboard settings">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

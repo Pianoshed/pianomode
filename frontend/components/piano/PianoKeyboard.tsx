@@ -1,6 +1,7 @@
 "use client";
 
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { HandIcon } from "@/components/ui/HandIcon";
 import type { Mark, Overlay } from "@/lib/piano/highlight";
 import {
   BLACK_HEIGHT,
@@ -154,10 +155,19 @@ export function PianoKeyboard({ keyWidth, held, overlay, labels, scrollRef, onKe
         onKeyDown={(e) => keyDown(e, k.midi)}
         onKeyUp={(e) => keyUp(e, k.midi)}
         onFocus={() => setFocused(k.midi)}
-        style={{ left: k.x * keyWidth, width: w, height: h, zIndex: k.black ? 2 : 1, filter: pressed ? (k.black ? "brightness(2.2)" : "brightness(0.86)") : undefined, transform: pressed ? "translateY(1px)" : undefined }}
+        style={{ left: k.x * keyWidth, width: w, height: h, zIndex: k.black ? 2 : 1, filter: pressed ? (k.black ? "brightness(2.2)" : "brightness(0.86)") : undefined, transform: pressed ? "translateY(1px)" : undefined, transition: "filter 90ms ease-out, transform 90ms ease-out" }}
         className={`absolute top-0 select-none ${base} focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent`}
       >
-        {mark?.hand ? <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${mark.hand === "L" ? "bg-hand-left" : "bg-hand-right"} ${k.black ? "rounded-t-none" : ""}`} /> : null}
+        {mark?.hand ? <span aria-hidden className={`absolute inset-x-0 top-0 h-2 ${mark.hand === "L" ? "bg-hand-left" : "bg-hand-right"} ${k.black ? "rounded-t-none" : ""}`} /> : null}
+        {mark?.hand && w >= 14 ? (
+          <span
+            aria-hidden
+            style={{ color: `rgb(var(--${mark.hand === "L" ? "c-left" : "c-right"}))`, borderColor: `rgb(var(--${mark.hand === "L" ? "c-left" : "c-right"}))` }}
+            className="ks-pop pointer-events-none absolute left-1/2 top-3 flex h-[18px] w-[18px] -translate-x-1/2 items-center justify-center rounded-full border-[1.5px] bg-key-white shadow-sm"
+          >
+            <HandIcon side={mark.hand} className="h-3 w-3" />
+          </span>
+        ) : null}
         <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-col items-center gap-1">
           {k.black && label ? <span className="text-[10px] font-semibold leading-none">{label}</span> : null}
           {mark ? <Dot mark={mark} size={dotSize} bass={mark.bass === true} /> : null}

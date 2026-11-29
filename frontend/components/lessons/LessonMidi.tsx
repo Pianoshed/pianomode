@@ -4,6 +4,7 @@ import { Piano } from "lucide-react";
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { buttonStyles } from "@/components/ui/button";
 import { type MidiMessage, type MidiStatus, connectMidi, midiAlreadyAllowed, midiStatusText } from "@/lib/piano/midiInput";
+import { MidiConnectGuide } from "@/components/piano/MidiConnectGuide";
 
 /** One MIDI connection for a whole lesson page. A browser input can have only one listener, so
  *  the examples on a page must share a connection instead of each opening their own. Whichever
@@ -86,6 +87,7 @@ export function LessonMidiBar() {
       <p role="status" aria-live="polite" className={`mt-2 text-sm ${problem ? "text-danger" : "text-muted"}`}>
         {status ? midiStatusText(status) : "Your browser will ask permission the first time. Plug the keyboard in first."}
       </p>
+      <MidiConnectGuide className="mt-3 bg-bg" />
     </section>
   );
 }

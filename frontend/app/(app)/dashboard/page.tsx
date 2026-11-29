@@ -41,7 +41,7 @@ export default async function DashboardPage() {
                     {l.goals_met} of {l.goals_total} practice goals met
                   </span>
                   <div className="mt-1 h-2 max-w-sm overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label={`${l.title} progress`} aria-valuenow={l.progress_percent} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="h-full bg-accent" style={{ width: `${l.progress_percent}%` }} />
+                    <div className="ks-grow-x h-full rounded-full bg-accent" style={{ width: `${l.progress_percent}%` }} />
                   </div>
                 </li>
               ))}
