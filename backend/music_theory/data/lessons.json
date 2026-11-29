@@ -3689,7 +3689,8 @@
    "objectives": [
     "Choose the chords, the voicing and the rhythm of a vamp in each style.",
     "Improvise a melody over a vamp with the right scale.",
-    "Switch styles by changing rhythm and voicing, not chords."
+    "Switch styles by changing rhythm and voicing, not chords.",
+    "Count and play a vamp in 3/4, 6/8, 12/8, 5/4 and 7/8, not only in 4/4."
    ],
    "prerequisites": [
     "vamping-basics",
@@ -3802,6 +3803,46 @@
        "caption": "A neo-soul vamp: Imaj9 and ii9.",
        "octave": 4,
        "key": "C major"
+      }
+     ]
+    },
+    {
+     "heading": "Vamps in other meters",
+     "body": [
+      "Not every vamp is in four. A waltz vamp in 3/4 has one strong beat and two light ones. A gospel or worship vamp in 6/8 has two big beats per bar, each split into three, so it sways. A slow soul vamp in 12/8 has four beats per bar, each split into triplets. Odd meters such as 5/4 (3 + 2) and 7/8 (2 + 2 + 3) are felt in short groups.",
+      "The chords stay the same when the meter changes; the count changes. Before you add chords, tap the pulse and count aloud: '1-2-3' in a waltz, '1-2-3, 4-5-6' in 6/8, and '1-2, 1-2, 1-2-3' in 7/8. Put the left hand on the strong beat of each group and the right hand on the rest. Then repeat the vamp for two full minutes without losing the count.",
+      "To end a vamp in any meter, finish on the strong beat of the last bar, so the cue lands where the group begins."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Cadd9",
+        "Fadd9"
+       ],
+       "caption": "A 3/4 waltz vamp: I and IV, two bars each. Count 1-2-3.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "Fmaj7"
+       ],
+       "caption": "A 6/8 worship vamp: vi and IV. Count 1-2-3, 4-5-6.",
+       "octave": 4,
+       "key": "C major"
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "G7"
+       ],
+       "caption": "A 12/8 soul vamp, or a 7/8 vamp: i7 and VII7. Only the count changes.",
+       "octave": 4,
+       "key": "A minor"
       }
      ]
     }

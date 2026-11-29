@@ -5965,6 +5965,238 @@
    "lesson": "vamping-in-styles"
   },
   {
+   "id": "vamp_waltz_i_iv",
+   "name": "I–IV (3/4 waltz vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "folk",
+    "worship",
+    "waltz",
+    "vamp"
+   ],
+   "time_signature": [
+    3,
+    4
+   ],
+   "explanation": "The two-chord worship vamp in three beats per bar. Each chord lasts two bars. Feel one strong beat and two light ones, like a slow waltz, and the vamp can float for as long as the moment needs.",
+   "practice": "Count 1-2-3 and play the left-hand root on beat 1 only. Play the right-hand triad softly on beats 2 and 3. Keep one common tone between the two chords.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Iadd9",
+     "beats": 6
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVadd9",
+     "beats": 6
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-basics"
+  },
+  {
+   "id": "vamp_six_eight_vi_iv_worship",
+   "name": "vi–IV (6/8 worship vamp)",
+   "mode": "major",
+   "difficulty": "beginner",
+   "styles": [
+    "worship",
+    "pop",
+    "ballad",
+    "vamp"
+   ],
+   "time_signature": [
+    6,
+    8
+   ],
+   "explanation": "A gentle two-chord vamp in 6/8. Each chord lasts two bars. Feel two big beats per bar, each split into three, so the vamp rocks instead of marching.",
+   "practice": "Count '1-2-3, 4-5-6'. Play the left-hand root on 1 and the right-hand chord on 4. Then add the rest of the counts as you get comfortable.",
+   "chords": [
+    {
+     "triads": "vi",
+     "sevenths": "vi7",
+     "beats": 6
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVmaj7",
+     "beats": 6
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-basics"
+  },
+  {
+   "id": "vamp_six_eight_gospel_i_iv_i_v",
+   "name": "I–IV–I–V (6/8 gospel vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "gospel",
+    "6/8",
+    "vamp"
+   ],
+   "time_signature": [
+    6,
+    8
+   ],
+   "explanation": "The classic slow gospel shout in 6/8, one chord per bar. The rolling, swaying feel in the right hand is what makes it gospel. Build it up with each repeat.",
+   "practice": "Count '1-2-3, 4-5-6'. Play a bass note on 1 and 4 and a rolling right-hand chord on every count. Add a walk-up from V back to I on the last repeat.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 3
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IV7",
+     "beats": 3
+    },
+    {
+     "triads": "I",
+     "sevenths": "I7",
+     "beats": 3
+    },
+    {
+     "triads": "V",
+     "sevenths": "V7",
+     "beats": 3
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_twelve_eight_worship_i_iv",
+   "name": "I–IV (12/8 worship vamp)",
+   "mode": "major",
+   "difficulty": "intermediate",
+   "styles": [
+    "worship",
+    "ballad",
+    "12/8",
+    "vamp"
+   ],
+   "time_signature": [
+    12,
+    8
+   ],
+   "explanation": "A slow worship vamp in 12/8. Each chord lasts two bars. The bar has four beats, each divided into three, which gives the soft rocking pad that carries a quiet song.",
+   "practice": "Count '1-trip-let, 2-trip-let, 3-trip-let, 4-trip-let'. Play the left hand on 1 and 3 and let the right-hand chord ring with the pedal.",
+   "chords": [
+    {
+     "triads": "I",
+     "sevenths": "Iadd9",
+     "beats": 12
+    },
+    {
+     "triads": "IV",
+     "sevenths": "IVadd9",
+     "beats": 12
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_twelve_eight_soul_i_vii",
+   "name": "i–VII (12/8 soul vamp)",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "soul",
+    "r&b",
+    "12/8",
+    "vamp"
+   ],
+   "time_signature": [
+    12,
+    8
+   ],
+   "explanation": "A minor soul vamp in 12/8. Each chord lasts two bars. The triplet feel pushes the groove forward while the two chords stay close enough to loop for as long as you need.",
+   "practice": "Count four beats in triplets. Play the left hand on 1 and 3 and short right-hand chords on the last triplet of each beat.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 12
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 12
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_jazz_waltz_i_iv",
+   "name": "i7–iv7 (3/4 jazz waltz vamp)",
+   "mode": "minor",
+   "difficulty": "intermediate",
+   "styles": [
+    "jazz",
+    "waltz",
+    "modal",
+    "vamp"
+   ],
+   "time_signature": [
+    3,
+    4
+   ],
+   "explanation": "A modal jazz vamp in three. Each chord lasts two bars. Keep the left hand light on beat 1 and let the right hand comp on beats 2 and 3.",
+   "practice": "Count 1-2-3. Play the left-hand root on 1 and a quiet seventh-chord shell on 2 and 3. Try shifting a rhythm to start on beat 2 for a swinging feel.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 6
+    },
+    {
+     "triads": "iv",
+     "sevenths": "iv7",
+     "beats": 6
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
+   "id": "vamp_seven_eight_minor_i_vii",
+   "name": "i–VII (7/8 vamp)",
+   "mode": "minor",
+   "difficulty": "advanced",
+   "styles": [
+    "rock",
+    "odd-meter",
+    "vamp"
+   ],
+   "time_signature": [
+    7,
+    8
+   ],
+   "explanation": "A two-chord minor vamp in 7/8. Each chord lasts two bars. Feel each bar as 2 + 2 + 3: three pulses, with the last one longer.",
+   "practice": "Count '1-2, 1-2, 1-2-3' and stress each 1. Play the left hand on the first beat of each group and the right-hand chord on the third group.",
+   "chords": [
+    {
+     "triads": "i",
+     "sevenths": "i7",
+     "beats": 7
+    },
+    {
+     "triads": "VII",
+     "sevenths": "VII7",
+     "beats": 7
+    }
+   ],
+   "category": "vamp",
+   "lesson": "vamping-in-styles"
+  },
+  {
    "id": "worship_i_iv_vi_v",
    "name": "I–IV–vi–V",
    "mode": "major",
@@ -6811,62 +7043,62 @@
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "IV",
      "sevenths": "IV7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "IV",
      "sevenths": "IV7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "V",
      "sevenths": "V7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "IV",
      "sevenths": "IV7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "I",
      "sevenths": "I7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "V",
      "sevenths": "V7",
-     "beats": 12
+     "beats": 6
     }
    ],
    "category": "form",
@@ -7651,22 +7883,22 @@
     {
      "triads": "I",
      "sevenths": "Imaj7",
-     "beats": 6
+     "beats": 3
     },
     {
      "triads": "V",
      "sevenths": "V7",
-     "beats": 6
+     "beats": 3
     },
     {
      "triads": "vi",
      "sevenths": "vi7",
-     "beats": 6
+     "beats": 3
     },
     {
      "triads": "IV",
      "sevenths": "IVmaj7",
-     "beats": 6
+     "beats": 3
     }
    ],
    "category": "loop",
@@ -7692,22 +7924,22 @@
     {
      "triads": "i",
      "sevenths": "i",
-     "beats": 6
+     "beats": 3
     },
     {
      "triads": "VII",
      "sevenths": "VII",
-     "beats": 6
+     "beats": 3
     },
     {
      "triads": "VI",
      "sevenths": "VI",
-     "beats": 6
+     "beats": 3
     },
     {
      "triads": "V",
      "sevenths": "V",
-     "beats": 6
+     "beats": 3
     }
    ],
    "category": "loop",
@@ -7733,22 +7965,22 @@
     {
      "triads": "I",
      "sevenths": "I",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "vi",
      "sevenths": "vi",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "IV",
      "sevenths": "IV",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "V",
      "sevenths": "V",
-     "beats": 12
+     "beats": 6
     }
    ],
    "category": "loop",
@@ -7774,22 +8006,22 @@
     {
      "triads": "I",
      "sevenths": "Iadd9",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "V",
      "sevenths": "V7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "vi",
      "sevenths": "vi7",
-     "beats": 12
+     "beats": 6
     },
     {
      "triads": "IV",
      "sevenths": "IVmaj7",
-     "beats": 12
+     "beats": 6
     }
    ],
    "category": "loop",
