@@ -6,6 +6,7 @@ is ambiguous between a triad and a seventh; write "C" or "Cmaj7".
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Literal
 
@@ -46,6 +47,38 @@ def _build_alias_table() -> dict[str, ChordType]:
 
 _ALIASES = _build_alias_table()
 
+# Ways people type chords that mean a chord we already have. A minor triad with a flat five is a
+# diminished triad (A C E-flat), so Amb5, Am(b5), A-b5 and Aminb5 all mean Adim.
+_EXTRA_ALIASES = {
+    "mb5": "diminished",
+    "-b5": "diminished",
+    "minb5": "diminished",
+    "mib5": "diminished",
+    "mi5b": "diminished",
+    "m5b": "diminished",
+    "minor5b": "diminished",
+}
+for _key, _type_id in _EXTRA_ALIASES.items():
+    _ALIASES.setdefault(_key, CHORD_TYPES[_type_id])
+
+_WORDS = (
+    (re.compile(r"sharp", re.IGNORECASE), "#"),
+    (re.compile(r"flat", re.IGNORECASE), "b"),
+    (re.compile(r"minor", re.IGNORECASE), "m"),
+)
+
+
+def _tidy(symbol: str) -> str:
+    """Accept what people actually type: a lowercase root (a#7), and accidentals or the quality
+    written out (Asharp7, A flat 7, A minor b5). Spaces are ignored in the suffix anyway."""
+    text = symbol.strip()
+    for pattern, short in _WORDS:
+        text = pattern.sub(short, text)
+    text = re.sub(r"^([A-Ga-g])\s+(?=[#b♯♭])", r"\1", text)  # "A #7" and "A sharp 7" mean A#7
+    if text and text[0] in "abcdefg":
+        text = text[0].upper() + text[1:]
+    return text
+
 
 def _parse_root(symbol: str) -> tuple[NoteName, int]:
     if not symbol or symbol[0] not in "ABCDEFG":
@@ -62,7 +95,7 @@ def _parse_root(symbol: str) -> tuple[NoteName, int]:
 
 def parse_chord(symbol: str) -> Chord:
     original = symbol
-    symbol = symbol.strip()
+    symbol = _tidy(symbol)
     if not symbol:
         raise ChordSymbolError(
             "Empty chord symbol", code="empty_symbol", symbol=original, position=0

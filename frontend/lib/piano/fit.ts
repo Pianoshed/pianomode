@@ -20,3 +20,42 @@ export function fitKeyWidth(containerWidth: number, preferred: number): number {
 
 /** True when the keys are being fitted to the screen (so a key-size slider has no effect). */
 export const isFitted = (containerWidth: number): boolean => containerWidth > 0 && containerWidth < FIT_BELOW;
+
+// ------------------------------------------------------------------ a window onto the keyboard
+
+import { keyFor } from "./keys";
+
+export type ViewSpan = { low: number; high: number };
+/** Keys narrower than this are too small to play or read, so we follow the music instead. */
+export const MIN_SPAN_KEY = 26;
+export const MAX_SPAN_KEY = 84;
+
+/** The white keys a span covers: where the first one starts (in white-key widths) and how many. */
+export function whiteSpan(span: ViewSpan): { start: number; whites: number } {
+  const lo = keyFor(span.low);
+  const hi = keyFor(span.high);
+  if (!lo || !hi) return { start: 0, whites: 52 };
+  const start = Math.floor(lo.x);
+  const end = Math.ceil(hi.x + hi.width);
+  return { start, whites: Math.max(1, end - start) };
+}
+
+export type View =
+  | { mode: "free"; keyWidth: number }
+  | { mode: "span"; keyWidth: number; start: number; whites: number } // the whole range fits: no swiping
+  | { mode: "follow"; keyWidth: number }; // too wide to fit: the window follows the music
+
+/** Pick how the keyboard is shown. With a `span` (the notes of a progression) the keys are made as
+ *  big as fits so all of them are visible at once, padded by `pad` white keys each side and never
+ *  fewer than `minWhites`. If that would make the keys too small, a fixed comfortable size is used
+ *  and the caller scrolls to follow the chord being played. */
+export function chooseView(boxWidth: number, preferred: number, span: ViewSpan | null | undefined, pad = 1, minWhites = 9): View {
+  if (!span || !(boxWidth > 0)) return { mode: "free", keyWidth: fitKeyWidth(boxWidth, preferred) };
+  const base = whiteSpan(span);
+  const whites = Math.max(minWhites, base.whites + pad * 2);
+  const start = Math.max(0, Math.min(52 - whites, base.start - Math.floor((whites - base.whites) / 2)));
+  const all = boxWidth / whites;
+  if (all >= MIN_SPAN_KEY) return { mode: "span", keyWidth: Math.min(MAX_SPAN_KEY, Math.floor(all * 100) / 100), start, whites };
+  const window = boxWidth < NARROW_BELOW ? 9 : 12;
+  return { mode: "follow", keyWidth: Math.max(KEY_WIDTH_MIN, Math.floor((boxWidth / window) * 100) / 100) };
+}

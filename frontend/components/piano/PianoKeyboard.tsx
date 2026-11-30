@@ -2,7 +2,9 @@
 
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HandIcon } from "@/components/ui/HandIcon";
-import { fitKeyWidth, isFitted } from "@/lib/piano/fit";
+import { type ViewSpan, chooseView } from "@/lib/piano/fit";
+import type { Guides, Hand } from "@/lib/movements/guides";
+import { keyFor } from "@/lib/piano/keys";
 import type { Mark, Overlay } from "@/lib/piano/highlight";
 import {
   BLACK_HEIGHT,
@@ -27,6 +29,13 @@ type Props = {
   /** Told the key width actually used, which differs from `keyWidth` on a phone where the keys
    *  are fitted to the screen. Anything that scrolls the keyboard should use this one. */
   onFit?: (keyWidth: number) => void;
+  /** The lowest and highest note of the whole piece. With it the keys are made as big as fits so
+   *  every note is visible without swiping; if they would be too small, the window follows `focus`. */
+  span?: ViewSpan | null;
+  /** The range around the chord now sounding, for following the music when `span` is too wide. */
+  focus?: ViewSpan | null;
+  /** Where each hand just was, where it goes, and which notes move or stay. */
+  guides?: Guides | null;
   onKeyDown: (midi: number, velocity: number) => void;
   onKeyUp: (midi: number) => void;
 };
@@ -53,7 +62,7 @@ function Dot({ mark, size, bass }: { mark: Mark; size: number; bass: boolean }) 
   );
 }
 
-export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, onKeyDown, onKeyUp }: Props) {
+export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, span, focus, guides, onKeyDown, onKeyUp }: Props) {
   // Measure our own box: on a phone the keys are sized to fill it exactly.
   const [boxWidth, setBoxWidth] = useState(0);
   const localScroll = useRef<HTMLDivElement | null>(null);
@@ -74,12 +83,49 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const keyWidth = fitKeyWidth(boxWidth, preferred);
-  const fitted = isFitted(boxWidth);
+  const view = useMemo(() => chooseView(boxWidth, preferred, span), [boxWidth, preferred, span]);
+  const keyWidth = view.keyWidth;
+  const fitted = view.mode === "free" && boxWidth > 0 && boxWidth < 700;
+  const windowed = view.mode !== "free";
   useEffect(() => {
     onFit?.(keyWidth);
   }, [keyWidth, onFit]);
-  const height = keyboardHeight(keyWidth);
+  const height = windowed ? Math.round(Math.min(320, Math.max(190, keyWidth * 5.4))) : keyboardHeight(keyWidth);
+
+  // Put the window where the music is: the whole range, or the chord now sounding.
+  const startKey = view.mode === "span" ? view.start : 0;
+  const whitesShown = view.mode === "span" ? view.whites : 0;
+  const focusLow = focus?.low;
+  const focusHigh = focus?.high;
+  useEffect(() => {
+    const el = localScroll.current;
+    if (!el || view.mode === "free") return;
+    if (view.mode === "span") {
+      el.scrollLeft = Math.max(0, startKey * keyWidth - (el.clientWidth - whitesShown * keyWidth) / 2);
+      return;
+    }
+    const lo = focusLow === undefined ? undefined : keyFor(focusLow);
+    const hi = focusHigh === undefined ? undefined : keyFor(focusHigh);
+    if (!lo || !hi) return;
+    const centre = ((lo.x + hi.x + hi.width) / 2) * keyWidth;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: Math.max(0, centre - el.clientWidth / 2), behavior: reduce ? "auto" : "smooth" });
+  }, [view.mode, keyWidth, startKey, whitesShown, focusLow, focusHigh]);
+
+  // Guides by key: a fading trail where a hand was, a ring where it goes next.
+  const guideAt = useMemo(() => {
+    const m = new Map<number, { prev?: Hand; next?: Hand }>();
+    for (const n of guides?.prev ?? []) m.set(n.midi, { ...m.get(n.midi), prev: n.hand });
+    for (const n of guides?.next ?? []) m.set(n.midi, { ...m.get(n.midi), next: n.hand });
+    return m;
+  }, [guides]);
+  const centreX = (midi: number): number => {
+    const k = keyFor(midi);
+    return k ? (k.x + k.width / 2) * keyWidth : 0;
+  };
+  const handColour = (h: Hand) => `rgb(var(--${h === "L" ? "c-left" : "c-right"}))`;
+  const handAlpha = (h: Hand, a: number) => `rgb(var(--${h === "L" ? "c-left" : "c-right"}) / ${a})`;
+  const lane = guides && (guides.moves.length > 0 || guides.holds.length > 0);
   const surface = useRef<HTMLDivElement | null>(null);
   const pointers = useRef(new Map<number, number>()); // pointerId -> sounding midi
   const [focused, setFocused] = useState(60);
@@ -187,14 +233,33 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
         style={{ left: k.x * keyWidth, width: w, height: h, zIndex: k.black ? 2 : 1, filter: pressed ? (k.black ? "brightness(2.2)" : "brightness(0.86)") : undefined, transform: pressed ? "translateY(1px)" : undefined, transition: "filter 90ms ease-out, transform 90ms ease-out" }}
         className={`absolute top-0 select-none ${base} focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent`}
       >
-        {mark?.hand ? <span aria-hidden className={`absolute inset-x-0 top-0 h-2 ${mark.hand === "L" ? "bg-hand-left" : "bg-hand-right"} ${k.black ? "rounded-t-none" : ""}`} /> : null}
+        {mark?.hand ? (
+          <>
+            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-b-[inherit]" style={{ background: `linear-gradient(to top, ${handAlpha(mark.hand, k.black ? 0.75 : 0.5)}, ${handAlpha(mark.hand, 0.12)} 75%, transparent)` }} />
+            <span aria-hidden className={`absolute inset-x-0 top-0 h-2.5 ${mark.hand === "L" ? "bg-hand-left" : "bg-hand-right"}`} />
+          </>
+        ) : null}
+        {!mark && guideAt.get(k.midi)?.prev ? (
+          <span
+            aria-hidden
+            className="ks-ghost pointer-events-none absolute inset-0 rounded-b-[inherit]"
+            style={{ background: `linear-gradient(to top, ${handAlpha(guideAt.get(k.midi)!.prev!, 0.38)}, transparent 80%)`, boxShadow: `inset 0 -3px 0 ${handAlpha(guideAt.get(k.midi)!.prev!, 0.8)}` }}
+          />
+        ) : null}
+        {!mark && guideAt.get(k.midi)?.next ? (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border-2 border-dashed"
+            style={{ width: dotSize, height: dotSize, borderColor: handColour(guideAt.get(k.midi)!.next!), opacity: 0.9 }}
+          />
+        ) : null}
         {mark?.hand && w >= 14 ? (
           <span
             aria-hidden
             style={{ color: `rgb(var(--${mark.hand === "L" ? "c-left" : "c-right"}))`, borderColor: `rgb(var(--${mark.hand === "L" ? "c-left" : "c-right"}))` }}
-            className="ks-pop pointer-events-none absolute left-1/2 top-3 flex h-[18px] w-[18px] -translate-x-1/2 items-center justify-center rounded-full border-[1.5px] bg-key-white shadow-sm"
+            className={`ks-pop pointer-events-none absolute left-1/2 top-3.5 flex ${w >= 30 ? "h-6 w-6" : "h-[18px] w-[18px]"} -translate-x-1/2 items-center justify-center rounded-full border-[1.5px] bg-key-white shadow-sm`}
           >
-            <HandIcon side={mark.hand} className="h-3 w-3" />
+            <HandIcon side={mark.hand} className={w >= 30 ? "h-4 w-4" : "h-3 w-3"} />
           </span>
         ) : null}
         <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-col items-center gap-1">
@@ -211,13 +276,13 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
       ref={setScroll}
       // Octave stops: a swipe settles with a C at the left edge. Scrolling past the end does not
       // drag the whole page sideways.
-      className="snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-lg border border-line bg-key-black/90 [scrollbar-width:none] sm:[scrollbar-width:thin]"
+      className={`${windowed ? "" : "snap-x snap-proximity"} overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-lg border border-line bg-key-black/90 [scrollbar-width:none] sm:[scrollbar-width:thin]`}
       role="group"
       aria-label="Piano keyboard, 88 keys from A0 to C8. Use the arrow keys to move between keys and Enter or Space to play."
     >
       {/* The swipe lane. The keys capture touches to play, so a finger cannot scroll over them;
           this strip above them scrolls the keyboard natively, and names each octave. */}
-      <div aria-hidden style={{ width: WHITE_COUNT * keyWidth }} className="relative h-7 select-none text-[10px] font-semibold text-muted">
+      <div aria-hidden style={{ width: WHITE_COUNT * keyWidth }} className={`relative select-none text-[10px] font-semibold text-muted ${lane ? "h-12" : "h-7"}`}>
         {KEYS.filter((k) => k.pc === 0).map((k) => (
           // The text comes from CSS so it is decoration only: the keys below carry the real labels.
           <span
@@ -227,6 +292,33 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
             className="absolute top-1 h-5 snap-start border-l border-white/15 pl-1.5 leading-5 after:content-[attr(data-oct)]"
           />
         ))}
+        {lane ? (
+          <svg className="pointer-events-none absolute inset-0" width={WHITE_COUNT * keyWidth} height="48" fill="none">
+            {(["L", "R"] as const).map((h) => (
+              <marker key={h} id={`ks-arrow-${h}`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L8 4 L0 8 z" style={{ fill: handColour(h) }} />
+              </marker>
+            ))}
+            {guides?.moves.map((m) => {
+              const x1 = centreX(m.from);
+              const x2 = centreX(m.to);
+              const lift = Math.min(34, 12 + Math.abs(x2 - x1) * 0.25);
+              return (
+                <path
+                  key={`${m.hand}${m.from}-${m.to}`}
+                  d={`M${x1} 46 C${x1} ${46 - lift} ${x2} ${46 - lift} ${x2} 46`}
+                  style={{ stroke: handColour(m.hand), filter: "brightness(1.35)" }}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  markerEnd={`url(#ks-arrow-${m.hand})`}
+                />
+              );
+            })}
+            {guides?.holds.map((n) => (
+              <path key={`h${n.hand}${n.midi}`} d={`M${centreX(n.midi) - 7} 44 H${centreX(n.midi) + 7}`} style={{ stroke: handColour(n.hand), filter: "brightness(1.35)" }} strokeWidth="4" strokeLinecap="round" />
+            ))}
+          </svg>
+        ) : null}
         {fitted ? <span className="sticky left-2 mt-1 inline-block rounded bg-white/10 px-1.5 leading-5 text-white/70">swipe here to move ↔</span> : null}
       </div>
       <div

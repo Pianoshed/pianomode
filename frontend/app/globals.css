@@ -225,3 +225,7 @@ pre, table { max-width: 100%; }
 }
 /* Touch: no 300 ms tap delay, no grey flash, no text selection while playing the keys. */
 .ks-console-keys, [role="group"][aria-label^="Piano keyboard"] { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
+
+/* A note a hand has just left stays tinted for a moment, then settles to a faint trail. */
+@keyframes ks-ghost { from { opacity: 1; } to { opacity: 0.55; } }
+.ks-ghost { animation: ks-ghost 900ms ease-out both; }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SaveToLibrary } from "@/components/library/SaveToLibrary";
 import { MeterStrip } from "@/components/movements/MeterStrip";
+import { focusSpan, guidesFor, progressionSpan } from "@/lib/movements/guides";
 import { type ProgressionSettings, serializeProgression } from "@/lib/library/progression";
 import { Notice } from "@/components/ui/Notice";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -96,6 +97,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const [metronome, setMetronome] = useState(true);
   const [countIn, setCountIn] = useState(true);
   const [countNum, setCountNum] = useState<number | null>(null); // which count-in beat is sounding
+  const [guideOn, setGuideOn] = useState(true); // fit the keys to the notes, with hand trails and arrows
   const [sound, setSound] = useState<SoundStyle>("feel"); // the meter's comping pattern, or held chords
   const [pos, setPos] = useState<{ bar: number; pulse: number } | null>(null); // where the music is in the bar grid
   const lastPos = useRef("");
@@ -262,12 +264,23 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const step: Step | undefined = version?.steps[Math.min(shown, (version?.steps.length ?? 1) - 1)];
   const overlay = useMemo(() => (step ? overlayFromStep(step, hands) : null), [step, hands]);
 
+  // What the keyboard teaches: the range of the whole progression (so every note is on screen with
+  // no swiping), where each hand just was and goes next, and how each voice moves.
+  const stepIndex = version ? Math.min(shown, version.steps.length - 1) : 0;
+  const prevStep = version && stepIndex > 0 ? (version.steps[stepIndex - 1] ?? null) : null;
+  const nextStep = version ? (version.steps[stepIndex + 1] ?? null) : null;
+  const span = useMemo(() => (version && guideOn ? progressionSpan(version.steps, hands) : null), [version, guideOn, hands]);
+  const focus = useMemo(() => (step && guideOn ? focusSpan(prevStep, step, nextStep, hands) : null), [step, prevStep, nextStep, guideOn, hands]);
+  const guides = useMemo(() => (step && guideOn ? guidesFor(prevStep, step, nextStep, hands) : null), [step, prevStep, nextStep, guideOn, hands]);
+
+  const [fitW, setFitW] = useState<number | null>(null);
   useEffect(() => {
+    if (guideOn) return; // with guides on, the keyboard places itself
     const el = scrollRef.current;
     const mid = step ? centreMidi(step) : null;
     const k = mid === null ? undefined : keyFor(mid);
-    if (el && k) el.scrollLeft = Math.max(0, (k.x + 0.5) * prefs.keyWidth - el.clientWidth / 2);
-  }, [step, prefs.keyWidth]);
+    if (el && k) el.scrollLeft = Math.max(0, (k.x + 0.5) * (fitW ?? prefs.keyWidth) - el.clientWidth / 2);
+  }, [step, prefs.keyWidth, guideOn, fitW]);
 
   const audition = async (index: number) => {
     const v = live.current.version;
@@ -363,6 +376,10 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
           ) : null}
           <PianoKeyboard
             keyWidth={prefs.keyWidth}
+            onFit={setFitW}
+            span={span}
+            focus={focus}
+            guides={guides}
             held={held}
             overlay={overlay}
             labels={{ mode: prefs.labels, accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}
@@ -388,9 +405,24 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dot bg-dot-soft" /> Chord tone</li>
             <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dashed border-muted bg-key-white" /> Added note</li>
             <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-sm border-2 border-dot bg-dot-soft" /> Bass note (square)</li>
-            <li className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-4 bg-hand-left" /> Left hand</li>
-            <li className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-4 bg-hand-right" /> Right hand</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden className="h-2 w-5 rounded-sm bg-hand-left" /> Left hand (blue)</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden className="h-2 w-5 rounded-sm bg-hand-right" /> Right hand (amber)</li>
+            {guideOn ? (
+              <>
+                <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-5 rounded-sm bg-gradient-to-t from-fg/40 to-transparent" /> Just played (fading trail)</li>
+                <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dashed border-muted" /> Coming next</li>
+                <li className="flex items-center gap-1.5"><span aria-hidden className="text-base leading-none">⤳</span> Arrow: the finger moves here · bar: note stays</li>
+              </>
+            ) : null}
           </ul>
+          <button
+            type="button"
+            aria-pressed={guideOn}
+            onClick={() => setGuideOn((g) => !g)}
+            className="mt-2.5 min-h-11 rounded-lg border border-line bg-surface px-3 text-sm font-semibold hover:bg-surface-2"
+          >
+            {guideOn ? "Guides on: big keys, trails and arrows" : "Guides off: show the whole keyboard"}
+          </button>
         </div>
       </div>
 

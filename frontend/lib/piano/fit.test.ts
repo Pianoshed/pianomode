@@ -25,3 +25,29 @@ describe("fitting the keys to the screen", () => {
     expect(isFitted(0)).toBe(false);
   });
 });
+
+import { chooseView, whiteSpan } from "./fit";
+
+describe("a window onto the keyboard", () => {
+  it("counts the white keys a span covers", () => {
+    expect(whiteSpan({ low: 60, high: 72 }).whites).toBe(8); // C4 to C5, inclusive
+  });
+  it("makes the keys as big as fits so the whole progression shows", () => {
+    const v = chooseView(390, 38, { low: 48, high: 67 }); // C3 to G4, with a key of padding each side
+    expect(v.mode).toBe("span");
+    expect(v.keyWidth).toBeGreaterThanOrEqual(22);
+    if (v.mode === "span") expect(v.keyWidth * v.whites).toBeLessThanOrEqual(390);
+  });
+  it("caps the key size on a wide screen", () => {
+    expect(chooseView(1400, 38, { low: 60, high: 72 }).keyWidth).toBe(84);
+  });
+  it("follows the music when the range is too wide to show at a playable size", () => {
+    const v = chooseView(360, 38, { low: 36, high: 96 });
+    expect(v.mode).toBe("follow");
+    expect(v.keyWidth).toBe(40);
+  });
+  it("falls back to the usual sizing without a span", () => {
+    expect(chooseView(390, 38, null)).toEqual({ mode: "free", keyWidth: 39 });
+    expect(chooseView(1000, 38, undefined)).toEqual({ mode: "free", keyWidth: 38 });
+  });
+});
