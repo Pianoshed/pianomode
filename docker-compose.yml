@@ -1,7 +1,7 @@
 # DEVELOPMENT stack. For a real server use docker-compose.prod.yml (see docs/deployment.md).
 services:
   db:
-    image: postgres:16
+    image: postgres:19
     environment: { POSTGRES_USER: piano, POSTGRES_PASSWORD: piano, POSTGRES_DB: piano }
     volumes: [pgdata:/var/lib/postgresql/data]
     ports: ["5432:5432"]
