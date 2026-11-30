@@ -249,28 +249,33 @@ export function PianoWorkspace() {
   );
 
   // ---- scrolling
+  // On a phone the keys are fitted to the screen, so scroll maths uses the width in use.
+  const [fitW, setFitW] = useState<number | null>(null);
+  const keyW = fitW ?? prefs.keyWidth;
+  const keyWRef = useRef(keyW);
+  keyWRef.current = keyW;
   const scrollEl = () => scrollRef.current;
   useEffect(() => {
     const el = scrollEl();
     if (!el) return;
     const onScroll = () => {
-      centerRef.current = (el.scrollLeft + el.clientWidth / 2) / (WHITE_COUNT * prefsRef.current.keyWidth);
+      centerRef.current = (el.scrollLeft + el.clientWidth / 2) / (WHITE_COUNT * keyWRef.current);
     };
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
     const el = scrollEl();
-    if (el) el.scrollLeft = centerRef.current * WHITE_COUNT * prefs.keyWidth - el.clientWidth / 2;
-  }, [prefs.keyWidth, loaded]);
+    if (el) el.scrollLeft = centerRef.current * WHITE_COUNT * keyW - el.clientWidth / 2;
+  }, [keyW, loaded]);
   const scrollBy = (octaves: number) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scrollEl()?.scrollBy({ left: octaves * 7 * prefs.keyWidth, behavior: reduce ? "auto" : "smooth" });
+    scrollEl()?.scrollBy({ left: octaves * 7 * keyW, behavior: reduce ? "auto" : "smooth" });
   };
   const goToMiddleC = () => {
     const el = scrollEl();
     const x = keyFor(MIDDLE_C_NOTE)?.x ?? 23;
-    if (el) el.scrollLeft = (x + 0.5) * prefs.keyWidth - el.clientWidth / 2;
+    if (el) el.scrollLeft = (x + 0.5) * keyW - el.clientWidth / 2;
   };
 
   // ---- what the keyboard shows
@@ -361,6 +366,7 @@ export function PianoWorkspace() {
           <div className="ks-console-keys">
           <PianoKeyboard
             keyWidth={prefs.keyWidth}
+            onFit={setFitW}
             held={heldSet}
             overlay={overlay}
             labels={{ mode: prefs.labels, accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}
@@ -371,7 +377,7 @@ export function PianoWorkspace() {
           </div>
 
           <div className="ks-console-foot">
-          <KeyboardOverview scrollRef={scrollRef} keyWidth={prefs.keyWidth} marks={overlay?.marks} held={heldSet} />
+          <KeyboardOverview scrollRef={scrollRef} keyWidth={keyW} marks={overlay?.marks} held={heldSet} />
 
           {overlay ? (
             <ul className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted" aria-label="What the marks on the keys mean">
@@ -427,6 +433,9 @@ export function PianoWorkspace() {
               onChange={(e) => update({ keyWidth: Number(e.target.value) })}
               className="min-h-11 w-full accent-[rgb(var(--c-accent))]"
             />
+            {fitW !== null && fitW !== prefs.keyWidth ? (
+              <span className="block text-xs text-muted">On a small screen the keys are sized to fill it. This slider applies on a larger screen.</span>
+            ) : null}
           </label>
         </div>
 

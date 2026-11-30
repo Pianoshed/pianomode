@@ -24,6 +24,7 @@ from app.models.user import User
 from app.schemas import movement as s
 from music_theory import movements as mv
 from music_theory.errors import TheoryError
+from music_theory.meter import valid_time_signature
 from music_theory.notes import parse_note_name
 from music_theory.validation import parse_key
 
@@ -268,21 +269,44 @@ def published_list(
     return out
 
 
-def published_detail(session: Session, slug: str, key: str | None) -> dict[str, Any]:
+def published_detail(
+    session: Session, slug: str, key: str | None, meter: str | None = None
+) -> dict[str, Any]:
     row = _published(session, slug)
     assert row.snapshot is not None
-    if key is None:
-        return {"movement": row.snapshot, "live": False}
     d = mv.definition_from_dict(row.definition)
-    options = mv.transposition_options(d)
-    pc = parse_note_name(key.strip()).pitch_class
-    chosen = next((o for o in options if parse_note_name(o).pitch_class == pc), None)
-    if chosen is None:
-        raise TheoryError(f"{key!r} is not one of this movement's keys.", code="invalid_key")
-    if chosen == str(d.key.tonic):
-        return {"movement": row.snapshot, "live": False}
-    built = mv.build_movement(mv.in_key(d, chosen), slug=row.slug)
-    return {"movement": mv.built_to_dict(built), "live": True}
+    original = list(d.time_signature)
+    if key is None and meter is None:
+        return {"movement": row.snapshot, "live": False, "original_time_signature": original}
+    chosen = str(d.key.tonic)
+    if key is not None:
+        options = mv.transposition_options(d)
+        pc = parse_note_name(key.strip()).pitch_class
+        chosen = next((o for o in options if parse_note_name(o).pitch_class == pc), "")
+        if not chosen:
+            raise TheoryError(f"{key!r} is not one of this movement's keys.", code="invalid_key")
+    ts = tuple(d.time_signature)
+    if meter is not None:
+        num_text, _, den_text = meter.partition("/")
+        try:
+            ts = (int(num_text), int(den_text))
+        except ValueError as exc:
+            raise TheoryError(
+                "The time signature must look like 3/4 or 6/8.", code="invalid_time_signature"
+            ) from exc
+        if not valid_time_signature(*ts):
+            raise TheoryError(
+                "The time signature must look like 3/4 or 6/8.", code="invalid_time_signature"
+            )
+    if chosen == str(d.key.tonic) and ts == tuple(d.time_signature):
+        return {"movement": row.snapshot, "live": False, "original_time_signature": original}
+    moved = mv.in_key(d, chosen) if chosen != str(d.key.tonic) else d
+    built = mv.build_movement(mv.with_meter(moved, ts), slug=row.slug)
+    return {
+        "movement": mv.built_to_dict(built),
+        "live": True,
+        "original_time_signature": original,
+    }
 
 
 def count_published(session: Session) -> int:

@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HandIcon } from "@/components/ui/HandIcon";
+import { fitKeyWidth, isFitted } from "@/lib/piano/fit";
 import type { Mark, Overlay } from "@/lib/piano/highlight";
 import {
   BLACK_HEIGHT,
@@ -23,6 +24,9 @@ type Props = {
   overlay: Overlay | null;
   labels: Omit<LabelOptions, "spelling">;
   scrollRef: RefObject<HTMLDivElement | null>;
+  /** Told the key width actually used, which differs from `keyWidth` on a phone where the keys
+   *  are fitted to the screen. Anything that scrolls the keyboard should use this one. */
+  onFit?: (keyWidth: number) => void;
   onKeyDown: (midi: number, velocity: number) => void;
   onKeyUp: (midi: number) => void;
 };
@@ -49,7 +53,32 @@ function Dot({ mark, size, bass }: { mark: Mark; size: number; bass: boolean }) 
   );
 }
 
-export function PianoKeyboard({ keyWidth, held, overlay, labels, scrollRef, onKeyDown, onKeyUp }: Props) {
+export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, onKeyDown, onKeyUp }: Props) {
+  // Measure our own box: on a phone the keys are sized to fill it exactly.
+  const [boxWidth, setBoxWidth] = useState(0);
+  const localScroll = useRef<HTMLDivElement | null>(null);
+  const setScroll = useCallback(
+    (el: HTMLDivElement | null) => {
+      localScroll.current = el;
+      (scrollRef as { current: HTMLDivElement | null }).current = el;
+    },
+    [scrollRef],
+  );
+  useEffect(() => {
+    const el = localScroll.current;
+    if (!el) return;
+    const read = () => setBoxWidth(el.clientWidth);
+    read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const keyWidth = fitKeyWidth(boxWidth, preferred);
+  const fitted = isFitted(boxWidth);
+  useEffect(() => {
+    onFit?.(keyWidth);
+  }, [keyWidth, onFit]);
   const height = keyboardHeight(keyWidth);
   const surface = useRef<HTMLDivElement | null>(null);
   const pointers = useRef(new Map<number, number>()); // pointerId -> sounding midi
@@ -179,11 +208,27 @@ export function PianoKeyboard({ keyWidth, held, overlay, labels, scrollRef, onKe
 
   return (
     <div
-      ref={scrollRef}
-      className="overflow-x-auto overflow-y-hidden rounded-lg border border-line bg-key-black/90 pt-2.5 [scrollbar-width:thin]"
+      ref={setScroll}
+      // Octave stops: a swipe settles with a C at the left edge. Scrolling past the end does not
+      // drag the whole page sideways.
+      className="snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-lg border border-line bg-key-black/90 [scrollbar-width:none] sm:[scrollbar-width:thin]"
       role="group"
       aria-label="Piano keyboard, 88 keys from A0 to C8. Use the arrow keys to move between keys and Enter or Space to play."
     >
+      {/* The swipe lane. The keys capture touches to play, so a finger cannot scroll over them;
+          this strip above them scrolls the keyboard natively, and names each octave. */}
+      <div aria-hidden style={{ width: WHITE_COUNT * keyWidth }} className="relative h-7 select-none text-[10px] font-semibold text-muted">
+        {KEYS.filter((k) => k.pc === 0).map((k) => (
+          // The text comes from CSS so it is decoration only: the keys below carry the real labels.
+          <span
+            key={k.midi}
+            data-oct={noteLabel(k.midi, { ...labels, mode: "c" })}
+            style={{ left: k.x * keyWidth }}
+            className="absolute top-1 h-5 snap-start border-l border-white/15 pl-1.5 leading-5 after:content-[attr(data-oct)]"
+          />
+        ))}
+        {fitted ? <span className="sticky left-2 mt-1 inline-block rounded bg-white/10 px-1.5 leading-5 text-white/70">swipe here to move ↔</span> : null}
+      </div>
       <div
         ref={surface}
         onPointerDown={down}

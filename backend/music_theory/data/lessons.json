@@ -1817,7 +1817,7 @@
     {
      "heading": "The circle and chord movement",
      "body": [
-      "Chords whose roots move down by a fifth sound strongly connected: V to I, ii to V, vi to ii. A chain of these moves is called a circle progression. The progression I-IV-vii°-iii-vi-ii-V-I uses every chord of the key in turn.",
+      "Chords whose roots move down by a fifth sound strongly connected: V to I, ii to V, vi to ii. A chain of these moves is called a circle progression. The progression I-IV-vii\u00b0-iii-vi-ii-V-I uses every chord of the key in turn.",
       "Practise by playing a series of seventh chords whose roots fall by a fifth: Am7, Dm7, G7, Cmaj7. Learn the circle as a tool for finding the next chord."
      ],
      "examples": [
@@ -2035,7 +2035,8 @@
    "objectives": [
     "Explain what the top and bottom numbers of a time signature mean.",
     "Count 4/4, 3/4, 6/8 and 12/8.",
-    "Recognise an odd meter such as 5/4 and count it in groups."
+    "Recognise an odd meter such as 5/4 and count it in groups.",
+    "Play chords against the metronome in 4/4, 3/4, 6/8, 12/8, 5/4 and 7/8."
    ],
    "prerequisites": [
     "notes-and-keyboard"
@@ -2045,7 +2046,8 @@
      "heading": "Beats and bars",
      "body": [
       "Music is organised into bars, and each bar holds a fixed number of beats. A time signature says how many beats there are and what kind of note counts as a beat. In 4/4 there are four quarter-note beats in a bar, in 3/4 there are three.",
-      "The first beat of the bar is the strongest. The chords of most progressions change on beat 1, so counting the bar tells you when to move."
+      "The first beat of the bar is the strongest. The chords of most progressions change on beat 1, so counting the bar tells you when to move.",
+      "Press Play: the metronome clicks the bar with a higher, louder click on beat 1, and the left hand plays the bass where the pattern of the meter puts it."
      ],
      "examples": [
       {
@@ -2056,8 +2058,13 @@
         "Am",
         "F"
        ],
-       "caption": "One chord per bar in 4/4: count '1 2 3 4' on each chord and change on beat 1.",
-       "octave": 4
+       "octave": 4,
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "caption": "One chord per bar in 4/4: count '1 2 3 4' on each chord and change on beat 1. The bass falls on 1 and 3, the chords on 2 and 4."
       }
      ]
     },
@@ -2065,7 +2072,8 @@
      "heading": "Simple and compound time",
      "body": [
       "In simple time such as 4/4 and 3/4 each beat divides into two. In compound time each beat divides into three. 6/8 has two beats per bar, each split into three eighth notes ('1 2 3, 4 5 6'). 12/8 has four beats of three, which gives the triplet feel of slow ballads, doo-wop and soul.",
-      "Waltzes are in 3/4: a strong beat followed by two lighter beats."
+      "Waltzes are in 3/4: a strong beat followed by two lighter beats.",
+      "Press Play on each example and listen to the click: the accent tells you where the big beats are. The tempo is in quarter notes a minute; in 6/8 and 12/8 the player also shows it as dotted-quarter beats, which is how you count it."
      ],
      "examples": [
       {
@@ -2076,8 +2084,42 @@
         "G",
         "C"
        ],
-       "caption": "The same chords can be played in 3/4, 6/8 or 12/8. The meter changes the feel, not the harmony.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        3,
+        4
+       ],
+       "caption": "3/4: three beats a bar, counted '1 2 3'. Bass on 1, chord on 2 and 3 (oom-pah-pah). Same chords as the 4/4 example, different shape."
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "C"
+       ],
+       "octave": 4,
+       "time_signature": [
+        6,
+        8
+       ],
+       "caption": "6/8: two big beats a bar, each split in three, counted '1 la li 2 la li'. The click accents 1 and 4."
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "F",
+        "G",
+        "C"
+       ],
+       "octave": 4,
+       "time_signature": [
+        12,
+        8
+       ],
+       "caption": "12/8: four big beats a bar, each split in three, counted '1 la li 2 la li 3 la li 4 la li'. The slow-ballad triplet feel."
       }
      ]
     },
@@ -2086,6 +2128,36 @@
      "body": [
       "Bars of five or seven beats are felt as groups of two and three. 5/4 is counted '1 2 3, 1 2' or '1 2, 1 2 3'. A well-known jazz tune in 5/4, 'Take Five', is counted 3 + 2. Counting in groups gives each bar an internal shape.",
       "When you meet a new meter, clap or tap the pulse first and count aloud before you add the chords."
+     ],
+     "examples": [
+      {
+       "type": "sequence",
+       "chords": [
+        "Dm7",
+        "G7"
+       ],
+       "octave": 4,
+       "loop": true,
+       "time_signature": [
+        5,
+        4
+       ],
+       "caption": "5/4 counted 3 + 2 ('1 2 3, 1 2'): the click accents beats 1 and 4. Each chord lasts a bar."
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am",
+        "G"
+       ],
+       "octave": 4,
+       "loop": true,
+       "time_signature": [
+        7,
+        8
+       ],
+       "caption": "7/8 counted 2 + 2 + 3 ('1 2, 1 2, 1 2 3'): the click accents beats 1, 3 and 5."
+      }
      ]
     }
    ],
@@ -2096,7 +2168,7 @@
      "goal": 2
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "rhythm",
     "meter",
@@ -3335,7 +3407,11 @@
        ],
        "caption": "Use these four chords to practise block chords and broken chords.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ]
       }
      ]
     },
@@ -3355,7 +3431,26 @@
         "G"
        ],
        "caption": "Alternating root and fifth is the key to a boom-chick pattern.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ]
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "C",
+        "G",
+        "C",
+        "G"
+       ],
+       "octave": 4,
+       "time_signature": [
+        3,
+        4
+       ],
+       "caption": "The waltz pattern, oom-pah-pah: bass on beat 1, chord on beats 2 and 3, one chord per bar in 3/4."
       }
      ]
     },
@@ -3374,7 +3469,7 @@
      "goal": 3
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "accompaniment",
     "patterns",
@@ -3413,7 +3508,12 @@
        ],
        "caption": "A ii-V-I-I in C. Practise it in different rhythms.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       }
      ]
     },
@@ -3444,7 +3544,7 @@
      "goal": 3
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "rhythm",
     "comping",
@@ -3485,7 +3585,12 @@
        ],
        "caption": "The simplest vamp: I and IV alternating.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       }
      ]
     },
@@ -3506,7 +3611,12 @@
        ],
        "caption": "I and vi share two notes (C and E).",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       },
       {
        "type": "sequence",
@@ -3517,7 +3627,12 @@
         "G"
        ],
        "caption": "i and VII: the minor tonic and the flat seven.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       },
       {
        "type": "sequence",
@@ -3529,7 +3644,12 @@
        ],
        "caption": "A ii-V vamp that never resolves.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       }
      ]
     },
@@ -3552,7 +3672,13 @@
        ],
        "caption": "A rootless ii-V vamp: Type A on the ii chord and Type B on the V chord keep the right hand almost still.",
        "octave": 4,
-       "left_root": true
+       "left_root": true,
+       "time_signature": [
+        4,
+        4
+       ],
+       "bars": 2,
+       "loop": true
       }
      ]
     }
@@ -3569,7 +3695,7 @@
      "goal": 3
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "vamping",
     "vamps",
@@ -3610,7 +3736,13 @@
        ],
        "caption": "Play the same two chords four times, adding one layer each time.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true,
+       "comp": "meter"
       }
      ]
     },
@@ -3636,7 +3768,16 @@
         "C"
        ],
        "caption": "A strong ending: V7 then I.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "bars": [
+        1,
+        1,
+        2
+       ]
       },
       {
        "type": "sequence",
@@ -3646,7 +3787,16 @@
         "C"
        ],
        "caption": "A gentle plagal ending: IV then I.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "bars": [
+        1,
+        1,
+        2
+       ]
       },
       {
        "type": "sequence",
@@ -3656,7 +3806,16 @@
         "Db"
        ],
        "caption": "A modulation up a half step: Ab7 is the V7 of Db.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "bars": [
+        1,
+        1,
+        2
+       ]
       }
      ]
     }
@@ -3673,7 +3832,7 @@
      "goal": 3
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "vamping",
     "vamps",
@@ -3714,7 +3873,12 @@
         "G7"
        ],
        "caption": "A gospel shout vamp: I7, IV7, I7, V7.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       },
       {
        "type": "sequence",
@@ -3726,7 +3890,13 @@
        ],
        "caption": "A worship loop: I, V, vi, IV with a held pad.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true,
+       "comp": "block"
       }
      ]
     },
@@ -3746,7 +3916,12 @@
         "Am7"
        ],
        "caption": "A minor montuno vamp: i7, iv7, V7, i7.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       },
       {
        "type": "sequence",
@@ -3755,7 +3930,12 @@
         "Am9"
        ],
        "caption": "A one-chord funk vamp: Am7 and Am9 share the same root and move by only one note.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        4,
+        4
+       ],
+       "loop": true
       }
      ]
     },
@@ -3785,7 +3965,13 @@
         3,
         3,
         4
-       ]
+       ],
+       "time_signature": [
+        4,
+        4
+       ],
+       "bars": 1,
+       "loop": true
       },
       {
        "type": "scale",
@@ -3802,7 +3988,13 @@
        ],
        "caption": "A neo-soul vamp: Imaj9 and ii9.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        4,
+        4
+       ],
+       "bars": 2,
+       "loop": true
       }
      ]
     },
@@ -3820,9 +4012,15 @@
         "Cadd9",
         "Fadd9"
        ],
-       "caption": "A 3/4 waltz vamp: I and IV, two bars each. Count 1-2-3.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "bars": 2,
+       "loop": true,
+       "time_signature": [
+        3,
+        4
+       ],
+       "caption": "A 3/4 waltz vamp: I and IV, two bars each. Count 1-2-3: bass on 1, chord on 2 and 3."
       },
       {
        "type": "sequence",
@@ -3830,9 +4028,14 @@
         "Am7",
         "Fmaj7"
        ],
-       "caption": "A 6/8 worship vamp: vi and IV. Count 1-2-3, 4-5-6.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "loop": true,
+       "time_signature": [
+        6,
+        8
+       ],
+       "caption": "A 6/8 worship vamp: vi and IV. Count 1-2-3, 4-5-6; the click accents 1 and 4."
       },
       {
        "type": "sequence",
@@ -3840,9 +4043,45 @@
         "Am7",
         "G7"
        ],
-       "caption": "A 12/8 soul vamp, or a 7/8 vamp: i7 and VII7. Only the count changes.",
        "octave": 4,
-       "key": "A minor"
+       "key": "A minor",
+       "loop": true,
+       "time_signature": [
+        12,
+        8
+       ],
+       "caption": "A 12/8 soul vamp: i7 and VII7. Four big beats of three; the chords roll on every eighth."
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "G7"
+       ],
+       "octave": 4,
+       "key": "A minor",
+       "loop": true,
+       "time_signature": [
+        7,
+        8
+       ],
+       "caption": "The same two chords in 7/8, counted 2 + 2 + 3. Only the count changes."
+      },
+      {
+       "type": "sequence",
+       "chords": [
+        "Am7",
+        "Dm7"
+       ],
+       "octave": 4,
+       "key": "A minor",
+       "bars": 2,
+       "loop": true,
+       "time_signature": [
+        5,
+        4
+       ],
+       "caption": "A 5/4 vamp: i7 and iv7, counted 3 + 2."
       }
      ]
     }
@@ -3859,7 +4098,7 @@
      "goal": 3
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "vamping",
     "vamps",
@@ -4188,7 +4427,7 @@
     {
      "heading": "7-3-6 and the circle",
      "body": [
-      "The '7-3-6' is a gospel and jazz pattern: vii° - V7/vi - vi. A diminished chord on the seventh degree leads to a dominant chord on the third and then to the minor sixth. It is a quick way to turn the minor vi into a destination. Extend it with ii-V-I to make a full turnaround.",
+      "The '7-3-6' is a gospel and jazz pattern: vii\u00b0 - V7/vi - vi. A diminished chord on the seventh degree leads to a dominant chord on the third and then to the minor sixth. It is a quick way to turn the minor vi into a destination. Extend it with ii-V-I to make a full turnaround.",
       "The gospel walk-down, I-V6-vi-iii6-IV-I6-ii-V, steps down through the bass line C, B, A, G, F, E, D, G. Play the bass line alone before you add the chords."
      ],
      "examples": [
@@ -4199,7 +4438,7 @@
         "E7",
         "Am"
        ],
-       "caption": "vii° - V7/vi - vi in C: the 7-3-6.",
+       "caption": "vii\u00b0 - V7/vi - vi in C: the 7-3-6.",
        "octave": 4,
        "key": "C major"
       },
@@ -4369,7 +4608,7 @@
     {
      "heading": "The minor chords",
      "body": [
-      "In a natural minor key the chords are i, ii°, III, iv, v, VI and VII. The raised seventh of harmonic minor turns v into V, a major chord (or V7), which gives a strong pull to i. Most minor progressions use a mix of these.",
+      "In a natural minor key the chords are i, ii\u00b0, III, iv, v, VI and VII. The raised seventh of harmonic minor turns v into V, a major chord (or V7), which gives a strong pull to i. Most minor progressions use a mix of these.",
       "The three main chords in minor are i, iv and V. In A minor they are Am, Dm and E."
      ],
      "examples": [
@@ -4517,7 +4756,7 @@
     {
      "heading": "Pachelbel and sequences",
      "body": [
-      "Pachelbel's Canon is built on the progression I-V-vi-iii-IV-I-IV-V. The bass line descends by step and then leaps: D, A, B, F#, G, D, G, A in the original key. Baroque composers also used sequences that descend by fifths: vi-ii-V-I and the longer circle I-IV-vii°-iii-vi-ii-V-I.",
+      "Pachelbel's Canon is built on the progression I-V-vi-iii-IV-I-IV-V. The bass line descends by step and then leaps: D, A, B, F#, G, D, G, A in the original key. Baroque composers also used sequences that descend by fifths: vi-ii-V-I and the longer circle I-IV-vii\u00b0-iii-vi-ii-V-I.",
       "Play the bass line first, then the chords."
      ],
      "examples": [
@@ -4611,7 +4850,7 @@
     {
      "heading": "ii-V-I",
      "body": [
-      "The ii-V-I is the most important progression in jazz. In major it is ii7-V7-Imaj7. In minor it is iiø7-V7-i7, with a half-diminished ii chord. Many standards are strings of ii-V-I progressions in different keys.",
+      "The ii-V-I is the most important progression in jazz. In major it is ii7-V7-Imaj7. In minor it is ii\u00f87-V7-i7, with a half-diminished ii chord. Many standards are strings of ii-V-I progressions in different keys.",
       "Play each chord with a shell or a rootless voicing and make the guide tones move by half step."
      ],
      "examples": [
@@ -4832,12 +5071,12 @@
   },
   {
    "id": "line-cliches-and-inner-voices",
-   "title": "Line clichés and inner voices",
+   "title": "Line clich\u00e9s and inner voices",
    "level": "advanced",
    "summary": "Keep the chord the same and let one inner note move by step.",
    "objectives": [
-    "Play a minor line cliché: i, i(maj7), i7, i6.",
-    "Play a major line cliché and a sus shimmer.",
+    "Play a minor line clich\u00e9: i, i(maj7), i7, i6.",
+    "Play a major line clich\u00e9 and a sus shimmer.",
     "Use an augmented climb in a gospel I chord."
    ],
    "prerequisites": [
@@ -4846,9 +5085,9 @@
    ],
    "sections": [
     {
-     "heading": "The minor line cliché",
+     "heading": "The minor line clich\u00e9",
      "body": [
-      "In a line cliché the chord stays the same, and one voice moves by step. In the minor version, the top voice descends chromatically: A, G#, G, F#, over an A minor chord. The harmony changes names with each note: Am, Am(maj7), Am7, Am6 or F#m7b5.",
+      "In a line clich\u00e9 the chord stays the same, and one voice moves by step. In the minor version, the top voice descends chromatically: A, G#, G, F#, over an A minor chord. The harmony changes names with each note: Am, Am(maj7), Am7, Am6 or F#m7b5.",
       "Play the left hand as an A in the bass and the right hand as a triad with the moving note on top."
      ],
      "examples": [
@@ -4859,15 +5098,15 @@
         "Am7",
         "Am6"
        ],
-       "caption": "A minor line cliché: the line moves A, G, F#.",
+       "caption": "A minor line clich\u00e9: the line moves A, G, F#.",
        "octave": 4
       }
      ]
     },
     {
-     "heading": "Major clichés and suspensions",
+     "heading": "Major clich\u00e9s and suspensions",
      "body": [
-      "A major line cliché uses a rising or falling inner voice over a major chord: C, C+ (augmented), C6. The augmented chord gives a sense of climbing to IV: I-I+-I6-IV. A sus shimmer moves a suspended fourth or second down to the third and back: I, Isus2, Isus4, I.",
+      "A major line clich\u00e9 uses a rising or falling inner voice over a major chord: C, C+ (augmented), C6. The augmented chord gives a sense of climbing to IV: I-I+-I6-IV. A sus shimmer moves a suspended fourth or second down to the third and back: I, Isus2, Isus4, I.",
       "These small movements are a good way to keep a vamp interesting."
      ],
      "examples": [
@@ -4886,9 +5125,9 @@
      ]
     },
     {
-     "heading": "Using clichés in a piece",
+     "heading": "Using clich\u00e9s in a piece",
      "body": [
-      "Use a line cliché on a long chord: four bars of one chord. Play the moving line in the top voice or an inner voice, and keep the bass steady. Resolve with a normal cadence, such as iv-V-i.",
+      "Use a line clich\u00e9 on a long chord: four bars of one chord. Play the moving line in the top voice or an inner voice, and keep the bass steady. Resolve with a normal cadence, such as iv-V-i.",
       "The effect is of a slow, deliberate pull in the harmony."
      ]
     }
@@ -4943,7 +5182,7 @@
         "Dm7",
         "G7"
        ],
-       "caption": "I - #i°7 - ii7 - V7: a bossa-style turnaround.",
+       "caption": "I - #i\u00b07 - ii7 - V7: a bossa-style turnaround.",
        "octave": 4,
        "key": "C major"
       },
@@ -4959,7 +5198,7 @@
      "heading": "Common-tone and rootless dominant",
      "body": [
       "A diminished chord can also share a note with the chord it leaves. In a common-tone diminished chord, the root of the tonic stays in the diminished chord, and the other notes move around it. The chord sounds like a quick 'wobble' that returns to the tonic.",
-      "A diminished seventh chord is also a rootless dominant 7b9: Bdim7 contains the notes of G7b9 without the root. So vii°7 is a substitute for V7."
+      "A diminished seventh chord is also a rootless dominant 7b9: Bdim7 contains the notes of G7b9 without the root. So vii\u00b07 is a substitute for V7."
      ],
      "examples": [
       {
@@ -4971,7 +5210,7 @@
         "G7",
         "C"
        ],
-       "caption": "A common-tone diminished chord: I - i°7 - I - V - I.",
+       "caption": "A common-tone diminished chord: I - i\u00b07 - I - V - I.",
        "octave": 4,
        "key": "C major"
       }
@@ -5553,7 +5792,11 @@
        ],
        "caption": "I-IV-V-I: one chord per bar in 3/4.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        3,
+        4
+       ]
       },
       {
        "type": "sequence",
@@ -5564,7 +5807,11 @@
         "Am"
        ],
        "caption": "i-iv-V-i: a minor waltz.",
-       "octave": 4
+       "octave": 4,
+       "time_signature": [
+        3,
+        4
+       ]
       }
      ]
     },
@@ -5585,7 +5832,11 @@
        ],
        "caption": "I-vi-IV-V in 12/8: the doo-wop progression with a triplet feel.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        12,
+        8
+       ]
       },
       {
        "type": "sequence",
@@ -5597,7 +5848,11 @@
        ],
        "caption": "I-V-vi-IV in 6/8: a ballad.",
        "octave": 4,
-       "key": "C major"
+       "key": "C major",
+       "time_signature": [
+        6,
+        8
+       ]
       }
      ]
     },
@@ -5614,8 +5869,14 @@
         "Ebm7",
         "Bbm7"
        ],
-       "caption": "A 5/4 vamp: i7 and v7.",
-       "octave": 4
+       "caption": "A 5/4 vamp: i7 and v7, two bars each, counted 3 + 2. Tap the groups first, then add the left hand on beats 1 and 4.",
+       "octave": 4,
+       "time_signature": [
+        5,
+        4
+       ],
+       "bars": 2,
+       "loop": true
       }
      ]
     }
@@ -5627,7 +5888,7 @@
      "goal": 3
     }
    ],
-   "revision": 1,
+   "revision": 2,
    "tags": [
     "rhythm",
     "meter",
@@ -5644,7 +5905,7 @@
    "objectives": [
     "Play a diatonic and a chromatic walk-up from I to IV or I to V.",
     "Use diminished passing chords in a walk-up.",
-    "Use the IV-#iv°-I6/4-V-I ending."
+    "Use the IV-#iv\u00b0-I6/4-V-I ending."
    ],
    "prerequisites": [
     "gospel-progressions",
@@ -5689,7 +5950,7 @@
     {
      "heading": "To the dominant",
      "body": [
-      "To walk up to V, climb from I to V through the scale and pass through the raised fourth. The typical ending is IV, #iv°, I6/4 and then V and I. The diminished chord on the raised fourth leads up to the 6/4 chord, which resolves to V.",
+      "To walk up to V, climb from I to V through the scale and pass through the raised fourth. The typical ending is IV, #iv\u00b0, I6/4 and then V and I. The diminished chord on the raised fourth leads up to the 6/4 chord, which resolves to V.",
       "This pattern ends a song with drama and is a staple of the gospel and soul closing."
      ],
      "examples": [
@@ -5705,7 +5966,7 @@
         "G",
         "C"
        ],
-       "caption": "The walk-up to V and its ending: I, ii, iii, IV, #iv°, I6/4, V, I.",
+       "caption": "The walk-up to V and its ending: I, ii, iii, IV, #iv\u00b0, I6/4, V, I.",
        "octave": 4,
        "octaves": [
         4,

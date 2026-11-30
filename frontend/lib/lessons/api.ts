@@ -8,8 +8,31 @@ export type LessonStatus = "not_started" | "in_progress" | "practised";
 export type ExampleType = "chord" | "scale" | "interval" | "sequence";
 
 export type ExampleItem = { label: string; notes: string[]; midi: number[]; detail: string | null };
-export type PlayStep = { notes: number[]; start: number; duration: number; item: number };
-export type Example = { type: ExampleType; caption: string; items: ExampleItem[]; play: PlayStep[]; tempo: number };
+export type PlayStep = { notes: number[]; start: number; duration: number; item: number; bar?: number | null; count?: number | null };
+/** Set when the lesson gives an example a time signature: the bar, the click, how it is counted. */
+export type ExampleMeter = {
+  time_signature: number[];
+  bar_beats: number;
+  total_beats: number;
+  bars: number;
+  click: { at: number; accent: boolean }[]; // the clicks of ONE bar, repeated for every bar
+  counting: string[];
+  felt_beat: number;
+  felt_name: string;
+  compound: boolean;
+  groups: number[];
+  loop: boolean;
+};
+export type CompEvent = { midi: number; hand: "L" | "R"; start_beat: number; duration_beats: number; chord_index: number; velocity: number };
+export type Example = {
+  type: ExampleType;
+  caption: string;
+  items: ExampleItem[];
+  play: PlayStep[];
+  tempo: number;
+  meter?: ExampleMeter | null;
+  comping?: CompEvent[];
+};
 export type Section = { heading: string; body: string[]; examples: Example[] };
 export type Goal = {
   kind: string;

@@ -115,6 +115,14 @@ describe("progression settings", () => {
     expect(restoreProgression(null)).toBeNull();
     expect(restoreProgression({ slug: "ok", tempo: 9000, level: "godlike", tonic: "Z" })).toEqual({ slug: "ok", tonic: null, level: "intermediate", hands: "both", tempo: 200 });
   });
+  it("remembers the time signature the learner chose", () => {
+    const s = { slug: "ii-v-i", tonic: null, level: "intermediate" as const, hands: "both" as const, tempo: 90, meter: "6/8" };
+    expect(restoreProgression(JSON.parse(JSON.stringify(serializeProgression(s))))).toEqual(s);
+    const q = Object.fromEntries(new URL(progressionHref(s), "http://x").searchParams);
+    expect(progressionFromQuery(q).meter).toBe("6/8");
+    expect(restoreProgression({ slug: "ok", meter: "6/7" })).not.toHaveProperty("meter");
+    expect(progressionFromQuery({ meter: "<script>" })).toEqual({});
+  });
   it("ignores bad address parameters", () => {
     expect(progressionFromQuery({ key: "Q", level: "nope", hands: "x", tempo: "abc" })).toEqual({});
     expect(progressionFromQuery({})).toEqual({});

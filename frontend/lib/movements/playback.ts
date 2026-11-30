@@ -20,14 +20,20 @@ export function stepAtBeat(version: Pick<Version, "steps">, beat: number): numbe
   return 0;
 }
 
-/** The notes a version plays: `comping`, or `playback` for responses from an older server. */
-export const compingOf = (version: Pick<Version, "comping" | "playback">): PlaybackEvent[] => version.comping ?? version.playback ?? [];
+/** How the chords are sounded: "feel" plays the bass and comping pattern of the time signature,
+ *  "block" strikes and holds each chord for its whole length. */
+export type SoundStyle = "feel" | "block";
+
+/** The notes a version plays: the meter's `comping` pattern (or `playback` for responses from an
+ *  older server), or in "block" style the held chords of `playback`. */
+export const compingOf = (version: Pick<Version, "comping" | "playback">, style: SoundStyle = "feel"): PlaybackEvent[] =>
+  style === "block" ? (version.playback ?? version.comping ?? []) : (version.comping ?? version.playback ?? []);
 
 /** Notes to schedule, starting from `fromBeat` (0 = from the top). Notes already finished are
  *  dropped; a note that is mid-way keeps only its remaining length. Muted hands are left out. */
-export function eventsFrom(version: Pick<Version, "comping" | "playback">, fromBeat: number, hands: Hands): ScheduledEvent[] {
+export function eventsFrom(version: Pick<Version, "comping" | "playback">, fromBeat: number, hands: Hands, style: SoundStyle = "feel"): ScheduledEvent[] {
   const groups = new Map<string, { notes: number[]; start: number; duration: number }>();
-  for (const e of compingOf(version)) {
+  for (const e of compingOf(version, style)) {
     if (!hands[e.hand]) continue;
     const end = e.start_beat + e.duration_beats;
     if (end <= fromBeat + EPS) continue;
@@ -88,9 +94,9 @@ export function resumeBeat(beat: number, version: Pick<Version, "total_beats">):
 }
 
 /** The same notes as `eventsFrom`, placed in seconds for `PianoAudio.scheduleAt`. */
-export function notesFrom(version: Pick<Version, "comping" | "playback">, fromBeat: number, hands: Hands, tempo: number) {
+export function notesFrom(version: Pick<Version, "comping" | "playback">, fromBeat: number, hands: Hands, tempo: number, style: SoundStyle = "feel") {
   const spb = beatSeconds(tempo);
-  return eventsFrom(version, fromBeat, hands).flatMap((e) =>
+  return eventsFrom(version, fromBeat, hands, style).flatMap((e) =>
     e.notes.map((midi) => ({ midi, startSeconds: e.start * spb, durationSeconds: e.duration * spb })),
   );
 }

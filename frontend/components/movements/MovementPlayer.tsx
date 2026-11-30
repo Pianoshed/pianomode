@@ -4,6 +4,7 @@ import { Pause, Play, Repeat, Timer } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SaveToLibrary } from "@/components/library/SaveToLibrary";
+import { MeterStrip } from "@/components/movements/MeterStrip";
 import { type ProgressionSettings, serializeProgression } from "@/lib/library/progression";
 import { Notice } from "@/components/ui/Notice";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -30,10 +31,12 @@ import {
   notesFrom,
   overlayFromStep,
   resumeBeat,
+  type SoundStyle,
   stepAtBeat,
   stepEvent,
 } from "@/lib/movements/playback";
-import { clicksFor, countInLength, countInPulseAt } from "@/lib/movements/count";
+import { clicksFor, countInLength, countInPulseAt, pulsesOf } from "@/lib/movements/count";
+import { feelOf, feltTempoText, meterChoices, meterLabel, parseMeter, positionAt, sameMeter, stepWhen } from "@/lib/movements/meter";
 import { type Playback, PianoAudio } from "@/lib/piano/audio";
 import { ClickScheduler, createClicker } from "@/lib/practice/metronome";
 import { WHITE_COUNT, keyFor } from "@/lib/piano/keys";
@@ -46,7 +49,7 @@ const HAND_LABEL: Record<HandMode, string> = { both: "Both hands", L: "Left hand
 
 type Source = { slug: string; previewId?: undefined } | { previewId: string; slug?: undefined };
 
-function useMovement(source: Source, tonic: string | null) {
+function useMovement(source: Source, tonic: string | null, meter: string | null) {
   const [state, setState] = useState<{ detail: MovementDetail | null; error: string | null; loading: boolean }>({
     detail: null,
     error: null,
@@ -60,7 +63,7 @@ function useMovement(source: Source, tonic: string | null) {
       ? adminPreview(source.previewId).then((r) =>
           r.ok ? { ok: true as const, data: { movement: r.data.movement, live: true, score_meaning: "" } } : r,
         )
-      : getMovement(source.slug as string, tonic ?? undefined);
+      : getMovement(source.slug as string, tonic ?? undefined, meter ?? undefined);
     void request.then((r) => {
       if (cancelled) return;
       setState(r.ok ? { detail: r.data, error: null, loading: false } : { detail: null, error: failureText(r), loading: false });
@@ -69,7 +72,7 @@ function useMovement(source: Source, tonic: string | null) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, tonic]);
+  }, [id, tonic, meter]);
   return state;
 }
 
@@ -79,8 +82,11 @@ export type InitialSettings = Partial<Omit<ProgressionSettings, "slug">>;
 export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const initial = source.initial;
   const [tonic, setTonic] = useState<string | null>(initial?.tonic ?? null);
-  const { detail, error, loading } = useMovement(source, tonic);
+  const [meter, setMeter] = useState<string | null>(initial?.meter ?? null); // null: the movement's own time signature
+  const { detail, error, loading } = useMovement(source, tonic, meter);
   const movement: Built | null = detail?.movement ?? null;
+  // The time signature the movement was written in, so the picker can say "(original)".
+  const homeMeter: number[] | null = detail?.original_time_signature ?? (movement && meter === null ? movement.time_signature : null);
 
   const [level, setLevel] = useState<Level>(initial?.level ?? "intermediate");
   const [compare, setCompare] = useState<Level | null>(null);
@@ -90,6 +96,9 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const [metronome, setMetronome] = useState(true);
   const [countIn, setCountIn] = useState(true);
   const [countNum, setCountNum] = useState<number | null>(null); // which count-in beat is sounding
+  const [sound, setSound] = useState<SoundStyle>("feel"); // the meter's comping pattern, or held chords
+  const [pos, setPos] = useState<{ bar: number; pulse: number } | null>(null); // where the music is in the bar grid
+  const lastPos = useRef("");
   const [playing, setPlaying] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [picked, setPicked] = useState(0);
@@ -108,10 +117,12 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const available = LEVELS.filter((l) => versions.has(l));
   const version = versions.get(level) ?? versions.get(available[0] as Level);
   const hands = HANDS[handMode];
+  const feel = useMemo(() => (version ? feelOf(version) : null), [version]);
+  const pulses = useMemo(() => (version ? pulsesOf(version) : []), [version]);
 
   // What the loop callbacks need, kept in a ref so they never read stale values.
-  const live = useRef({ version, hands, tempo, loop, layers: prefs.layers, metronome, countIn });
-  live.current = { version, hands, tempo, loop, layers: prefs.layers, metronome, countIn };
+  const live = useRef({ version, hands, tempo, loop, layers: prefs.layers, metronome, countIn, sound });
+  live.current = { version, hands, tempo, loop, layers: prefs.layers, metronome, countIn, sound };
 
   const audio = useCallback(() => (audioRef.current ??= new PianoAudio()), []);
 
@@ -154,6 +165,8 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
     stopSound();
     setPlaying(false);
     setCountNum(null);
+    setPos(null);
+    lastPos.current = "";
     if (progressRef.current) progressRef.current.style.width = "0%";
   }, [stopSound]);
 
@@ -184,7 +197,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
       sched.start(clicks[Symbol.iterator](), {});
       const origin = sched.startedAt ?? ctx.currentTime;
       const musicAt = origin + lead * spb;
-      const pb = a.scheduleAt(musicAt, notesFrom(v, fromBeat, h, t), layers);
+      const pb = a.scheduleAt(musicAt, notesFrom(v, fromBeat, h, t, live.current.sound), layers);
       const tick = () => {
         const cur = run.current;
         const lv = live.current.version;
@@ -192,7 +205,9 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
         const beat = cur.fromBeat + (ctx.currentTime - cur.musicAt) / beatSeconds(cur.tempo);
         if (beat < cur.fromBeat - 1e-6) {
           // Counting in: show 1, 2, 3 … and keep the first chord on screen.
-          setCountNum(countInPulseAt(lv, Math.max(0, beat - cur.fromBeat + cur.lead)));
+          const n = countInPulseAt(lv, Math.max(0, beat - cur.fromBeat + cur.lead));
+          setCountNum(n);
+          setPos((p) => (p?.pulse === n && p.bar === 0 ? p : { bar: 0, pulse: n }));
           cur.raf = requestAnimationFrame(tick);
           return;
         }
@@ -203,6 +218,12 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
           return;
         }
         setActiveStep(stepAtBeat(lv, beat));
+        const here = positionAt(lv, beat);
+        const key = `${here.bar}:${here.pulse}`;
+        if (key !== lastPos.current) {
+          lastPos.current = key;
+          setPos({ bar: here.bar, pulse: here.pulse });
+        }
         if (progressRef.current) progressRef.current.style.width = `${(beat / lv.total_beats) * 100}%`;
         cur.raf = requestAnimationFrame(tick);
       };
@@ -222,7 +243,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   };
 
   // Changing the version, the hands or the tempo while playing carries on from the same place.
-  const restartKey = `${version?.level}|${handMode}|${tempo}`;
+  const restartKey = `${version?.level}|${handMode}|${tempo}|${sound}`;
   const lastRestart = useRef(restartKey);
   useEffect(() => {
     if (lastRestart.current === restartKey) return;
@@ -235,7 +256,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   }, [restartKey]);
 
   useEffect(() => () => stopSound(), [stopSound]);
-  useEffect(() => stop, [tonic, stop]); // leaving a key stops the music in the old one
+  useEffect(() => stop, [tonic, meter, stop]); // leaving a key or a time signature stops the music in the old one
 
   const shown = playing ? activeStep : picked;
   const step: Step | undefined = version?.steps[Math.min(shown, (version?.steps.length ?? 1) - 1)];
@@ -327,6 +348,19 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
               </button>
             </div>
           </div>
+          {feel ? (
+            <div className="mb-2.5">
+              <MeterStrip
+                timeSignature={version.time_signature}
+                feel={feel}
+                pulses={pulses}
+                active={pos ? pos.pulse : null}
+                bar={pos && pos.bar > 0 ? pos.bar : null}
+                bars={pos && pos.bar > 0 ? positionAt(version, 0).bars : undefined}
+                countingIn={pos?.bar === 0}
+              />
+            </div>
+          ) : null}
           <PianoKeyboard
             keyWidth={prefs.keyWidth}
             held={held}
@@ -363,8 +397,9 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
       {audioProblem ? <Notice tone="error">{audioProblem}</Notice> : null}
       {detail?.live && !source.previewId ? (
         <Notice>
-          Built just now in {prettyNote(tonic ?? "")} from the same chord pattern. The reviewed version is in{" "}
-          {prettyNote(homeTonic)}.
+          Built just now{tonic ? <> in {prettyNote(tonic)}</> : null}
+          {meter ? <> in {meter}</> : null} from the same chord pattern. The reviewed version is in{" "}
+          {tonic ? prettyNote(homeTonic) : meterLabel(homeMeter ?? movement.time_signature)}.
         </Notice>
       ) : null}
       {source.previewId ? <Notice>Preview of an unpublished movement. Learners cannot see this.</Notice> : null}
@@ -434,7 +469,44 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
               onChange={(e) => setTempo(Number(e.target.value))}
               className="w-full accent-[rgb(var(--c-accent))]"
             />
+            {feel && feltTempoText(tempo, feel) ? <span className="mt-1 block text-xs text-muted">= {feltTempoText(tempo, feel)}</span> : null}
           </label>
+          {!source.previewId ? (
+            <label className="block text-sm">
+              <span className="mb-1.5 block font-medium">Time signature</span>
+              <select
+                value={meter ?? meterLabel(homeMeter ?? movement.time_signature)}
+                onChange={(e) => {
+                  const next = parseMeter(e.target.value);
+                  setMeter(next && homeMeter && sameMeter(next, homeMeter) ? null : e.target.value);
+                }}
+                className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm"
+              >
+                {meterChoices(homeMeter ?? movement.time_signature).map((m) => (
+                  <option key={meterLabel(m)} value={meterLabel(m)}>
+                    {meterLabel(m)}{homeMeter && sameMeter(m, homeMeter) ? " (original)" : ""}
+                  </option>
+                ))}
+              </select>
+              <span className="mt-1 block text-xs text-muted">The chords, bars, click and accompaniment all follow it.</span>
+            </label>
+          ) : null}
+          <fieldset>
+            <legend className="mb-1.5 text-sm font-medium">Accompaniment</legend>
+            <div className="flex gap-1.5">
+              {([["feel", "Meter feel"], ["block", "Held chords"]] as const).map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={sound === k}
+                  onClick={() => setSound(k)}
+                  className={`min-h-11 flex-1 rounded-lg border px-2 text-sm font-semibold ${sound === k ? "border-accent bg-accent text-accent-fg" : "border-line bg-surface hover:bg-surface-2"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
           {!source.previewId ? (
             <label className="block text-sm">
               <span className="mb-1.5 block font-medium">Key</span>
@@ -489,7 +561,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
                         <span className="flex flex-wrap items-baseline justify-between gap-x-3">
                           <span className="text-lg font-bold">{prettyNote(s.symbol)}</span>
                           <span className="text-sm text-muted">
-                            {s.roman ?? ""} · {s.duration} beat{s.duration === 1 ? "" : "s"}
+                            {s.roman ? `${s.roman} · ` : ""}{stepWhen(s)}
                           </span>
                         </span>
                         <span className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-sm">
@@ -551,7 +623,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
           <SaveToLibrary
             kind="progression"
             defaultTitle={`${movement.name} in ${tonic ?? homeTonic}`.slice(0, 120)}
-            build={() => ({ data: serializeProgression({ slug: source.slug as string, tonic, level, hands: handMode, tempo }) })}
+            build={() => ({ data: serializeProgression({ slug: source.slug as string, tonic, level, hands: handMode, tempo, meter }) })}
           />
         </section>
       ) : null}

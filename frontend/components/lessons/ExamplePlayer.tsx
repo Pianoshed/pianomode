@@ -2,11 +2,16 @@
 
 import { Check, Hand, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MeterStrip } from "@/components/movements/MeterStrip";
 import { PianoKeyboard } from "@/components/piano/PianoKeyboard";
 import { prettyNote } from "@/components/piano/shared";
 import { buttonStyles } from "@/components/ui/button";
 import type { Example } from "@/lib/lessons/api";
-import { centreOfItem, eventsFor, exampleBeats, itemAtBeat, overlayForItem } from "@/lib/lessons/lesson";
+import { barOfItem, centreOfItem, eventsFor, exampleBeats, exampleRun, itemAtBeat, meterOf, overlayForItem } from "@/lib/lessons/lesson";
+import { countInPulseAt, pulsesOf } from "@/lib/movements/count";
+import { feelOf, feltTempoText, positionAt } from "@/lib/movements/meter";
+import { type SoundStyle, beatSeconds } from "@/lib/movements/playback";
+import { ClickScheduler, createClicker } from "@/lib/practice/metronome";
 import { PianoAudio, type Playback } from "@/lib/piano/audio";
 import { keyFor } from "@/lib/piano/keys";
 import { EMPTY_HELD, type Held, type Source, heldNotes, isHeld, press, release } from "@/lib/piano/heldNotes";
@@ -33,22 +38,118 @@ export function ExamplePlayer({ example }: { example: Example }) {
   const achieved = useRef(false); // the current item was played right and is waiting to be let go
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<PianoAudio | null>(null);
-  const run = useRef<{ pb: Playback; startedAt: number; raf: number } | null>(null);
+  const [fitW, setFitW] = useState<number | null>(null); // the key width in use (fitted on a phone)
+  const run = useRef<{ pb: Playback; startedAt: number; raf: number; sched?: ClickScheduler } | null>(null);
+
+  // ---- examples in a time signature: metronome, count-in, repeat and the meter's own accompaniment
+  const meter = meterOf(example);
+  const feel = useMemo(() => (meter ? feelOf(meter) : null), [meter]);
+  const [tempo, setTempo] = useState(example.tempo);
+  const [metronome, setMetronome] = useState(true);
+  const [countIn, setCountIn] = useState(true);
+  const [loop, setLoop] = useState(meter?.loop ?? false);
+  const [sound, setSound] = useState<SoundStyle>((example.comping?.length ?? 0) > 0 ? "feel" : "block");
+  const [pos, setPos] = useState<{ bar: number; pulse: number } | null>(null);
+  const lastPos = useRef("");
+  const liveRef = useRef({ tempo, metronome, countIn, loop, sound, layers: prefs.layers });
+  liveRef.current = { tempo, metronome, countIn, loop, sound, layers: prefs.layers };
   const audio = useCallback(() => (audioRef.current ??= new PianoAudio()), []);
 
   useEffect(() => setPrefs(loadPrefs(window.localStorage)), []);
 
-  const stop = useCallback(() => {
+  const stopSound = useCallback(() => {
     const r = run.current;
     if (r) {
       cancelAnimationFrame(r.raf);
       r.pb.stop();
+      r.sched?.stop();
       run.current = null;
     }
     audioRef.current?.allNotesOff();
-    setPlaying(false);
   }, []);
+  const stop = useCallback(() => {
+    stopSound();
+    setPlaying(false);
+    setPos(null);
+    lastPos.current = "";
+  }, [stopSound]);
   useEffect(() => stop, [stop]);
+
+  /** Play a metered example: the click and the notes share one audio-clock origin, so they cannot
+   *  drift apart. A vamp is scheduled several passes ahead so the repeat has no gap. */
+  const startMeter = useCallback(
+    async (withCountIn: boolean) => {
+      const m = example.meter;
+      const a = audio();
+      if (!m) return;
+      if (!(await a.resume()) || !a.context) {
+        setProblem("This browser could not start sound. The notes are still shown on the keyboard.");
+        return;
+      }
+      setProblem(null);
+      stopSound();
+      const ctx = a.context;
+      const cfg = liveRef.current;
+      const passes = cfg.loop ? 8 : 1;
+      const plan = exampleRun(example, cfg.tempo, { countIn: withCountIn && cfg.countIn, style: cfg.sound, passes });
+      if (!plan) return;
+      const shape = { time_signature: m.time_signature, total_beats: m.total_beats, bar_beats: m.bar_beats, click: m.click };
+      const spb = beatSeconds(cfg.tempo);
+      const clicker = createClicker(ctx, () => 0.6);
+      const sched = new ClickScheduler({
+        now: () => ctx.currentTime,
+        // The count-in always sounds; the Metronome switch (read live) governs the clicks after it.
+        play: (at, click) => (click.countIn || liveRef.current.metronome ? clicker(at, click) : undefined),
+        setTimer: (fn, ms) => window.setTimeout(fn, ms),
+        clearTimer: (id) => window.clearTimeout(id as number),
+      });
+      sched.start(plan.clicks[Symbol.iterator](), {});
+      const musicAt = (sched.startedAt ?? ctx.currentTime) + plan.leadSeconds;
+      const pb = a.scheduleAt(musicAt, plan.notes, cfg.layers);
+      const leadBeats = plan.leadSeconds / spb;
+      const tick = () => {
+        const cur = run.current;
+        if (!cur) return;
+        const beat = (ctx.currentTime - musicAt) / spb;
+        if (beat < 0) {
+          const n = countInPulseAt(shape, Math.max(0, beat + leadBeats));
+          setPos((p) => (p?.bar === 0 && p.pulse === n ? p : { bar: 0, pulse: n }));
+          setIndex(0);
+          cur.raf = requestAnimationFrame(tick);
+          return;
+        }
+        if (beat >= m.total_beats * passes - 1e-3) {
+          if (liveRef.current.loop) void startMeter(false);
+          else stop();
+          return;
+        }
+        const within = beat % m.total_beats;
+        setIndex(itemAtBeat(example, within));
+        const here = positionAt(shape, within);
+        const key = `${here.bar}:${here.pulse}`;
+        if (key !== lastPos.current) {
+          lastPos.current = key;
+          setPos({ bar: here.bar, pulse: here.pulse });
+        }
+        cur.raf = requestAnimationFrame(tick);
+      };
+      run.current = { pb, startedAt: performance.now(), raf: 0, sched };
+      setIndex(0);
+      setPlaying(true);
+      run.current.raf = requestAnimationFrame(tick);
+    },
+    [audio, example, stop, stopSound],
+  );
+
+  // Changing the tempo, the accompaniment or repeat while playing carries on from the top.
+  const restartKey = `${tempo}|${sound}|${loop}`;
+  const lastRestart = useRef(restartKey);
+  useEffect(() => {
+    if (lastRestart.current === restartKey) return;
+    lastRestart.current = restartKey;
+    if (run.current && meter) void startMeter(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restartKey]);
 
 
   // ---- keys pressed by the learner (mouse, touch or MIDI keyboard)
@@ -116,12 +217,13 @@ export function ExamplePlayer({ example }: { example: Example }) {
     const el = scrollRef.current;
     const mid = item ? centreOfItem(item) : null;
     const k = mid === null ? undefined : keyFor(mid);
-    if (el && k) el.scrollLeft = Math.max(0, (k.x + 0.5) * prefs.keyWidth - el.clientWidth / 2);
-  }, [item, prefs.keyWidth]);
+    if (el && k) el.scrollLeft = Math.max(0, (k.x + 0.5) * (fitW ?? prefs.keyWidth) - el.clientWidth / 2);
+  }, [item, prefs.keyWidth, fitW]);
 
   const playAll = async () => {
     if (playing) return stop();
     if (mine) stopMine();
+    if (meter) return startMeter(true);
     const a = audio();
     if (!(await a.resume())) {
       setProblem("This browser could not start sound. The notes are still shown on the keyboard.");
@@ -175,6 +277,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
     <figure className="my-4 rounded-xl border border-line bg-surface p-3" aria-label={example.caption}>
       <PianoKeyboard
         keyWidth={prefs.keyWidth}
+        onFit={setFitW}
         held={new Set(heldNotes(held))}
         overlay={overlay}
         labels={{ mode: "none", accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}
@@ -183,6 +286,57 @@ export function ExamplePlayer({ example }: { example: Example }) {
         onKeyUp={(n) => keyUp(n, "pointer")}
       />
       <figcaption className="mt-3 text-sm">{prettyNote(example.caption)}</figcaption>
+      {meter && feel ? (
+        <div className="mt-3 space-y-3 rounded-lg bg-surface-2 p-3">
+          <MeterStrip
+            timeSignature={meter.time_signature}
+            feel={feel}
+            pulses={pulsesOf({ click: meter.click, time_signature: meter.time_signature })}
+            active={pos ? pos.pulse : null}
+            bar={pos && pos.bar > 0 ? pos.bar : null}
+            bars={pos && pos.bar > 0 ? meter.bars : undefined}
+            countingIn={pos?.bar === 0}
+          />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <label className="block min-w-[10rem] flex-1 text-sm">
+              <span className="mb-1 flex justify-between font-medium">
+                <span>Tempo</span>
+                <span className="text-muted">{tempo} BPM</span>
+              </span>
+              <input
+                type="range" min={30} max={200} value={tempo} aria-label="Tempo"
+                onChange={(e) => setTempo(Number(e.target.value))}
+                className="w-full accent-[rgb(var(--c-accent))]"
+              />
+              {feltTempoText(tempo, feel) ? <span className="block text-xs text-muted">= {feltTempoText(tempo, feel)}</span> : null}
+            </label>
+            <div className="flex flex-wrap gap-1.5">
+              {([["Repeat", loop, setLoop], ["Metronome", metronome, setMetronome], ["Count-in", countIn, setCountIn]] as const).map(([label, on, set]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => set(!on)}
+                  className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:bg-surface-2"}`}
+                >
+                  {label}
+                </button>
+              ))}
+              {(example.comping?.length ?? 0) > 0 ? (
+                <button
+                  type="button"
+                  aria-pressed={sound === "feel"}
+                  onClick={() => setSound(sound === "feel" ? "block" : "feel")}
+                  className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${sound === "feel" ? "border-accent bg-accent-soft" : "border-line bg-surface hover:bg-surface-2"}`}
+                  title="Play the bass and comping pattern of this time signature, or hold each chord"
+                >
+                  {sound === "feel" ? "Meter feel" : "Held chords"}
+                </button>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => void playAll()} className={buttonStyles({ variant: "primary" })}>
           {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
@@ -207,6 +361,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
                   {mine && done.includes(i) ? <Check aria-label="Played" className="mr-1 inline h-3.5 w-3.5 text-accent" /> : null}
                   {prettyNote(it.label)}
                   {it.detail && example.type !== "interval" ? <span className="ml-1.5 text-xs text-muted">{it.detail}</span> : null}
+                  {meter && barOfItem(example, i) ? <span className="ml-1.5 text-xs text-muted">bar {barOfItem(example, i)}</span> : null}
                 </button>
               </li>
             ))}

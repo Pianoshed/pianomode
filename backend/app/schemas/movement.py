@@ -66,6 +66,9 @@ class StepOut(Resp):
     tensions: list[str]
     explanation: list[str]
     cost: float
+    bar: int = 1  # bar the chord starts in (from 1) and the pulse of that bar it starts on
+    count: float = 1.0
+    bars: float = 1.0  # how long it lasts, in bars
 
 
 class PlaybackEventOut(Resp):
@@ -101,6 +104,12 @@ class VersionOut(Resp):
     bar_beats: float = 4.0
     click: list[ClickOut] = []
     comping: list[PlaybackEventOut] = []
+    # How the meter is counted and felt, so the tempo reads the way a musician counts it.
+    counting: list[str] = []
+    felt_beat: float = 1.0  # quarter notes in one felt beat (1.5 for 6/8)
+    felt_name: str = "quarter"
+    compound: bool = False
+    groups: list[int] = []
 
 
 class BuiltOut(Resp):
@@ -121,7 +130,10 @@ class BuiltOut(Resp):
 
 class MovementDetailOut(Resp):
     movement: BuiltOut
-    live: bool  # True: built now (for another key); False: the frozen published snapshot
+    live: bool  # True: built now (for another key or meter); False: the frozen published snapshot
+    # The time signature the movement was written in, so a learner who re-laid it in another
+    # meter can find their way back.
+    original_time_signature: list[int] | None = None
     score_meaning: str = (
         "Cost is a ranking of how smooth and easy a voicing is (lower is smoother); it is not a "
         "measure of musical quality."

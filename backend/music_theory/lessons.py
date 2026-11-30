@@ -27,6 +27,17 @@ from music_theory.errors import TheoryError
 from music_theory.exercises import DIFFICULTIES, KINDS
 from music_theory.intervals import interval_between_notes
 from music_theory.keys import Key
+from music_theory.meter import (
+    Chunk,
+    bar_length,
+    bar_position,
+    click_pattern,
+    comp_across_bars,
+    default_tempo,
+    feel_of,
+    pulse_length,
+    valid_time_signature,
+)
 from music_theory.notes import parse_note
 from music_theory.roman import analyze_chord
 from music_theory.scales import make_scale
@@ -107,6 +118,42 @@ class PlayStep:
     start: float
     duration: float
     item: int  # index of the ExampleItem that is sounding
+    bar: int | None = None  # with a time signature: the bar it starts in, from 1
+    count: float | None = None  # ... and the pulse of that bar it starts on
+
+
+@dataclass(frozen=True)
+class ClickMark:
+    at: float  # beats (quarter notes) from the bar line
+    accent: bool
+
+
+@dataclass(frozen=True)
+class CompEvent:
+    midi: int
+    hand: str
+    start_beat: float
+    duration_beats: float
+    chord_index: int
+    velocity: int = 78
+
+
+@dataclass(frozen=True)
+class MeterInfo:
+    """What an example needs to count and click in its time signature. Set only when the lesson
+    gives one; examples about notes and chords alone carry none."""
+
+    time_signature: tuple[int, int]
+    bar_beats: float  # one bar, in quarter-note beats
+    total_beats: float
+    bars: float
+    click: tuple[ClickMark, ...]  # the clicks of ONE bar, repeated for every bar
+    counting: tuple[str, ...]  # what to say on each pulse of a bar
+    felt_beat: float  # quarter notes in one felt beat (1.5 for 6/8)
+    felt_name: str
+    compound: bool
+    groups: tuple[int, ...]
+    loop: bool = False  # a vamp: the player starts with repeat on
 
 
 @dataclass(frozen=True)
@@ -116,6 +163,8 @@ class BuiltExample:
     items: tuple[ExampleItem, ...]
     play: tuple[PlayStep, ...]
     tempo: int = 80
+    meter: MeterInfo | None = None
+    comping: tuple[CompEvent, ...] = ()  # the rhythmic pattern for the meter; `play` stays block
 
 
 def _need(data: dict[str, Any], key: str, kind: type, where: str) -> Any:
@@ -156,6 +205,96 @@ def _per_chord(value: Any, n: int, kind: type, name: str, where: str) -> list[An
     return items
 
 
+MIN_TEMPO: Final = 30
+MAX_TEMPO: Final = 220
+MAX_BARS_PER_CHORD: Final = 8.0
+
+
+def _timing(
+    d: dict[str, Any], items: tuple[ExampleItem, ...], where: str, legacy_length: float
+) -> tuple[tuple[PlayStep, ...], int, MeterInfo | None, tuple[CompEvent, ...]]:
+    """Play steps, tempo, meter and comping for a list of chords.
+
+    Without `time_signature` the example keeps its old shape: each chord is struck and held for
+    `legacy_length` beats, at tempo 72, with no click. With it (`"time_signature": [6, 8]`) the
+    example is *in that meter*: a chord lasts `bars` bars (default one; a number, or one per chord;
+    0.5 is half a bar), the bar lines, accents and click follow the meter, and the chords are
+    comped the way the meter is played. Optional: `tempo` (quarter notes a minute), `comp`
+    ("meter", the default, or "block") and `loop` (a vamp: the player starts with repeat on)."""
+    ts_raw = d.get("time_signature")
+    tempo_raw = d.get("tempo")
+    if tempo_raw is not None and (
+        isinstance(tempo_raw, bool)
+        or not isinstance(tempo_raw, int)
+        or not MIN_TEMPO <= tempo_raw <= MAX_TEMPO
+    ):
+        raise _bad(f"{where}: tempo must be {MIN_TEMPO} to {MAX_TEMPO}.", "invalid_example")
+    if ts_raw is None:
+        for key in ("bars", "comp", "loop"):
+            if key in d:
+                raise _bad(f"{where}: {key!r} needs a time_signature.", "invalid_example")
+        steps = tuple(
+            PlayStep(it.midi, i * legacy_length, legacy_length, i) for i, it in enumerate(items)
+        )
+        return steps, int(tempo_raw or 72), None, ()
+    if (
+        not isinstance(ts_raw, list)
+        or len(ts_raw) != 2
+        or not all(isinstance(x, int) and not isinstance(x, bool) for x in ts_raw)
+        or not valid_time_signature(ts_raw[0], ts_raw[1])
+    ):
+        raise _bad(f"{where}: time_signature must look like [3, 4] or [6, 8].", "invalid_example")
+    num, den = ts_raw
+    n = len(items)
+    bars = _per_chord(d.get("bars", 1), n, (int, float), "bars", where) or [1] * n
+    comp = d.get("comp", "meter")
+    loop = d.get("loop", False)
+    if comp not in ("meter", "block"):
+        raise _bad(f"{where}: comp must be 'meter' or 'block'.", "invalid_example")
+    if not isinstance(loop, bool):
+        raise _bad(f"{where}: loop must be true or false.", "invalid_example")
+    bar, unit = bar_length(num, den), pulse_length(den)
+    steps_list: list[PlayStep] = []
+    chunks: list[Chunk] = []
+    beat = 0.0
+    for i, (it, b) in enumerate(zip(items, bars, strict=True)):
+        length = float(b) * bar
+        if not 0 < b <= MAX_BARS_PER_CHORD or abs(length / unit - round(length / unit)) > 1e-6:
+            raise _bad(
+                f"{where}: each chord lasts whole pulses of the bar, up to {MAX_BARS_PER_CHORD:g} "
+                "bars.",
+                "invalid_example",
+            )
+        bar_no, count = bar_position(beat, num, den)
+        steps_list.append(PlayStep(it.midi, round(beat, 4), round(length, 4), i, bar_no, count))
+        low = min(it.midi) - 12
+        chunks.append(Chunk(beat, length, (low if low >= 24 else min(it.midi),), it.midi, i))
+        beat += length
+    feel = feel_of(num, den)
+    meter = MeterInfo(
+        time_signature=(num, den),
+        bar_beats=round(bar, 4),
+        total_beats=round(beat, 4),
+        bars=round(beat / bar, 4),
+        click=tuple(ClickMark(a, acc) for a, acc in click_pattern(num, den)),
+        counting=feel.counting,
+        felt_beat=feel.felt_beat,
+        felt_name=feel.felt_name,
+        compound=feel.compound,
+        groups=feel.groups,
+        loop=loop,
+    )
+    comping = (
+        tuple(
+            CompEvent(e.midi, e.hand, e.start_beat, e.duration_beats, e.chord_index, e.velocity)
+            for e in comp_across_bars(chunks, num, den)
+        )
+        if comp == "meter"
+        else ()
+    )
+    return tuple(steps_list), int(tempo_raw or default_tempo(num, den)), meter, comping
+
+
 def _build_voicing_example(spec: ExampleSpec, where: str) -> BuiltExample:
     """Named voicings (drop 2, quartal, Bill Evans rootless, ...) of a list of chords, built by
     `voicing_recipes`. The data names chords and a recipe; it never contains notes."""
@@ -189,9 +328,8 @@ def _build_voicing_example(spec: ExampleSpec, where: str) -> BuiltExample:
         )
         for v in voiced
     )
-    length = 3.0 if n == 1 else 2.0
-    steps = tuple(PlayStep(it.midi, i * length, length, i) for i, it in enumerate(items))
-    return BuiltExample("sequence", spec.caption, items, steps, tempo=72)
+    steps, tempo, meter, comping = _timing(d, items, where, 3.0 if n == 1 else 2.0)
+    return BuiltExample("sequence", spec.caption, items, steps, tempo, meter, comping)
 
 
 def build_example(spec: ExampleSpec) -> BuiltExample:
@@ -232,8 +370,8 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         # `octave` places the root-position chord; an inversion sits above it, so an author who
         # wants close voicings gives a lower octave to the inverted chords.
         items = tuple(_chord_item(s, o, key, where) for s, o in zip(symbols, octaves, strict=True))
-        steps = tuple(PlayStep(it.midi, i * 2.0, 2.0, i) for i, it in enumerate(items))
-        return BuiltExample("sequence", spec.caption, items, steps, tempo=72)
+        steps, tempo, meter, comping = _timing(d, items, where, 2.0)
+        return BuiltExample("sequence", spec.caption, items, steps, tempo, meter, comping)
     if spec.type == "voicing":
         return _build_voicing_example(spec, where)
     if spec.type == "scale":

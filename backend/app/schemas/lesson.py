@@ -19,6 +19,36 @@ class PlayStepOut(Resp):
     start: float
     duration: float
     item: int
+    bar: int | None = None  # with a time signature: the bar it starts in, and the pulse of it
+    count: float | None = None
+
+
+class ClickMarkOut(Resp):
+    at: float
+    accent: bool
+
+
+class CompEventOut(Resp):
+    midi: int
+    hand: Literal["L", "R"]
+    start_beat: float
+    duration_beats: float
+    chord_index: int
+    velocity: int = 78
+
+
+class MeterOut(Resp):
+    time_signature: list[int]
+    bar_beats: float
+    total_beats: float
+    bars: float
+    click: list[ClickMarkOut]
+    counting: list[str]
+    felt_beat: float
+    felt_name: str
+    compound: bool
+    groups: list[int]
+    loop: bool = False
 
 
 class ExampleOut(Resp):
@@ -27,6 +57,8 @@ class ExampleOut(Resp):
     items: list[ExampleItemOut]
     play: list[PlayStepOut]
     tempo: int
+    meter: MeterOut | None = None  # set when the lesson gives a time signature
+    comping: list[CompEventOut] = []
 
 
 class SectionOut(Resp):

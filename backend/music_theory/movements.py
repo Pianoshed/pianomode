@@ -30,6 +30,19 @@ from music_theory.chord_symbols import format_chord
 from music_theory.chords import Chord
 from music_theory.errors import TheoryError
 from music_theory.keys import Key
+from music_theory.meter import (  # noqa: F401  (re-exported)
+    Chunk,
+    bar_length,
+    bar_position,
+    click_pattern,
+    comp_across_bars,
+    feel_of,
+    group_starts,
+    meter_groups,
+    pulse_length,
+    remeter_beats,
+    valid_time_signature,
+)
 from music_theory.progressions import (
     _TRITONE_SUBBABLE,
     Progression,
@@ -202,7 +215,7 @@ def check_definition(d: MovementDefinition, library: ProgressionLibrary | None =
     if not 20 <= d.tempo <= 300:
         raise _bad("Tempo must be between 20 and 300 BPM.", "invalid_tempo")
     num, den = d.time_signature
-    if num < 1 or num > 16 or den not in (2, 4, 8, 16):
+    if not valid_time_signature(num, den):
         raise _bad("Time signature must be like 4/4 or 6/8.", "invalid_time_signature")
     if len(d.tags) > MAX_TAGS or any(not t.strip() or len(t) > 32 for t in d.tags):
         raise _bad(f"At most {MAX_TAGS} tags of 1-32 characters.", "invalid_tags")
@@ -252,6 +265,9 @@ class MovementStep:
     tensions: tuple[str, ...]
     explanation: tuple[str, ...]
     cost: float
+    bar: int = 1  # bar the chord starts in, counting from 1
+    count: float = 1.0  # pulse of that bar it starts on (6/8 second group: 4)
+    bars: float = 1.0  # how long it lasts, in bars (a half-bar chord is 0.5)
 
 
 @dataclass(frozen=True)
@@ -265,56 +281,8 @@ class PlaybackEvent:
 
 
 # ------------------------------------------------------------------ meter and comping
-
-
-def meter_groups(num: int, den: int) -> tuple[int, ...]:
-    """How a bar is felt, in pulses (quarters for x/4, eighths for x/8): 6/8 -> 3+3, 12/8 ->
-    3+3+3+3, 5/4 -> 3+2, 7/8 -> 2+2+3, 3/4 -> 1+1+1, 4/4 -> 1+1+1+1."""
-    if den <= 4:
-        if num == 5:
-            return (3, 2)
-        if num == 7:
-            return (4, 3)
-        return (1,) * num
-    if num % 3 == 0:
-        return (3,) * (num // 3)
-    if num == 5:
-        return (3, 2)
-    if num == 1:
-        return (1,)
-    # Even: pairs (4/8 -> 2+2). Odd, like 7/8 or 11/8: pairs and one group of three at the end.
-    # (Earlier this added a three to num // 2 pairs, so 11/8 summed to 13 pulses and 1/8 to 3.)
-    if num % 2:
-        return (2,) * ((num - 3) // 2) + (3,)
-    return (2,) * (num // 2)
-
-
-def bar_length(num: int, den: int) -> float:
-    return num * 4.0 / den
-
-
-def click_pattern(num: int, den: int) -> tuple[tuple[float, bool], ...]:
-    """One metronome click per pulse of a bar. The bar line is always accented; so is the start
-    of each group of two or more pulses (6/8: 1 and 4, 5/4: 1 and 4, 7/8: 1, 3 and 5). In a plain
-    meter like 4/4 or 3/4 every group is a single pulse, so only the bar line is accented. (Earlier
-    every group start was accented, which made all four clicks of a 4/4 bar sound the same.)"""
-    unit = 4.0 / den
-    out: list[tuple[float, bool]] = []
-    pulse = 0
-    for g in meter_groups(num, den):
-        for k in range(g):
-            out.append((round(pulse * unit, 4), k == 0 and (g > 1 or pulse == 0)))
-            pulse += 1
-    return tuple(out)
-
-
-def _group_starts(num: int, den: int) -> list[float]:
-    unit = 4.0 / den
-    starts, pulse = [], 0
-    for g in meter_groups(num, den):
-        starts.append(pulse * unit)
-        pulse += g
-    return starts
+# The meter engine lives in `music_theory.meter` (shared with the lessons). The names are
+# re-exported here because callers and tests import them from this module.
 
 
 def comping_events(
@@ -322,62 +290,30 @@ def comping_events(
     num: int,
     den: int,
 ) -> tuple[PlaybackEvent, ...]:
-    """A left-hand bass and right-hand comping pattern for the meter, for each (beat, duration,
-    left, right) chord. Audio only: it is not what a learner is scored against.
+    """Bass and comping pattern for the meter, laid on the bar grid (see `comp_across_bars`).
+    Each chord is (beat, duration, left notes, right notes). Audio only: it is not what a learner
+    is scored against."""
+    chunks = [Chunk(b, d, left, right, i) for i, (b, d, left, right) in enumerate(chords)]
+    return tuple(
+        PlaybackEvent(e.midi, e.hand, e.start_beat, e.duration_beats, e.chord_index, e.velocity)  # type: ignore[arg-type]
+        for e in comp_across_bars(chunks, num, den)
+    )
 
-    3/4 -> bass on 1, chords on 2 and 3. 4/4 -> bass on 1 and 3, chords on 2 and 4. 6/8 and 12/8
-    -> bass on each big beat, rolling chords on every eighth with the big beats stressed.
-    5/4 -> bass on 1 and 4, chords on the rest. 7/8 -> bass on 1, chords on the 2 and 3 groups."""
-    bar = bar_length(num, den)
-    groups = meter_groups(num, den)
-    starts = _group_starts(num, den)
-    n = len(groups)
-    compound = den > 4 and all(g == 3 for g in groups)
-    if n == 2:
-        low = {0, 1}
-    elif len(set(groups)) == 1 and n % 2 == 0:
-        low = {0, n // 2}
-    else:
-        low = {0}
-    low_at = sorted(starts[i] for i in low)
-    if compound:
-        step = 4.0 / den
-        high_at = [round(k * step, 4) for k in range(int(round(bar / step)))]
-        strong = set(starts)
-    elif den <= 4:
-        pulses = [round(k * 4.0 / den, 4) for k in range(num)]
-        high_at = [x for x in pulses if x not in low_at]
-        strong = set()
-    else:
-        high_at = [x for x in starts if x not in low_at]
-        strong = set()
-    unit = 4.0 / den
-    if compound or den <= 4:
-        high_len = {at: unit for at in high_at}
-    else:  # a group lasts until the next group starts
-        bounds = [*starts[1:], bar]
-        high_len = {a: b - a for a, b in zip(starts, bounds, strict=True)}
-    events: list[PlaybackEvent] = []
-    for i, (beat, duration, left, right) in enumerate(chords):
-        end = beat + duration
-        bar_start = beat
-        while bar_start < end - 1e-9:
-            for k, at in enumerate(low_at):
-                nxt = low_at[k + 1] if k + 1 < len(low_at) else bar
-                t0, t1 = bar_start + at, min(bar_start + nxt, end)
-                if t0 < end - 1e-9:
-                    for m in left:
-                        events.append(PlaybackEvent(m, "L", t0, round((t1 - t0) * 0.98, 4), i, 78))
-            for at in high_at:
-                t0, t1 = bar_start + at, min(bar_start + at + high_len[at], end)
-                if t0 >= end - 1e-9:
-                    continue
-                length = (t1 - t0) * (0.9 if compound or den <= 4 else 0.95)
-                vel = 70 if at in strong else 62
-                for m in right:
-                    events.append(PlaybackEvent(m, "R", t0, round(length, 4), i, vel))
-            bar_start += bar
-    return tuple(sorted(events, key=lambda e: (e.start_beat, e.hand, e.midi)))
+
+def with_meter(d: MovementDefinition, time_signature: tuple[int, int]) -> MovementDefinition:
+    """The same movement in another time signature. A template movement is re-laid when it is built
+    (`_base_progression`); custom chords are re-timed here so each keeps its share of a bar."""
+    if tuple(time_signature) == tuple(d.time_signature):
+        return d
+    if not valid_time_signature(*time_signature):
+        raise _bad("Time signature must be like 4/4 or 6/8.", "invalid_time_signature")
+    if d.template_id is not None:
+        return replace(d, time_signature=(time_signature[0], time_signature[1]))
+    beats = remeter_beats([c.beats for c in d.custom_chords], d.time_signature, time_signature)
+    chords = tuple(CustomChord(c.symbol, b) for c, b in zip(d.custom_chords, beats, strict=True))
+    return replace(
+        d, time_signature=(time_signature[0], time_signature[1]), custom_chords=chords
+    )
 
 
 @dataclass(frozen=True)
@@ -398,6 +334,11 @@ class MovementVersion:
     comping: tuple[PlaybackEvent, ...] = ()  # rhythmic vamp/comp audio; `playback` stays the scored notes
     bar_beats: float = 4.0  # one bar, in quarter-note beats
     click: tuple[tuple[float, bool], ...] = ()  # (offset in the bar, accented) for a metronome
+    counting: tuple[str, ...] = ()  # what to say on each pulse of a bar: 1 2 3 4, 1 la li 2 la li
+    felt_beat: float = 1.0  # quarter notes in one felt beat (1.5 for 6/8)
+    felt_name: str = "quarter"
+    compound: bool = False
+    groups: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -475,7 +416,21 @@ def _base_progression(
     if d.template_id is not None:
         tpl: ProgressionTemplate = library.get(d.template_id)
         prog = realize(tpl, d.key, recipe.vocabulary, tempo=d.tempo, difficulty=level)
-        return replace(prog, name=d.name)
+        prog = replace(prog, name=d.name)
+        if tuple(d.time_signature) != tuple(tpl.time_signature):
+            # The movement's own meter wins: re-lay the chords so each keeps its share of a bar
+            # (a bar-long chord stays bar-long in 3/4 or 6/8) instead of ignoring the meter.
+            lengths = remeter_beats(
+                [pc.duration for pc in prog.chords], tpl.time_signature, d.time_signature
+            )
+            beat, moved = 0.0, []
+            for pc, length in zip(prog.chords, lengths, strict=True):
+                moved.append(replace(pc, beat=round(beat, 4), duration=length))
+                beat += length
+            prog = replace(
+                prog, chords=tuple(moved), time_signature=(d.time_signature[0], d.time_signature[1])
+            )
+        return prog
     # Custom chords are used as written at every level: the author chose the vocabulary.
     chords: list[str] = [c.symbol for c in d.custom_chords]
     prog = make_progression(
@@ -526,8 +481,10 @@ def _build_version(
         explanation=d.theory_explanation or voiced_prog.explanation,
     )
     steps, events = [], []
+    t_num, t_den = voiced_prog.time_signature
     for i, (pc, item) in enumerate(zip(voiced_prog.chords, voiced.items, strict=True)):
         v = item.voicing
+        bar_no, count = bar_position(pc.beat, t_num, t_den)
         vn = voiced_notes(pc.chord, v)
         names = {n.midi: str(n.name) for n in vn}
         steps.append(
@@ -541,6 +498,7 @@ def _build_version(
                 right_names=tuple(names.get(m, "?") for m in v.right),
                 voicing_type=_voicing_type(v), omitted=v.omitted, tensions=v.tensions,
                 explanation=item.explanation, cost=round(item.cost, 3),
+                bar=bar_no, count=count, bars=round(pc.duration / bar_length(t_num, t_den), 4),
             )
         )  # fmt: skip
         for hand, notes in (("L", v.left), ("R", v.right)):
@@ -548,6 +506,7 @@ def _build_version(
                 events.append(PlaybackEvent(m, hand, pc.beat, pc.duration, i))  # type: ignore[arg-type]
     report = validate_progression(voiced_prog, constraints=constraints)
     num, den = voiced_prog.time_signature
+    feel = feel_of(num, den)
     comping = comping_events(
         [(st.beat, st.duration, st.left, st.right) for st in steps], num, den
     )
@@ -568,6 +527,11 @@ def _build_version(
         comping=comping,
         bar_beats=bar_length(num, den),
         click=click_pattern(num, den),
+        counting=feel.counting,
+        felt_beat=feel.felt_beat,
+        felt_name=feel.felt_name,
+        compound=feel.compound,
+        groups=feel.groups,
     )
 
 
@@ -787,6 +751,7 @@ def version_to_dict(v: MovementVersion) -> dict[str, Any]:
                 "right_names": list(s.right_names), "voicing_type": s.voicing_type,
                 "omitted": list(s.omitted), "tensions": list(s.tensions),
                 "explanation": list(s.explanation), "cost": s.cost,
+                "bar": s.bar, "count": s.count, "bars": s.bars,
             }
             for s in v.steps
         ],
@@ -800,6 +765,11 @@ def version_to_dict(v: MovementVersion) -> dict[str, Any]:
         ],
         "bar_beats": v.bar_beats,
         "click": [{"at": a, "accent": acc} for a, acc in v.click],
+        "counting": list(v.counting),
+        "felt_beat": v.felt_beat,
+        "felt_name": v.felt_name,
+        "compound": v.compound,
+        "groups": list(v.groups),
         "comping": [
             {
                 "midi": e.midi, "hand": e.hand, "start_beat": e.start_beat,

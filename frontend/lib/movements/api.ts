@@ -35,6 +35,11 @@ export type Step = {
   tensions: string[];
   explanation: string[];
   cost: number;
+  /** Where the chord falls in the bar grid: the bar it starts in, the pulse of that bar, and how
+   *  long it lasts in bars. Missing in snapshots frozen by an older server. */
+  bar?: number;
+  count?: number;
+  bars?: number;
 };
 export type PlaybackEvent = {
   midi: number;
@@ -70,6 +75,14 @@ export type Version = {
   click?: ClickMark[];
   /** Beats (quarter notes) in each bar: one number for every bar, or a list with one entry per bar. */
   bar_beats?: number | number[];
+  /** How the meter is counted and felt: what to say on each pulse of a bar ("1 la li 2 la li"),
+   *  and how many quarter notes one felt beat lasts (1.5 in 6/8, where the dotted quarter is
+   *  the beat). */
+  counting?: string[];
+  felt_beat?: number;
+  felt_name?: string;
+  compound?: boolean;
+  groups?: number[];
 };
 export type Built = {
   schema_version: number;
@@ -86,7 +99,7 @@ export type Built = {
   transposition_options: string[];
   versions: Version[];
 };
-export type MovementDetail = { movement: Built; live: boolean; score_meaning: string };
+export type MovementDetail = { movement: Built; live: boolean; score_meaning: string; original_time_signature?: number[] | null };
 
 export type MovementSummary = {
   slug: string;
@@ -113,9 +126,14 @@ export function listMovements(filters: ListFilters): Promise<ApiResult<MovementL
   return api<MovementList>(`/api/v1/movements${qs ? `?${qs}` : ""}`);
 }
 
-export function getMovement(slug: string, key?: string): Promise<ApiResult<MovementDetail>> {
-  const qs = key ? `?key=${encodeURIComponent(key)}` : "";
-  return api<MovementDetail>(`/api/v1/movements/${encodeURIComponent(slug)}${qs}`);
+/** A published movement. With `key` it is built now in that key; with `meter` (such as "6/8") its
+ *  chords are re-laid in that time signature, with the bars, click and comping following it. */
+export function getMovement(slug: string, key?: string, meter?: string): Promise<ApiResult<MovementDetail>> {
+  const params = new URLSearchParams();
+  if (key) params.set("key", key);
+  if (meter) params.set("meter", meter);
+  const qs = params.toString();
+  return api<MovementDetail>(`/api/v1/movements/${encodeURIComponent(slug)}${qs ? `?${qs}` : ""}`);
 }
 
 // content admin ------------------------------------------------------------------------------

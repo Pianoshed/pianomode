@@ -122,3 +122,63 @@ describe("playback helpers", () => {
     expect(centreOfItem({ midi: [] })).toBeNull();
   });
 });
+
+import { barOfItem, exampleRun, meterOf } from "./lesson";
+
+describe("examples in a time signature", () => {
+  const meter = {
+    time_signature: [3, 4], bar_beats: 3, total_beats: 6, bars: 2,
+    click: [{ at: 0, accent: true }, { at: 1, accent: false }, { at: 2, accent: false }],
+    counting: ["1", "2", "3"], felt_beat: 1, felt_name: "quarter", compound: false, groups: [1, 1, 1], loop: false,
+  };
+  const example = {
+    meter,
+    play: [
+      { notes: [60, 64, 67], start: 0, duration: 3, item: 0, bar: 1, count: 1 },
+      { notes: [65, 69, 72], start: 3, duration: 3, item: 1, bar: 2, count: 1 },
+    ],
+    comping: [
+      { midi: 48, hand: "L" as const, start_beat: 0, duration_beats: 1, chord_index: 0, velocity: 78 },
+      { midi: 60, hand: "R" as const, start_beat: 1, duration_beats: 1, chord_index: 0, velocity: 62 },
+    ],
+  };
+
+  it("has no run for an example without a meter", () => {
+    expect(meterOf({ meter: null })).toBeNull();
+    expect(exampleRun({ meter: null, play: [], comping: [] }, 60, { countIn: true, style: "feel" })).toBeNull();
+  });
+  it("counts a bar in, then clicks every beat of every bar", () => {
+    const run = exampleRun(example, 60, { countIn: true, style: "feel" })!;
+    expect(run.leadSeconds).toBe(3);
+    expect(run.clicks.filter((c) => c.countIn)).toHaveLength(3);
+    const music = run.clicks.filter((c) => !c.countIn);
+    expect(music.map((c) => c.time)).toEqual([3, 4, 5, 6, 7, 8]);
+    expect(music.map((c) => c.accent)).toEqual([true, false, false, true, false, false]);
+  });
+  it("plays the comping pattern in feel style and the held chords in block style", () => {
+    const feel = exampleRun(example, 60, { countIn: false, style: "feel" })!;
+    expect(feel.notes).toEqual([
+      { midi: 48, startSeconds: 0, durationSeconds: 1 },
+      { midi: 60, startSeconds: 1, durationSeconds: 1 },
+    ]);
+    const block = exampleRun(example, 60, { countIn: false, style: "block" })!;
+    expect(block.notes).toHaveLength(6);
+    expect(block.notes[3]).toEqual({ midi: 65, startSeconds: 3, durationSeconds: 3 });
+  });
+  it("falls back to the held chords when the lesson gives no pattern", () => {
+    const run = exampleRun({ ...example, comping: [] }, 60, { countIn: false, style: "feel" })!;
+    expect(run.notes).toHaveLength(6);
+  });
+  it("lays several passes end to end with no gap, for a vamp", () => {
+    const run = exampleRun(example, 120, { countIn: true, style: "block", passes: 3 })!;
+    expect(run.passSeconds).toBe(3);
+    const music = run.clicks.filter((c) => !c.countIn);
+    expect(music).toHaveLength(18);
+    expect(music[6]!.time).toBeCloseTo(1.5 + 3, 6);
+    expect(Math.max(...run.notes.map((n) => n.startSeconds))).toBeCloseTo(2 * 3 + 1.5, 6);
+  });
+  it("says which bar an item starts in", () => {
+    expect(barOfItem(example, 1)).toBe(2);
+    expect(barOfItem({ play: [{ notes: [60], start: 0, duration: 2, item: 0 }] }, 0)).toBeNull();
+  });
+});

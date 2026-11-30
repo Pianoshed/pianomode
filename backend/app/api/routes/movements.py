@@ -67,10 +67,19 @@ def read_movement(
     slug: str,
     session: SessionDep,
     key: Annotated[str | None, Query(max_length=3, description="Transpose to this tonic.")] = None,
+    meter: Annotated[
+        str | None,
+        Query(
+            max_length=5,
+            pattern=r"^\d{1,2}/(2|4|8|16)$",
+            description="Re-lay the chords in this time signature, such as 3/4 or 6/8.",
+        ),
+    ] = None,
 ) -> s.MovementDetailOut:
-    """A published movement with all its levels. Without `key` this is the frozen snapshot that
-    was reviewed; with `key` it is built now in that key (`live: true`)."""
-    return s.MovementDetailOut(**svc.published_detail(session, slug[:80], key))
+    """A published movement with all its levels. Without `key` or `meter` this is the frozen
+    snapshot that was reviewed; with either it is built now (`live: true`): in that key, in that
+    time signature, with the bars, the click and the comping all following the meter."""
+    return s.MovementDetailOut(**svc.published_detail(session, slug[:80], key, meter))
 
 
 # content admin ------------------------------------------------------------------------------
