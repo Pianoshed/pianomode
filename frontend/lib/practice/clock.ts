@@ -7,11 +7,13 @@
  *  which parameters to send to the scoring API for a pass.
  *
  *  Conventions (they match the movement library):
- *  - Beats are the movement's own beat unit, counted from 0. A bar holds `beatsPerBar` of them,
- *    the time signature's numerator, so 6/8 clicks six times a bar.
+ *  - Beats are the movement's own beat unit (quarter notes), counted from 0. A bar is
+ *    `beatsPerBar` of them: numerator * 4 / denominator, so 3/4 is 3, 6/8 is 3 and 7/8 is 3.5.
+ *  - Clicks follow the meter's pulses, not just whole beats: 6/8 clicks six eighth-notes a bar
+ *    with the groups of three accented, 7/8 clicks 2+2+3, 5/4 clicks 3+2 (see `pulsePattern`).
  *  - Session seconds start at 0 when the plan starts, count-in included. These are the same
  *    seconds in which played notes are recorded, which is what scoring needs.
- *  - Clicks fall on whole beats. A loop that starts between beats clicks from the next whole beat.
+ *  - A loop that starts between clicks clicks from the next pulse.
  *  - The bar grid belongs to the piece, so a loop that starts mid-bar still accents bar lines
  *    where the piece has them.
  */
@@ -25,6 +27,51 @@ export const MAX_COUNT_IN = 16;
 export const MAX_PASSES = 500;
 const EPS = 1e-9;
 
+/** One metronome click inside a bar: where it falls (in beats from the bar line) and whether it
+ *  is accented. */
+export type Pulse = { at: number; accent: boolean };
+
+/** How a bar is felt, in pulses (quarters for x/4, eighths for x/8). Mirrors the server's
+ *  `meter_groups`: 6/8 -> 3+3, 5/4 -> 3+2, 7/8 -> 2+2+3, 4/4 -> 1+1+1+1. */
+export function meterGroups(num: number, den: number): number[] {
+  const n = Math.max(1, Math.round(num));
+  if (den <= 4) {
+    if (n === 5) return [3, 2];
+    if (n === 7) return [4, 3];
+    return Array<number>(n).fill(1);
+  }
+  if (n % 3 === 0) return Array<number>(n / 3).fill(3);
+  if (n === 5) return [3, 2];
+  if (n === 1) return [1];
+  const twos = Array<number>(Math.floor((n - (n % 2 ? 3 : 0)) / 2)).fill(2);
+  return n % 2 ? [...twos, 3] : twos;
+}
+
+/** Bar length in quarter-note beats for a time signature such as [6, 8]. */
+export function barBeatsOf(num: number, den: number): number {
+  return num > 0 && den > 0 ? (num * 4) / den : 4;
+}
+
+/** One click per pulse of a bar: the bar line, and the start of each group of two or more
+ *  pulses, accented (plain 4/4 and 3/4 accent only the bar line). Mirrors the server's
+ *  `click_pattern`; used when a server response carries no `click` of its own. */
+export function pulsePattern(num: number, den: number): Pulse[] {
+  const unit = den > 0 ? 4 / den : 1;
+  const out: Pulse[] = [];
+  let pulse = 0;
+  for (const g of meterGroups(num, den)) {
+    for (let k = 0; k < g; k++, pulse++) out.push({ at: Math.round(pulse * unit * 1e4) / 1e4, accent: k === 0 && (g > 1 || pulse === 0) });
+  }
+  return out;
+}
+
+/** A click on every whole beat of a bar, the first accented: the pattern of any x/4 bar made of
+ *  plain beats, and the fallback for a plan that names no pattern. */
+export function wholeBeatPulses(barBeats: number): Pulse[] {
+  const n = Math.max(1, Math.ceil(barBeats - EPS));
+  return Array.from({ length: n }, (_, k) => ({ at: k, accent: k === 0 }));
+}
+
 export type LoopRegion = { startBeat: number; endBeat: number };
 /** Speed trainer: start at `startPercent` of the base tempo and add `stepPercent` after every
  *  `everyPasses` passes, never going above `targetPercent`. */
@@ -33,12 +80,14 @@ export type Ramp = { startPercent: number; stepPercent: number; everyPasses: num
 export type PracticePlan = {
   baseTempo: number; // the piece's own tempo, in beats per minute
   percent: number; // practice speed as a percentage of the base tempo (ignored when `ramp` is set)
-  beatsPerBar: number;
+  beatsPerBar: number; // one bar in beats; may be fractional (7/8 is 3.5)
+  /** Clicks inside one bar. Without it every whole beat of a bar clicks, the first accented. */
+  pulses?: Pulse[];
   /** Optional length of every bar when bars differ (from the server's `bar_beats`); bar lines are
    *  accented where these bars start. Without it every bar is `beatsPerBar` long. */
   barBeats?: number[];
   totalBeats: number;
-  countInBeats: number; // 0 for none; clicked before the first pass
+  countInBeats: number; // 0 for none: its length in beats (whole bars), clicked before the first pass
   countInEachPass: boolean; // repeat the count-in before every pass of a loop
   loop: LoopRegion | null;
   passes: number | null; // null: keep going (up to MAX_PASSES). Ignored without a loop: one pass
@@ -57,11 +106,13 @@ export function defaultPlan(
   piece: { tempo: number; time_signature: number[]; total_beats: number },
   overrides: Partial<PracticePlan> = {},
 ): PracticePlan {
-  const beatsPerBar = Math.max(1, Math.round(piece.time_signature[0] ?? 4));
+  const [num = 4, den = 4] = piece.time_signature;
+  const beatsPerBar = barBeatsOf(num, den);
   return {
     baseTempo: piece.tempo,
     percent: 100,
     beatsPerBar,
+    pulses: pulsePattern(num, den),
     totalBeats: piece.total_beats,
     countInBeats: beatsPerBar,
     countInEachPass: false,
@@ -113,9 +164,10 @@ export function loopFromSteps(
 export function planProblems(plan: PracticePlan): string[] {
   const out: string[] = [];
   if (!(plan.baseTempo >= MIN_TEMPO && plan.baseTempo <= MAX_TEMPO)) out.push(`The tempo must be ${MIN_TEMPO} to ${MAX_TEMPO} BPM.`);
-  if (!Number.isInteger(plan.beatsPerBar) || plan.beatsPerBar < 1) out.push("Beats per bar must be a whole number, 1 or more.");
+  if (!Number.isFinite(plan.beatsPerBar) || plan.beatsPerBar <= 0) out.push("A bar must be longer than 0 beats.");
   if (!(plan.totalBeats > 0)) out.push("The piece has no length.");
-  if (!Number.isInteger(plan.countInBeats) || plan.countInBeats < 0 || plan.countInBeats > MAX_COUNT_IN) out.push(`The count-in must be 0 to ${MAX_COUNT_IN} beats.`);
+  const countInMax = Math.max(MAX_COUNT_IN, Number.isFinite(plan.beatsPerBar) ? plan.beatsPerBar : 0); // one bar always fits
+  if (!Number.isFinite(plan.countInBeats) || plan.countInBeats < 0 || plan.countInBeats > countInMax) out.push(`The count-in must be 0 to ${MAX_COUNT_IN} beats.`);
   if (plan.loop) {
     const p = loopProblem(plan.loop, plan.totalBeats);
     if (p) out.push(p);
@@ -208,7 +260,9 @@ export function positionAt(plan: PracticePlan, seconds: number): Position {
     if (t < p.endSeconds - EPS) {
       const spb = 60 / p.tempo;
       if (t < p.musicStartSeconds - EPS) {
-        const n = Math.min(p.countInBeats, Math.floor((t - p.startSeconds) / spb + EPS) + 1);
+        const ahead = (t - p.startSeconds) / spb + EPS; // beats into the count-in
+        const clicks = countInPulses(plan, p.countInBeats);
+        const n = Math.max(1, Math.min(clicks.length, clicks.filter((c) => c.at <= ahead).length));
         return { pass: p.index, beat: p.startBeat, inCountIn: true, countInBeat: n, tempo: p.tempo, finished: false };
       }
       return { pass: p.index, beat: p.startBeat + (t - p.musicStartSeconds) / spb, inCountIn: false, countInBeat: null, tempo: p.tempo, finished: false };
@@ -231,35 +285,59 @@ export function timeAtBeat(plan: PracticePlan, pass: number, beat: number): numb
 export type Click = {
   time: number; // session seconds
   beat: number; // piece beat; count-in clicks use the beats just before the loop start
-  accent: boolean; // first beat of a bar (or of a count-in bar)
+  accent: boolean; // first pulse of a group (the bar line, and the groups inside 6/8, 5/4, 7/8 ...)
   countIn: boolean;
   pass: number;
 };
 
-/** Whether `beat` is the first beat of a bar. */
-function isBarLine(plan: PracticePlan, beat: number): boolean {
-  const bars = plan.barBeats;
-  if (!bars?.length) return ((beat % plan.beatsPerBar) + plan.beatsPerBar) % plan.beatsPerBar === 0;
-  let at = 0;
-  for (const len of bars) {
-    if (Math.abs(at - beat) < EPS) return true;
-    at += len;
-    if (at > beat + EPS) return false;
+const pulsesOf = (plan: PracticePlan): Pulse[] => (plan.pulses?.length ? plan.pulses : wholeBeatPulses(plan.beatsPerBar));
+
+/** The clicks of a count-in `length` beats long: the bar's pattern, repeated for each bar. Offsets
+ *  are in beats from the start of the count-in. */
+export function countInPulses(plan: PracticePlan, length: number): Pulse[] {
+  const bar = plan.beatsPerBar;
+  const out: Pulse[] = [];
+  if (!(bar > 0)) return out;
+  for (let k = 0; k * bar < length - EPS && k < 10_000; k++) {
+    for (const u of pulsesOf(plan)) {
+      const at = k * bar + u.at;
+      if (u.at < bar - EPS && at < length - EPS) out.push({ at, accent: u.accent });
+    }
   }
-  return false;
+  return out;
 }
 
-/** Clicks for one pass: its count-in, then a click on every whole beat of the music. */
+/** The bars that overlap [fromBeat, toBeat), each with its start and length in beats. Bars come
+ *  from `barBeats` (the last length repeats) or are all `beatsPerBar` long. */
+function* barsBetween(plan: PracticePlan, fromBeat: number, toBeat: number): Generator<{ start: number; len: number }> {
+  const lens = (plan.barBeats ?? []).filter((n) => Number.isFinite(n) && n > 0);
+  const fallback = lens.at(-1) ?? plan.beatsPerBar;
+  if (!(fallback > 0)) return;
+  let start = 0;
+  for (let i = 0; start < toBeat - EPS && i < 100_000; i++) {
+    const len = lens[i] ?? fallback;
+    if (start + len > fromBeat + EPS) yield { start, len };
+    start += len;
+  }
+}
+
+/** Clicks for one pass: its count-in, then a click on every pulse of the music. */
 export function clicksForPass(plan: PracticePlan, pass: number): Click[] {
   const p = passTiming(plan, pass);
   const spb = 60 / p.tempo;
-  const bar = plan.beatsPerBar;
   const out: Click[] = [];
-  for (let i = 0; i < p.countInBeats; i++) {
-    out.push({ time: p.startSeconds + i * spb, beat: p.startBeat - (p.countInBeats - i), accent: i % bar === 0, countIn: true, pass });
+  for (const u of countInPulses(plan, p.countInBeats)) {
+    out.push({ time: p.startSeconds + u.at * spb, beat: p.startBeat - (p.countInBeats - u.at), accent: u.accent, countIn: true, pass });
   }
-  for (let b = Math.ceil(p.startBeat - EPS) + 0; b < p.endBeat - EPS; b++) {  // + 0 turns -0 into 0
-    out.push({ time: p.musicStartSeconds + (b - p.startBeat) * spb, beat: b, accent: isBarLine(plan, b), countIn: false, pass });
+  const pulses = pulsesOf(plan);
+  for (const bar of barsBetween(plan, p.startBeat, p.endBeat)) {
+    for (const u of pulses) {
+      if (u.at >= bar.len - EPS) continue;
+      const b = bar.start + u.at;
+      if (b < p.startBeat - EPS) continue;
+      if (b >= p.endBeat - EPS) break;
+      out.push({ time: p.musicStartSeconds + (b - p.startBeat) * spb, beat: b + 0, accent: u.accent, countIn: false, pass });
+    }
   }
   return out;
 }

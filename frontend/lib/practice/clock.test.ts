@@ -20,6 +20,9 @@ import {
   snapLoopToBars,
   timeAtBeat,
   timeline,
+  countInPulses,
+  meterGroups,
+  pulsePattern,
 } from "./clock";
 
 // 120 BPM: one beat is exactly half a second, which keeps every expected number easy to check.
@@ -349,5 +352,48 @@ describe("uneven bars", () => {
   it("accents the start of each bar from barBeats", () => {
     const plan = defaultPlan({ tempo: 60, time_signature: [4, 4], total_beats: 7 }, { countInBeats: 0, barBeats: [3, 4], beatsPerBar: 3 });
     expect(clicksForPass(plan, 0).filter((c) => c.accent).map((c) => c.beat)).toEqual([0, 3]);
+  });
+});
+
+describe("other time signatures", () => {
+  const six8 = (o: Partial<PracticePlan> = {}) => defaultPlan({ tempo: 60, time_signature: [6, 8], total_beats: 6 }, o);
+  it("takes the bar from numerator * 4 / denominator", () => {
+    expect(six8().beatsPerBar).toBe(3);
+    expect(six8().countInBeats).toBe(3);
+    expect(defaultPlan({ tempo: 60, time_signature: [7, 8], total_beats: 7 }).beatsPerBar).toBe(3.5);
+    expect(planProblems(six8())).toEqual([]);
+    expect(planProblems(defaultPlan({ tempo: 60, time_signature: [7, 8], total_beats: 7 }))).toEqual([]);
+  });
+  it("clicks six eighths in 6/8 and counts in one full bar", () => {
+    const c = clicksForPass(six8(), 0);
+    expect(c.filter((x) => x.countIn).map((x) => x.time)).toEqual([0, 0.5, 1, 1.5, 2, 2.5]);
+    const music = c.filter((x) => !x.countIn);
+    expect(music.map((x) => x.beat)).toEqual([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5]);
+    expect(music.filter((x) => x.accent).map((x) => x.beat)).toEqual([0, 1.5, 3, 4.5]);
+    near(music[0]!.time, 3);
+  });
+  it("accents 2+2+3 in 7/8 and keeps the grid when a loop starts mid-bar", () => {
+    const p = defaultPlan({ tempo: 60, time_signature: [7, 8], total_beats: 7 }, { countInBeats: 0, loop: { startBeat: 1.5, endBeat: 5 }, passes: 1 });
+    const c = clicksForPass(p, 0);
+    expect(c.map((x) => x.beat)).toEqual([1.5, 2, 2.5, 3, 3.5, 4, 4.5]);
+    expect(c.filter((x) => x.accent).map((x) => x.beat)).toEqual([2, 3.5, 4.5]);
+  });
+  it("reports the count-in click, not the whole beat, in 6/8", () => {
+    const p = six8();
+    expect(positionAt(p, 0)).toMatchObject({ inCountIn: true, countInBeat: 1 });
+    expect(positionAt(p, 0.5)).toMatchObject({ countInBeat: 2 });
+    expect(positionAt(p, 2.9)).toMatchObject({ inCountIn: true, countInBeat: 6 });
+    expect(positionAt(p, 3).inCountIn).toBe(false);
+  });
+  it("repeats the pattern across a two-bar count-in", () => {
+    const p = six8({ countInBeats: 6 });
+    expect(countInPulses(p, 6).filter((u) => u.accent).map((u) => u.at)).toEqual([0, 1.5, 3, 4.5]);
+  });
+  it("mirrors the server's meters: every group list adds up to the numerator", () => {
+    for (const [n, d] of [[4, 4], [3, 4], [5, 4], [7, 4], [6, 8], [9, 8], [12, 8], [3, 8], [5, 8], [7, 8], [11, 8], [13, 8], [1, 8], [4, 8], [15, 16], [2, 2]] as const) {
+      expect(meterGroups(n, d).reduce((a, b) => a + b, 0)).toBe(n);
+      expect(pulsePattern(n, d)).toHaveLength(n);
+    }
+    expect(meterGroups(11, 8)).toEqual([2, 2, 2, 2, 3]);
   });
 });

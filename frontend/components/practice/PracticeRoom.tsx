@@ -8,7 +8,7 @@ import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { failureText } from "@/lib/api";
 import { type Built, LEVELS, type Level, type MovementSummary, type Step, getMovement, listMovements } from "@/lib/movements/api";
-import { barLengths, countInLength } from "@/lib/movements/count";
+import { barLengths, countInLength, pulsesOf } from "@/lib/movements/count";
 import { BOTH_HANDS, type Hands as HandFlags, centreMidi, compingOf, overlayFromStep, stepAtBeat, stepEvent } from "@/lib/movements/playback";
 import { type Playback, PianoAudio } from "@/lib/piano/audio";
 import { WHITE_COUNT, keyFor } from "@/lib/piano/keys";
@@ -152,12 +152,12 @@ export function PracticeRoom() {
   // ---- the plan
   const plan: PracticePlan | null = useMemo(() => {
     if (!movement || !version) return null;
-    const beatsPerBar = countInLength(version); // the first bar's length, from `bar_beats`
+    const beatsPerBar = countInLength(version); // the first bar's length in beats, from `bar_beats` (3 for 6/8, 3.5 for 7/8)
     const loop = loopOn ? loopFromSteps(version.steps, loopFrom, loopTo, version.total_beats) : null;
     return defaultPlan(
       { tempo: movement.tempo, time_signature: version.time_signature, total_beats: version.total_beats },
       {
-        percent, beatsPerBar, barBeats: barLengths(version), countInBeats: countBars * beatsPerBar, countInEachPass: countEach, loop,
+        percent, beatsPerBar, pulses: pulsesOf(version), barBeats: barLengths(version), countInBeats: countBars * beatsPerBar, countInEachPass: countEach, loop,
         passes: loop ? passes : null,
         ramp: loop && rampOn ? { startPercent: ramp.start, stepPercent: ramp.step, everyPasses: ramp.every, targetPercent: ramp.target } : null,
       },

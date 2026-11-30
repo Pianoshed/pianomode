@@ -44,9 +44,10 @@ export type PlaybackEvent = {
   chord_index: number;
   velocity: number;
 };
-/** One metronome tick from the server. A bare number is the beat; an object may also say whether it
- *  is the accented first beat of a bar. (Shape assumed: normalised in lib/movements/count.ts.) */
-export type ClickMark = number | { beat?: number; start_beat?: number; accent?: boolean };
+/** One metronome click of a bar, as the server sends it: `at` is beats (quarter notes) from the bar
+ *  line, `accent` marks the first click of a group. The server sends the pattern of ONE bar; it is
+ *  repeated for every bar (lib/movements/count.ts). A bare number is an unaccented offset. */
+export type ClickMark = number | { at: number; accent?: boolean };
 export type Version = {
   level: Level;
   voicing_type: string;
@@ -65,9 +66,9 @@ export type Version = {
   /** The notes to play (the accompaniment). Older responses only have `playback`. */
   comping?: PlaybackEvent[];
   playback?: PlaybackEvent[];
-  /** Metronome ticks for the piece, in the same beat units as `steps`. */
+  /** The metronome clicks of one bar, repeated for each bar. */
   click?: ClickMark[];
-  /** Beats in each bar: one number for every bar, or a list with one entry per bar. */
+  /** Beats (quarter notes) in each bar: one number for every bar, or a list with one entry per bar. */
   bar_beats?: number | number[];
 };
 export type Built = {

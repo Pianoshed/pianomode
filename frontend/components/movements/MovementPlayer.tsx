@@ -33,7 +33,7 @@ import {
   stepAtBeat,
   stepEvent,
 } from "@/lib/movements/playback";
-import { clicksFor, countInLength } from "@/lib/movements/count";
+import { clicksFor, countInLength, countInPulseAt } from "@/lib/movements/count";
 import { type Playback, PianoAudio } from "@/lib/piano/audio";
 import { ClickScheduler, createClicker } from "@/lib/practice/metronome";
 import { WHITE_COUNT, keyFor } from "@/lib/piano/keys";
@@ -192,7 +192,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
         const beat = cur.fromBeat + (ctx.currentTime - cur.musicAt) / beatSeconds(cur.tempo);
         if (beat < cur.fromBeat - 1e-6) {
           // Counting in: show 1, 2, 3 … and keep the first chord on screen.
-          setCountNum(Math.min(cur.lead, Math.max(0, Math.floor(beat - cur.fromBeat + cur.lead)) + 1));
+          setCountNum(countInPulseAt(lv, Math.max(0, beat - cur.fromBeat + cur.lead)));
           cur.raf = requestAnimationFrame(tick);
           return;
         }
