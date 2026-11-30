@@ -280,9 +280,13 @@ def meter_groups(num: int, den: int) -> tuple[int, ...]:
         return (3,) * (num // 3)
     if num == 5:
         return (3, 2)
-    if num == 7:
-        return (2, 2, 3)
-    return (2,) * (num // 2) + ((3,) if num % 2 else ())
+    if num == 1:
+        return (1,)
+    # Even: pairs (4/8 -> 2+2). Odd, like 7/8 or 11/8: pairs and one group of three at the end.
+    # (Earlier this added a three to num // 2 pairs, so 11/8 summed to 13 pulses and 1/8 to 3.)
+    if num % 2:
+        return (2,) * ((num - 3) // 2) + (3,)
+    return (2,) * (num // 2)
 
 
 def bar_length(num: int, den: int) -> float:
@@ -290,13 +294,16 @@ def bar_length(num: int, den: int) -> float:
 
 
 def click_pattern(num: int, den: int) -> tuple[tuple[float, bool], ...]:
-    """One metronome click per pulse of a bar; the first pulse of each group is accented."""
+    """One metronome click per pulse of a bar. The bar line is always accented; so is the start
+    of each group of two or more pulses (6/8: 1 and 4, 5/4: 1 and 4, 7/8: 1, 3 and 5). In a plain
+    meter like 4/4 or 3/4 every group is a single pulse, so only the bar line is accented. (Earlier
+    every group start was accented, which made all four clicks of a 4/4 bar sound the same.)"""
     unit = 4.0 / den
     out: list[tuple[float, bool]] = []
     pulse = 0
     for g in meter_groups(num, den):
         for k in range(g):
-            out.append((round(pulse * unit, 4), k == 0))
+            out.append((round(pulse * unit, 4), k == 0 and (g > 1 or pulse == 0)))
             pulse += 1
     return tuple(out)
 
