@@ -32,7 +32,8 @@ type Props = {
   /** The lowest and highest note of the whole piece. With it the keys are made as big as fits so
    *  every note is visible without swiping; if they would be too small, the window follows `focus`. */
   span?: ViewSpan | null;
-  /** On a phone, show at least this many octaves so every note of both hands is on screen. */
+  /** On a phone, show at least this many octaves so every note of both hands is on screen.
+   *  Five by default; pass 0 to turn it off. */
   minOctaves?: number;
   /** What the octave window is centred on when there is no `span` (the notes being taught). */
   centreOn?: ViewSpan | null;
@@ -66,7 +67,7 @@ function Dot({ mark, size, bass }: { mark: Mark; size: number; bass: boolean }) 
   );
 }
 
-export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, span, minOctaves, centreOn, focus, guides, onKeyDown, onKeyUp }: Props) {
+export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, span, minOctaves = 5, centreOn, focus, guides, onKeyDown, onKeyUp }: Props) {
   // Measure our own box: on a phone the keys are sized to fill it exactly.
   const [boxWidth, setBoxWidth] = useState(0);
   const localScroll = useRef<HTMLDivElement | null>(null);

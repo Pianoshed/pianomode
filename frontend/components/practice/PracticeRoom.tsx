@@ -115,6 +115,7 @@ export function PracticeRoom() {
   const midiOff = useRef<(() => void) | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [fitW, setFitW] = useState<number | null>(null);
   const run = useRef<Run | null>(null);
   const audio = useCallback(() => (audioRef.current ??= new PianoAudio()), []);
 
@@ -300,8 +301,8 @@ export function PracticeRoom() {
     const el = scrollRef.current;
     const mid = shownStep ? centreMidi(shownStep) : null;
     const k = mid === null ? undefined : keyFor(mid);
-    if (el && k) el.scrollLeft = Math.max(0, (k.x + 0.5) * prefs.keyWidth - el.clientWidth / 2);
-  }, [shownStep, prefs.keyWidth]);
+    if (el && k) el.scrollLeft = Math.max(0, (k.x + 0.5) * (fitW ?? prefs.keyWidth) - el.clientWidth / 2);
+  }, [shownStep, prefs.keyWidth, fitW]);
   useStickyScrollPadding(stageRef, Boolean(movement && version && mode !== "history"));
 
   const hear = async (s: Step | undefined) => {
@@ -358,7 +359,7 @@ export function PracticeRoom() {
                 : shownStep ? <span><span className="text-muted">{mode === "wait" ? "Play " : playing ? "Now " : "Showing "}</span><span className="font-semibold">{prettyNote(shownStep.roman ? `${shownStep.symbol} (${shownStep.roman})` : shownStep.symbol)}</span>
                   {mode === "play" && pos ? <span className="text-muted"> · pass {pos.pass + 1}{plan && plan.loop && plan.passes ? ` of ${plan.passes}` : ""} · {pos.tempo} BPM</span> : null}</span> : null}
             </div>
-            <PianoKeyboard keyWidth={prefs.keyWidth} held={held} overlay={overlay}
+            <PianoKeyboard keyWidth={prefs.keyWidth} onFit={setFitW} held={held} overlay={overlay}
               labels={{ mode: prefs.labels, accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}
               scrollRef={scrollRef} onKeyDown={keyDown} onKeyUp={keyUp} />
             <div className="mt-2.5 flex flex-wrap items-center gap-3">

@@ -102,6 +102,7 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
   const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [fitW, setFitW] = useState<number | null>(null);
   const [sustain, setSustain] = useState(false);
   const [dragging, setDragging] = useState(false);
 
@@ -409,10 +410,10 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
     if (!el || !overlay) return;
     const xs = [...overlay.marks.keys()].map((m) => keyFor(m)?.x ?? 0);
     if (!xs.length) return;
-    const lo = Math.min(...xs) * prefs.keyWidth;
-    const hi = (Math.max(...xs) + 1) * prefs.keyWidth;
+    const lo = Math.min(...xs) * (fitW ?? prefs.keyWidth);
+    const hi = (Math.max(...xs) + 1) * (fitW ?? prefs.keyWidth);
     if (lo < el.scrollLeft || hi > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, (lo + hi) / 2 - el.clientWidth / 2);
-  }, [overlay, prefs.keyWidth]);
+  }, [overlay, prefs.keyWidth, fitW]);
 
   // When a file is first analysed, start the keyboard around the music rather than at the bass end.
   useEffect(() => {
@@ -420,7 +421,7 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
     if (!el || !analysis?.response.notes?.length) return;
     const pitches = analysis.response.notes.map((n) => n.midi);
     const k = keyFor(Math.round((Math.min(...pitches) + Math.max(...pitches)) / 2));
-    if (k) el.scrollLeft = Math.max(0, (k.x + 0.5) * prefs.keyWidth - el.clientWidth / 2);
+    if (k) el.scrollLeft = Math.max(0, (k.x + 0.5) * (fitW ?? prefs.keyWidth) - el.clientWidth / 2);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [analysis]);
 
@@ -581,6 +582,7 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
               </div>
               <PianoKeyboard
                 keyWidth={prefs.keyWidth}
+                onFit={setFitW}
                 minOctaves={5}
                 centreOn={pitchRange}
                 held={new Set()}

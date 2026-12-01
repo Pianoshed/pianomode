@@ -95,6 +95,7 @@ export function AudioAnalyzer({ projectId }: { projectId?: string } = {}) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [fitW, setFitW] = useState<number | null>(null);
   const audioEl = useRef<HTMLAudioElement | null>(null);
   const pianoAudio = useRef<PianoAudio | null>(null);
   const abort = useRef<AbortController | null>(null);
@@ -375,18 +376,18 @@ export function AudioAnalyzer({ projectId }: { projectId?: string } = {}) {
   useEffect(() => {
     const el = scrollRef.current;
     const k = keyFor(60);
-    if (el && k && stage === "ready") el.scrollLeft = Math.max(0, (k.x + 0.5) * prefs.keyWidth - el.clientWidth / 2);
+    if (el && k && stage === "ready") el.scrollLeft = Math.max(0, (k.x + 0.5) * (fitW ?? prefs.keyWidth) - el.clientWidth / 2);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source]);
+  }, [source, fitW]);
 
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || !overlay) return;
     const xs = [...overlay.marks.keys()].map((m) => keyFor(m)?.x ?? 0);
-    const lo = Math.min(...xs) * prefs.keyWidth;
-    const hi = (Math.max(...xs) + 1) * prefs.keyWidth;
+    const lo = Math.min(...xs) * (fitW ?? prefs.keyWidth);
+    const hi = (Math.max(...xs) + 1) * (fitW ?? prefs.keyWidth);
     if (lo < el.scrollLeft || hi > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, (lo + hi) / 2 - el.clientWidth / 2);
-  }, [overlay, prefs.keyWidth]);
+  }, [overlay, prefs.keyWidth, fitW]);
 
   const hear = async () => {
     if (!chord) return;
@@ -522,6 +523,7 @@ export function AudioAnalyzer({ projectId }: { projectId?: string } = {}) {
               </div>
               <PianoKeyboard
                 keyWidth={prefs.keyWidth}
+                onFit={setFitW}
                 held={new Set()}
                 overlay={overlay}
                 labels={{ mode: prefs.labels, accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}
