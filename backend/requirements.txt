@@ -196,4 +196,5 @@ websockets==17.4
     #   uvicorn
 
 psycopg2-binary
+google-auth
 
