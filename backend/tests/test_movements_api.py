@@ -369,3 +369,39 @@ def test_seed_publishes_every_template_once(
     items = client.get(L).json()["items"]
     assert len(items) == len(ids)
     assert all(i["levels"] == ["beginner", "intermediate", "advanced", "expert"] for i in items)
+
+
+def test_seed_reports_a_template_the_engine_cannot_build_and_carries_on(
+    session_factory: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.services import movement_service
+    from music_theory import movements as mv
+    from music_theory.errors import TheoryError
+
+    real = mv.build_movement
+
+    def flaky(d: Any, **kw: Any) -> Any:
+        if d.template_id == "ii_v_i":
+            raise TheoryError("cannot voice this one", code="unplayable")
+        return real(d, **kw)
+
+    monkeypatch.setattr(mv, "build_movement", flaky)
+    only = ("ii_v_i", "major_i_iv_v_i")
+    with session_factory() as s:
+        out = movement_service.seed_default_movements(s, only=only)
+    assert out["created"] == ["major_i_iv_v_i"]
+    assert len(out["failed"]) == 1 and out["failed"][0].startswith("ii_v_i:")
+
+
+def test_seeded_movements_carry_a_playable_comping_pattern(session_factory: Any) -> None:
+    from sqlalchemy import select
+
+    from app.models.movement import Movement
+    from app.services import movement_service
+
+    with session_factory() as s:
+        movement_service.seed_default_movements(s, only=("ii_v_i",))
+        row = s.scalars(select(Movement)).one()
+    for v in row.snapshot["versions"]:
+        assert v["playback"], f"{v['level']} has no notes to play"
+        assert v["comping"], f"{v['level']} has no comping pattern"
