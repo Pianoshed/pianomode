@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Field } from "@/components/auth/Field";
+import { GoogleSignIn } from "@/components/auth/GoogleSignIn";
 import { useAction } from "@/components/auth/useAction";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
@@ -42,8 +43,8 @@ export function LoginForm() {
         </>
       ) : (
         <>
-          <Field label="Email or login ID" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required hint="Schools and studios: use the login ID your institution gave you." value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
-          <Field label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Field label="Email or login ID" type="text" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required hint="Schools and studios: use the login ID your institution gave you." value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
+          <Field label="Password" type="password" name="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </>
       )}
       <button type="submit" disabled={pending} className={`${buttonStyles()} w-full`}>
@@ -54,10 +55,13 @@ export function LoginForm() {
           Back
         </button>
       ) : (
-        <p className="flex flex-wrap justify-between gap-2 text-sm">
-          <Link href="/forgot-password" className="underline underline-offset-4">Forgot password?</Link>
-          <Link href="/register" className="underline underline-offset-4">Create an account</Link>
-        </p>
+        <>
+          <GoogleSignIn text="signin_with" />
+          <p className="flex flex-wrap justify-between gap-2 text-sm">
+            <Link href="/forgot-password" className="underline underline-offset-4">Forgot password?</Link>
+            <Link href="/register" className="underline underline-offset-4">Create an account</Link>
+          </p>
+        </>
       )}
     </form>
   );

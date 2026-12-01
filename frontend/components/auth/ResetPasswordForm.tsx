@@ -38,7 +38,7 @@ export function ResetPasswordForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {error ? <Notice tone="error">{error}</Notice> : null}
-      <Field label="New password" type="password" autoComplete="new-password" required minLength={10} maxLength={128} hint="At least 10 characters." value={password} onChange={(e) => setPassword(e.target.value)} />
+      <Field label="New password" type="password" name="new-password" autoComplete="new-password" required minLength={10} maxLength={128} hint="At least 10 characters." value={password} onChange={(e) => setPassword(e.target.value)} />
       <button type="submit" disabled={pending} className={`${buttonStyles()} w-full`}>
         {pending ? "Saving…" : "Set new password"}
       </button>

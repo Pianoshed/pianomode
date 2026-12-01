@@ -85,6 +85,14 @@ def export_data(session: Session, user: User) -> dict[str, Any]:
             "email": user.email,
             "login_id": user.login_id,
             "display_name": user.display_name,
+            "gender": user.gender,
+            "date_of_birth": _plain(user.date_of_birth),
+            "country": user.country,
+            "region": user.region,
+            "city": user.city,
+            "terms_accepted_at": _plain(user.terms_accepted_at),
+            "guardian_consent_at": _plain(user.guardian_consent_at),
+            "google_sign_in": user.google_sub is not None,
             "roles": sorted(r.value for r in user.role_names),
             "created_at": _plain(user.created_at),
             "email_verified_at": _plain(user.email_verified_at),
@@ -209,6 +217,14 @@ def delete_account(
     user.reminder_emails = False
     user.email_verified_at = None
     user.deleted_at = now
+    user.gender = None
+    user.date_of_birth = None
+    user.country = None
+    user.region = None
+    user.city = None
+    user.terms_accepted_at = None
+    user.guardian_consent_at = None
+    user.google_sub = None
     user.totp_secret = None
     user.totp_enabled_at = None
     user.totp_last_step = None

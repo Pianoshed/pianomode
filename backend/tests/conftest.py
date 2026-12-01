@@ -20,6 +20,15 @@ from app.services.email import InMemoryEmailSender, get_email_sender
 
 PASSWORD = "correct horse battery"
 ORIGIN = {"Origin": "http://localhost:3000"}
+# The details sign-up asks for besides name, email and password.
+PROFILE = {
+    "date_of_birth": "1995-04-12",
+    "gender": "female",
+    "country": "NG",
+    "region": "Ondo",
+    "city": "Akure",
+    "accepted_terms": True,
+}
 
 
 @pytest.fixture

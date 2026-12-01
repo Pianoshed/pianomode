@@ -1,32 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/**
- * Content-Security-Policy with a fresh nonce per request (docs/adr/0017-strict-csp.md).
- *
- * Two policies exist:
- *  - strict: scripts run only if they carry this request's nonce (plus what those scripts load).
- *    An injected <script> or inline handler is refused. Styles still allow 'unsafe-inline',
- *    because React's style="" attributes cannot carry a nonce; a style cannot run code.
- *  - compat: the older policy that allows inline scripts.
- *
- * Rollout: compat is the default, so nothing changes until you switch. Try strict on a test copy:
- * set CSP_ENFORCE_STRICT=true on the web service, restart it, and run `e2e/security.e2e.mjs` (it
- * fails on any policy violation in a real browser) and click through the app. Then set it in
- * production. (A Report-Only trial is not possible: Next.js only attaches nonces to its own
- * scripts when the nonce is in the enforced header.)
- */
+
+const GSI = "https://accounts.google.com/gsi/";
+
 function policy(nonce: string, strict: boolean): string {
   const script = strict
-    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
-    : "script-src 'self' 'unsafe-inline'";
+    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${GSI}client`
+    : `script-src 'self' 'unsafe-inline' ${GSI}client`;
   return [
     "default-src 'self'",
     script,
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' 'unsafe-inline' ${GSI}style`,
+    `frame-src ${GSI}`,
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     "media-src 'self' blob: data:",
-    "connect-src 'self' blob:",
+    `connect-src 'self' blob: ${GSI}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",

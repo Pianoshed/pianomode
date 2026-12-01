@@ -1,8 +1,8 @@
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Uuid
+from sqlalchemy import Boolean, Date, DateTime, Enum, ForeignKey, Integer, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import true as sa_true
 
@@ -34,6 +34,19 @@ class User(Base, TimestampMixin):
     # Set when the person deleted their account: personal details are erased and the row is kept
     # only so payment records (which the law requires us to keep) still point at something.
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Collected at sign-up (null for accounts that existed before, and for institution seats).
+    gender: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    date_of_birth: Mapped[date | None] = mapped_column(Date, nullable=True)
+    country: Mapped[str | None] = mapped_column(String(2), nullable=True)  # ISO 3166-1 alpha-2
+    region: Mapped[str | None] = mapped_column(String(100), nullable=True)  # state / province
+    city: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    terms_accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Set when a 13-17 year old said a parent or guardian agreed to them using the service.
+    guardian_consent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # Google account ID ("sub") once the person has signed in with Google.
+    google_sub: Mapped[str | None] = mapped_column(String(64), unique=True, index=True, nullable=True)
     # Two-factor sign-in (authenticator app). The secret is stored encrypted; see core/crypto.py.
     totp_secret: Mapped[str | None] = mapped_column(String(255), nullable=True)
     totp_enabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -10,7 +10,7 @@ Design notes (see docs/adr/0003-authentication.md):
 import logging
 import uuid
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import date, timedelta
 
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
@@ -28,7 +28,9 @@ from app.core.security import (
 )
 from app.models.base import ensure_utc, utcnow
 from app.models.user import OneTimeToken, Role, User, UserRole, UserSession
+from app.schemas.auth import ProfileFields
 from app.services import two_factor_service
+from app.services.google_service import GoogleIdentity
 from app.services.email import EmailMessage, EmailSender
 
 logger = logging.getLogger("app.auth")
@@ -40,6 +42,9 @@ PURPOSE_RESET = "password_reset"
 PURPOSE_EMAIL_CHANGE = "email_change"
 VERIFY_TTL = timedelta(hours=24)
 RESET_TTL = timedelta(hours=1)
+MIN_AGE = 13  # younger than this cannot sign up
+ADULT_AGE = 18  # 13-17 need a parent or guardian's agreement
+MAX_AGE = 120
 MIN_PASSWORD = 10
 MAX_PASSWORD = 128
 _COMMON = {
@@ -76,6 +81,11 @@ class WeakPasswordError(AppError):
     code = "weak_password"
 
 
+class ProfileError(AppError):
+    status_code = 422
+    code = "invalid_profile"
+
+
 @dataclass(frozen=True)
 class AuthContext:
     user: User
@@ -101,6 +111,42 @@ def validate_password(password: str, email: str | None) -> None:
     lowered = password.lower()
     if lowered == normalize_email(email or "") or lowered in _COMMON:
         raise WeakPasswordError("That password is too easy to guess. Choose a different one.")
+
+
+def age_on(born: date, today: date) -> int:
+    return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
+
+def check_profile(profile: ProfileFields) -> None:
+    """Terms accepted, plausible birth date, old enough, guardian agreement for 13-17."""
+    if not profile.accepted_terms:
+        raise ProfileError(
+            "Accept the Terms and Privacy page to create an account.", code="terms_required"
+        )
+    age = age_on(profile.date_of_birth, utcnow().date())
+    if age < 0 or age > MAX_AGE:
+        raise ProfileError("Check your date of birth.", code="invalid_birth_date")
+    if age < MIN_AGE:
+        raise ProfileError(
+            f"You must be at least {MIN_AGE} to create an account.", code="under_age"
+        )
+    if age < ADULT_AGE and not profile.guardian_consent:
+        raise ProfileError(
+            "If you are under 18, a parent or guardian must agree to you using this service.",
+            code="guardian_consent_required",
+        )
+
+
+def _apply_profile(user: User, profile: ProfileFields) -> None:
+    now = utcnow()
+    user.gender = profile.gender
+    user.date_of_birth = profile.date_of_birth
+    user.country = profile.country
+    user.region = profile.region
+    user.city = profile.city
+    user.terms_accepted_at = now
+    is_minor = age_on(profile.date_of_birth, now.date()) < ADULT_AGE
+    user.guardian_consent_at = now if is_minor and profile.guardian_consent else None
 
 
 def _issue_token(
@@ -141,12 +187,14 @@ def register(
     email: str,
     password: str,
     display_name: str,
+    profile: ProfileFields,
     sender: EmailSender,
     settings: Settings,
 ) -> None:
     """Always returns normally for a well-formed request, whether or not the email is taken."""
     email = normalize_email(email)
     validate_password(password, email)
+    check_profile(profile)
     password_hash = hash_password(password)  # hashed first so both paths cost the same
     if session.scalar(select(User).where(User.email == email)) is not None:
         _notify_existing_account(sender, email, settings)
@@ -157,6 +205,7 @@ def register(
         display_name=display_name,
         roles=[UserRole(role=Role.LEARNER)],
     )
+    _apply_profile(user, profile)
     session.add(user)
     try:
         session.flush()
@@ -235,6 +284,14 @@ def login(
             raise two_factor_service.InvalidCodeError("That code is not right or was already used.")
     if needs_rehash(user.password_hash):
         user.password_hash = hash_password(password)
+    raw = _open_session(session, user, ip=ip, user_agent=user_agent, settings=settings)
+    return user, raw
+
+
+def _open_session(
+    session: Session, user: User, *, ip: str | None, user_agent: str | None, settings: Settings
+) -> str:
+    """Start a session for a person who has proved who they are; returns the cookie value."""
     if settings.single_session or user.login_id is not None:
         # One device at a time: signing in here signs out every other device. Institution seats
         # always work this way, so a shared password cannot be used by two people at once.
@@ -256,7 +313,7 @@ def login(
         )
     )
     session.commit()
-    return user, raw
+    return raw
 
 
 def authenticate_session(
@@ -403,3 +460,82 @@ def get_user(session: Session, user_id: uuid.UUID) -> User:
     if user is None:
         raise NotFoundError("User not found", code="user_not_found")
     return user
+
+
+def _find_google_user(session: Session, identity: GoogleIdentity) -> User | None:
+    user = session.scalar(select(User).where(User.google_sub == identity.sub))
+    if user is None:
+        user = session.scalar(select(User).where(User.email == identity.email))
+    return user
+
+
+def google_sign_in(
+    session: Session,
+    *,
+    identity: GoogleIdentity,
+    ip: str | None,
+    user_agent: str | None,
+    settings: Settings,
+) -> tuple[User, str] | None:
+    """Sign in a verified Google identity. None when that email has no account yet."""
+    user = _find_google_user(session, identity)
+    if user is None:
+        return None
+    if not user.is_active or user.deleted_at is not None:
+        raise InvalidCredentialsError("Google sign-in failed. Try again.")
+    if user.google_sub is not None and user.google_sub != identity.sub:
+        raise InvalidCredentialsError("Google sign-in failed. Try again.")
+    if two_factor_service.is_enabled(user):
+        # Google would skip the second step this account asked for.
+        raise ForbiddenError(
+            "This account uses two-factor sign-in. Sign in with your email, password and code.",
+            code="use_password_sign_in",
+        )
+    if user.email_verified_at is None:
+        # Someone may have signed up with this address and a password of their own without ever
+        # proving it is theirs. Google proves it is this person, so the password goes.
+        user.email_verified_at = utcnow()
+        user.password_hash = hash_password(new_token())
+        revoke_all_sessions(session, user.id)
+    if user.google_sub is None:
+        user.google_sub = identity.sub
+    raw = _open_session(session, user, ip=ip, user_agent=user_agent, settings=settings)
+    return user, raw
+
+
+def google_complete(
+    session: Session,
+    *,
+    identity: GoogleIdentity,
+    display_name: str,
+    profile: ProfileFields,
+    ip: str | None,
+    user_agent: str | None,
+    settings: Settings,
+) -> tuple[User, str]:
+    """Create the account for a verified Google identity that had none, and sign it in."""
+    check_profile(profile)
+    password_hash = hash_password(new_token())  # nobody knows it; they can reset it later
+    user = User(
+        email=identity.email,
+        password_hash=password_hash,
+        display_name=display_name,
+        email_verified_at=utcnow(),  # Google already verified the address
+        google_sub=identity.sub,
+        roles=[UserRole(role=Role.LEARNER)],
+    )
+    _apply_profile(user, profile)
+    session.add(user)
+    try:
+        session.flush()
+        session.commit()
+    except IntegrityError:  # registered in the meantime: just sign them in
+        session.rollback()
+        signed_in = google_sign_in(
+            session, identity=identity, ip=ip, user_agent=user_agent, settings=settings
+        )
+        if signed_in is None:
+            raise
+        return signed_in
+    raw = _open_session(session, user, ip=ip, user_agent=user_agent, settings=settings)
+    return user, raw

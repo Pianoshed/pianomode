@@ -12,6 +12,10 @@ from app.models.user import Role, User
 from app.schemas.auth import (
     ChangePasswordRequest,
     DeactivateRequest,
+    GoogleCompleteRequest,
+    GoogleLoginRequest,
+    GoogleLoginResponse,
+    GooglePending,
     LoginRequest,
     MessageResponse,
     PasswordResetConfirm,
@@ -23,11 +27,13 @@ from app.schemas.auth import (
     VerifyEmailRequest,
 )
 from app.schemas.errors import ErrorResponse
-from app.services import auth_service, billing_service, two_factor_service
+from app.services import auth_service, billing_service, google_service, two_factor_service
 from app.services.email import EmailSender, get_email_sender
+from app.services.google_service import GoogleVerifier, get_google_verifier
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 SenderDep = Annotated[EmailSender, Depends(get_email_sender)]
+GoogleDep = Annotated[GoogleVerifier, Depends(get_google_verifier)]
 
 HOUR = 3600
 FIFTEEN_MIN = 900
@@ -95,6 +101,7 @@ def register(
         email=body.email,
         password=body.password,
         display_name=body.display_name,
+        profile=body,
         sender=sender,
         settings=settings,
     )
@@ -141,6 +148,115 @@ def login(
         max_age=settings.session_ttl_days * 86400,
         **_cookie_args(settings),  # type: ignore[arg-type]
     )
+    return user_to_read(user, session, settings)
+
+
+_GOOGLE_COOKIE_PATH = "/api/v1/auth/google"
+
+
+def _set_session_cookie(response: Response, raw: str, settings: Settings) -> None:
+    response.set_cookie(
+        value=raw,
+        max_age=settings.session_ttl_days * 86400,
+        **_cookie_args(settings),  # type: ignore[arg-type]
+    )
+
+
+def _ticket_cookie_args(settings: Settings) -> dict[str, object]:
+    return {
+        "key": google_service.TICKET_COOKIE,
+        "path": _GOOGLE_COOKIE_PATH,
+        "httponly": True,
+        "secure": settings.cookie_secure,
+        "samesite": "lax",
+    }
+
+
+@router.post(
+    "/google",
+    response_model=GoogleLoginResponse,
+    dependencies=[Depends(rate_limited("google", 20, FIFTEEN_MIN))],
+    responses={401: {"model": ErrorResponse}, 403: {"model": ErrorResponse}},
+)
+def google_login(
+    body: GoogleLoginRequest,
+    request: Request,
+    response: Response,
+    session: SessionDep,
+    settings: SettingsDep,
+    verifier: GoogleDep,
+) -> GoogleLoginResponse:
+    """Sign in with Google if that email has an account; otherwise start sign-up.
+
+    An email with no account is NOT created here. The person gets a short-lived ticket cookie
+    and finishes on the create-account page (birth date, location, consent).
+    """
+    identity = verifier.verify(body.credential)
+    signed_in = auth_service.google_sign_in(
+        session,
+        identity=identity,
+        ip=client_ip(request, settings.trusted_proxies),
+        user_agent=request.headers.get("user-agent"),
+        settings=settings,
+    )
+    if signed_in is None:
+        response.set_cookie(
+            value=google_service.make_ticket(identity),
+            max_age=google_service.TICKET_TTL_SECONDS,
+            **_ticket_cookie_args(settings),  # type: ignore[arg-type]
+        )
+        return GoogleLoginResponse(
+            status="needs_registration", email=identity.email, name=identity.name
+        )
+    user, raw = signed_in
+    _set_session_cookie(response, raw, settings)
+    return GoogleLoginResponse(status="signed_in", user=user_to_read(user, session, settings))
+
+
+@router.get(
+    "/google/pending",
+    response_model=GooglePending,
+    responses={400: {"model": ErrorResponse}},
+)
+def google_pending(request: Request) -> GooglePending:
+    """Who Google said they are, so the create-account page can fill in their name and email."""
+    identity = google_service.read_ticket(request.cookies.get(google_service.TICKET_COOKIE))
+    if identity is None:
+        raise auth_service.InvalidTokenError(
+            "Your Google sign-in expired. Start again.", code="google_ticket_expired"
+        )
+    return GooglePending(email=identity.email, name=identity.name)
+
+
+@router.post(
+    "/google/complete",
+    response_model=UserRead,
+    dependencies=[Depends(rate_limited("google-complete", 10, HOUR))],
+    responses={400: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
+)
+def google_complete(
+    body: GoogleCompleteRequest,
+    request: Request,
+    response: Response,
+    session: SessionDep,
+    settings: SettingsDep,
+) -> UserRead:
+    identity = google_service.read_ticket(request.cookies.get(google_service.TICKET_COOKIE))
+    if identity is None:
+        raise auth_service.InvalidTokenError(
+            "Your Google sign-in expired. Start again.", code="google_ticket_expired"
+        )
+    user, raw = auth_service.google_complete(
+        session,
+        identity=identity,
+        display_name=body.display_name,
+        profile=body,
+        ip=client_ip(request, settings.trusted_proxies),
+        user_agent=request.headers.get("user-agent"),
+        settings=settings,
+    )
+    _set_session_cookie(response, raw, settings)
+    response.delete_cookie(**_ticket_cookie_args(settings))  # type: ignore[arg-type]
     return user_to_read(user, session, settings)
 
 

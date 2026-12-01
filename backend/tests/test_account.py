@@ -18,7 +18,7 @@ from app.models.library import LibraryItem
 from app.models.user import Role, User
 from app.services import billing_service, two_factor_service
 from app.services.file_store import FileStore, get_file_store
-from tests.conftest import ORIGIN, PASSWORD
+from tests.conftest import ORIGIN, PASSWORD, PROFILE
 
 MIDI = base64.b64encode(b"MThd\x00\x00\x00\x06\x00\x01\x00\x01\x01\xe0").decode()
 
@@ -376,7 +376,7 @@ def test_the_email_can_be_used_again_after_deleting(me, second, outbox) -> None:
     assert delete(me).status_code == 204
     r = second.post(
         "/api/v1/auth/register",
-        json={"email": "a@example.com", "password": PASSWORD, "display_name": "Again"},
+        json={"email": "a@example.com", "password": PASSWORD, "display_name": "Again", **PROFILE},
     )
     assert r.status_code in (200, 201, 202)
     assert not any("already exists" in m.body for m in outbox.messages)  # treated as brand new

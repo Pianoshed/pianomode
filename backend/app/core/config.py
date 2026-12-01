@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     # production, off in development and tests. Set explicitly to override either way.
     admin_require_two_factor: bool | None = None
 
+    # "Continue with Google". The OAuth web client ID (same value as the web app's
+    # NEXT_PUBLIC_GOOGLE_CLIENT_ID). Empty = Google sign-in is off.
+    google_client_id: str = ""
+
     # Error reporting (Sentry). Empty = off. No cookies, headers or user details are sent.
     sentry_dsn: str = ""
 

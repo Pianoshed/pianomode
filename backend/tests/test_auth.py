@@ -11,9 +11,9 @@ from app.api.deps import require_roles
 from app.models.base import utcnow
 from app.models.user import OneTimeToken, Role, User, UserSession
 from app.services.email import InMemoryEmailSender
-from tests.conftest import PASSWORD
+from tests.conftest import PASSWORD, PROFILE
 
-REG = {"email": "new@example.com", "password": PASSWORD, "display_name": "Ada"}
+REG = {"email": "new@example.com", "password": PASSWORD, "display_name": "Ada", **PROFILE}
 
 
 def token_from(outbox: InMemoryEmailSender, index: int = -1) -> str:

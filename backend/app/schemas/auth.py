@@ -1,4 +1,5 @@
 import uuid
+from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import AliasChoices, BaseModel, ConfigDict, EmailStr, Field, StringConstraints
@@ -10,10 +11,49 @@ Password = Annotated[str, Field(min_length=1, max_length=256)]  # strength is ch
 Token = Annotated[str, Field(min_length=10, max_length=200)]
 
 
-class RegisterRequest(BaseModel):
+Gender = Literal["female", "male", "other", "prefer_not_to_say"]
+Country = Annotated[str, StringConstraints(strip_whitespace=True, to_upper=True, pattern=r"^[A-Za-z]{2}$")]
+Place = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+
+
+class ProfileFields(BaseModel):
+    """What we ask everyone at sign-up. Age rules and consent are checked in the service."""
+
+    date_of_birth: date
+    gender: Gender
+    country: Country  # ISO 3166-1 alpha-2, e.g. "NG"
+    region: Place  # state / province
+    city: Place | None = None
+    accepted_terms: bool  # Terms and Privacy; must be true
+    guardian_consent: bool = False  # required when the person is under 18
+
+
+class RegisterRequest(ProfileFields):
     email: EmailStr
     password: Password
     display_name: DisplayName
+
+
+class GoogleLoginRequest(BaseModel):
+    credential: Annotated[str, Field(min_length=20, max_length=4096)]  # Google ID token
+
+
+class GoogleCompleteRequest(ProfileFields):
+    display_name: DisplayName
+
+
+class GooglePending(BaseModel):
+    """Who Google said they are, while they finish creating their account."""
+
+    email: str
+    name: str
+
+
+class GoogleLoginResponse(BaseModel):
+    status: Literal["signed_in", "needs_registration"]
+    user: "UserRead | None" = None
+    email: str | None = None
+    name: str | None = None
 
 
 class LoginRequest(BaseModel):
@@ -82,3 +122,6 @@ class UserRead(BaseModel):
     # An administrator on a site that requires two-factor, who has not turned it on yet.
     two_factor_setup_needed: bool = False
     institution_role: Literal["owner", "seat"] | None = None
+
+
+GoogleLoginResponse.model_rebuild()
