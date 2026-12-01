@@ -831,9 +831,11 @@
    ],
    "family": "bebop",
    "aliases": [
-    "bebop_mixolydian"
+    "bebop_mixolydian",
+      "dominant_7th_diminished",
+      "dominant_seventh_diminished"
    ],
-   "description": "Mixolydian with a passing natural seventh. Eight notes mean chord tones land on the beat when you start on a downbeat and play eighth notes."
+   "description": "Mixolydian with a passing natural seventh (C D E F G A Bb B), also called the dominant seventh diminished scale. Eight notes mean chord tones land on the beat when you start on a downbeat and play eighth notes."
   },
   {
    "id": "bebop_major",
@@ -849,8 +851,8 @@
     "M7"
    ],
    "family": "bebop",
-   "aliases": [],
-   "description": "Major with a passing flat sixth. Common over major sixth and major seventh chords."
+   "aliases": ["major_6th_diminished", "major_sixth_diminished", "sixth_diminished"],
+   "description": "Major with a passing flat sixth, also called the major sixth diminished scale (C D E F G G# A B). The eight notes alternate between the notes of the major sixth chord (1 3 5 6) and a diminished seventh chord (2 4 b6 7), which is the basis of Barry Harris harmony."
   },
   {
    "id": "bebop_dorian",
@@ -883,8 +885,8 @@
     "M7"
    ],
    "family": "bebop",
-   "aliases": [],
-   "description": "Melodic minor with a passing flat sixth, for minor-major and minor sixth chords."
+   "aliases": ["minor_6th_diminished", "minor_sixth_diminished"],
+   "description": "Melodic minor with a passing flat sixth, also called the minor sixth diminished scale (C D Eb F G Ab A B). The eight notes alternate between the minor sixth chord (1 b3 5 6) and a diminished seventh chord (2 4 b6 7)."
   },
   {
    "id": "bebop_harmonic_minor",

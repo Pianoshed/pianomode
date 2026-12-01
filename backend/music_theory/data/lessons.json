@@ -3393,7 +3393,7 @@
         {
           "heading": "Block and broken chords",
           "body": [
-            "In a block-chord pattern, all the notes of the chord are played at once. It is clear and strong, and a good starting point. In a broken-chord (or arpeggio) pattern, the notes are played one at a time. A common ballad pattern plays the root, fifth and third (1-5-3) in eighth notes.",
+            "In a block-chord pattern, all the notes of the chord are played at once. It is clear and strong, and a good starting point. In a broken-chord (or arpeggio) pattern, the notes are played one at a time. A common ballad pattern plays the root, fifth and third (1-5-3) in eighth notes, which fits 6/8 exactly: six eighth notes make 1-5-3, 1-5-3.",
             "Broken chords sound flowing and gentle. Block chords sound firm and rhythmic. Many songs mix both."
           ],
           "examples": [
@@ -3405,12 +3405,30 @@
                 "F",
                 "G"
               ],
-              "caption": "Use these four chords to practise block chords and broken chords.",
+              "caption": "Block chords: the whole chord struck together, in 4/4.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
+              ]
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Am",
+                "F",
+                "G"
+              ],
+              "caption": "Broken chords: the same four chords as the 6/8 ballad pattern, root-fifth-third twice a bar.",
+              "octave": 4,
+              "key": "C major",
+              "pattern": "one_five_three",
+              "cycles": 2,
+              "time_signature": [
+                6,
+                8
               ]
             }
           ]
@@ -3422,6 +3440,24 @@
             "For gospel and worship ballads, a common pattern is the rolling pattern: a left-hand octave and a right-hand chord repeated in a steady rhythm."
           ],
           "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "The Alberti bass in 4/4: lowest, highest, middle, highest, twice a bar.",
+              "octave": 4,
+              "key": "C major",
+              "pattern": "alberti",
+              "cycles": 2,
+              "time_signature": [
+                4,
+                4
+              ]
+            },
             {
               "type": "sequence",
               "chords": [
@@ -3459,6 +3495,26 @@
           "body": [
             "In 6/8 and 12/8 the pattern is divided into triplets. A typical pattern plays the chord as a triplet figure in the right hand: root, third, fifth, repeated on each beat. In the left hand, play the root on beat 1 and an octave on beat 3.",
             "Always set the pattern before you add the melody. The pattern is the engine of the song."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Am",
+                "F",
+                "G"
+              ],
+              "caption": "12/8: root, third and fifth on each of the four beats of the bar.",
+              "octave": 4,
+              "key": "C major",
+              "pattern": "up",
+              "cycles": 4,
+              "time_signature": [
+                12,
+                8
+              ]
+            }
           ]
         }
       ],
@@ -5159,7 +5215,7 @@
       "objectives": [
         "Add a diminished seventh chord between I and ii, ii and iii, and IV and V.",
         "Explain why a diminished chord resolves up by half step.",
-        "Use the Barry Harris sixth-diminished idea."
+        "Harmonize the major sixth diminished scale with its sixth chord and diminished chord."
       ],
       "prerequisites": [
         "seventh-chords",
@@ -5217,22 +5273,30 @@
           ]
         },
         {
-          "heading": "Barry Harris's sixth-diminished",
+          "heading": "Barry Harris's sixth diminished idea",
           "body": [
-            "Barry Harris taught that the major sixth chord and the diminished chord from the same scale can be alternated: C6 and D dim (D F Ab B) share the notes of the C major sixth scale with a diminished passing note. Alternating them gives a moving-line sound with little effort.",
-            "Practise C6 to Ddim7 and back, then play the same pattern in all 12 keys."
+            "Barry Harris, the Detroit bebop pianist and teacher, built much of his harmony on one eight-note scale: the major sixth diminished scale. In C it is C D E F G G♯ A B. Its notes alternate between two chords. The major sixth chord C6 (C E G A) sits on C, E, G and A. A diminished seventh chord (D F G♯ B) sits on D, F, G♯ and B.",
+            "So the harmony is not two chords repeated. Each note of a melody that runs up or down this scale gets the chord it belongs to, in a different inversion every time: four inversions of C6 and four inversions of the diminished chord. The diminished chord here is a rootless G7♭9, so the harmony swings between tonic and dominant.",
+            "The full harmonization, going up and down, in every inversion, is in the lesson 'Barry Harris: the major sixth diminished scale'. Here are the first four steps of it."
           ],
           "examples": [
             {
-              "type": "sequence",
+              "type": "voicing",
               "chords": [
                 "C6",
-                "Ddim7",
+                "Bdim7",
                 "C6",
-                "Ddim7"
+                "Bdim7"
               ],
-              "caption": "C6 and a diminished chord a step above: the sixth-diminished idea.",
-              "octave": 4
+              "recipe": "close",
+              "caption": "The first four notes of the scale on top (C, D, E, F), each with its own chord and inversion: C6, B°7, C6, B°7.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3
+              ]
             }
           ]
         }
@@ -5249,7 +5313,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "tags": [
         "jazz",
         "diminished",
@@ -6562,7 +6626,9 @@
       "summary": "Play chord notes one at a time to make a flowing accompaniment.",
       "objectives": [
         "Play a chord as a rolling arpeggio.",
-        "Use a broken chord pattern across a progression."
+        "Hear the difference between a block chord and a broken chord.",
+        "Use a broken chord pattern across a progression.",
+        "Play the root-fifth-third and Alberti patterns."
       ],
       "prerequisites": [
         "triads",
@@ -6572,15 +6638,36 @@
         {
           "heading": "One note at a time",
           "body": [
-            "A broken chord plays the notes of a chord in turn instead of together. Up and back down is the classic pattern: root, third, fifth, third.",
-            "Let each note ring a little so the chord still sounds whole."
+            "A broken chord plays the notes of a chord one after another instead of together. When the notes run in order up or down the keyboard it is called an arpeggio. Up and back down is the classic pattern: root, third, fifth, third.",
+            "Let each note keep ringing as you add the next one, so the chord still sounds whole by the end. Hold each finger down, or use a little pedal."
           ],
           "examples": [
             {
               "type": "chord",
               "symbol": "C",
-              "caption": "Play C, E, G one after the other, then back down.",
+              "caption": "First hear the chord as a block: C, E and G all together.",
               "octave": 4
+            },
+            {
+              "type": "chord",
+              "symbol": "C",
+              "caption": "Now the same three notes as an arpeggio, going up one at a time: C, E, G.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "chord",
+              "symbol": "C",
+              "caption": "Up and back down: root, third, fifth, third. Each note keeps ringing.",
+              "octave": 4,
+              "pattern": "up_down"
+            },
+            {
+              "type": "chord",
+              "symbol": "C",
+              "caption": "An arpeggio can also come down: G, E, C.",
+              "octave": 4,
+              "pattern": "down"
             }
           ]
         },
@@ -6588,7 +6675,7 @@
           "heading": "Across a progression",
           "body": [
             "Keep the same pattern as the chords change. The shape stays, only the notes shift.",
-            "Try slow tempos first so the pattern is even."
+            "Try slow tempos first so the pattern is even. Your hand should move as one shape, not hunt for each note."
           ],
           "examples": [
             {
@@ -6599,9 +6686,56 @@
                 "Am",
                 "F"
               ],
-              "caption": "Use one arpeggio pattern for all four chords.",
+              "caption": "One up-and-down arpeggio pattern for all four chords: root, third, fifth, third.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 60
+            }
+          ]
+        },
+        {
+          "heading": "Two patterns you will use all the time",
+          "body": [
+            "The ballad pattern plays root, fifth, third (1-5-3). In 6/8 a bar holds six eighth notes, so the pattern fits in twice: 1-5-3, 1-5-3.",
+            "The Alberti pattern plays lowest, highest, middle, highest (1-5-3-5). In 4/4 it fits in twice per bar as eighth notes. It is the pattern behind a great deal of classical piano music."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Am",
+                "F",
+                "G"
+              ],
+              "caption": "The 6/8 ballad pattern: root, fifth, third, twice in every bar.",
+              "octave": 4,
+              "key": "C major",
+              "pattern": "one_five_three",
+              "cycles": 2,
+              "time_signature": [
+                6,
+                8
+              ]
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "The Alberti pattern in 4/4: low, high, middle, high, twice in every bar.",
+              "octave": 4,
+              "key": "C major",
+              "pattern": "alberti",
+              "cycles": 2,
+              "time_signature": [
+                4,
+                4
+              ]
             }
           ]
         }
@@ -6613,7 +6747,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "tags": [
         "accompaniment",
         "arpeggios"
@@ -15607,6 +15741,1965 @@
         "hymn",
         "reharmonization",
         "arranging"
+      ]
+    },
+    {
+      "id": "barry-harris-major-sixth-diminished-scale",
+      "title": "Barry Harris: the major sixth diminished scale",
+      "level": "advanced",
+      "summary": "Harmonize an eight-note scale with a sixth chord and a diminished chord, in every inversion, going up and down.",
+      "objectives": [
+        "Spell the C major sixth diminished scale and say which notes belong to the sixth chord and which to the diminished chord.",
+        "Harmonize the scale going up and going down so that every inversion of both chords appears.",
+        "Explain why the diminished chord here works as a rootless dominant seventh flat nine.",
+        "Explain why every voice moves by a step between the two chords."
+      ],
+      "prerequisites": [
+        "diminished-passing-chords",
+        "bebop-scales",
+        "inversions"
+      ],
+      "sections": [
+        {
+          "heading": "Eight notes, two chords",
+          "body": [
+            "Take the major scale and add one passing note, the flat sixth, between the fifth and the sixth. In C you get C D E F G G♯ A B: eight notes. Barry Harris called this the major sixth diminished scale. (The same note can be written A♭; the piano key is the same.)",
+            "The eight notes split into two groups of four that alternate. C, E, G and A make the chord C6. D, F, G♯ and B make a diminished seventh chord. Every note of the scale belongs to exactly one of the two chords, so a melody on this scale always has a chord to go with each note."
+          ],
+          "examples": [
+            {
+              "type": "scale",
+              "root": "C",
+              "scale": "major_6th_diminished",
+              "caption": "The C major sixth diminished scale: eight notes in one octave.",
+              "octave": 4
+            },
+            {
+              "type": "chord",
+              "symbol": "C6",
+              "caption": "The sixth chord: the notes on C, E, G and A.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "chord",
+              "symbol": "Bdim7",
+              "caption": "The diminished chord: the notes on D, F, G♯ and B. Written from B it is B, D, F, A♭.",
+              "octave": 4,
+              "pattern": "up"
+            }
+          ]
+        },
+        {
+          "heading": "Name the diminished chord from the leading tone",
+          "body": [
+            "The four notes of a diminished seventh chord are a minor third apart, so one chord has four names: B°7, D°7, F°7 and A♭°7 are the same four notes. In this system it is named from the seventh degree of the key (B in C) because of what it does: B°7 is G7♭9 without its root.",
+            "That makes the scale a swing between tonic and dominant. C6 is home. The diminished chord is the dominant, and every note moves by step when you go from one to the other."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G7b9",
+                "Bdim7"
+              ],
+              "caption": "G7♭9 and B°7: the diminished chord is the dominant with the root taken away.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7"
+              ],
+              "caption": "Tonic, dominant, tonic, dominant: I6 and vii°7.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Harmonizing the scale going up",
+          "body": [
+            "Play the scale in the right hand and put under each note the chord it belongs to, in four-part close position with the scale note on top. You get all four inversions of C6 and all four inversions of the diminished chord.",
+            "On C the chord is C6 with E in the bass (E G A C). On E it is C6 with G in the bass (G A C E). On G it is C6 with A in the bass (A C E G, which looks like Am7). On A it is C6 in root position (C E G A).",
+            "The diminished chord has the same four notes each time. Under D the bass is F (F A♭ B D). Under F the bass is A♭ (A♭ B D F). Under G♯ the bass is B (B D F A♭). Under B the bass is D (D F A♭ B).",
+            "Play it slowly and say the top note out loud as you play each chord: C, D, E, F, G, G♯, A, B, C."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6"
+              ],
+              "recipe": "close",
+              "caption": "The scale going up, C D E F G G♯ A B C, each note on top of its own chord. C6 and B°7 alternate, a new inversion every time.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Going down",
+          "body": [
+            "Coming down the scale the top notes are C, B, A, G♯, G, F, E, D, C. You use exactly the same eight shapes, but they arrive in a different order, so learn the shapes first and the order second.",
+            "Practise up and down in one breath: up the scale with the right hand and straight back down, without stopping at the top."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6"
+              ],
+              "recipe": "close",
+              "caption": "The scale going down, C B A G♯ G F E D C, with the same eight chord shapes in the opposite order.",
+              "octave": 4,
+              "inversion": [
+                1,
+                1,
+                0,
+                0,
+                3,
+                3,
+                2,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Why it sounds so smooth",
+          "body": [
+            "Between C6 (C E G A) and the diminished chord (D F A♭ B) every voice moves by a half step or a whole step, and nothing leaps: C to B or D, E to F, G to A♭, A to A♭ or B. Smooth movement between a tonic sound and a dominant sound is what gives this harmony its flowing, singing quality.",
+            "Choose the nearest inversion each time and you get this smoothness without thinking about it."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7"
+              ],
+              "recipe": "close",
+              "caption": "Moving to the nearest inversion each time: no voice travels further than a whole step.",
+              "octave": 4
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "scale_construct",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "barry harris",
+        "jazz",
+        "bebop",
+        "diminished",
+        "inversions",
+        "harmonization"
+      ]
+    },
+    {
+      "id": "barry-harris-sixth-diminished-all-twelve-keys",
+      "title": "Barry Harris: the sixth diminished scale in all twelve keys",
+      "level": "advanced",
+      "summary": "Play the full sixth diminished harmonization in every key, round the circle of fourths.",
+      "objectives": [
+        "Name the sixth chord and the diminished chord for each of the twelve major keys.",
+        "Play the full upward harmonization in every key.",
+        "Check the top note of each chord against the scale."
+      ],
+      "prerequisites": [
+        "barry-harris-major-sixth-diminished-scale",
+        "circle-of-fifths"
+      ],
+      "sections": [
+        {
+          "heading": "One shape, twelve keys",
+          "body": [
+            "The harmonization is the same in every key. Name the sixth chord from the key note, and name the diminished chord from the leading tone (the note a half step below the key note): B°7 in C, E°7 in F, A°7 in B♭, and so on. The inversions follow the same order as in C.",
+            "Where the usual name of the diminished chord would need a double flat, it is written from another of its four notes (B°7 in G♭ rather than F°7). It is the same chord. Work through the keys round the circle of fourths: C, F, B♭, E♭, A♭, D♭, G♭, B, E, A, D, G."
+          ],
+          "examples": []
+        },
+        {
+          "heading": "Keys of C, F and B♭",
+          "body": [
+            "Same eight shapes, same order, new letter names. Hear it first, then play it from memory, and check the top note of every chord against the scale."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6"
+              ],
+              "recipe": "close",
+              "caption": "C major: C6 and B°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "F6",
+                "Edim7",
+                "F6",
+                "Edim7",
+                "F6",
+                "Edim7",
+                "F6",
+                "Edim7",
+                "F6"
+              ],
+              "recipe": "close",
+              "caption": "F major: F6 and E°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "Bb6",
+                "Adim7",
+                "Bb6",
+                "Adim7",
+                "Bb6",
+                "Adim7",
+                "Bb6",
+                "Adim7",
+                "Bb6"
+              ],
+              "recipe": "close",
+              "caption": "B♭ major: B♭6 and A°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Keys of E♭, A♭ and D♭",
+          "body": [
+            "Same eight shapes, same order, new letter names. Hear it first, then play it from memory, and check the top note of every chord against the scale."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Eb6",
+                "Bdim7",
+                "Eb6",
+                "Bdim7",
+                "Eb6",
+                "Bdim7",
+                "Eb6",
+                "Bdim7",
+                "Eb6"
+              ],
+              "recipe": "close",
+              "caption": "E♭ major: E♭6 and B°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                3,
+                2,
+                0,
+                3,
+                1,
+                0,
+                2,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "Ab6",
+                "Edim7",
+                "Ab6",
+                "Edim7",
+                "Ab6",
+                "Edim7",
+                "Ab6",
+                "Edim7",
+                "Ab6"
+              ],
+              "recipe": "close",
+              "caption": "A♭ major: A♭6 and E°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                3,
+                2,
+                0,
+                3,
+                1,
+                0,
+                2,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "Db6",
+                "Adim7",
+                "Db6",
+                "Adim7",
+                "Db6",
+                "Adim7",
+                "Db6",
+                "Adim7",
+                "Db6"
+              ],
+              "recipe": "close",
+              "caption": "D♭ major: D♭6 and A°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                3,
+                2,
+                0,
+                3,
+                1,
+                0,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Keys of G♭, B and E",
+          "body": [
+            "Same eight shapes, same order, new letter names. Hear it first, then play it from memory, and check the top note of every chord against the scale."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Gb6",
+                "Bdim7",
+                "Gb6",
+                "Bdim7",
+                "Gb6",
+                "Bdim7",
+                "Gb6",
+                "Bdim7",
+                "Gb6"
+              ],
+              "recipe": "close",
+              "caption": "G♭ major: G♭6 and B°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                0,
+                2,
+                1,
+                3,
+                2,
+                0,
+                3,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "B6",
+                "A#dim7",
+                "B6",
+                "A#dim7",
+                "B6",
+                "A#dim7",
+                "B6",
+                "A#dim7",
+                "B6"
+              ],
+              "recipe": "close",
+              "caption": "B major: B6 and A#°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "E6",
+                "D#dim7",
+                "E6",
+                "D#dim7",
+                "E6",
+                "D#dim7",
+                "E6",
+                "D#dim7",
+                "E6"
+              ],
+              "recipe": "close",
+              "caption": "E major: E6 and D#°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Keys of A, D and G",
+          "body": [
+            "Same eight shapes, same order, new letter names. Hear it first, then play it from memory, and check the top note of every chord against the scale."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "A6",
+                "G#dim7",
+                "A6",
+                "G#dim7",
+                "A6",
+                "G#dim7",
+                "A6",
+                "G#dim7",
+                "A6"
+              ],
+              "recipe": "close",
+              "caption": "A major: A6 and G#°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "D6",
+                "C#dim7",
+                "D6",
+                "C#dim7",
+                "D6",
+                "C#dim7",
+                "D6",
+                "C#dim7",
+                "D6"
+              ],
+              "recipe": "close",
+              "caption": "D major: D6 and C#°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "G6",
+                "F#dim7",
+                "G6",
+                "F#dim7",
+                "G6",
+                "F#dim7",
+                "G6",
+                "F#dim7",
+                "G6"
+              ],
+              "recipe": "close",
+              "caption": "G major: G6 and F#°7 alternate under the scale going up.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "scale_construct",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "barry harris",
+        "jazz",
+        "all keys",
+        "circle of fourths",
+        "diminished"
+      ]
+    },
+    {
+      "id": "barry-harris-minor-sixth-diminished-scale",
+      "title": "Barry Harris: the minor sixth diminished scale",
+      "level": "advanced",
+      "summary": "Harmonize C D E♭ F G A♭ A B with a minor sixth chord and a diminished chord, and use it in minor ii-V-i.",
+      "objectives": [
+        "Spell the C minor sixth diminished scale and split it into its two chords.",
+        "Harmonize it going up and down in every inversion.",
+        "Recognise that Cm6 and Am7♭5 are the same four notes.",
+        "Play ii-V-i in minor with a sixth chord on the tonic."
+      ],
+      "prerequisites": [
+        "barry-harris-major-sixth-diminished-scale",
+        "minor-key-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "The minor version of the scale",
+          "body": [
+            "Take melodic minor, C D E♭ F G A B, and add the flat sixth, A♭, as a passing note: C D E♭ F G A♭ A B. Eight notes again. They alternate between the minor sixth chord Cm6 (C E♭ G A) on C, E♭, G and A, and the same diminished chord as before (D F A♭ B) on D, F, A♭ and B.",
+            "Only the third changes. The diminished chord is still G7♭9 without its root, which here is the dominant of C minor. The scale swings between minor tonic and dominant."
+          ],
+          "examples": [
+            {
+              "type": "scale",
+              "root": "C",
+              "scale": "minor_6th_diminished",
+              "caption": "The C minor sixth diminished scale.",
+              "octave": 4
+            },
+            {
+              "type": "chord",
+              "symbol": "Cm6",
+              "caption": "The minor sixth chord: the notes on C, E♭, G and A.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "chord",
+              "symbol": "Bdim7",
+              "caption": "The diminished chord: D, F, A♭ and B, the same four notes as in the major version.",
+              "octave": 4,
+              "pattern": "up"
+            }
+          ]
+        },
+        {
+          "heading": "Harmonizing it up and down",
+          "body": [
+            "Do exactly what you did in the major version: the scale note on top, the chord it belongs to underneath, in four-part close position. Cm6 appears in four inversions and the diminished chord in four inversions.",
+            "Compare the two versions. The major sixth chord is C E G A; here the third is lowered to E♭, giving C E♭ G A. Everything else moves the same way, and the whole line sounds darker."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Cm6",
+                "Bdim7",
+                "Cm6",
+                "Bdim7",
+                "Cm6",
+                "Bdim7",
+                "Cm6",
+                "Bdim7",
+                "Cm6"
+              ],
+              "recipe": "close",
+              "caption": "The C minor sixth diminished scale going up, each note on top of its chord.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "Cm6",
+                "Bdim7",
+                "Cm6",
+                "Bdim7",
+                "Cm6",
+                "Bdim7",
+                "Cm6",
+                "Bdim7",
+                "Cm6"
+              ],
+              "recipe": "close",
+              "caption": "The same scale coming down, with the same eight shapes in the opposite order.",
+              "octave": 4,
+              "inversion": [
+                1,
+                1,
+                0,
+                0,
+                3,
+                3,
+                2,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Cm6 is Am7♭5 and Fm6 is Dm7♭5",
+          "body": [
+            "A minor sixth chord is a half-diminished seventh chord in disguise. Cm6 is C E♭ G A, which is Am7♭5 (A C E♭ G) with a different note in the bass. Fm6 is F A♭ C D, which is Dm7♭5 (D F A♭ C) the same way.",
+            "So in a minor ii-V-i you can play Dm7♭5 or Fm6 for the ii chord, and finish on Cm6 instead of a plain minor triad."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7b5",
+                "G7b9",
+                "Cm6"
+              ],
+              "caption": "Minor ii-V-i, with Cm6 on the tonic.",
+              "octave": 4,
+              "key": "C minor"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm6",
+                "G7b9",
+                "Cm6"
+              ],
+              "caption": "The same changes with Fm6 as the ii chord: same notes as Dm7♭5.",
+              "octave": 4,
+              "key": "C minor"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "barry harris",
+        "jazz",
+        "minor",
+        "diminished",
+        "harmonization"
+      ]
+    },
+    {
+      "id": "barry-harris-dominant-seventh-diminished-scale",
+      "title": "Barry Harris: the dominant seventh diminished scale",
+      "level": "advanced",
+      "summary": "Harmonize C D E F G A B♭ B with a dominant seventh chord and the chord of the leftover notes.",
+      "objectives": [
+        "Spell the C dominant seventh diminished scale and split it into two chords.",
+        "Say what the notes on the weak steps add to the dominant chord.",
+        "Harmonize the scale going up and down in every inversion."
+      ],
+      "prerequisites": [
+        "barry-harris-major-sixth-diminished-scale",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "Mixolydian with one passing note",
+          "body": [
+            "The dominant version of the idea adds the natural seventh to the Mixolydian scale as a passing note: C D E F G A B♭ B. This is the bebop dominant scale you met in the bebop scales lesson, seen as two chords.",
+            "The notes on C, E, G and B♭ make C7. The other four notes, D, F, A and B, make a half-diminished seventh chord, Bm7♭5 (B D F A), which has the same notes as Dm6. Against a C bass those four notes are the 9th, 11th, 13th and major 7th: the colour notes above a dominant chord."
+          ],
+          "examples": [
+            {
+              "type": "scale",
+              "root": "C",
+              "scale": "dominant_7th_diminished",
+              "caption": "The C dominant seventh diminished scale.",
+              "octave": 4
+            },
+            {
+              "type": "chord",
+              "symbol": "C7",
+              "caption": "The dominant chord: the notes on C, E, G and B♭.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "chord",
+              "symbol": "Bm7b5",
+              "caption": "The leftover notes: D, F, A and B, a half-diminished chord.",
+              "octave": 4,
+              "pattern": "up"
+            }
+          ]
+        },
+        {
+          "heading": "Harmonizing it up and down",
+          "body": [
+            "Again the scale note goes on top and the chord it belongs to goes underneath. C7 and the half-diminished chord each come in four inversions, and the voices again move by step, or stay put, from one chord to the next.",
+            "Play it over a left-hand C. You are playing a dominant chord that keeps rolling into its own upper colours and back."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C7",
+                "Bm7b5",
+                "C7",
+                "Bm7b5",
+                "C7",
+                "Bm7b5",
+                "C7",
+                "Bm7b5",
+                "C7"
+              ],
+              "recipe": "close",
+              "caption": "The dominant diminished scale going up, each note on top of its chord.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "C7",
+                "Bm7b5",
+                "C7",
+                "Bm7b5",
+                "C7",
+                "Bm7b5",
+                "C7",
+                "Bm7b5",
+                "C7"
+              ],
+              "recipe": "close",
+              "caption": "The same scale coming down, with the same eight shapes in the opposite order.",
+              "octave": 4,
+              "inversion": [
+                1,
+                1,
+                0,
+                0,
+                3,
+                3,
+                2,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Using it",
+          "body": [
+            "Use this scale and harmonization over a dominant seventh chord that lasts a bar or more, such as the V7 of a ii-V-I, or a blues chord. Start the line on a chord tone, play eighth notes, and the chord tones of C7 fall on the beat."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "ii-V-I in C: the G7 bar is where the dominant scale goes.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "barry harris",
+        "jazz",
+        "bebop",
+        "dominant",
+        "harmonization"
+      ]
+    },
+    {
+      "id": "barry-harris-passing-diminished-chords-through-the-scale",
+      "title": "Barry Harris: passing diminished chords through the scale",
+      "level": "advanced",
+      "summary": "Fill every step of the major scale with a chord and a passing diminished chord, going up and coming down.",
+      "objectives": [
+        "Explain why each passing diminished chord is a rootless dominant seventh flat nine.",
+        "Play the chords of the major scale going up with a passing diminished chord between them.",
+        "Play the chords of the scale coming down with a diminished chord above each destination."
+      ],
+      "prerequisites": [
+        "barry-harris-major-sixth-diminished-scale",
+        "secondary-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "Every passing diminished chord is a dominant",
+          "body": [
+            "A diminished seventh chord is a dominant seventh flat nine with the root removed. C♯°7 (C♯ E G B♭) is A7♭9 without the A, and A7 is the dominant of D. So a C♯°7 between C and Dm7 is a hidden secondary dominant: it leads up to Dm7.",
+            "The same thing happens on every step. D♯°7 is B7♭9 without B and leads to Em7. F♯°7 is D7♭9 without D and leads to G. G♯°7 is E7♭9 without E and leads to Am7. A♯°7 is F♯7♭9 without F♯ and leads to Bm7♭5."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "A7b9",
+                "Dm7"
+              ],
+              "caption": "A7♭9 to Dm7.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C#dim7",
+                "Dm7"
+              ],
+              "caption": "C♯°7 to Dm7: the same notes with the root A taken away.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Going up the scale",
+          "body": [
+            "Play the chords on each step of C major as sixth and seventh chords: C6, Dm7, Em7, F6, G7, Am7, Bm7♭5. Between each pair that is a whole step apart, put the diminished chord a half step above the lower root. F6 is Dm7 with F in the bass, so it is the same chord family as ii.",
+            "No voice leaps into or out of a diminished chord: each one moves a half step or a whole step, or stays where it is. So the line moves smoothly and the passing chord never sounds like a stop."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "C#dim7",
+                "Dm7",
+                "D#dim7",
+                "Em7",
+                "F6"
+              ],
+              "caption": "From I up to IV: each passing diminished chord leads to the chord above it.",
+              "octave": 3,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "F6",
+                "F#dim7",
+                "G7",
+                "G#dim7",
+                "Am7",
+                "A#dim7",
+                "Bm7b5",
+                "C6"
+              ],
+              "caption": "From IV up to the tonic: the line carries on through V, vi and vii.",
+              "octave": 3,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Coming down the scale",
+          "body": [
+            "Going down, put the diminished chord a half step above the chord you are heading to. C♯°7 leads down to C6: C♯ falls to C, B♭ falls to A, and E and G stay. D♯°7 leads down to Dm7, F♯°7 down to F6, G♯°7 down to G7, A♯°7 down to Am7.",
+            "So the same diminished chord can lead up to the chord above or down to the chord below. It is the context and the bass note that decide which."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "Bm7b5",
+                "A#dim7",
+                "Am7",
+                "G#dim7",
+                "G7",
+                "F#dim7"
+              ],
+              "caption": "From the tonic down: each diminished chord sits a half step above the chord it leads to.",
+              "octave": 3,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "F#dim7",
+                "F6",
+                "Em7",
+                "D#dim7",
+                "Dm7",
+                "C#dim7",
+                "C6"
+              ],
+              "caption": "The scale coming home: F♯°7 to F6, then down to C6.",
+              "octave": 3,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "barry harris",
+        "jazz",
+        "diminished",
+        "passing chords",
+        "secondary dominants"
+      ]
+    },
+    {
+      "id": "barry-harris-ii-v-i-and-turnarounds",
+      "title": "Barry Harris: ii-V-I changes and turnarounds",
+      "level": "advanced",
+      "summary": "Use the sixth chord on the tonic, the sixth chord for ii, the diminished chord for V, and the classic turnarounds.",
+      "objectives": [
+        "Play the tonic as a sixth chord and the ii chord as IV6.",
+        "Replace V7 with the diminished chord from the sixth diminished scale.",
+        "Play the I6 - #i°7 - ii7 - V7 turnaround and its longer versions.",
+        "Play the minor ii-V-i with the minor sixth chord."
+      ],
+      "prerequisites": [
+        "barry-harris-passing-diminished-chords-through-the-scale",
+        "barry-harris-minor-sixth-diminished-scale"
+      ],
+      "sections": [
+        {
+          "heading": "The sixth chord at home",
+          "body": [
+            "In this style the tonic chord is a sixth chord: C6 instead of Cmaj7. The sixth belongs to the sixth diminished scale, and the scale needs it on its beats.",
+            "The ii chord can be played as the sixth chord a fourth above the root of the tonic: F6 has the same four notes as Dm7 (F A C D), with F in the bass. Play Dm7 or F6; the ear hears the same chord with a different bass note."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "C6"
+              ],
+              "caption": "ii-V-I with the tonic as a sixth chord.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "F6",
+                "G7",
+                "C6"
+              ],
+              "caption": "The same changes with F6 for ii: the notes of Dm7 with F in the bass.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "The diminished chord for V",
+          "body": [
+            "B°7 is G7♭9 without its root, so it can stand for V7. Dm7 to B°7 to C6 is a ii-V-I where no voice leaps: each moves a half step or stays where it is."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "Bdim7",
+                "C6"
+              ],
+              "caption": "ii-V-I with the diminished chord standing for V7.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "C6",
+                "Bdim7",
+                "C6"
+              ],
+              "caption": "Then rock between tonic and dominant: C6, B°7, C6.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Turnarounds",
+          "body": [
+            "The most common turnaround is I6 to #i°7 to ii7 to V7. The diminished chord between I and ii is a rootless A7♭9, leading up to Dm7, which leads to G7 and back to the start.",
+            "A longer version walks up the scale with a diminished chord between each step, then drops through VI7 to ii and V."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "C#dim7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "The basic turnaround: I6, #i°7, ii7, V7.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "C#dim7",
+                "Dm7",
+                "D#dim7",
+                "Em7",
+                "A7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "The longer turnaround: up the scale through two diminished chords, then iii, VI7, ii, V7.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "In a minor key",
+          "body": [
+            "Use the minor sixth chord on the tonic. Dm7♭5 or Fm6 does the work of ii, and G7♭9 or the diminished chord does the work of V."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7b5",
+                "G7b9",
+                "Cm6"
+              ],
+              "caption": "Minor ii-V-i with a minor sixth tonic.",
+              "octave": 4,
+              "key": "C minor"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm6",
+                "Bdim7",
+                "Cm6"
+              ],
+              "caption": "Fm6 for ii and the diminished chord for V.",
+              "octave": 4,
+              "key": "C minor"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "substitution",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "barry harris",
+        "jazz",
+        "ii-v-i",
+        "turnarounds",
+        "sixth chords"
+      ]
+    },
+    {
+      "id": "arpeggios-on-seventh-and-ninth-chords",
+      "title": "Arpeggios on seventh and ninth chords",
+      "level": "intermediate",
+      "summary": "Play seventh and ninth chords one note at a time, up, down and up and down.",
+      "objectives": [
+        "Play a seventh chord as an arpeggio, up and down.",
+        "Play a ninth chord as a five-note arpeggio.",
+        "Use arpeggios across a ii-V-I."
+      ],
+      "prerequisites": [
+        "broken-chords-and-arpeggios",
+        "seventh-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Four notes make a longer shape",
+          "body": [
+            "A seventh chord has four notes, so its arpeggio goes root, third, fifth, seventh. Going up and down without repeating the top note gives root, third, fifth, seventh, fifth, third.",
+            "Hear the quality in the seventh: major seventh sounds smooth and open, the dominant seventh pulls to the next chord, the minor seventh is soft and dark."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "Cmaj7",
+              "caption": "Cmaj7 going up: C, E, G, B.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "chord",
+              "symbol": "C7",
+              "caption": "C7 going down: B♭, G, E, C.",
+              "octave": 4,
+              "pattern": "down"
+            },
+            {
+              "type": "chord",
+              "symbol": "Cm7",
+              "caption": "Cm7 up and back down: C, E♭, G, B♭, G, E♭.",
+              "octave": 4,
+              "pattern": "up_down"
+            }
+          ]
+        },
+        {
+          "heading": "Adding the ninth",
+          "body": [
+            "A ninth chord adds a fifth note, the ninth, on top. The arpeggio now has five notes and gives a richer, more open sound. Keep the ninth lighter than the others."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "Cmaj9",
+              "caption": "Cmaj9 up: C, E, G, B, D.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "chord",
+              "symbol": "Dm9",
+              "caption": "Dm9 up and back down.",
+              "octave": 4,
+              "pattern": "up_down"
+            }
+          ]
+        },
+        {
+          "heading": "Across a ii-V-I",
+          "body": [
+            "Play a different arpeggio on each chord and let the notes join: the seventh of one chord often falls by a step to the third of the next."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "Arpeggios across ii-V-I, going up and back down on each chord.",
+              "octave": 4,
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 60
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_build",
+          "difficulty": "intermediate",
+          "goal": 3
+        },
+        {
+          "kind": "seventh_identify",
+          "difficulty": "intermediate",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "arpeggios",
+        "seventh chords",
+        "ninth chords",
+        "accompaniment"
+      ]
+    },
+    {
+      "id": "alberti-bass-and-classical-broken-chords",
+      "title": "Alberti bass and classical broken-chord figures",
+      "level": "intermediate",
+      "summary": "Play the low-high-middle-high pattern and other broken-chord figures behind a melody.",
+      "objectives": [
+        "Play the Alberti bass on a triad.",
+        "Keep the pattern even across a progression.",
+        "Play the 3/4 version."
+      ],
+      "prerequisites": [
+        "broken-chords-and-arpeggios",
+        "rhythm-and-meter"
+      ],
+      "sections": [
+        {
+          "heading": "Low, high, middle, high",
+          "body": [
+            "The Alberti bass is the broken-chord figure of the Classical era. The left hand plays the lowest note of the chord, then the highest, then the middle, then the highest again, and repeats. It is named after the composer Domenico Alberti, who used it a great deal.",
+            "Keep it quiet and even. It is an accompaniment: the melody stays on top."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "C",
+              "caption": "One C chord as an Alberti figure, low-high-middle-high.",
+              "octave": 4,
+              "pattern": "alberti"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "Alberti figure twice a bar, in 4/4, over I, IV, I, V7.",
+              "octave": 3,
+              "key": "C major",
+              "pattern": "alberti",
+              "cycles": 2,
+              "time_signature": [
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Other shapes: up and down, and in 3/4",
+          "body": [
+            "The up-and-down arpeggio (1-3-5-3) is a gentler figure, and in 3/4 a bar holds three beats, so a rising arpeggio of three notes fits once a bar."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "Root, third, fifth, third in each bar of 4/4.",
+              "octave": 3,
+              "key": "C major",
+              "pattern": "up_down",
+              "time_signature": [
+                4,
+                4
+              ]
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "A rising arpeggio, one chord per bar of 3/4.",
+              "octave": 3,
+              "key": "C major",
+              "pattern": "up",
+              "time_signature": [
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "intermediate",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "arpeggios",
+        "alberti",
+        "classical",
+        "accompaniment"
+      ]
+    },
+    {
+      "id": "arpeggiating-rich-voicings",
+      "title": "Arpeggiating rich voicings",
+      "level": "advanced",
+      "summary": "Roll drop 2, rootless and extended chords as arpeggios in a solo piano or ballad texture.",
+      "objectives": [
+        "Arpeggiate a drop 2 voicing from the bottom up.",
+        "Arpeggiate a rootless voicing over a bass note.",
+        "Play a six-note thirteenth chord as an arpeggio."
+      ],
+      "prerequisites": [
+        "arpeggios-on-seventh-and-ninth-chords",
+        "drop-2-voicings",
+        "extensions"
+      ],
+      "sections": [
+        {
+          "heading": "Roll a voicing",
+          "body": [
+            "A drop 2 voicing arpeggiated from the bottom up is the sound of a lot of jazz ballad piano: the shape is spread across both hands, each note rings on, and the chord blooms.",
+            "Use the pedal sparingly and change it with the chord."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "drop2",
+              "caption": "Drop 2 voicings, each rolled from the bottom up.",
+              "octave": 3,
+              "pattern": "up",
+              "tempo": 60
+            }
+          ]
+        },
+        {
+          "heading": "Rootless voicings and extended chords",
+          "body": [
+            "A rootless voicing leaves out the root, so the bass or another player supplies it. Roll the voicing above a held bass note.",
+            "A thirteenth chord has six notes, so its arpeggio has six steps. Rolled quickly, it sounds like a single rich chord."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "rootless_a",
+              "caption": "Rootless Type A voicings, rolled up.",
+              "octave": 3,
+              "pattern": "up",
+              "tempo": 60
+            },
+            {
+              "type": "chord",
+              "symbol": "G13",
+              "caption": "G13: six notes, up and back down.",
+              "octave": 3,
+              "pattern": "up_down"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "arpeggios",
+        "voicings",
+        "jazz",
+        "solo piano"
+      ]
+    },
+    {
+      "id": "triad-pairs",
+      "title": "Triad pairs",
+      "level": "advanced",
+      "summary": "Play two triads a step apart to sketch a rich chord from simple shapes.",
+      "objectives": [
+        "Say which notes of a chord the two triads of a pair give you.",
+        "Play C and D triads over Cmaj7 and Dm and C triads over Dm7.",
+        "Alternate the two triads in two hands or in one."
+      ],
+      "prerequisites": [
+        "extensions",
+        "modes"
+      ],
+      "sections": [
+        {
+          "heading": "Two triads, one sound",
+          "body": [
+            "A triad pair takes two triads and plays them over one root. Over a C bass, the C triad (C E G) gives the root, third and fifth, and the D triad (D F♯ A) gives the ninth, sharp eleventh and thirteenth. Together they sketch a bright Lydian sound without playing a seventh.",
+            "Move between the two triads, one in each hand or one after the other, and the harmony stays still while the colour changes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "D",
+                "C",
+                "D"
+              ],
+              "caption": "C and D triads over a C chord: root, third, fifth, then ninth, sharp eleventh, thirteenth.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "A minor pair",
+          "body": [
+            "Over Dm7, take the minor triad on D (D F A) and the major triad a whole step below it (C E G). Together they give the root, third, fifth, then the flat seventh, the ninth and the eleventh: a minor eleventh sound with the Dorian colour."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm",
+                "C",
+                "Dm",
+                "C"
+              ],
+              "caption": "Dm and C triads over a D chord.",
+              "octave": 4
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "triad pairs",
+        "extensions",
+        "jazz",
+        "voicings"
+      ]
+    },
+    {
+      "id": "tadd-dameron-turnaround",
+      "title": "The Tadd Dameron turnaround",
+      "level": "advanced",
+      "summary": "I - ♭III - ♭VI - ♭II: a turnaround built from chords a major or minor third and fourths apart.",
+      "objectives": [
+        "Play I - ♭III - ♭VI - ♭II in several keys.",
+        "Explain the dominant sevenths in the version with all dominants.",
+        "Recognise how it leads home."
+      ],
+      "prerequisites": [
+        "tritone-substitution-in-practice",
+        "progressions"
+      ],
+      "sections": [
+        {
+          "heading": "I, bIII, bVI, bII",
+          "body": [
+            "This turnaround is named after the bebop composer and arranger Tadd Dameron, whose tune 'Lady Bird' uses it. In C the roots are C, E♭, A♭, D♭. The chords are often major sevenths, with the last one a dominant: Cmaj7, E♭maj7, A♭maj7, D♭7.",
+            "The movement is a minor third up, then two steps up a fourth, then a half step down to the tonic. D♭7 is the tritone substitute of G7, so it resolves down to C like V7."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Ebmaj7",
+                "Abmaj7",
+                "Db7",
+                "Cmaj7"
+              ],
+              "caption": "The Dameron turnaround, then home.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Eb7",
+                "Ab7",
+                "Db7",
+                "Cmaj7"
+              ],
+              "caption": "A version with every chord a dominant seventh.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "substitution",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "turnarounds",
+        "jazz",
+        "bebop",
+        "tritone substitution"
+      ]
+    },
+    {
+      "id": "rhythm-changes",
+      "title": "Rhythm changes",
+      "level": "advanced",
+      "summary": "The chord changes of 'I Got Rhythm': an AABA form with a III7-VI7-II7-V7 bridge.",
+      "objectives": [
+        "Play the A section of rhythm changes in B♭.",
+        "Play the bridge: D7, G7, C7, F7.",
+        "Recognise the form: AABA."
+      ],
+      "prerequisites": [
+        "jazz-standards-progressions",
+        "secondary-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "The A section",
+          "body": [
+            "Rhythm changes come from George Gershwin's 'I Got Rhythm'. Hundreds of jazz tunes are written over its chords. It is 32 bars long: A, A, B (the bridge), A, usually in B♭.",
+            "The A section opens with a I - VI7 - ii - V7 turnaround, repeated with iii in place of I, then moves to the IV chord and back."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bb6",
+                "G7",
+                "Cm7",
+                "F7",
+                "Dm7",
+                "G7",
+                "Cm7",
+                "F7"
+              ],
+              "caption": "The first four bars of the A section: I, VI7, ii, V7, then iii, VI7, ii, V7.",
+              "octave": 3,
+              "key": "Bb major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm7",
+                "Bb7",
+                "Eb6",
+                "Ebm6",
+                "Bb6",
+                "G7",
+                "Cm7",
+                "F7"
+              ],
+              "caption": "The rest of the A section: to IV, back to I, and a final turnaround.",
+              "octave": 3,
+              "key": "Bb major"
+            }
+          ]
+        },
+        {
+          "heading": "The bridge",
+          "body": [
+            "The bridge is a chain of dominant sevenths round the circle of fifths: D7 (III7), G7 (VI7), C7 (II7) and F7 (V7), two bars each. Each dominant leads to the next."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "D7",
+                "G7",
+                "C7",
+                "F7"
+              ],
+              "caption": "The bridge: each dominant seventh resolves down a fifth to the next.",
+              "octave": 3,
+              "key": "Bb major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "standards",
+        "bebop",
+        "rhythm changes"
+      ]
+    },
+    {
+      "id": "impressionist-harmony",
+      "title": "Impressionist harmony: planing and the whole-tone scale",
+      "level": "advanced",
+      "summary": "Move chords in parallel, use added-note chords and play with whole-tone colours, as in Debussy and Ravel.",
+      "objectives": [
+        "Play a chord shape moving in parallel.",
+        "Hear the whole-tone scale and a chord built from it.",
+        "Use added-note and suspended chords without resolving them."
+      ],
+      "prerequisites": [
+        "symmetric-and-exotic-scales",
+        "parallel-voicings"
+      ],
+      "sections": [
+        {
+          "heading": "Planing: chords that move in parallel",
+          "body": [
+            "Impressionist composers such as Debussy and Ravel often move a chord shape up or down by step without changing its quality. This is called planing. The chords do not follow the old rules of root movement; they colour a melody instead."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Dmaj7",
+                "Emaj7",
+                "Dmaj7",
+                "Cmaj7"
+              ],
+              "caption": "A major seventh chord planing up and back by whole steps.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "The whole-tone scale",
+          "body": [
+            "The whole-tone scale has six notes, each a whole step apart: C D E F♯ G♯ B♭. It has no half steps and no leading tone, so it floats. Dominant chords built from it carry a raised fifth."
+          ],
+          "examples": [
+            {
+              "type": "scale",
+              "root": "C",
+              "scale": "whole_tone",
+              "caption": "The C whole-tone scale.",
+              "octave": 4
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C7#5",
+                "D7#5",
+                "E7#5",
+                "D7#5",
+                "C7#5"
+              ],
+              "caption": "Dominant chords with a raised fifth, moved in whole steps.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Added notes and suspensions",
+          "body": [
+            "Added-note chords such as Cadd9, and suspended chords such as Dsus2, are left unresolved. They are colours to rest on, not tensions waiting to move."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cadd9",
+                "Dsus2",
+                "Gadd9",
+                "Cadd9"
+              ],
+              "caption": "Added-note and suspended chords, left open.",
+              "octave": 4
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "impressionism",
+        "planing",
+        "whole-tone",
+        "classical"
+      ]
+    },
+    {
+      "id": "locked-hands-block-chords",
+      "title": "Locked-hands block chords",
+      "level": "advanced",
+      "summary": "Put a four-note close chord under every melody note, with the melody doubled an octave lower.",
+      "objectives": [
+        "Say what 'melody on top' means in four-part close voicing.",
+        "Harmonize a short melodic line with close chords.",
+        "Use a passing diminished chord on a melody note that is not in the chord."
+      ],
+      "prerequisites": [
+        "drop-2-voicings",
+        "diminished-passing-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Melody on top, chord underneath",
+          "body": [
+            "In locked-hands (or block-chord) style the right hand plays the melody with a close chord under it, and the left hand doubles the melody an octave below. The style was made famous by the pianist George Shearing. Every melody note gets a chord.",
+            "The right hand voicing is the same close four-part shape from the Barry Harris lessons: the melody note is the top note, and the other three are the rest of the chord underneath."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "close",
+              "caption": "Close voicings: the top note is the melody; the others fill in underneath.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Passing diminished chords",
+          "body": [
+            "When the melody moves to a note that is not in the chord, put a diminished seventh chord under it. This is the same idea as the sixth diminished scale: each passing note takes the diminished chord that contains it."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6",
+                "Bdim7",
+                "C6"
+              ],
+              "recipe": "close",
+              "caption": "A scale line harmonized: C6 chords on the chord notes, B°7 on the passing notes.",
+              "octave": 3,
+              "inversion": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "block chords",
+        "locked hands",
+        "voicings",
+        "jazz"
       ]
     }
   ]

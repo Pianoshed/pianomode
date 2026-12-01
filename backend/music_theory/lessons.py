@@ -9,6 +9,9 @@ that marks the exercises.
 The loader is strict: it refuses duplicate ids, unknown prerequisites, prerequisite cycles,
 unknown exercise kinds, malformed examples (they are built at load time) and empty objectives.
 
+An example can sound its chords together (the default) or as an arpeggio: `"pattern": "up_down"`
+(see `PATTERNS`). The notes shown are the same either way; only the playback changes.
+
 Limits: lessons are authored in English only; examples are built at one octave of the author's
 choosing; prerequisites are advice for the learner and are never enforced by this module.
 """
@@ -210,6 +213,89 @@ MAX_TEMPO: Final = 220
 MAX_BARS_PER_CHORD: Final = 8.0
 
 
+PATTERNS: Final = ("block", "up", "down", "up_down", "down_up", "alberti", "one_five_three")
+PATTERN_NAME: Final = {
+    "block": "all notes together",
+    "up": "up, one note at a time",
+    "down": "down, one note at a time",
+    "up_down": "up and back down",
+    "down_up": "down and back up",
+    "alberti": "low, high, middle, high (Alberti)",
+    "one_five_three": "root, fifth, third",
+}
+
+
+def _pattern_of(d: dict[str, Any], where: str) -> str:
+    """How an example sounds its chords: together (`block`, the default) or one note at a time.
+
+    `up`/`down` play the chord tones in turn; `up_down` goes up and back without repeating the top
+    (root, third, fifth, third); `alberti` is low-high-middle-high; `one_five_three` is the ballad
+    pattern root-fifth-third (then the rest of the chord, if it has more than three notes)."""
+    pattern = d.get("pattern", "block")
+    if not isinstance(pattern, str) or pattern not in PATTERNS:
+        raise _bad(f"{where}: pattern must be one of {', '.join(PATTERNS)}.", "invalid_example")
+    return pattern
+
+
+def _cycles_of(d: dict[str, Any], where: str) -> int:
+    """How many times the pattern repeats within each chord (`cycles`, 1 to 4, default 1): an
+    Alberti bass in eighth notes is `alberti` twice in a 4/4 bar; the 6/8 ballad is
+    `one_five_three` twice in a bar."""
+    cycles = d.get("cycles", 1)
+    if isinstance(cycles, bool) or not isinstance(cycles, int) or not 1 <= cycles <= 4:
+        raise _bad(f"{where}: cycles must be a whole number from 1 to 4.", "invalid_example")
+    return cycles
+
+
+def _pattern_order(pattern: str, n: int) -> list[int]:
+    """Which chord tone (0 = lowest) sounds on each step of the pattern."""
+    up = list(range(n))
+    if pattern == "up":
+        return up
+    if pattern == "down":
+        return up[::-1]
+    if pattern == "up_down":
+        return up + up[-2:0:-1]
+    if pattern == "down_up":
+        return up[::-1] + up[1:-1]
+    if pattern == "alberti":
+        return [0, n - 1, 1, n - 1] if n >= 3 else up
+    if pattern == "one_five_three":
+        return ([0, 2, 1] + up[3:]) if n >= 3 else up
+    return []
+
+
+def _spread(
+    steps: tuple[PlayStep, ...],
+    items: tuple[ExampleItem, ...],
+    pattern: str,
+    meter: tuple[int, int] | None = None,
+    cycles: int = 1,
+) -> tuple[PlayStep, ...]:
+    """Turn each chord's single block strike into the notes of an arpeggio over the same time.
+
+    Every note keeps sounding until the chord ends, so the chord still rings whole, which is what
+    a broken chord or arpeggio is. The chord's time (`start`, `duration`) is unchanged; only the
+    way it is filled differs, so the clicks and bars of a time signature still line up."""
+    if pattern == "block":
+        return steps
+    out: list[PlayStep] = []
+    for step in steps:
+        tones = sorted(set(items[step.item].midi))
+        order = _pattern_order(pattern, len(tones)) * cycles
+        each = step.duration / len(order)
+        for k, idx in enumerate(order):
+            start = round(step.start + k * each, 4)
+            bar_no, count = bar_position(start, *meter) if meter else (None, None)
+            out.append(
+                PlayStep(
+                    (tones[idx],), start, round(step.duration - k * each, 4), step.item, bar_no,
+                    count,
+                )
+            )  # fmt: skip
+    return tuple(out)
+
+
 def _timing(
     d: dict[str, Any], items: tuple[ExampleItem, ...], where: str, legacy_length: float
 ) -> tuple[tuple[PlayStep, ...], int, MeterInfo | None, tuple[CompEvent, ...]]:
@@ -223,6 +309,7 @@ def _timing(
     ("meter", the default, or "block") and `loop` (a vamp: the player starts with repeat on)."""
     ts_raw = d.get("time_signature")
     tempo_raw = d.get("tempo")
+    pattern, cycles = _pattern_of(d, where), _cycles_of(d, where)
     if tempo_raw is not None and (
         isinstance(tempo_raw, bool)
         or not isinstance(tempo_raw, int)
@@ -236,7 +323,7 @@ def _timing(
         steps = tuple(
             PlayStep(it.midi, i * legacy_length, legacy_length, i) for i, it in enumerate(items)
         )
-        return steps, int(tempo_raw or 72), None, ()
+        return _spread(steps, items, pattern, None, cycles), int(tempo_raw or 72), None, ()
     if (
         not isinstance(ts_raw, list)
         or len(ts_raw) != 2
@@ -289,10 +376,11 @@ def _timing(
             CompEvent(e.midi, e.hand, e.start_beat, e.duration_beats, e.chord_index, e.velocity)
             for e in comp_across_bars(chunks, num, den)
         )
-        if comp == "meter"
+        if comp == "meter" and pattern == "block"
         else ()
     )
-    return tuple(steps_list), int(tempo_raw or default_tempo(num, den)), meter, comping
+    steps = _spread(tuple(steps_list), items, pattern, (num, den), cycles)
+    return steps, int(tempo_raw or default_tempo(num, den)), meter, comping
 
 
 def _build_voicing_example(spec: ExampleSpec, where: str) -> BuiltExample:
@@ -338,9 +426,12 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
     d = spec.data
     if spec.type == "chord":
         item = _chord_item(_need(d, "symbol", str, where), _octave(d, where), None, where)
-        return BuiltExample(
-            "chord", spec.caption, (item,), (PlayStep(item.midi, 0.0, 3.0, 0),), tempo=80
-        )
+        pattern, cycles = _pattern_of(d, where), _cycles_of(d, where)
+        tempo = d.get("tempo", 80)
+        if isinstance(tempo, bool) or not isinstance(tempo, int) or not MIN_TEMPO <= tempo <= MAX_TEMPO:
+            raise _bad(f"{where}: tempo must be {MIN_TEMPO} to {MAX_TEMPO}.", "invalid_example")
+        steps = _spread((PlayStep(item.midi, 0.0, 3.0, 0),), (item,), pattern, None, cycles)
+        return BuiltExample("chord", spec.caption, (item,), steps, tempo=tempo)
     if spec.type == "sequence":
         key = None
         if "key" in d:
