@@ -23,7 +23,7 @@ export default async function DashboardPage() {
   return (
     <>
       <PageHeader title="Dashboard" description="Pick up where you left off." />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card title="Continue learning" className="md:col-span-2">
           {!data ? (
             <EmptyState>Could not load this just now. Refresh in a moment.</EmptyState>

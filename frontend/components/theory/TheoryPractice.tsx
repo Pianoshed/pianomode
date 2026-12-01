@@ -157,7 +157,7 @@ export function TheoryPractice() {
   const tone = grade ? STATUS_TEXT[grade.status] : null;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
       <nav aria-label="Exercise topics" className="space-y-4">
         {kinds === null && !error ? <Skeleton className="h-64" /> : null}
         {groups.map((g) => (
@@ -249,7 +249,7 @@ export function TheoryPractice() {
               {exercise.answer_format === "choice" ? (
                 <fieldset disabled={answered}>
                   <legend className="sr-only">Choose one answer</legend>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {exercise.choices.map((c) => (
                       <label
                         key={c}

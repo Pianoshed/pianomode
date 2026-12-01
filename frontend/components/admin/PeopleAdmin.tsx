@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAction } from "@/components/auth/useAction";
 import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
@@ -22,6 +22,7 @@ export function PeopleAdmin() {
   const [selected, setSelected] = useState<PersonDetail | null>(null);
   const [audit, setAudit] = useState<AuditAction[] | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
   const list = useAction();
   const act = useAction();
 
@@ -42,7 +43,11 @@ export function PeopleAdmin() {
   async function open(id: string, keepNote = false) {
     if (!keepNote) setNote(null);
     const r = await act.run(() => getPerson(id));
-    if (r.ok) setSelected(r.data);
+    if (r.ok) {
+      setSelected(r.data);
+      // On a phone the detail card sits below the list, so bring it into view.
+      if (!keepNote) requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
   }
 
   async function doAction(label: string, call: () => Promise<{ ok: boolean }>, confirmText?: string) {
@@ -67,16 +72,16 @@ export function PeopleAdmin() {
   const seatOrSelf = p?.kind === "seat";
 
   return (
-    <div className="grid max-w-5xl gap-4">
+    <div className="grid min-w-0 max-w-5xl grid-cols-1 gap-4">
       <Card title="Find people">
         <div className="flex flex-wrap items-end gap-3">
           <label className="min-w-56 flex-1 text-sm font-medium">
             Name, email or login ID
             <input value={q} onChange={(e) => { setQ(e.target.value); setOffset(0); }} className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg" />
           </label>
-          <label className="text-sm font-medium">
+          <label className="w-full text-sm font-medium sm:w-auto">
             Role
-            <select value={role} onChange={(e) => { setRole(e.target.value); setOffset(0); }} className="mt-1 block min-h-11 rounded-lg border border-line bg-surface px-3 text-base text-fg">
+            <select value={role} onChange={(e) => { setRole(e.target.value); setOffset(0); }} className="mt-1 block min-h-11 w-full sm:w-auto rounded-lg border border-line bg-surface px-3 text-base text-fg">
               <option value="">Everyone</option>
               <option value="admin">Admins</option>
               <option value="educator">Educators</option>
@@ -85,7 +90,20 @@ export function PeopleAdmin() {
           </label>
         </div>
         {list.error ? <div className="mt-3"><Notice tone="error">{list.error}</Notice></div> : null}
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4">
+          <ul className="divide-y divide-line text-sm sm:hidden" aria-label="People">
+            {rows.map((r) => (
+              <li key={r.id} className={`flex items-start justify-between gap-3 py-3 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
+                <div className="min-w-0">
+                  <p className="font-semibold">{r.name}{r.roles.filter((x) => x !== "learner").map((x) => <span key={x} className="ml-2 rounded bg-surface-2 px-1.5 py-0.5 text-xs font-normal">{x}</span>)}</p>
+                  <p className="break-all font-mono text-xs text-muted">{r.email ?? r.login_id}</p>
+                  <p className="text-xs text-muted">{KIND_LABEL[r.kind]} · {r.is_active ? "Active" : "Closed"}{r.two_factor_enabled ? " · 2FA" : ""}</p>
+                </div>
+                <button type="button" onClick={() => void open(r.id)} className={buttonStyles({ variant: "secondary" })}>View</button>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-sm">
             <thead className="text-muted">
               <tr><th className="py-1 pr-4 font-medium">Name</th><th className="py-1 pr-4 font-medium">Sign-in</th><th className="py-1 pr-4 font-medium">Type</th><th className="py-1 pr-4 font-medium">Status</th><th className="py-1 font-medium"><span className="sr-only">Open</span></th></tr>
@@ -94,7 +112,7 @@ export function PeopleAdmin() {
               {rows.map((r) => (
                 <tr key={r.id} className={`border-t border-line ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
                   <td className="py-2 pr-4">{r.name}{r.roles.filter((x) => x !== "learner").map((x) => <span key={x} className="ml-2 rounded bg-surface-2 px-1.5 py-0.5 text-xs">{x}</span>)}</td>
-                  <td className="py-2 pr-4 font-mono text-xs">{r.email ?? r.login_id}</td>
+                  <td className="py-2 pr-4 font-mono text-xs break-all">{r.email ?? r.login_id}</td>
                   <td className="py-2 pr-4">{KIND_LABEL[r.kind]}</td>
                   <td className="py-2 pr-4">{r.is_active ? "Active" : "Closed"}{r.two_factor_enabled ? " · 2FA" : ""}</td>
                   <td className="py-2"><button type="button" onClick={() => void open(r.id)} className={buttonStyles({ variant: "secondary" })}>View</button></td>
@@ -102,9 +120,10 @@ export function PeopleAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
           {rows.length === 0 && !list.error ? <p className="py-3 text-sm text-muted">Nobody matches.</p> : null}
         </div>
-        <div className="mt-3 flex items-center justify-between text-sm text-muted">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <span>{total === 0 ? "0 people" : `${offset + 1}–${Math.min(offset + PAGE, total)} of ${total}`}</span>
           <span className="flex gap-2">
             <button type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE))} className={buttonStyles({ variant: "ghost" })}>Previous</button>
@@ -117,6 +136,7 @@ export function PeopleAdmin() {
       {note ? <Notice tone="success">{note}</Notice> : null}
 
       {p ? (
+        <div ref={detailRef} className="scroll-mt-20 min-w-0">
         <Card title={p.name}>
           <dl className="grid gap-3 text-sm sm:grid-cols-3">
             <div><dt className="text-muted">Sign-in</dt><dd className="font-semibold break-all">{p.email ?? p.login_id}</dd></div>
@@ -172,6 +192,7 @@ export function PeopleAdmin() {
           )}
           <p className="mt-2 text-xs text-muted">Taking back access does not return the money. Refund the money in the Paystack dashboard; a full refund there takes the access back by itself.</p>
         </Card>
+        </div>
       ) : null}
 
       <Card title="Audit log" action={<button type="button" onClick={() => void showAudit()} className={buttonStyles({ variant: "secondary" })}>{audit ? "Refresh" : "Show"}</button>}>
@@ -179,8 +200,8 @@ export function PeopleAdmin() {
           <ul className="divide-y divide-line text-sm">
             {audit.map((a) => (
               <li key={a.id} className="py-2">
-                <p>{describeAction(a)}{a.target_label ? <> — <span className="font-mono text-xs">{a.target_label}</span></> : null}</p>
-                <p className="text-xs text-muted">{a.actor_email} · {new Date(a.created_at).toLocaleString("en-GB")}</p>
+                <p>{describeAction(a)}{a.target_label ? <> — <span className="break-all font-mono text-xs">{a.target_label}</span></> : null}</p>
+                <p className="break-all text-xs text-muted">{a.actor_email} · {new Date(a.created_at).toLocaleString("en-GB")}</p>
               </li>
             ))}
           </ul>

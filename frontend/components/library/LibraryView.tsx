@@ -75,7 +75,7 @@ export function LibraryView({ initial, canOpen }: { initial: LibraryList; canOpe
   }
 
   return (
-    <div className="grid max-w-4xl gap-4">
+    <div className="grid min-w-0 max-w-4xl grid-cols-1 gap-4">
       {!canOpen ? (
         <Notice>
           Your plan has ended, so you can look at, download and delete your saved work, but opening it in the studios

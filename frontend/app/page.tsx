@@ -135,7 +135,7 @@ export default async function LandingPage() {
         </figure>
 
         <Section id="tools" title="Start with the piano. Grow into a full practice studio." intro="The free version is a real starting point, not a demo. When you outgrow it, every tool you need is one upgrade away.">
-          <div className="grid gap-6 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
             <div className="rounded-xl border border-line bg-surface p-5 lg:col-span-2">
               <h3 className="text-lg font-bold">Free, always</h3>
               <ul className="mt-4 space-y-5">
@@ -194,7 +194,7 @@ export default async function LandingPage() {
 
         <Section id="pricing" title="Pay by the month. No surprises." intro="Prepaid blocks of time. Nothing is charged by itself unless you switch on automatic renewal.">
           {plans ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {individual ? (
                 <div className="rounded-xl border border-accent bg-accent-soft p-5 sm:row-span-2">
                   <h3 className="text-lg font-bold">{individual.name}</h3>

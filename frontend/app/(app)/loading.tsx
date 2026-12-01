@@ -8,7 +8,7 @@ export default function Loading() {
       <div className="mb-6"><PianoLoader label="Loading" /></div>
       <Skeleton className="mb-3 h-10 w-64" />
       <Skeleton className="mb-8 h-5 w-96 max-w-full" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Skeleton className="h-40" />
         <Skeleton className="h-40" />
       </div>

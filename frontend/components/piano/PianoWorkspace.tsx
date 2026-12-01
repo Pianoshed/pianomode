@@ -397,7 +397,7 @@ export function PianoWorkspace() {
       <MidiConnectGuide />
 
       <Card title="Keyboard settings" help="Adjust key size, how notes are labelled and where your computer keyboard starts playing. The defaults suit most people.">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Labelled label="Key labels">
             <select className={selectClass} value={prefs.labels} onChange={(e) => update({ labels: e.target.value as LabelMode })}>
               {LABEL_CHOICES.map((c) => (
@@ -489,7 +489,7 @@ export function PianoWorkspace() {
         </details>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card title="Theory on the keys" tag={<LevelTag level="beginner" compact />} help="Pick a chord or scale to see exactly which keys to press, or play keys and let MyPianoBuddy name them.">
           <div role="tablist" aria-label="Theory tools" className="mb-5 flex flex-wrap gap-1 border-b border-line">
             {TABS.map((t, i) => (

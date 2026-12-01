@@ -661,7 +661,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
         })}
       </div>
 
-      <section className="grid gap-5 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="rounded-xl border border-line bg-surface p-5">
           <h2 className="mb-2 text-base font-semibold">Why it works</h2>
           <p className="max-w-[64ch] text-sm leading-relaxed">{version.theory_explanation || "No explanation yet."}</p>

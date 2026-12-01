@@ -54,7 +54,7 @@ export function MovementBrowser() {
 
   return (
     <div className="space-y-5">
-      <form role="search" className="grid gap-3 sm:grid-cols-4" onSubmit={(e) => e.preventDefault()}>
+      <form role="search" className="grid grid-cols-1 gap-3 sm:grid-cols-4" onSubmit={(e) => e.preventDefault()}>
         <label className="block text-sm">
           <span className="mb-1.5 block font-medium">Search</span>
           <input
@@ -88,7 +88,7 @@ export function MovementBrowser() {
 
       {error ? <Notice tone="error">{error}</Notice> : null}
       {items === null && !error ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
           {[0, 1, 2].map((i) => <Skeleton key={i} className="h-40" />)}
         </div>
       ) : null}
@@ -100,7 +100,7 @@ export function MovementBrowser() {
         </EmptyState>
       ) : null}
       <p className="sr-only" role="status">{shown ? `${shown.length} movements` : ""}</p>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {shown?.map((m) => (
           <li key={m.slug}>
             <Link

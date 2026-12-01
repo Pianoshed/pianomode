@@ -57,7 +57,7 @@ export function LessonList() {
         <section key={g.level} aria-labelledby={`lv-${g.level}`}>
           <h2 id={`lv-${g.level}`} className="text-lg font-bold">{LEVEL_LABEL[g.level]}</h2>
           {lv ? <p className="mb-3 mt-0.5 text-sm text-muted">{levelBlurb(lv)}</p> : <div className="mb-3" />}
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {g.lessons.map((l, i) => (
               <li key={l.id} className="ks-rise" style={{ animationDelay: `${i * 60}ms` }}>
                 <Link

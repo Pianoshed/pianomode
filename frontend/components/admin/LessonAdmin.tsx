@@ -137,7 +137,7 @@ export function LessonAdmin() {
         </p>
       </div>
       {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="space-y-3">
           <button type="button" className={buttonStyles()} onClick={() => { setSelected(null); setForm(emptyForm()); setEditing(false); setPreview(null); setMessage(null); }}>
             New lesson
@@ -148,7 +148,7 @@ export function LessonAdmin() {
               {rows?.map((r) => (
                 <li key={r.id}>
                   <button type="button" onClick={() => void open(r.id)} aria-current={selected?.id === r.id}
-                    className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-2 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
+                    className={`flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-2 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
                     <span className="font-medium">{r.title}</span>
                     <span className="text-xs text-muted">{STATUS_LABEL[r.status]} · {r.level} · r{r.revision}</span>
                   </button>
@@ -161,7 +161,7 @@ export function LessonAdmin() {
         <div className="space-y-4">
           {form ? (
             <form onSubmit={save} className="space-y-5 rounded-xl border border-line bg-surface p-5">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Label text="Title"><input className={field} value={form.title} onChange={(e) => set("title", e.target.value)} required maxLength={120} /></Label>
                 <Label text="Id (lower case, digits, hyphens)">
                   <input className={field} value={form.id} onChange={(e) => set("id", e.target.value)} required pattern="[a-z0-9][a-z0-9-]+" maxLength={64} disabled={editing && !canEdit} />
@@ -195,7 +195,7 @@ export function LessonAdmin() {
                           <button type="button" className={buttonStyles({ variant: "secondary" })}
                             onClick={() => setSection(i, { examples: s.examples.filter((_, m) => m !== k) })}>Remove example</button>
                         </div>
-                        <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           {EXAMPLE_FIELDS[ex.type].map((fd) => (
                             <Label key={fd.key} text={fd.label}>
                               <input className={`${field} font-mono`} placeholder={fd.hint} value={ex.fields[fd.key] ?? ""}
@@ -223,7 +223,7 @@ export function LessonAdmin() {
               <fieldset className="space-y-3">
                 <legend className="text-sm font-semibold">Practice goals</legend>
                 {form.practice.map((p, i) => (
-                  <div key={i} className="grid gap-3 sm:grid-cols-[2fr_1fr_6rem_auto] sm:items-end">
+                  <div key={i} className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_6rem_auto] sm:items-end">
                     <Label text="Exercise">
                       <select className={field} value={p.kind} required onChange={(e) => set("practice", form.practice.map((x, j) => (j === i ? { ...x, kind: e.target.value } : x)))}>
                         <option value="">Choose…</option>
@@ -247,7 +247,7 @@ export function LessonAdmin() {
                   onClick={() => set("practice", [...form.practice, { kind: "", difficulty: form.level, goal: "3" }])}>Add practice goal</button>
               </fieldset>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Label text="Linked progression (optional)" hint="A progression template id, such as ii_v_i."><input className={`${field} font-mono`} value={form.movement_template} onChange={(e) => set("movement_template", e.target.value)} /></Label>
                 <Label text="Tags" hint="Space separated."><input className={field} value={form.tags} onChange={(e) => set("tags", e.target.value)} /></Label>
               </div>

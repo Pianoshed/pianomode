@@ -39,7 +39,7 @@ export function PracticeHistory({ slug, refreshKey }: { slug?: string; refreshKe
     <div className="space-y-6">
       <section aria-label="Progress" className="space-y-3">
         <h2 className="text-base font-semibold">Progress</h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {data.progress.map((p) => {
             const recent = data.items.filter((a) => a.movement_slug === p.movement_slug && a.level === p.level && a.mode === p.mode).slice(0, 12).reverse();
             return (

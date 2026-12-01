@@ -107,7 +107,7 @@ export function ScaleAdmin() {
         </p>
       </div>
       {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="space-y-3">
           <button type="button" className={buttonStyles()} onClick={() => { setSelected(null); setForm(EMPTY); setEditing(false); setPreview(null); setMessage(null); }}>
             New scale
@@ -118,7 +118,7 @@ export function ScaleAdmin() {
               {rows?.map((r) => (
                 <li key={r.id}>
                   <button type="button" onClick={() => void open(r.id)} aria-current={selected?.id === r.id}
-                    className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-2 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
+                    className={`flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-2 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
                     <span className="font-medium">{r.name}</span>
                     <span className="text-xs text-muted">{STATUS_LABEL[r.status]} · {r.size} notes · r{r.revision}</span>
                   </button>
@@ -131,7 +131,7 @@ export function ScaleAdmin() {
         <div className="space-y-4">
           {form ? (
             <form onSubmit={save} className="space-y-4 rounded-xl border border-line bg-surface p-5">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block text-sm"><span className="mb-1.5 block font-medium">Name</span>
                   <input className={field} value={form.name} onChange={(e) => set("name", e.target.value)} required maxLength={60} /></label>
                 <label className="block text-sm"><span className="mb-1.5 block font-medium">Id (letters, digits, underscores)</span>
@@ -140,7 +140,7 @@ export function ScaleAdmin() {
               <label className="block text-sm"><span className="mb-1.5 block font-medium">Intervals above the root, starting with P1</span>
                 <input className={`${field} font-mono`} value={form.formula} onChange={(e) => set("formula", e.target.value)} required aria-describedby="formula-help" />
                 <span id="formula-help" className="mt-1 block text-xs text-muted">Example: P1 M2 m3 A4 P5 m6 M7. P perfect, M major, m minor, A augmented, d diminished.</span></label>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block text-sm"><span className="mb-1.5 block font-medium">Descending form (optional)</span>
                   <input className={`${field} font-mono`} value={form.descending} onChange={(e) => set("descending", e.target.value)} /></label>
                 <label className="block text-sm"><span className="mb-1.5 block font-medium">Family</span>

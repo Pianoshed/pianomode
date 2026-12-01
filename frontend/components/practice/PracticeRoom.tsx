@@ -374,7 +374,7 @@ export function PracticeRoom() {
       {mode === "play" && plan && version ? (
         <>
           <section aria-label="Practice settings" className={`${card} space-y-5`}>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Field label={`Speed: ${percent}% (${Math.round(plan.baseTempo * percent) / 100} BPM)`}>
                 <input type="range" min={25} max={150} step={5} value={percent} onChange={(e) => setPercent(Number(e.target.value))} className="w-full" disabled={rampOn && loopOn} />
               </Field>
@@ -398,7 +398,7 @@ export function PracticeRoom() {
             <div className="space-y-3">
               <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={loopOn} onChange={(e) => setLoopOn(e.target.checked)} /> Loop a section</label>
               {loopOn ? (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <Field label="From chord"><select className={`${selectClass} min-h-11`} value={loopFrom} onChange={(e) => setLoopFrom(Number(e.target.value))}>{steps.map((s, i) => <option key={s.index} value={i}>{i + 1}. {prettyNote(s.symbol)}</option>)}</select></Field>
                   <Field label="To chord"><select className={`${selectClass} min-h-11`} value={loopTo} onChange={(e) => setLoopTo(Number(e.target.value))}>{steps.map((s, i) => <option key={s.index} value={i}>{i + 1}. {prettyNote(s.symbol)}</option>)}</select></Field>
                   <Field label="Passes (1 to 500)"><input className={field} inputMode="numeric" value={passes} onChange={(e) => setPasses(Math.round(num(e.target.value, 1, 500, 4)))} /></Field>
@@ -409,7 +409,7 @@ export function PracticeRoom() {
                 <div className="space-y-3">
                   <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={rampOn} onChange={(e) => setRampOn(e.target.checked)} /> Speed trainer: start slow and speed up</label>
                   {rampOn ? (
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                       <Field label="Start at (%)"><input className={field} inputMode="numeric" value={ramp.start} onChange={(e) => setRamp({ ...ramp, start: num(e.target.value, 10, 200, 60) })} /></Field>
                       <Field label="Add (%)"><input className={field} inputMode="numeric" value={ramp.step} onChange={(e) => setRamp({ ...ramp, step: num(e.target.value, 1, 100, 10) })} /></Field>
                       <Field label="After every (passes)"><input className={field} inputMode="numeric" value={ramp.every} onChange={(e) => setRamp({ ...ramp, every: Math.round(num(e.target.value, 1, 50, 2)) })} /></Field>

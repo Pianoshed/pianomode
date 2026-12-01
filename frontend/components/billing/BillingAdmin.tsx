@@ -95,7 +95,7 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
   }
 
   return (
-    <div className="grid max-w-4xl gap-4">
+    <div className="grid min-w-0 max-w-4xl grid-cols-1 gap-4">
       <Card title="1. Find the customer">
         <form onSubmit={onFind} className="flex flex-wrap items-end gap-3">
           <div className="min-w-64 flex-1">
@@ -136,7 +136,7 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
           <form onSubmit={onGrant} className="space-y-4">
             {grant.error ? <Notice tone="error">{grant.error}</Notice> : null}
             {done ? <Notice tone="success">{done}</Notice> : null}
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="block text-sm font-medium">
                 Plan
                 <select

@@ -38,7 +38,7 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader title="Account Settings" description="Your profile and sign-in details. Theme is in the menu." />
-      <div className="grid max-w-xl gap-4">
+      <div className="grid min-w-0 max-w-xl grid-cols-1 gap-4">
         <ProfileForm
           initialName={user.name}
           email={identity.email ?? identity.login_id ?? ""}

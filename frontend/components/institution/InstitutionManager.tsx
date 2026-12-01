@@ -72,7 +72,7 @@ export function InstitutionManager({ initial }: { initial: InstitutionOverview }
   }
 
   return (
-    <div className="grid max-w-4xl gap-4">
+    <div className="grid min-w-0 max-w-4xl grid-cols-1 gap-4">
       <Card title={data.name}>
         <dl className="grid gap-3 text-sm sm:grid-cols-3">
           <div>

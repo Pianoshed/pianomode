@@ -70,7 +70,7 @@ export function MidiConnectGuide({ className = "", defaultOpen = false }: { clas
           ))}
         </ol>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="rounded-lg bg-surface-2 p-3.5">
             <h3 className="flex items-center gap-2 font-semibold"><Cable aria-hidden className="h-4 w-4" /> USB (best)</h3>
             <p className="mt-1 text-muted">Most reliable and the quickest response. Nothing to pair: plug in, switch on, connect.</p>

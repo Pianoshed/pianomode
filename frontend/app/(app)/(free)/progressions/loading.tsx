@@ -10,7 +10,7 @@ export default function Loading() {
       <PianoLoader label="Loading progressions" />
       <Skeleton className="h-9 w-56" />
       <Skeleton className="h-52 sm:h-60" />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Skeleton className="h-28" />
         <Skeleton className="h-28" />
       </div>

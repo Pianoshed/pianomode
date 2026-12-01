@@ -78,7 +78,7 @@ function MovementForm({
     <form onSubmit={submit} className="space-y-4 rounded-xl border border-line bg-surface p-5" aria-label={revision === null ? "New movement" : "Edit movement"}>
       <h2 className="text-base font-semibold">{revision === null ? "New movement" : "Edit movement"}</h2>
       {error ? <Notice tone="error">{error}</Notice> : null}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block text-sm"><span className="mb-1.5 block font-medium">Name</span>
           <input required maxLength={120} className={field} value={f.name} onChange={(e) => set("name", e.target.value)} /></label>
         <label className="block text-sm"><span className="mb-1.5 block font-medium">Chord pattern</span>
@@ -173,14 +173,14 @@ export function MovementAdmin() {
         <button type="button" className={buttonStyles()} onClick={() => { setSelected(null); setForm("new"); setMessage(null); }}>New movement</button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section aria-label="Movements" className="rounded-xl border border-line bg-surface p-2">
           {rows?.length === 0 ? <p className="p-3 text-sm text-muted">Nothing here yet.</p> : null}
           <ul>
             {rows?.map((r) => (
               <li key={r.id}>
                 <button type="button" onClick={() => void open(r.id)} aria-current={selected?.id === r.id}
-                  className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-2 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
+                  className={`flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-3 py-2 text-left text-sm hover:bg-surface-2 ${selected?.id === r.id ? "bg-accent-soft" : ""}`}>
                   <span className="font-medium">{r.name}</span>
                   <span className="text-xs text-muted">{STATUS_LABEL[r.status]} · r{r.revision}</span>
                 </button>

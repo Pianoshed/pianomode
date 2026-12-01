@@ -116,7 +116,7 @@ export function ChordPanel({ active, onOverlay, onPlay }: Props) {
     <div hidden={!active} className="space-y-5">
       {typesError ? <Notice tone="error">{typesError}</Notice> : null}
       <RootPicker label="Root" value={symbol ? "" : root} onChange={(v) => { setSymbol(null); setRoot(v); }} />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="sm:col-span-3">
           <Labelled label="Chord type">
             <select className={selectClass} value={symbol ? "" : typeId} onChange={(e) => { setSymbol(null); setTypeId(e.target.value); setInversion(0); }}>

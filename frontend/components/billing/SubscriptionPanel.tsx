@@ -93,7 +93,7 @@ export function SubscriptionPanel({
   }
 
   return (
-    <div className="grid max-w-3xl gap-4">
+    <div className="grid min-w-0 max-w-3xl grid-cols-1 gap-4">
       {notice ? <Notice tone="info">{notice}</Notice> : null}
       <Card title="Your plan">
         <p className="text-lg font-semibold">{text.headline}</p>
@@ -147,7 +147,7 @@ export function SubscriptionPanel({
         <Card title={status.entitlement.has_access && status.entitlement.source !== "trial" ? "Add time" : "Choose a plan"}>
           <form onSubmit={onSubmit} className="space-y-5">
             {error ? <Notice tone="error">{error}</Notice> : null}
-            <fieldset className="grid gap-3 sm:grid-cols-3">
+            <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <legend className="sr-only">Plan</legend>
               {plans.plans.map((p) => (
                 <label
