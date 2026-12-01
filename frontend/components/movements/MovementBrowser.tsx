@@ -7,6 +7,8 @@ import { Notice } from "@/components/ui/Notice";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { prettyNote, selectClass, useDebounced } from "@/components/piano/shared";
 import { failureText } from "@/lib/api";
+import { Lock } from "lucide-react";
+import { prefetchMovement } from "@/lib/movements/cache";
 import { COMMON_METERS, meterLabel } from "@/lib/movements/meter";
 import { LEVELS, LEVEL_INFO, type ListFilters, type MovementSummary, listMovements } from "@/lib/movements/api";
 
@@ -34,6 +36,20 @@ export function MovementBrowser() {
   }, [dq, level, mode]);
 
   const shown = items && meter ? items.filter((m) => meterLabel(m.time_signature) === meter) : items;
+  // While the list is on screen, quietly warm the first two open progressions, so tapping one
+  // feels instant on a phone. Touching or hovering a card warms that one too (see the links).
+  useEffect(() => {
+    if (!shown) return;
+    const first = shown.filter((m) => !m.locked).slice(0, 2).map((m) => m.slug);
+    const run = () => first.forEach(prefetchMovement);
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(run);
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(run, 800);
+    return () => window.clearTimeout(t);
+  }, [shown]);
   const filtered = Boolean(dq.trim() || level || mode || meter);
 
   return (
@@ -88,10 +104,16 @@ export function MovementBrowser() {
         {shown?.map((m) => (
           <li key={m.slug}>
             <Link
-              href={`/progressions/${m.slug}`}
+              href={m.locked ? "/subscription?reason=free_tier" : `/progressions/${m.slug}`}
+              onPointerEnter={() => (m.locked ? undefined : prefetchMovement(m.slug))}
+              onTouchStart={() => (m.locked ? undefined : prefetchMovement(m.slug))}
+              onFocus={() => (m.locked ? undefined : prefetchMovement(m.slug))}
               className="flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
             >
-              <span className="text-lg font-bold">{prettyNote(m.name)}</span>
+              <span className="flex items-start justify-between gap-2 text-lg font-bold">
+                {prettyNote(m.name)}
+                {m.locked ? <span className="inline-flex shrink-0 items-center gap-1 pt-1 text-xs font-semibold text-muted"><Lock aria-hidden className="h-3.5 w-3.5" /> Full version</span> : null}
+              </span>
               <span className="text-sm text-muted">{prettyNote(m.key)} · {m.tempo} BPM · <span className="font-semibold">{meterLabel(m.time_signature)}</span></span>
               <span className="text-sm">{m.chords.slice(0, 8).map(prettyNote).join("  ")}{m.chords.length > 8 ? " …" : ""}</span>
               <span className="mt-auto flex flex-wrap gap-1.5 pt-1">

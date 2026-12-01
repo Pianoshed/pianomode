@@ -114,6 +114,8 @@ export type MovementSummary = {
   time_signature: number[];
   author: string | null;
   published_at: string | null;
+  /** Free version: listed, but only a few starters open. */
+  locked?: boolean;
 };
 export type MovementList = { items: MovementSummary[]; total: number };
 

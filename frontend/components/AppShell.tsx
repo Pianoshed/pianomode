@@ -9,8 +9,10 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { Notice } from "@/components/ui/Notice";
 import { LegalLinks } from "@/components/legal/LegalLinks";
 import { SubscribeButton } from "@/components/billing/SubscribeButton";
+import { FreeBanner } from "@/components/billing/FreeBanner";
+import { TierProvider } from "@/components/billing/TierContext";
 import { getBillingStatus } from "@/lib/billing/server";
-import { subscribeLabel } from "@/lib/billing/format";
+import { isFreeTier, subscribeLabel } from "@/lib/billing/format";
 import { navSectionsFor } from "@/lib/nav";
 import { getCurrentUser } from "@/lib/user";
 
@@ -18,9 +20,12 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   const sections = navSectionsFor(user);
-  const subscribe = subscribeLabel(await getBillingStatus());
+  const status = await getBillingStatus();
+  const subscribe = subscribeLabel(status);
+  const free = isFreeTier(status);
 
   return (
+    <TierProvider tier={free ? "free" : "full"}>
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
       <a
         href="#main"
@@ -49,9 +54,11 @@ export async function AppShell({ children }: { children: ReactNode }) {
               </Notice>
             </div>
           ) : null}
+          {free ? <FreeBanner /> : null}
           {children}
         </main>
       </div>
     </div>
+    </TierProvider>
   );
 }

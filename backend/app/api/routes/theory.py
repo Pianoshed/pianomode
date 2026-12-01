@@ -12,7 +12,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import CurrentUser, SessionDep, require_access
+from app.api.deps import CurrentUser, SessionDep, require_access, require_account
 from app.core.rate_limit import rate_limited
 from app.schemas import theory as s
 from app.schemas.errors import ErrorResponse
@@ -25,11 +25,12 @@ router = APIRouter(
     prefix="/api/v1/theory",
     tags=["theory"],
     dependencies=[
-        Depends(require_access),
+        Depends(require_account),
         Depends(rate_limited("theory", 600, MINUTE, by_session=True)),
     ],
     responses={401: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
 )
+paid = Depends(require_access)  # the free tier does not open these
 heavy = [Depends(rate_limited("theory_heavy", 30, MINUTE, by_session=True))]
 # MIDI Studio re-analyses on every mute, merge or setting change, so it has its own, larger bucket.
 # A request is bounded (20,000 events), so this stays cheap.
@@ -90,13 +91,13 @@ def identify_chord(body: s.ChordIdentifyRequest) -> s.ChordIdentifyResponse:
 # keys and harmony ---------------------------------------------------------------------------
 
 
-@router.post("/keys/estimate", response_model=s.KeyEstimateOut)
+@router.post("/keys/estimate", response_model=s.KeyEstimateOut, dependencies=[paid])
 def estimate_key(body: s.KeyEstimateRequest) -> s.KeyEstimateOut:
     """Key candidates from pitch-class weights or from chords. An estimate, never a certainty."""
     return svc.estimate_key_request(body)
 
 
-@router.post("/harmony/analyze", response_model=s.HarmonyAnalyzeResponse)
+@router.post("/harmony/analyze", response_model=s.HarmonyAnalyzeResponse, dependencies=[paid])
 def analyze_harmony(body: s.HarmonyAnalyzeRequest) -> s.HarmonyAnalyzeResponse:
     """Roman numerals, cadences and modulation candidates for a chord list."""
     return svc.analyze_harmony(body)
@@ -105,7 +106,7 @@ def analyze_harmony(body: s.HarmonyAnalyzeRequest) -> s.HarmonyAnalyzeResponse:
 # progressions -------------------------------------------------------------------------------
 
 
-@router.get("/progressions/templates", response_model=s.TemplateListResponse)
+@router.get("/progressions/templates", response_model=s.TemplateListResponse, dependencies=[paid])
 def list_templates(
     style: Annotated[str | None, Query(max_length=32)] = None,
     difficulty: Annotated[str | None, Query(max_length=16)] = None,
@@ -114,14 +115,14 @@ def list_templates(
     return svc.list_templates(style, difficulty, mode)
 
 
-@router.post("/progressions/generate", response_model=s.ProgressionResponse, dependencies=heavy)
+@router.post("/progressions/generate", response_model=s.ProgressionResponse, dependencies=[paid, *heavy])
 def generate_progression(body: s.ProgressionGenerateRequest) -> s.ProgressionResponse:
     """A progression from a template or custom chords, optionally with smooth two-hand voicings."""
     return svc.generate_progression_request(body)
 
 
 @router.post(
-    "/progressions/transpose", response_model=s.ProgressionTransposeResponse, dependencies=heavy
+    "/progressions/transpose", response_model=s.ProgressionTransposeResponse, dependencies=[paid, *heavy]
 )
 def transpose_progression(body: s.ProgressionTransposeRequest) -> s.ProgressionTransposeResponse:
     """Move a stored progression to another key, preserving function and re-voicing if needed."""
@@ -129,7 +130,7 @@ def transpose_progression(body: s.ProgressionTransposeRequest) -> s.ProgressionT
 
 
 @router.post(
-    "/progressions/validate", response_model=s.ProgressionValidateResponse, dependencies=heavy
+    "/progressions/validate", response_model=s.ProgressionValidateResponse, dependencies=[paid, *heavy]
 )
 def validate_progression(body: s.ProgressionValidateRequest) -> s.ProgressionValidateResponse:
     """Errors and warnings for a stored progression (add `publication` before publishing)."""
@@ -145,14 +146,14 @@ def generate_voicings(body: s.VoicingsGenerateRequest) -> s.VoicingsGenerateResp
     return svc.generate_voicing_options(body)
 
 
-@router.post("/voicings/sequence", response_model=s.VoicingSequenceResponse, dependencies=heavy)
+@router.post("/voicings/sequence", response_model=s.VoicingSequenceResponse, dependencies=[paid, *heavy])
 def voice_sequence(body: s.VoicingSequenceRequest) -> s.VoicingSequenceResponse:
     """The smoothest sequence of voicings for a list of chords (deterministic)."""
     return svc.voice_sequence(body)
 
 
 @router.post(
-    "/voice-leading/evaluate", response_model=s.VoiceLeadingEvaluateResponse, dependencies=heavy
+    "/voice-leading/evaluate", response_model=s.VoiceLeadingEvaluateResponse, dependencies=[paid, *heavy]
 )
 def evaluate_voice_leading(body: s.VoiceLeadingEvaluateRequest) -> s.VoiceLeadingEvaluateResponse:
     """Score voicings someone else chose, with a per-component cost and explanation."""
@@ -162,13 +163,13 @@ def evaluate_voice_leading(body: s.VoiceLeadingEvaluateRequest) -> s.VoiceLeadin
 # MIDI and audio -----------------------------------------------------------------------------
 
 
-@router.post("/midi/analyze", response_model=s.MidiAnalyzeResponse, dependencies=midi_heavy)
+@router.post("/midi/analyze", response_model=s.MidiAnalyzeResponse, dependencies=[paid, *midi_heavy])
 def analyze_midi(body: s.MidiAnalyzeRequest) -> s.MidiAnalyzeResponse:
     """Chords, key, numerals and suggested hands for MIDI note events."""
     return svc.analyze_midi(body)
 
 
-@router.post("/audio/interpret", response_model=s.AudioInterpretResponse, dependencies=audio_heavy)
+@router.post("/audio/interpret", response_model=s.AudioInterpretResponse, dependencies=[paid, *audio_heavy])
 def interpret_audio(body: s.AudioInterpretRequest) -> s.AudioInterpretResponse:
     """Interpret chord estimates from the audio worker, apply corrections. No audio is processed."""
     return svc.interpret_audio(body)

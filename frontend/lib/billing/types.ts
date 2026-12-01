@@ -15,6 +15,8 @@ export type Entitlement = {
   days_left: number | null;
   institution_name: string | null;
   reason: string;
+  /** "free": no plan or trial, so only a taste of the app opens. */
+  tier?: "full" | "free";
 };
 export type BillingStatus = {
   entitlement: Entitlement;

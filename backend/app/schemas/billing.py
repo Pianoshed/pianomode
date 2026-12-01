@@ -29,6 +29,8 @@ class EntitlementOut(BaseModel):
     days_left: int | None
     institution_name: str | None
     reason: str
+    # "full" with a plan, trial, seat or staff role; "free" otherwise (a limited taste of the app)
+    tier: Literal["full", "free"] = "full"
 
 
 class StatusOut(BaseModel):

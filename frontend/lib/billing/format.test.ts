@@ -104,3 +104,18 @@ describe("parseNairaToKobo", () => {
     for (const bad of ["", "0", "-5", "abc", "1.234", "1e5", "5,00,0x"]) expect(parseNairaToKobo(bad)).toBeNull();
   });
 });
+
+import { isFreeTier } from "./format";
+
+describe("the free version", () => {
+  const status = (e: object) => ({ entitlement: { ...ent({}), ...e }, can_purchase: true, institution_role: null }) as never;
+  it("is a signed-in person with no access", () => {
+    expect(isFreeTier(status({ has_access: false, source: "none", reason: "none" }))).toBe(true);
+    expect(isFreeTier(status({ has_access: true, tier: "free" }))).toBe(true);
+  });
+  it("is not a trial, a plan or staff, nor an unknown status", () => {
+    expect(isFreeTier(status({ has_access: true, source: "trial" }))).toBe(false);
+    expect(isFreeTier(status({ has_access: true, tier: "full" }))).toBe(false);
+    expect(isFreeTier(null)).toBe(false);
+  });
+});

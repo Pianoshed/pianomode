@@ -1,5 +1,6 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/ui/Notice";
@@ -60,7 +61,7 @@ export function LessonList() {
             {g.lessons.map((l, i) => (
               <li key={l.id} className="ks-rise" style={{ animationDelay: `${i * 60}ms` }}>
                 <Link
-                  href={`/learn/${l.id}`}
+                  href={l.locked ? "/subscription?reason=free_tier" : `/learn/${l.id}`}
                   className="ks-card flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   {lv || (next?.id === l.id && practised === 0) ? (
@@ -72,7 +73,7 @@ export function LessonList() {
                   <span className="text-base font-bold">{l.title}</span>
                   <span className="text-sm text-muted">{l.summary}</span>
                   <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <StatusBadge status={l.status} />
+                    {l.locked ? <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted"><Lock aria-hidden className="h-3.5 w-3.5" /> Full version</span> : <StatusBadge status={l.status} />}
                     <span className="text-xs text-muted">{l.goals_met} of {l.goals_total} goals met</span>
                   </span>
                   {l.unmet_prerequisites.length ? (

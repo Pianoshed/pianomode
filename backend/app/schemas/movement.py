@@ -153,6 +153,7 @@ class MovementSummaryOut(Resp):
     time_signature: list[int]
     author: str | None
     published_at: str | None
+    locked: bool = False  # free tier: listed, but only a few starters open
 
 
 class MovementListOut(Resp):

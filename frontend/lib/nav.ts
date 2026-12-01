@@ -25,6 +25,9 @@ export type NavItem = {
   summary: string;
   /** Roles allowed to see and open it. Omitted means everyone. */
   roles?: readonly Role[];
+  /** What the free version opens: everything (omitted), a limited part ("partial"), or nothing
+   *  ("paid"). The API enforces it; this only draws the lock. */
+  access?: "partial" | "paid";
   /** Only people who manage an institution's logins see and open it. */
   institutionOwnerOnly?: boolean;
 };
@@ -57,6 +60,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       },
       {
         slug: "practice",
+        access: "paid",
         label: "Practice Room",
         icon: "practice",
         summary: "Loop a passage and slow it down until it is comfortable.",
@@ -68,18 +72,21 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     items: [
       {
         slug: "learn",
+        access: "partial",
         label: "Learn",
         icon: "learn",
         summary: "Lessons from beginner to advanced.",
       },
       {
         slug: "progressions",
+        access: "partial",
         label: "Chord Progressions",
         icon: "progressions",
         summary: "Practise chord movements with voicings for both hands.",
       },
       {
         slug: "theory",
+        access: "paid",
         label: "Music Theory",
         icon: "theory",
         summary: "Scales, intervals, chords and harmony, with exercises.",
@@ -91,12 +98,14 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     items: [
       {
         slug: "midi",
+        access: "paid",
         label: "MIDI Studio",
         icon: "midi",
         summary: "Import a MIDI file, see its notes and play it back.",
       },
       {
         slug: "audio",
+        access: "paid",
         label: "Audio Analyzer",
         icon: "audio",
         summary: "Upload a recording and get estimated chords you can review and correct.",
@@ -108,6 +117,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     items: [
       {
         slug: "library",
+        access: "paid",
         label: "My Library",
         icon: "library",
         summary: "Your saved progressions, MIDI files and analyses.",

@@ -55,7 +55,14 @@ class Settings(BaseSettings):
     # Billing (Paystack). Prices live in app/services/plans.py; amounts are in kobo.
     paystack_secret_key: str = ""
     paystack_base_url: str = "https://api.paystack.co"
-    trial_days: int = 7  # free trial for individual accounts; 0 turns the trial off
+    # A full-access trial for new individual accounts. 0 (the default) turns it off: everyone who
+    # registers starts on the free tier and subscribes to unlock the rest. Turning it off also ends
+    # trials already running.
+    trial_days: int = 0
+    # The free tier (an account with no trial or plan): a taste of the app, to invite people to
+    # subscribe. These many of the first lessons and starter progressions open; the rest do not.
+    free_lessons: int = 4
+    free_movements: int = 3
     billing_period_days: int = 30  # one paid "month"
     # Refunds recorded by an administrator are refused after this many days from the payment unless
     # the administrator confirms an override (kept in the audit log). Matches the Refunds page

@@ -3,6 +3,7 @@ import { Brand } from "@/components/Brand";
 import { KeyStrip } from "@/components/KeyStrip";
 import { LegalLinks } from "@/components/legal/LegalLinks";
 import { buttonStyles } from "@/components/ui/button";
+import { FREE_INCLUDES, FULL_ADDS } from "@/lib/free-tier";
 
 export default function LandingPage() {
   return (
@@ -29,6 +30,16 @@ export default function LandingPage() {
           </div>
         </div>
         <KeyStrip octaves={3} highlight={[0, 4, 7]} animate className="h-40 w-full sm:h-56" />
+        <section aria-label="What you get" className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <h2 className="font-bold">Free account</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{FREE_INCLUDES.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+          <div className="rounded-xl border border-accent bg-accent-soft p-5">
+            <h2 className="font-bold">Full version</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{FULL_ADDS.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </section>
       </main>
       <footer className="pt-6"><LegalLinks /></footer>
     </div>

@@ -56,6 +56,8 @@ export type LessonSummary = {
   status: LessonStatus;
   goals_met: number;
   goals_total: number;
+  /** Free version: listed, but only the first few lessons open. */
+  locked?: boolean;
 };
 export type LessonList = { items: LessonSummary[]; note: string };
 export type LessonDetail = {

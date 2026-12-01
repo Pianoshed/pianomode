@@ -54,6 +54,7 @@ def _entitlement_out(ent: billing_service.Entitlement) -> s.EntitlementOut:
         days_left=days,
         institution_name=ent.institution_name,
         reason=ent.reason,
+        tier="full" if ent.has_access else "free",
     )
 
 

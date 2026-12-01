@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { Lock } from "lucide-react";
 import { useAction } from "@/components/auth/useAction";
+import { useTier } from "@/components/billing/TierContext";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { saveItem, updateItem } from "@/lib/library/api";
@@ -35,6 +37,7 @@ export function SaveToLibrary({
   const [naming, setNaming] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
   const { pending, error, run } = useAction();
+  const free = useTier() === "free";
 
   async function create(name: string) {
     const p = build();
@@ -65,6 +68,13 @@ export function SaveToLibrary({
     void create(title.trim() || defaultTitle);
   }
 
+  if (free) {
+    return (
+      <Link href="/subscription?reason=free_tier" className={buttonStyles({ variant: "secondary" })}>
+        <Lock aria-hidden className="mr-1.5 h-4 w-4" /> Saving is part of the full version
+      </Link>
+    );
+  }
   return (
     <div className="space-y-3">
       {error ? <Notice tone="error">{error}</Notice> : null}

@@ -9,12 +9,13 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import CurrentUser, SessionDep, require_access, require_roles
+from app.api.deps import CurrentUser, FullAccess, SessionDep, SettingsDep, require_account, require_roles
 from app.core.rate_limit import rate_limited
 from app.models.movement import Movement
 from app.models.user import Role
 from app.schemas import movement as s
 from app.schemas.errors import ErrorResponse
+from app.services import free_tier
 from app.services import movement_service as svc
 from music_theory import movements as mv
 
@@ -30,7 +31,7 @@ router = APIRouter(
     prefix="/api/v1/movements",
     tags=["movements"],
     dependencies=[
-        Depends(require_access),
+        Depends(require_account),
         Depends(rate_limited("movements", 300, MINUTE, by_session=True)),
     ],
     responses=_common,
@@ -52,6 +53,8 @@ admin = APIRouter(
 @router.get("", response_model=s.MovementListOut)
 def list_movements(
     session: SessionDep,
+    full: FullAccess,
+    settings: SettingsDep,
     q: Annotated[str | None, Query(max_length=60)] = None,
     level: Annotated[s.Level | None, Query()] = None,
     tag: Annotated[str | None, Query(max_length=32)] = None,
@@ -59,6 +62,10 @@ def list_movements(
 ) -> s.MovementListOut:
     """Published movements, optionally filtered. Learners never see drafts."""
     items = svc.published_list(session, q=q, level=level, tag=tag, mode=mode)
+    if not full:  # the free tier opens a few starters; the rest are listed as locked
+        every = svc.published_list(session, q=None, level=None, tag=None, mode=None)
+        open_slugs = free_tier.free_movement_slugs(every, settings.free_movements)
+        items = [{**i, "locked": i["slug"] not in open_slugs} for i in items]
     return s.MovementListOut(items=[s.MovementSummaryOut(**i) for i in items], total=len(items))
 
 
@@ -66,6 +73,8 @@ def list_movements(
 def read_movement(
     slug: str,
     session: SessionDep,
+    full: FullAccess,
+    settings: SettingsDep,
     key: Annotated[str | None, Query(max_length=3, description="Transpose to this tonic.")] = None,
     meter: Annotated[
         str | None,
@@ -79,6 +88,12 @@ def read_movement(
     """A published movement with all its levels. Without `key` or `meter` this is the frozen
     snapshot that was reviewed; with either it is built now (`live: true`): in that key, in that
     time signature, with the bars, the click and the comping all following the meter."""
+    if not full:
+        every = svc.published_list(session, q=None, level=None, tag=None, mode=None)
+        if slug[:80] not in free_tier.free_movement_slugs(every, settings.free_movements):
+            raise free_tier.locked_error("This progression")
+        if key is not None or meter is not None:
+            raise free_tier.locked_error("Changing a progression's key or time signature")
     return s.MovementDetailOut(**svc.published_detail(session, slug[:80], key, meter))
 
 

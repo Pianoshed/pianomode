@@ -95,6 +95,7 @@ class LessonSummaryOut(Resp):
     status: Status
     goals_met: int
     goals_total: int
+    locked: bool = False  # free tier: listed, but only the first few open
 
 
 class LessonListOut(Resp):

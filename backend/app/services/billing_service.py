@@ -142,6 +142,10 @@ def resolve_entitlement(
         sub = _start_trial(session, user, settings, now)
     if sub is None:
         return Entitlement(False, "none", reason="none")
+    if sub.plan_code == TRIAL_PLAN and settings.trial_days <= 0:
+        # Trials are off: a trial that was already running does not keep full access. The person
+        # is on the free tier until they subscribe.
+        return Entitlement(False, "none", reason="none")
     source: Source = "trial" if sub.plan_code == TRIAL_PLAN else "individual"
     ends = ensure_utc(sub.current_period_end)
     if ends > now:

@@ -90,7 +90,13 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
   useEffect(() => {
     onFit?.(keyWidth);
   }, [keyWidth, onFit]);
-  const height = windowed ? Math.round(Math.min(320, Math.max(190, keyWidth * 5.4))) : keyboardHeight(keyWidth);
+  // A phone keeps the piano short so the options below stay in view; larger screens get taller keys.
+  const phone = boxWidth > 0 && boxWidth < 640;
+  const height = phone
+    ? Math.round(Math.min(150, Math.max(112, keyWidth * 3.8)))
+    : windowed
+      ? Math.round(Math.min(320, Math.max(190, keyWidth * 5.4)))
+      : keyboardHeight(keyWidth);
 
   // Put the window where the music is: the whole range, or the chord now sounding.
   const startKey = view.mode === "span" ? view.start : 0;
@@ -282,7 +288,7 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
     >
       {/* The swipe lane. The keys capture touches to play, so a finger cannot scroll over them;
           this strip above them scrolls the keyboard natively, and names each octave. */}
-      <div aria-hidden style={{ width: WHITE_COUNT * keyWidth }} className={`relative select-none text-[10px] font-semibold text-muted ${lane ? "h-12" : "h-7"}`}>
+      <div aria-hidden style={{ width: WHITE_COUNT * keyWidth }} className={`relative select-none text-[10px] font-semibold text-muted ${lane ? (phone ? "h-10" : "h-12") : phone ? "h-6" : "h-7"}`}>
         {KEYS.filter((k) => k.pc === 0).map((k) => (
           // The text comes from CSS so it is decoration only: the keys below carry the real labels.
           <span
@@ -293,7 +299,7 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
           />
         ))}
         {lane ? (
-          <svg className="pointer-events-none absolute inset-0" width={WHITE_COUNT * keyWidth} height="48" fill="none">
+          <svg className="pointer-events-none absolute inset-0" width={WHITE_COUNT * keyWidth} height={phone ? 40 : 48} fill="none">
             {(["L", "R"] as const).map((h) => (
               <marker key={h} id={`ks-arrow-${h}`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M0 0 L8 4 L0 8 z" style={{ fill: handColour(h) }} />
@@ -302,11 +308,12 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
             {guides?.moves.map((m) => {
               const x1 = centreX(m.from);
               const x2 = centreX(m.to);
-              const lift = Math.min(34, 12 + Math.abs(x2 - x1) * 0.25);
+              const base = phone ? 38 : 46;
+              const lift = Math.min(phone ? 26 : 34, 10 + Math.abs(x2 - x1) * 0.25);
               return (
                 <path
                   key={`${m.hand}${m.from}-${m.to}`}
-                  d={`M${x1} 46 C${x1} ${46 - lift} ${x2} ${46 - lift} ${x2} 46`}
+                  d={`M${x1} ${base} C${x1} ${base - lift} ${x2} ${base - lift} ${x2} ${base}`}
                   style={{ stroke: handColour(m.hand), filter: "brightness(1.35)" }}
                   strokeWidth="3"
                   strokeLinecap="round"
@@ -315,7 +322,7 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
               );
             })}
             {guides?.holds.map((n) => (
-              <path key={`h${n.hand}${n.midi}`} d={`M${centreX(n.midi) - 7} 44 H${centreX(n.midi) + 7}`} style={{ stroke: handColour(n.hand), filter: "brightness(1.35)" }} strokeWidth="4" strokeLinecap="round" />
+              <path key={`h${n.hand}${n.midi}`} d={`M${centreX(n.midi) - 7} ${phone ? 36 : 44} H${centreX(n.midi) + 7}`} style={{ stroke: handColour(n.hand), filter: "brightness(1.35)" }} strokeWidth="4" strokeLinecap="round" />
             ))}
           </svg>
         ) : null}

@@ -1,10 +1,14 @@
 "use client";
 
-import { Pause, Play, Repeat, Timer } from "lucide-react";
+import { ChevronDown, ChevronUp, Pause, Play, Repeat, Timer } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SaveToLibrary } from "@/components/library/SaveToLibrary";
 import { MeterStrip } from "@/components/movements/MeterStrip";
+import { PianoLoader } from "@/components/ui/PianoLoader";
+import { SlowHint } from "@/components/ui/SlowHint";
+import { cachedMovement, loadMovement } from "@/lib/movements/cache";
+import { useTier } from "@/components/billing/TierContext";
 import { focusSpan, guidesFor, progressionSpan } from "@/lib/movements/guides";
 import { type ProgressionSettings, serializeProgression } from "@/lib/library/progression";
 import { Notice } from "@/components/ui/Notice";
@@ -51,20 +55,27 @@ const HAND_LABEL: Record<HandMode, string> = { both: "Both hands", L: "Left hand
 type Source = { slug: string; previewId?: undefined } | { previewId: string; slug?: undefined };
 
 function useMovement(source: Source, tonic: string | null, meter: string | null) {
+  // A progression seen before opens at once from the cache; the network is only asked when needed.
+  const start = source.slug ? cachedMovement(source.slug, tonic, meter) : null;
   const [state, setState] = useState<{ detail: MovementDetail | null; error: string | null; loading: boolean }>({
-    detail: null,
+    detail: start,
     error: null,
-    loading: true,
+    loading: start === null,
   });
   const id = source.slug ?? source.previewId;
   useEffect(() => {
     let cancelled = false;
+    const have = source.slug ? cachedMovement(source.slug, tonic, meter) : null;
+    if (have) {
+      setState({ detail: have, error: null, loading: false });
+      return;
+    }
     setState((s) => ({ ...s, loading: true, error: null }));
     const request: Promise<ApiResult<MovementDetail>> = source.previewId
       ? adminPreview(source.previewId).then((r) =>
           r.ok ? { ok: true as const, data: { movement: r.data.movement, live: true, score_meaning: "" } } : r,
         )
-      : getMovement(source.slug as string, tonic ?? undefined, meter ?? undefined);
+      : loadMovement(source.slug as string, tonic, meter);
     void request.then((r) => {
       if (cancelled) return;
       setState(r.ok ? { detail: r.data, error: null, loading: false } : { detail: null, error: failureText(r), loading: false });
@@ -77,13 +88,31 @@ function useMovement(source: Source, tonic: string | null, meter: string | null)
   return state;
 }
 
+/** A switch that is an icon on a phone and icon plus word from `sm` up. */
+function Toggle({ on, onClick, label, children }: { on: boolean; onClick: () => void; label: string; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-sm font-semibold sm:px-3 ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:bg-surface-2"}`}
+    >
+      {children}
+      <span className="hidden sm:inline">{label}</span>
+    </button>
+  );
+}
+
 /** Settings to start from (a saved progression opened from My Library). */
 export type InitialSettings = Partial<Omit<ProgressionSettings, "slug">>;
 
 export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const initial = source.initial;
-  const [tonic, setTonic] = useState<string | null>(initial?.tonic ?? null);
-  const [meter, setMeter] = useState<string | null>(initial?.meter ?? null); // null: the movement's own time signature
+  const free = useTier() === "free"; // the free version plays a starter as written: no other key or time signature
+  const [tonic, setTonic] = useState<string | null>(free ? null : (initial?.tonic ?? null));
+  const [meter, setMeter] = useState<string | null>(free ? null : (initial?.meter ?? null)); // null: the movement's own time signature
   const { detail, error, loading } = useMovement(source, tonic, meter);
   const movement: Built | null = detail?.movement ?? null;
   // The time signature the movement was written in, so the picker can say "(original)".
@@ -97,6 +126,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const [metronome, setMetronome] = useState(true);
   const [countIn, setCountIn] = useState(true);
   const [countNum, setCountNum] = useState<number | null>(null); // which count-in beat is sounding
+  const [pianoOpen, setPianoOpen] = useState(true); // hide the keys to see every option
   const [guideOn, setGuideOn] = useState(true); // fit the keys to the notes, with hand trails and arrows
   const [sound, setSound] = useState<SoundStyle>("feel"); // the meter's comping pattern, or held chords
   const [pos, setPos] = useState<{ bar: number; pulse: number } | null>(null); // where the music is in the bar grid
@@ -300,8 +330,10 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   if (loading && !movement) {
     return (
       <div className="space-y-4" aria-busy="true" aria-label="Loading movement">
-        <Skeleton className="h-56" />
-        <Skeleton className="h-40" />
+        <PianoLoader label="Loading progression" />
+        <Skeleton className="h-52 sm:h-60" />
+        <Skeleton className="h-32" />
+        <SlowHint>Still loading. A slow connection can take a few seconds; it will appear as soon as it arrives.</SlowHint>
       </div>
     );
   }
@@ -314,55 +346,50 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   return (
     <div className="space-y-6">
       <div ref={stageRef} className="sticky top-[3.6rem] z-10 lg:top-2 [@media(max-height:620px)]:static">
-        <div className="rounded-xl border border-line bg-surface p-3 shadow-md">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <div className="min-h-9 text-sm" aria-live="polite">
+        <div className={`rounded-xl border border-line bg-surface p-2 shadow-md transition-opacity sm:p-3 ${loading ? "opacity-70" : ""}`} aria-busy={loading}>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => (playing ? stop() : void startFrom(0, true))}
+              className={`${buttonStyles({ variant: "primary" })} min-h-11 shrink-0`}
+            >
+              {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
+              {playing ? "Stop" : "Play"}
+            </button>
+            <div className="min-w-0 flex-1 leading-tight" aria-live="polite">
               {overlay ? (
-                <span>
-                  {countNum !== null ? <span className="mr-2 text-2xl font-extrabold" aria-label={`Count ${countNum}`}>{countNum}</span> : null}
-                  <span className="text-muted">{countNum !== null ? "Count-in · " : playing ? "Playing " : "Showing "}</span>
-                  <span className="font-semibold">{prettyNote(overlay.title)}</span>
-                  {step ? <span className="text-muted"> · {step.inversion}</span> : null}
-                </span>
+                <>
+                  <span className="block truncate text-sm font-semibold">
+                    {countNum !== null ? <span className="mr-1.5 text-xl font-extrabold" aria-label={`Count ${countNum}`}>{countNum}</span> : null}
+                    {prettyNote(overlay.title)}
+                  </span>
+                  <span className="block truncate text-xs text-muted">
+                    {countNum !== null ? "Count-in" : playing ? "Playing" : "Showing"}
+                    {step ? ` · ${step.inversion}` : ""}
+                  </span>
+                </>
               ) : null}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex shrink-0 gap-1.5">
+              <Toggle on={loop} onClick={() => setLoop((l) => !l)} label="Loop"><Repeat aria-hidden className="h-4 w-4" /></Toggle>
+              <Toggle on={metronome} onClick={() => setMetronome((m) => !m)} label="Metronome"><Timer aria-hidden className="h-4 w-4" /></Toggle>
+              <Toggle on={countIn} onClick={() => setCountIn((c) => !c)} label="Count-in"><span aria-hidden className="text-xs font-bold">1·2</span></Toggle>
               <button
                 type="button"
-                onClick={() => (playing ? stop() : void startFrom(0, true))}
-                className={buttonStyles({ variant: "primary" })}
+                aria-expanded={pianoOpen}
+                aria-label={pianoOpen ? "Hide the piano" : "Show the piano"}
+                title={pianoOpen ? "Hide the piano to see all the options" : "Show the piano"}
+                onClick={() => setPianoOpen((o) => !o)}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-surface hover:bg-surface-2"
               >
-                {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
-                {playing ? "Stop" : "Play"}
-              </button>
-              <button
-                type="button"
-                aria-pressed={loop}
-                onClick={() => setLoop((l) => !l)}
-                className={`${buttonStyles({ variant: "secondary" })} ${loop ? "border-accent" : ""}`}
-              >
-                <Repeat aria-hidden className="h-4 w-4" /> Loop
-              </button>
-              <button
-                type="button"
-                aria-pressed={metronome}
-                onClick={() => setMetronome((m) => !m)}
-                className={`${buttonStyles({ variant: "secondary" })} ${metronome ? "border-accent" : ""}`}
-              >
-                <Timer aria-hidden className="h-4 w-4" /> Metronome
-              </button>
-              <button
-                type="button"
-                aria-pressed={countIn}
-                onClick={() => setCountIn((c) => !c)}
-                className={`${buttonStyles({ variant: "secondary" })} ${countIn ? "border-accent" : ""}`}
-              >
-                Count-in
+                {pianoOpen ? <ChevronUp aria-hidden className="h-4 w-4" /> : <ChevronDown aria-hidden className="h-4 w-4" />}
               </button>
             </div>
           </div>
+          {pianoOpen ? (
+            <div className="mt-2">
           {feel ? (
-            <div className="mb-2.5">
+            <div className="mb-1.5">
               <MeterStrip
                 timeSignature={version.time_signature}
                 feel={feel}
@@ -400,6 +427,13 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
           <div className="mt-2 h-1 overflow-hidden rounded bg-surface-2" aria-hidden>
             <div ref={progressRef} className="h-full w-0 bg-accent" />
           </div>
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      <details className="rounded-xl border border-line bg-surface p-3 text-sm">
+        <summary className="min-h-9 cursor-pointer font-semibold">How to read the keys</summary>
           <ul className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted" aria-label="What the marks on the keys mean">
             <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-key-white bg-dot ring-1 ring-line" /> Root</li>
             <li className="flex items-center gap-1.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-dot bg-dot-soft" /> Chord tone</li>
@@ -423,8 +457,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
           >
             {guideOn ? "Guides on: big keys, trails and arrows" : "Guides off: show the whole keyboard"}
           </button>
-        </div>
-      </div>
+      </details>
 
       {audioProblem ? <Notice tone="error">{audioProblem}</Notice> : null}
       {detail?.live && !source.previewId ? (
@@ -507,6 +540,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             <label className="block text-sm">
               <span className="mb-1.5 block font-medium">Time signature</span>
               <select
+                disabled={free}
                 value={meter ?? meterLabel(homeMeter ?? movement.time_signature)}
                 onChange={(e) => {
                   const next = parseMeter(e.target.value);
@@ -520,7 +554,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
                   </option>
                 ))}
               </select>
-              <span className="mt-1 block text-xs text-muted">The chords, bars, click and accompaniment all follow it.</span>
+              <span className="mt-1 block text-xs text-muted">{free ? "Changing the time signature is part of the full version." : "The chords, bars, click and accompaniment all follow it."}</span>
             </label>
           ) : null}
           <fieldset>
@@ -543,6 +577,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             <label className="block text-sm">
               <span className="mb-1.5 block font-medium">Key</span>
               <select
+                disabled={free}
                 value={tonic ?? homeTonic}
                 onChange={(e) => setTonic(e.target.value === homeTonic ? null : e.target.value)}
                 className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm"
@@ -553,6 +588,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
                   </option>
                 ))}
               </select>
+              {free ? <span className="mt-1 block text-xs text-muted">Other keys are part of the full version.</span> : null}
               {loading ? <span className="mt-1 block text-xs text-muted" role="status">Working out the voicings…</span> : null}
             </label>
           ) : null}
@@ -583,7 +619,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
                 {v.steps.map((s) => {
                   const current = s.index === Math.min(shown, v.steps.length - 1);
                   return (
-                    <li key={s.index}>
+                    <li key={s.index} className="[contain-intrinsic-size:auto_132px] [content-visibility:auto]">
                       <button
                         type="button"
                         onClick={() => void audition(s.index)}

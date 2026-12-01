@@ -96,6 +96,20 @@ def require_roles(*roles: Role) -> Callable[..., User]:
     return dependency
 
 
+def require_account(ctx: RequireAuth) -> User:
+    """Signed in. Enough for the free tier; the paid tools use `require_access`."""
+    return ctx.user
+
+
+def has_full_access(ctx: RequireAuth, session: SessionDep, settings: SettingsDep) -> bool:
+    """True with a paid plan, an active trial, an institution seat or a staff role; False on the
+    free tier."""
+    return billing_service.resolve_entitlement(session, ctx.user, settings).has_access
+
+
+FullAccess = Annotated[bool, Depends(has_full_access)]
+
+
 def require_access(ctx: RequireAuth, session: SessionDep, settings: SettingsDep) -> User:
     """Signed in and allowed to use the learning tools (paid, trial, active seat, or staff)."""
     ent = billing_service.resolve_entitlement(session, ctx.user, settings)

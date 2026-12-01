@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Lock } from "lucide-react";
 import { NavIcon } from "@/components/NavIcon";
+import { useTier } from "@/components/billing/TierContext";
 import { hrefFor, type NavSection } from "@/lib/nav";
 
 export function NavList({
@@ -13,6 +15,7 @@ export function NavList({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const free = useTier() === "free";
   return (
     <nav aria-label="Main">
       {sections.map((section, idx) => (
@@ -36,7 +39,9 @@ export function NavList({
                   }`}
                 >
                   <NavIcon name={item.icon} className="h-5 w-5 transition-transform duration-200 ease-out group-hover:scale-110" />
-                  {item.label}
+                  <span className="flex-1">{item.label}</span>
+                  {free && item.access === "paid" ? <Lock aria-label="Full version only" className="h-4 w-4 shrink-0 opacity-70" /> : null}
+                  {free && item.access === "partial" ? <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide">Free preview</span> : null}
                 </Link>
               </li>
             );

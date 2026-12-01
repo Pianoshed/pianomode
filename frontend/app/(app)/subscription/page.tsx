@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 const NOTICES: Record<string, string> = {
   required: "Your access has ended. Choose a plan to carry on with lessons, practice and the studio tools.",
+  free_tier: "You are on the free version. Choose a plan to unlock every lesson, every progression and the studio tools.",
 };
 
 export default async function SubscriptionPage({ searchParams }: { searchParams: Promise<{ reason?: string }> }) {
