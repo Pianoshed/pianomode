@@ -1,129 +1,122 @@
-import { describe, expect, it } from "vitest";
-import { credentialsCsv, describeEntitlement, formatNaira, parseNairaToKobo, parseNames, subscribeLabel } from "@/lib/billing/format";
-import type { Entitlement } from "@/lib/billing/types";
+import type { BillingStatus, Credential, Entitlement } from "@/lib/billing/types";
 
-const ent = (o: Partial<Entitlement>): Entitlement => ({
-  has_access: true,
-  source: "individual",
-  plan_code: "individual",
-  ends_at: "2026-12-14T12:00:00Z",
-  days_left: 30,
-  institution_name: null,
-  reason: "ok",
-  ...o,
-});
+/** Kobo (what the API and Paystack use) as naira: whole naira without decimals, otherwise two. */
+export function formatNaira(kobo: number): string {
+  const sign = kobo < 0 ? "-" : "";
+  const abs = Math.abs(Math.round(kobo));
+  const whole = Math.floor(abs / 100)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const rest = abs % 100;
+  return `${sign}₦${whole}${rest ? `.${String(rest).padStart(2, "0")}` : ""}`;
+}
 
-describe("formatNaira", () => {
-  it("formats whole naira with separators", () => {
-    expect(formatNaira(1_500_000)).toBe("₦15,000");
-    expect(formatNaira(8_000_000)).toBe("₦80,000");
-    expect(formatNaira(15_000_000)).toBe("₦150,000");
-    expect(formatNaira(0)).toBe("₦0");
-  });
-  it("keeps kobo when present", () => {
-    expect(formatNaira(150_050)).toBe("₦1,500.50");
-    expect(formatNaira(5)).toBe("₦0.05");
-  });
-});
+/** "5000", "₦5,000.50" or " 12.5 " as kobo. Null unless it is a positive amount with at most two decimals. */
+export function parseNairaToKobo(text: string): number | null {
+  const cleaned = text.replace(/[₦,\s]/g, "");
+  const m = /^(\d+)(?:\.(\d{1,2}))?$/.exec(cleaned);
+  if (!m) return null;
+  const kobo = Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0") || 0);
+  return Number.isSafeInteger(kobo) && kobo > 0 ? kobo : null;
+}
 
-describe("describeEntitlement", () => {
-  it("counts trial days with correct plurals", () => {
-    expect(describeEntitlement(ent({ source: "trial", plan_code: "trial", days_left: 1 })).headline).toBe("Free trial: 1 day left");
-    expect(describeEntitlement(ent({ source: "trial", plan_code: "trial", days_left: 5 })).headline).toBe("Free trial: 5 days left");
-  });
-  it("tells the truth that plans do not renew by themselves", () => {
-    expect(describeEntitlement(ent({})).detail).toMatch(/do not renew by themselves/);
-  });
-  it("sends seats to their manager, not to a payment screen", () => {
-    const t = describeEntitlement(
-      ent({ has_access: false, source: "none", reason: "institution_expired", institution_name: "Grace School" }),
-    );
-    expect(t.tone).toBe("error");
-    expect(t.detail).toContain("Grace School");
-    expect(t.detail).not.toMatch(/choose a plan/i);
-  });
-  it("distinguishes an ended trial from an ended plan", () => {
-    expect(describeEntitlement(ent({ has_access: false, source: "none", reason: "expired", plan_code: "trial" })).headline).toMatch(/trial/);
-    expect(describeEntitlement(ent({ has_access: false, source: "none", reason: "expired" })).headline).toBe("Your plan has ended");
-  });
-});
+/** A date for display, in Nigerian time so the server and the browser agree. */
+export function formatDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos" });
+}
 
-describe("credentialsCsv", () => {
-  it("quotes cells and doubles inner quotes", () => {
-    const csv = credentialsCsv('St "Mary"', [{ id: "1", name: "Ada, A.", login_id: "ABCD-001", password: "pw" }]);
-    expect(csv.split("\r\n")[1]).toBe('"St ""Mary""","Ada, A.","ABCD-001","pw"');
-  });
-  it("defuses spreadsheet formulas in names", () => {
-    const csv = credentialsCsv("S", [{ id: "1", name: "=HYPERLINK(1)", login_id: "A-1", password: "p" }]);
-    expect(csv).toContain(`"'=HYPERLINK(1)"`);
-  });
-});
+const days = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
 
-describe("parseNames", () => {
-  it("drops blank lines and tidies spaces", () => {
-    expect(parseNames("  Ada   Obi \n\n Tunde\r\n   \n")).toEqual(["Ada Obi", "Tunde"]);
-  });
-});
+/** True for a signed-in person on the free version: no plan, no seat, not staff. Unknown (null) is
+ *  not free, so a failed status lookup never locks anybody out; the API still enforces access. */
+export function isFreeTier(status: BillingStatus | null): boolean {
+  if (!status) return false;
+  const e = status.entitlement;
+  return e.tier ? e.tier === "free" : !e.has_access;
+}
 
-import { subscribeLabel } from "@/lib/billing/format";
-import type { BillingStatus } from "@/lib/billing/types";
+export type EntitlementText = { headline: string; detail: string; tone: "info" | "success" | "error" };
 
-const st = (e: Partial<Entitlement>, can_purchase = true): BillingStatus => ({
-  entitlement: ent(e),
-  can_purchase,
-  institution_role: null,
-});
+/** Plain words for the Subscription page, the dashboard and the admin screens. */
+export function describeEntitlement(e: Entitlement): EntitlementText {
+  const until = e.ends_at ? formatDate(e.ends_at) : null;
 
-describe("subscribeLabel", () => {
-  it("asks trial users to subscribe", () => {
-    expect(subscribeLabel(st({ source: "trial", plan_code: "trial", days_left: 5 }))).toBe("Subscribe");
-  });
-  it("says so plainly when access has ended", () => {
-    expect(subscribeLabel(st({ has_access: false, source: "none", reason: "expired" }))).toBe("Subscribe to continue");
-  });
-  it("asks paid users to renew only in the last week", () => {
-    expect(subscribeLabel(st({ days_left: 7 }))).toBe("Renew (7 days left)");
-    expect(subscribeLabel(st({ days_left: 1 }))).toBe("Renew (1 day left)");
-    expect(subscribeLabel(st({ days_left: 8 }))).toBeNull();
-  });
-  it("never nags staff, institution logins or a signed-out page", () => {
-    expect(subscribeLabel(st({ source: "staff", days_left: null }))).toBeNull();
-    expect(subscribeLabel(st({ source: "institution", days_left: 2 }, false))).toBeNull();
-    expect(subscribeLabel(st({ has_access: false, source: "none" }, false))).toBeNull();
-    expect(subscribeLabel(null)).toBeNull();
-  });
-});
+  if (e.has_access) {
+    if (e.source === "staff") {
+      return { headline: "Staff access", detail: "Your role includes every tool. No plan is needed.", tone: "success" };
+    }
+    if (e.source === "trial") {
+      const left = e.days_left ?? 0;
+      return {
+        headline: `Free trial: ${days(left)} left`,
+        detail: `Everything is open${until ? ` until ${until}` : ""}. Subscribe to keep it.`,
+        tone: "info",
+      };
+    }
+    if (e.source === "institution") {
+      return {
+        headline: e.institution_name ? `Access through ${e.institution_name}` : "Access through your institution",
+        detail: `Your login is part of an institution plan${until ? ` that runs until ${until}` : ""}. Your institution's manager renews it.`,
+        tone: "success",
+      };
+    }
+    return {
+      headline: "Full version",
+      detail: `Every lesson and tool is open${until ? ` until ${until}` : ""}${e.days_left !== null ? ` (${days(e.days_left)} left)` : ""}. Plans do not renew by themselves: add time before it ends, or turn on automatic renewal.`,
+      tone: "success",
+    };
+  }
 
-describe("parseNairaToKobo", () => {
-  it("reads plain, comma and symbol amounts", () => {
-    expect(parseNairaToKobo("5000")).toBe(500_000);
-    expect(parseNairaToKobo("₦5,000.50")).toBe(500_050);
-    expect(parseNairaToKobo(" 12.5 ")).toBe(1_250);
-  });
-  it("rejects anything that is not a positive amount", () => {
-    for (const bad of ["", "0", "-5", "abc", "1.234", "1e5", "5,00,0x"]) expect(parseNairaToKobo(bad)).toBeNull();
-  });
-});
+  if (e.reason === "institution_expired" || e.reason === "seat_closed") {
+    const name = e.institution_name ?? "your institution";
+    return {
+      headline: e.reason === "seat_closed" ? "This login is closed" : "Your institution's plan has ended",
+      detail: `Access comes from ${name}. Ask its manager to renew or reopen it. Meanwhile the free version is open.`,
+      tone: "error",
+    };
+  }
+  if (e.reason === "expired") {
+    return {
+      headline: e.plan_code === "trial" ? "Your trial has ended" : "Your plan has ended",
+      detail: "Choose a plan to unlock every lesson and tool again. The free version stays open.",
+      tone: "error",
+    };
+  }
+  return {
+    headline: "Free version",
+    detail: "The Interactive Piano, the first lessons and a few starter progressions are open. Choose a plan to unlock the rest.",
+    tone: "info",
+  };
+}
 
-import { isFreeTier } from "./format";
+/** The label for the subscribe button in the menu, or null when the person should not be asked. */
+export function subscribeLabel(status: BillingStatus | null): string | null {
+  if (!status || !status.can_purchase) return null;
+  const e = status.entitlement;
+  if (e.source === "staff" || e.source === "institution") return null;
+  if (!e.has_access) return e.reason === "expired" ? "Subscribe to continue" : "Subscribe";
+  if (e.source === "trial") return "Subscribe";
+  if (e.days_left !== null && e.days_left <= 7) return `Renew (${days(e.days_left)} left)`;
+  return null;
+}
 
-describe("the free version", () => {
-  const status = (e: object) => ({ entitlement: { ...ent({}), ...e }, can_purchase: true, institution_role: null }) as never;
-  it("is a signed-in person with no access", () => {
-    expect(isFreeTier(status({ has_access: false, source: "none", reason: "none" }))).toBe(true);
-    expect(isFreeTier(status({ has_access: true, tier: "free" }))).toBe(true);
-  });
-  it("is not a trial, a plan or staff, nor an unknown status", () => {
-    expect(isFreeTier(status({ has_access: true, source: "trial" }))).toBe(false);
-    expect(isFreeTier(status({ has_access: true, tier: "full" }))).toBe(false);
-    expect(isFreeTier(null)).toBe(false);
-  });
-});
+/** Spreadsheet programs run a cell that starts with one of these as a formula. */
+const FORMULA_START = /^[=+\-@\t\r]/;
+const cell = (value: string) => `"${(FORMULA_START.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`;
 
-describe("a free account", () => {
-  const free = ent({ has_access: false, source: "none", reason: "none" });
-  it("is told what it has and invited to subscribe", () => {
-    expect(describeEntitlement(free).headline).toBe("Free version");
-    expect(subscribeLabel({ entitlement: free, can_purchase: true, institution_role: null })).toBe("Subscribe");
-  });
-});
+/** The logins to hand out, as CSV that opens safely in Excel. */
+export function credentialsCsv(institution: string, rows: readonly Credential[]): string {
+  const lines = [["Institution", "Name", "Login ID", "Password"].map(cell).join(",")];
+  for (const r of rows) lines.push([institution, r.name, r.login_id, r.password].map(cell).join(","));
+  return lines.join("\r\n");
+}
+
+/** One name per line, extra spaces and blank lines removed. */
+export function parseNames(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}

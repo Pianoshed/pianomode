@@ -46,8 +46,11 @@ export function RegisterForm() {
       <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
       <Field label="Password" type="password" autoComplete="new-password" required minLength={10} maxLength={128} hint="At least 10 characters. A few words in a row works well." value={password} onChange={(e) => setPassword(e.target.value)} />
       <button type="submit" disabled={pending} className={`${buttonStyles()} w-full`}>
-        {pending ? "Creating account…" : "Create account"}
+        {pending ? "Creating account…" : "Create free account"}
       </button>
+      <p className="text-sm text-muted">
+        Free forever: the Interactive Piano, the first lessons and starter progressions. Subscribe any time to unlock the rest.
+      </p>
       <p className="text-sm text-muted">
         By creating an account you agree to the{" "}
         <Link href="/terms" className="underline underline-offset-4">Terms</Link> and have read the{" "}

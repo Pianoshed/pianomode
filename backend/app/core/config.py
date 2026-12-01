@@ -55,9 +55,9 @@ class Settings(BaseSettings):
     # Billing (Paystack). Prices live in app/services/plans.py; amounts are in kobo.
     paystack_secret_key: str = ""
     paystack_base_url: str = "https://api.paystack.co"
-    # A full-access trial for new individual accounts. 0 (the default) turns it off: everyone who
-    # registers starts on the free tier and subscribes to unlock the rest. Turning it off also ends
-    # trials already running.
+    # Retired. There is no trial any more: everyone who registers starts on the free tier and
+    # subscribes to unlock the rest, whatever this is set to. Kept only so an old TRIAL_DAYS
+    # setting in your hosting dashboard does not break start-up; you can delete it there.
     trial_days: int = 0
     # The free tier (an account with no trial or plan): a taste of the app, to invite people to
     # subscribe. These many of the first lessons and starter progressions open; the rest do not.

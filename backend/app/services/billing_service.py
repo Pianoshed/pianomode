@@ -2,7 +2,7 @@
 
 Rules (docs/adr/0011-subscriptions.md):
 - Access = staff role, OR an institution seat whose institution is paid up, OR a paid individual
-  period, OR an unexpired trial.
+  period. There is no trial: a new account is on the free tier (app/services/free_tier.py).
 - Every payment is a prepaid block of `months` x 30 days. Paying again before the end adds to the
   end date. Nothing renews or charges by itself UNLESS the person ticked "renew automatically"
   and PIANO_AUTO_RENEWAL_ENABLED is on (app/services/renewal_service.py; ADR 0016).
@@ -20,7 +20,6 @@ from datetime import datetime, timedelta
 from typing import Literal
 
 from sqlalchemy import func, select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core import crypto
@@ -85,32 +84,13 @@ def _live(sub: Subscription | None, now: datetime) -> bool:
     return sub is not None and ensure_utc(sub.current_period_end) > now
 
 
-def _start_trial(
-    session: Session, user: User, settings: Settings, now: datetime
-) -> Subscription | None:
-    if settings.trial_days <= 0:
-        return None
-    sub = Subscription(
-        user_id=user.id,
-        plan_code=TRIAL_PLAN,
-        current_period_end=now + timedelta(days=settings.trial_days),
-    )
-    session.add(sub)
-    try:
-        session.commit()
-    except IntegrityError:  # two first requests at once; the other one made it
-        session.rollback()
-        return _subscription_for_user(session, user.id)
-    return sub
-
-
 def resolve_entitlement(
     session: Session,
     user: User,
     settings: Settings,
     now: datetime | None = None,
     *,
-    start_trial: bool = True,
+    start_trial: bool = False,  # ignored: kept so older callers still work; trials are gone
 ) -> Entitlement:
     now = now or utcnow()
     if user.role_names & {Role.ADMIN, Role.EDUCATOR}:
@@ -138,15 +118,11 @@ def resolve_entitlement(
         )
 
     sub = _subscription_for_user(session, user.id)
-    if sub is None and start_trial:
-        sub = _start_trial(session, user, settings, now)
-    if sub is None:
+    if sub is None or sub.plan_code == TRIAL_PLAN:
+        # There are no trials: everyone who registers is on the free tier until they pay. A
+        # leftover "trial" row from the old behaviour does not open anything either.
         return Entitlement(False, "none", reason="none")
-    if sub.plan_code == TRIAL_PLAN and settings.trial_days <= 0:
-        # Trials are off: a trial that was already running does not keep full access. The person
-        # is on the free tier until they subscribe.
-        return Entitlement(False, "none", reason="none")
-    source: Source = "trial" if sub.plan_code == TRIAL_PLAN else "individual"
+    source: Source = "individual"
     ends = ensure_utc(sub.current_period_end)
     if ends > now:
         return Entitlement(True, source, sub.plan_code, ends)

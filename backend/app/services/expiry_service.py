@@ -133,6 +133,9 @@ def send_expiry_reminders(
             skipped += 1
             continue
         user, institution, trial = target
+        if trial:  # old trial rows open nothing now, so a "trial ends" email would mislead
+            skipped += 1
+            continue
         end = ensure_utc(sub.current_period_end)
         if (
             user.email is None

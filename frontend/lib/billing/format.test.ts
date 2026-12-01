@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { credentialsCsv, describeEntitlement, formatNaira, parseNairaToKobo, parseNames } from "@/lib/billing/format";
-import type { Entitlement } from "@/lib/billing/types";
+import { credentialsCsv, describeEntitlement, formatNaira, isFreeTier, parseNairaToKobo, parseNames, subscribeLabel } from "@/lib/billing/format";
+import type { BillingStatus, Entitlement } from "@/lib/billing/types";
 
 const ent = (o: Partial<Entitlement>): Entitlement => ({
   has_access: true,
@@ -65,9 +65,6 @@ describe("parseNames", () => {
   });
 });
 
-import { subscribeLabel } from "@/lib/billing/format";
-import type { BillingStatus } from "@/lib/billing/types";
-
 const st = (e: Partial<Entitlement>, can_purchase = true): BillingStatus => ({
   entitlement: ent(e),
   can_purchase,
@@ -105,8 +102,6 @@ describe("parseNairaToKobo", () => {
   });
 });
 
-import { isFreeTier } from "./format";
-
 describe("the free version", () => {
   const status = (e: object) => ({ entitlement: { ...ent({}), ...e }, can_purchase: true, institution_role: null }) as never;
   it("is a signed-in person with no access", () => {
@@ -117,5 +112,13 @@ describe("the free version", () => {
     expect(isFreeTier(status({ has_access: true, source: "trial" }))).toBe(false);
     expect(isFreeTier(status({ has_access: true, tier: "full" }))).toBe(false);
     expect(isFreeTier(null)).toBe(false);
+  });
+});
+
+describe("a free account", () => {
+  const free = ent({ has_access: false, source: "none", reason: "none" });
+  it("is told what it has and invited to subscribe", () => {
+    expect(describeEntitlement(free).headline).toBe("Free version");
+    expect(subscribeLabel({ entitlement: free, can_purchase: true, institution_role: null })).toBe("Subscribe");
   });
 });

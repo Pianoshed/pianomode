@@ -1,47 +1,244 @@
+import type { Metadata } from "next";
+import { Check, Lock } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Brand } from "@/components/Brand";
 import { KeyStrip } from "@/components/KeyStrip";
+import { NavIcon } from "@/components/NavIcon";
 import { LegalLinks } from "@/components/legal/LegalLinks";
 import { buttonStyles } from "@/components/ui/button";
-import { FREE_INCLUDES, FULL_ADDS } from "@/lib/free-tier";
+import { formatNaira, isFreeTier } from "@/lib/billing/format";
+import { getBillingStatus, getPlans } from "@/lib/billing/server";
+import { FREE_LESSONS, FREE_PROGRESSIONS } from "@/lib/free-tier";
+import type { IconName } from "@/lib/nav";
+import { getCurrentUser } from "@/lib/user";
 
-export default function LandingPage() {
+export const metadata: Metadata = {
+  title: { absolute: "Keystudy: learn piano by seeing every note" },
+  description:
+    "Chords, scales and melodies on an 88-key keyboard you can play. Start free, upgrade for the Practice Room, MIDI Studio, Audio Analyzer and every lesson.",
+};
+export const dynamic = "force-dynamic";
+
+type Tool = { icon: IconName; name: string; benefit: string; free?: string; full?: string };
+
+const FREE_TOOLS: Tool[] = [
+  {
+    icon: "piano",
+    name: "Interactive Piano",
+    benefit: "An 88-key keyboard you can play. Choose a chord or scale and the notes light up on the keys, left hand in blue, right hand in amber.",
+    free: "Everything, always",
+  },
+  {
+    icon: "learn",
+    name: "Learn",
+    benefit: "Lessons from beginner to advanced, each with examples you can hear and practice questions that check what stuck.",
+    free: `First ${FREE_LESSONS} lessons`,
+    full: "Every lesson",
+  },
+  {
+    icon: "progressions",
+    name: "Chord Progressions",
+    benefit: "Real chord movements with voicings for both hands, so you play them properly instead of guessing the fingering.",
+    free: `${FREE_PROGRESSIONS} starters`,
+    full: "All of them, in any key and time signature",
+  },
+];
+
+const FULL_TOOLS: Tool[] = [
+  { icon: "practice", name: "Practice Room", benefit: "Loop the hard bar and slow it down until it feels easy, then bring the tempo back up." },
+  { icon: "midi", name: "MIDI Studio", benefit: "Drop in any MIDI file and watch it on a piano roll, with chord analysis and a left and right hand split." },
+  { icon: "audio", name: "Audio Analyzer", benefit: "Upload a recording and get estimated chords on a timeline. Review them and correct what it missed." },
+  { icon: "theory", name: "Music Theory", benefit: "Scales, intervals, chords and harmony with exercises, so the theory connects to what your hands are doing." },
+  { icon: "library", name: "My Library", benefit: "Keep your saved progressions, MIDI files and analyses in one place and come back to them." },
+];
+
+type Row = { name: string; free: string | false; full: string | true };
+const ROWS: Row[] = [
+  { name: "Interactive Piano", free: "Full", full: true },
+  { name: "Lessons", free: `First ${FREE_LESSONS}`, full: "All" },
+  { name: "Chord progressions", free: `${FREE_PROGRESSIONS} starters, original key`, full: "All, any key and time signature" },
+  { name: "Practice Room", free: false, full: true },
+  { name: "Music Theory exercises", free: false, full: true },
+  { name: "MIDI Studio", free: false, full: true },
+  { name: "Audio Analyzer", free: false, full: true },
+  { name: "My Library", free: false, full: true },
+];
+
+function Cell({ value, locked }: { value: string | boolean; locked?: boolean }) {
+  if (value === true) return (<><Check aria-hidden className="h-5 w-5 text-success" /><span className="sr-only">Included</span></>);
+  if (value === false) return (<><Lock aria-hidden className="h-4 w-4 text-muted" /><span className="sr-only">Not included</span></>);
+  return <span className={locked ? "text-muted" : "font-medium"}>{value}</span>;
+}
+
+function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 py-12 sm:py-16">
+      <h2 id={`${id}-title`} className="max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h2>
+      {intro ? <p className="mt-3 max-w-[60ch] text-lg text-muted">{intro}</p> : null}
+      <div className="mt-8">{children}</div>
+    </section>
+  );
+}
+
+export default async function LandingPage() {
+  const user = await getCurrentUser();
+  const [status, plans] = await Promise.all([user ? getBillingStatus() : null, getPlans()]);
+  const mode: "guest" | "free" | "full" = !user ? "guest" : isFreeTier(status) ? "free" : "full";
+
+  // Where each button leads. A guest has to make a (free) account before they can pay.
+  const primary = {
+    guest: { href: "/register", label: "Start free" },
+    free: { href: "/subscription?reason=free_tier", label: "Unlock everything" },
+    full: { href: "/dashboard", label: "Open the app" },
+  }[mode];
+  const buy = mode === "guest" ? { href: "/register", label: "Create a free account to subscribe" } : { href: "/subscription?reason=free_tier", label: "Choose a plan" };
+  const individual = plans?.plans.find((p) => p.kind === "individual");
+  const institutions = plans?.plans.filter((p) => p.kind === "institution") ?? [];
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-6 py-6 sm:px-8">
-      <header>
+      <header className="flex items-center justify-between gap-4">
         <Brand href="/" />
+        <nav aria-label="Main" className="flex items-center gap-1 text-sm sm:gap-3">
+          <a href="#tools" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Tools</a>
+          <a href="#compare" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Free or full</a>
+          <a href="#pricing" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Pricing</a>
+          {mode === "guest" ? <Link href="/login" className="rounded-md px-2 py-2 font-medium hover:underline">Sign in</Link> : null}
+          <Link href={primary.href} className={buttonStyles({ size: "md" })}>{primary.label}</Link>
+        </nav>
       </header>
-      <main className="flex flex-1 flex-col justify-center gap-8 py-16">
-        <div className="max-w-2xl">
-          <h1 className="ks-rise text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            See the notes. Hear them. Play them again.
+
+      <main className="flex-1">
+        <div className="pb-6 pt-14 sm:pt-20">
+          <h1 className="ks-rise max-w-[18ch] text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+            Stop guessing which keys. See them, hear them, play them.
           </h1>
           <p className="ks-rise ks-d1 mt-5 max-w-[56ch] text-lg text-muted">
-            A piano practice workspace that puts chords and melodies on a keyboard, so you can learn
-            by watching and listening.
+            Keystudy puts every chord, scale and melody on a keyboard you can play, with left and right hands colour-coded.
+            Learn what to press, then practise it until it sticks.
           </p>
-          <div className="ks-rise ks-d2 mt-8 flex flex-wrap gap-3">
-            <Link href="/dashboard" className={buttonStyles({ size: "lg" })}>
-              Open the app
-            </Link>
-            <Link href="/register" className={buttonStyles({ variant: "secondary", size: "lg" })}>
-              Create account
-            </Link>
+          <div className="ks-rise ks-d2 mt-8 flex flex-wrap items-center gap-3">
+            <Link href={primary.href} className={buttonStyles({ size: "lg" })}>{primary.label}</Link>
+            <a href="#compare" className={buttonStyles({ variant: "secondary", size: "lg" })}>See what the full version adds</a>
           </div>
+          {mode === "guest" ? <p className="ks-rise ks-d3 mt-3 text-sm text-muted">Free account. No card needed. Upgrade only when you want more.</p> : null}
         </div>
-        <KeyStrip octaves={3} highlight={[0, 4, 7]} animate className="h-40 w-full sm:h-56" />
-        <section aria-label="What you get" className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-line bg-surface p-5">
-            <h2 className="font-bold">Free account</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{FREE_INCLUDES.map((t) => <li key={t}>{t}</li>)}</ul>
+
+        <figure className="pb-4">
+          <KeyStrip octaves={3} highlight={[0, 4, 7]} animate className="h-40 w-full sm:h-56" />
+          <figcaption className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+            <span className="font-semibold text-fg">C major: C, E, G</span>
+            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-hand-left" />Left hand</span>
+            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-hand-right" />Right hand</span>
+          </figcaption>
+        </figure>
+
+        <Section id="tools" title="Start with the piano. Grow into a full practice studio." intro="The free version is a real starting point, not a demo. When you outgrow it, every tool you need is one upgrade away.">
+          <div className="grid gap-6 lg:grid-cols-5">
+            <div className="rounded-xl border border-line bg-surface p-5 lg:col-span-2">
+              <h3 className="text-lg font-bold">Free, always</h3>
+              <ul className="mt-4 space-y-5">
+                {FREE_TOOLS.map((t) => (
+                  <li key={t.name} className="flex gap-3">
+                    <NavIcon name={t.icon} className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                    <div>
+                      <p className="font-semibold">{t.name} <span className="ml-1 text-sm font-normal text-muted">{t.free}</span></p>
+                      <p className="mt-1 text-sm text-muted">{t.benefit}</p>
+                      {t.full ? <p className="mt-1 text-sm font-medium text-accent">Full version: {t.full}</p> : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-accent bg-accent-soft p-5 lg:col-span-3">
+              <h3 className="text-lg font-bold">Full version adds</h3>
+              <ul className="mt-4 grid gap-5 sm:grid-cols-2">
+                {FULL_TOOLS.map((t) => (
+                  <li key={t.name} className="flex gap-3">
+                    <NavIcon name={t.icon} className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                    <div>
+                      <p className="font-semibold">{t.name}</p>
+                      <p className="mt-1 text-sm text-muted">{t.benefit}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="rounded-xl border border-accent bg-accent-soft p-5">
-            <h2 className="font-bold">Full version</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{FULL_ADDS.map((t) => <li key={t}>{t}</li>)}</ul>
+        </Section>
+
+        <Section id="compare" title="Free or full: what you get" intro="Everything on the free side stays free. The rows below are what a subscription opens.">
+          <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+            <table className="w-full min-w-[34rem] text-left text-sm">
+              <caption className="sr-only">Free version compared with the full version</caption>
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="p-4 font-semibold">Feature</th>
+                  <th scope="col" className="p-4 font-semibold">Free</th>
+                  <th scope="col" className="bg-accent-soft p-4 font-semibold text-accent">Full version</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map((r) => (
+                  <tr key={r.name} className="border-b border-line last:border-0">
+                    <th scope="row" className="p-4 font-medium">{r.name}</th>
+                    <td className="p-4"><Cell value={r.free} locked /></td>
+                    <td className="bg-accent-soft/60 p-4"><Cell value={r.full} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </section>
+        </Section>
+
+        <Section id="pricing" title="Pay by the month. No surprises." intro="Prepaid blocks of time. Nothing is charged by itself unless you switch on automatic renewal.">
+          {plans ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {individual ? (
+                <div className="rounded-xl border border-accent bg-accent-soft p-5 sm:row-span-2">
+                  <h3 className="text-lg font-bold">{individual.name}</h3>
+                  <p className="mt-2"><span className="text-4xl font-extrabold">{formatNaira(individual.monthly_kobo)}</span> <span className="text-muted">a month</span></p>
+                  <ul className="mt-4 space-y-2 text-sm">
+                    {["Every lesson and progression, any key and time signature", "Practice Room, Music Theory and your Library", "MIDI Studio and Audio Analyzer"].map((t) => (
+                      <li key={t} className="flex gap-2"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-success" />{t}</li>
+                    ))}
+                  </ul>
+                  <Link href={buy.href} className={`${buttonStyles({ size: "lg" })} mt-6 w-full`}>{buy.label}</Link>
+                </div>
+              ) : null}
+              {institutions.map((p) => (
+                <div key={p.code} className="rounded-xl border border-line bg-surface p-5">
+                  <h3 className="font-bold">{p.name}</h3>
+                  <p className="mt-1"><span className="text-2xl font-extrabold">{formatNaira(p.monthly_kobo)}</span> <span className="text-sm text-muted">a month</span></p>
+                  <p className="mt-2 text-sm text-muted">For schools and studios: each person gets their own login with full access.</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Link href={buy.href} className={buttonStyles({ size: "lg" })}>{buy.label}</Link>
+          )}
+          <p className="mt-4 text-sm text-muted">Secure payment through Paystack. See the <Link href="/refunds" className="underline underline-offset-4">refund policy</Link>.</p>
+        </Section>
+
+        {mode !== "full" ? (
+          <section aria-labelledby="final-title" className="mb-12 rounded-2xl border border-line bg-surface p-6 sm:p-10">
+            <h2 id="final-title" className="max-w-[26ch] text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {mode === "guest" ? "Your first chord is free. Make it today." : "Ready for the whole studio?"}
+            </h2>
+            <p className="mt-2 max-w-[56ch] text-muted">
+              {mode === "guest"
+                ? "Create a free account, play the piano and try the first lessons. Subscribe when you want the rest."
+                : "You are on the free version. Subscribe to open every lesson, the Practice Room, MIDI Studio and Audio Analyzer."}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={primary.href} className={buttonStyles({ size: "lg" })}>{primary.label}</Link>
+              {mode === "free" ? <Link href="/dashboard" className={buttonStyles({ variant: "secondary", size: "lg" })}>Back to the app</Link> : null}
+            </div>
+          </section>
+        ) : null}
       </main>
-      <footer className="pt-6"><LegalLinks /></footer>
+      <footer className="pt-2"><LegalLinks /></footer>
     </div>
   );
 }
