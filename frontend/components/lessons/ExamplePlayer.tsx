@@ -196,6 +196,12 @@ export function ExamplePlayer({ example }: { example: Example }) {
   const item = example.items[Math.min(index, example.items.length - 1)];
   const overlay = useMemo(() => overlayForItem(example, index), [example, index]);
 
+  // Every note of the example, both hands, so a phone can show at least five octaves around them.
+  const range = useMemo(() => {
+    const all = example.items.flatMap((i) => i.midi);
+    return all.length ? { low: Math.min(...all), high: Math.max(...all) } : null;
+  }, [example]);
+
   const attempt = useMemo(() => (mine && item ? judgeItem(item.midi, heldNotes(held)) : null), [mine, item, held]);
   useEffect(() => {
     if (!mine) return;
@@ -278,6 +284,8 @@ export function ExamplePlayer({ example }: { example: Example }) {
       <PianoKeyboard
         keyWidth={prefs.keyWidth}
         onFit={setFitW}
+        minOctaves={5}
+        centreOn={range}
         held={new Set(heldNotes(held))}
         overlay={overlay}
         labels={{ mode: "none", accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}

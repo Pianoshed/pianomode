@@ -2,7 +2,7 @@
 
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HandIcon } from "@/components/ui/HandIcon";
-import { type ViewSpan, chooseView } from "@/lib/piano/fit";
+import { type ViewSpan, chooseView, octaveView } from "@/lib/piano/fit";
 import type { Guides, Hand } from "@/lib/movements/guides";
 import { keyFor } from "@/lib/piano/keys";
 import type { Mark, Overlay } from "@/lib/piano/highlight";
@@ -32,6 +32,10 @@ type Props = {
   /** The lowest and highest note of the whole piece. With it the keys are made as big as fits so
    *  every note is visible without swiping; if they would be too small, the window follows `focus`. */
   span?: ViewSpan | null;
+  /** On a phone, show at least this many octaves so every note of both hands is on screen. */
+  minOctaves?: number;
+  /** What the octave window is centred on when there is no `span` (the notes being taught). */
+  centreOn?: ViewSpan | null;
   /** The range around the chord now sounding, for following the music when `span` is too wide. */
   focus?: ViewSpan | null;
   /** Where each hand just was, where it goes, and which notes move or stay. */
@@ -62,7 +66,7 @@ function Dot({ mark, size, bass }: { mark: Mark; size: number; bass: boolean }) 
   );
 }
 
-export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, span, focus, guides, onKeyDown, onKeyUp }: Props) {
+export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scrollRef, onFit, span, minOctaves, centreOn, focus, guides, onKeyDown, onKeyUp }: Props) {
   // Measure our own box: on a phone the keys are sized to fill it exactly.
   const [boxWidth, setBoxWidth] = useState(0);
   const localScroll = useRef<HTMLDivElement | null>(null);
@@ -83,7 +87,10 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const view = useMemo(() => chooseView(boxWidth, preferred, span), [boxWidth, preferred, span]);
+  const view = useMemo(
+    () => (minOctaves && boxWidth > 0 && boxWidth < 700 ? octaveView(boxWidth, span ?? centreOn, minOctaves) : chooseView(boxWidth, preferred, span)),
+    [boxWidth, preferred, span, centreOn, minOctaves],
+  );
   const keyWidth = view.keyWidth;
   const fitted = view.mode === "free" && boxWidth > 0 && boxWidth < 700;
   const windowed = view.mode !== "free";
@@ -221,7 +228,7 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
     const label = noteLabel(k.midi, { ...labels, spelling });
     const w = k.width * keyWidth;
     const h = k.black ? height * BLACK_HEIGHT : height;
-    const dotSize = k.black ? Math.max(10, Math.min(20, w - 4)) : Math.max(12, Math.min(24, w - 8));
+    const dotSize = k.black ? Math.max(Math.min(10, w - 1), Math.min(20, w - 4)) : Math.max(Math.min(12, w - 1), Math.min(24, w - 8));
     const base = k.black ? "bg-key-black text-key-ink-black rounded-b-md shadow-md" : "bg-key-white text-key-ink rounded-b-lg border-x border-b border-line";
     const name = accessibleName(k.midi, { accidentals: labels.accidentals, spelling, middleC: labels.middleC });
     const describe = mark ? `, ${mark.role === "root" ? "root" : mark.role === "extra" ? "extra note" : "chord tone"} ${mark.label}${mark.bass ? ", bass" : ""}${mark.hand ? (mark.hand === "L" ? ", left hand" : ", right hand") : ""}` : "";

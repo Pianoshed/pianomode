@@ -270,15 +270,26 @@ export const rollY = (v: RollView, midi: number): number => v.top + (v.hi - midi
 export const rollWidth = (v: RollView): number => v.left + Math.max(1, v.duration) * v.pxPerSec + 8;
 export const rollHeight = (v: RollView): number => v.top + (v.hi - v.lo + 1) * v.rowH + 4;
 
+/** The roll always covers at least five octaves (60 semitones), starting and ending on whole
+ *  octaves and centred on the music, so both hands are on screen and the rows are always the same
+ *  shape. Music wider than that gets as many octaves as it needs. */
+export const MIN_ROLL_SEMITONES = 60;
 export function makeRollView(notes: readonly Pick<NoteOut, "midi">[], duration: number, pxPerSec: number, rowH = 8): RollView {
   const pitches = notes.map((n) => n.midi);
-  let lo = pitches.length ? Math.min(...pitches) - 1 : 48;
-  let hi = pitches.length ? Math.max(...pitches) + 1 : 72;
-  while (hi - lo < 23) {
-    hi++;
-    if (hi - lo < 23) lo--;
+  const lowNote = pitches.length ? Math.min(...pitches) : 48;
+  const highNote = pitches.length ? Math.max(...pitches) : 72;
+  let lo = Math.max(0, Math.floor(lowNote / 12) * 12);
+  let hi = Math.min(127, Math.floor(highNote / 12) * 12 + 11);
+  let up = true;
+  while (hi - lo + 1 < MIN_ROLL_SEMITONES) {
+    if (up && hi + 12 <= 127) hi += 12;
+    else if (!up && lo - 12 >= 0) lo -= 12;
+    else if (hi + 12 <= 127) hi += 12;
+    else if (lo - 12 >= 0) lo -= 12;
+    else break;
+    up = !up;
   }
-  return { duration, pxPerSec, lo: Math.max(0, lo), hi: Math.min(127, hi), rowH, left: 28, top: 4 };
+  return { duration, pxPerSec, lo, hi, rowH, left: 28, top: 4 };
 }
 
 /** The note under a point, topmost (latest drawn) first. */

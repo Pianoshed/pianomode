@@ -51,3 +51,23 @@ describe("a window onto the keyboard", () => {
     expect(chooseView(1000, 38, undefined)).toEqual({ mode: "free", keyWidth: 38 });
   });
 });
+
+import { FIVE_OCTAVES, octaveView } from "./fit";
+
+describe("five octaves on a phone", () => {
+  it("shows at least 35 white keys filling the width, around the music", () => {
+    const v = octaveView(360, { low: 55, high: 76 });
+    expect(v.mode).toBe("span");
+    if (v.mode === "span") {
+      expect(v.whites).toBeGreaterThanOrEqual(FIVE_OCTAVES);
+      expect(v.keyWidth * v.whites).toBeLessThanOrEqual(360);
+      expect(v.start).toBeGreaterThanOrEqual(0);
+      expect(v.start + v.whites).toBeLessThanOrEqual(52);
+    }
+  });
+  it("widens for music wider than five octaves, and copes with no music", () => {
+    const wide = octaveView(360, { low: 28, high: 100 });
+    if (wide.mode === "span") expect(wide.whites).toBeGreaterThan(35);
+    expect(octaveView(360, null).mode).toBe("span");
+  });
+});

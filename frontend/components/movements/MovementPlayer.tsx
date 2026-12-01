@@ -300,6 +300,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
   const prevStep = version && stepIndex > 0 ? (version.steps[stepIndex - 1] ?? null) : null;
   const nextStep = version ? (version.steps[stepIndex + 1] ?? null) : null;
   const span = useMemo(() => (version && guideOn ? progressionSpan(version.steps, hands) : null), [version, guideOn, hands]);
+  const rangeSpan = useMemo(() => (version ? progressionSpan(version.steps, hands) : null), [version, hands]);
   const focus = useMemo(() => (step && guideOn ? focusSpan(prevStep, step, nextStep, hands) : null), [step, prevStep, nextStep, guideOn, hands]);
   const guides = useMemo(() => (step && guideOn ? guidesFor(prevStep, step, nextStep, hands) : null), [step, prevStep, nextStep, guideOn, hands]);
 
@@ -405,6 +406,8 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             keyWidth={prefs.keyWidth}
             onFit={setFitW}
             span={span}
+            minOctaves={5}
+            centreOn={rangeSpan}
             focus={focus}
             guides={guides}
             held={held}

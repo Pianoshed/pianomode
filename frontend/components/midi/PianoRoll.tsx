@@ -32,7 +32,9 @@ export const PianoRoll = memo(function PianoRoll({ notes, view, selectedKey, onS
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Phones refuse (and silently leave blank) canvases bigger than about 16 million pixels, which
+    // a long piece at high density can reach, so the sharpness is lowered to stay under that.
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(12_000_000 / Math.max(1, w * h))));
     c.width = Math.round(w * dpr);
     c.height = Math.round(h * dpr);
     const g = c.getContext("2d");

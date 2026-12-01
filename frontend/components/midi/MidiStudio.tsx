@@ -144,7 +144,16 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
   const segments = analysis?.response.segments ?? [];
   const total = analysis ? totalSeconds(analysis.response) : 0;
   const pxPerSec = Math.min(60, Math.max(4, 6000 / Math.max(total, 1)));
-  const rollView = useMemo(() => makeRollView(notesH, total, pxPerSec), [notesH, total, pxPerSec]);
+  // Five octaves are always shown; on a phone the rows are thinner so they still fit the screen.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const read = () => setNarrow(window.innerWidth < 640);
+    read();
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  const rollView = useMemo(() => makeRollView(notesH, total, pxPerSec, narrow ? 5 : 8), [notesH, total, pxPerSec, narrow]);
+  const pitchRange = useMemo(() => (notesH.length ? { low: Math.min(...notesH.map((n) => n.midi)), high: Math.max(...notesH.map((n) => n.midi)) } : null), [notesH]);
 
   // What the server must be asked again about. Hand tags and hand edits are not in here: they
   // only change how notes are coloured, so changing them never costs a request.
@@ -572,6 +581,8 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
               </div>
               <PianoKeyboard
                 keyWidth={prefs.keyWidth}
+                minOctaves={5}
+                centreOn={pitchRange}
                 held={new Set()}
                 overlay={overlay}
                 labels={{ mode: prefs.labels, accidentals: prefs.accidentals, middleC: prefs.middleC, unicode: prefs.unicode }}
