@@ -35,7 +35,7 @@ export const PAGE_INFO = {
   },
   scores: {
     level: "advanced",
-    tags: ["1,400+ scores", "Free", "Export .mid"],
+    tags: ["1,400+ scores", "Full version", "Export .mid"],
     tip: "Preview at 50% speed first. When a score feels right, download it or open it in the MIDI Studio to see each chord.",
   },
   progressions: {

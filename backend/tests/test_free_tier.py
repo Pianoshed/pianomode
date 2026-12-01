@@ -87,9 +87,10 @@ def test_a_running_trial_does_not_keep_full_access_once_trials_are_off():
     assert ent.has_access is False
 
 
-def test_a_trial_still_works_when_trials_are_turned_on():
+def test_a_leftover_trial_row_opens_nothing_even_if_trial_days_is_set():
+    # Trials are retired: `trial_days` no longer grants access, so the free tier cannot be bypassed.
     ent = billing_service.resolve_entitlement(_Session(_sub(TRIAL_PLAN, 5)), _user(), Settings(trial_days=7))
-    assert ent.has_access is True and ent.source == "trial"
+    assert ent.has_access is False and ent.source == "none"
 
 
 def test_a_paid_subscriber_keeps_full_access():

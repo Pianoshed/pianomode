@@ -60,9 +60,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       },
       {
         slug: "scores",
+        access: "paid",
         label: "Score Library",
         icon: "midi",
-        summary: "Over a thousand free advanced MIDI scores to preview, export and learn.",
+        summary: "Over a thousand advanced MIDI scores to preview, export and learn.",
       },
       {
         slug: "practice",

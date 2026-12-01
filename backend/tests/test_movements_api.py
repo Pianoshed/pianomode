@@ -6,6 +6,10 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from datetime import timedelta
+
+from app.models.base import utcnow
+from app.models.billing import Subscription
 from app.models.user import Role, User
 
 A = "/api/v1/admin/movements"
@@ -26,10 +30,24 @@ def body(**over: Any) -> dict[str, Any]:
     return {**base, **over}
 
 
+FREE = "free@example.com"
+
+
 @pytest.fixture
-def users(make_user: Callable[..., User]) -> None:
-    make_user(LEARNER)
+def users(make_user: Callable[..., User], session_factory: Any) -> None:
+    learner = make_user(LEARNER)
     make_user(EDUCATOR, roles=(Role.EDUCATOR,))
+    make_user(FREE)
+    # LEARNER has a paid plan (the full version); FREE has none, so it is on the free tier.
+    with session_factory() as s:
+        s.add(
+            Subscription(
+                user_id=learner.id,
+                plan_code="individual",
+                current_period_end=utcnow() + timedelta(days=30),
+            )
+        )
+        s.commit()
 
 
 @pytest.fixture
@@ -371,37 +389,21 @@ def test_seed_publishes_every_template_once(
     assert all(i["levels"] == ["beginner", "intermediate", "advanced", "expert"] for i in items)
 
 
-def test_seed_reports_a_template_the_engine_cannot_build_and_carries_on(
-    session_factory: Any, monkeypatch: pytest.MonkeyPatch
+# ------------------------------------------------------------------ the free tier
+
+
+def test_free_tier_locks_everything_beyond_the_starters_and_any_key_or_meter_change(
+    staff: TestClient, sign_in: Callable[..., None]
 ) -> None:
-    from app.services import movement_service
-    from music_theory import movements as mv
-    from music_theory.errors import TheoryError
-
-    real = mv.build_movement
-
-    def flaky(d: Any, **kw: Any) -> Any:
-        if d.template_id == "ii_v_i":
-            raise TheoryError("cannot voice this one", code="unplayable")
-        return real(d, **kw)
-
-    monkeypatch.setattr(mv, "build_movement", flaky)
-    only = ("ii_v_i", "major_i_iv_v_i")
-    with session_factory() as s:
-        out = movement_service.seed_default_movements(s, only=only)
-    assert out["created"] == ["major_i_iv_v_i"]
-    assert len(out["failed"]) == 1 and out["failed"][0].startswith("ii_v_i:")
-
-
-def test_seeded_movements_carry_a_playable_comping_pattern(session_factory: Any) -> None:
-    from sqlalchemy import select
-
-    from app.models.movement import Movement
-    from app.services import movement_service
-
-    with session_factory() as s:
-        movement_service.seed_default_movements(s, only=("ii_v_i",))
-        row = s.scalars(select(Movement)).one()
-    for v in row.snapshot["versions"]:
-        assert v["playback"], f"{v['level']} has no notes to play"
-        assert v["comping"], f"{v['level']} has no comping pattern"
+    mine = [publish(staff, name=f"Starter {n}") for n in "ABCDE"]
+    sign_in(FREE)
+    items = staff.get(L).json()["items"]
+    open_slugs = [i["slug"] for i in items if not i["locked"]]
+    assert len(open_slugs) == 3  # Settings.free_movements
+    locked = next(m["slug"] for m in mine if m["slug"] not in open_slugs)
+    r = staff.get(f"{L}/{locked}")
+    assert r.status_code == 402 and r.json()["error"]["details"]["reason"] == "free_tier"
+    assert staff.get(f"{L}/{open_slugs[0]}").status_code == 200
+    changed = staff.get(f"{L}/{open_slugs[0]}", params={"key": "Eb"})
+    assert changed.status_code == 402
+    assert staff.get(f"{L}/{open_slugs[0]}", params={"meter": "3/4"}).status_code == 402

@@ -8,12 +8,16 @@ describe("library formatting", () => {
   it("caps the usage bar", () => {
     expect([percentUsed(50, 200), percentUsed(500, 200), percentUsed(1, 0)]).toEqual([25, 100, 0]);
   });
-  it("says how long ago in plain words", () => {
-    const now = new Date(2026, 10, 14, 15, 0);
-    expect(relativeDay(new Date(2026, 10, 14, 1, 0).toISOString(), now)).toBe("Today");
-    expect(relativeDay(new Date(2026, 10, 13, 23, 0).toISOString(), now)).toBe("Yesterday");
-    expect(relativeDay(new Date(2026, 10, 11, 9, 0).toISOString(), now)).toBe("3 days ago");
-    expect(relativeDay(new Date(2026, 9, 1, 9, 0).toISOString(), now)).toBe("1 Oct 2026");
+  it("says how long ago in plain words, by the calendar in Nigerian time", () => {
+    const now = new Date("2026-11-14T14:00:00Z"); // 15:00 in Lagos
+    expect(relativeDay("2026-11-14T00:30:00Z", now)).toBe("Today");
+    expect(relativeDay("2026-11-13T22:00:00Z", now)).toBe("Yesterday");
+    expect(relativeDay("2026-11-11T08:00:00Z", now)).toBe("3 days ago");
+    expect(relativeDay("2026-10-01T08:00:00Z", now)).toBe("1 Oct 2026");
+  });
+  it("gives the same answer whatever the machine's time zone (server and browser agree)", () => {
+    // 23:30 UTC is already the next day in Lagos; a UTC server must not call it "Yesterday".
+    expect(relativeDay("2026-11-13T23:30:00Z", new Date("2026-11-14T10:00:00Z"))).toBe("Today");
   });
   it("builds studio links that survive odd ids", () => {
     expect(studioHref("midi", "abc-123")).toBe("/midi?project=abc-123");

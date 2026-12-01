@@ -10,6 +10,9 @@ from app.models.user import User
 from music_theory.exercises import generate_exercise, reference_answer
 from music_theory.lessons import all_lessons
 
+# New accounts are on the free tier; these tests exercise the full version.
+pytestmark = pytest.mark.usefixtures("everyone_is_paid")
+
 LESSONS = "/api/v1/lessons"
 EX = "/api/v1/theory/exercises"
 

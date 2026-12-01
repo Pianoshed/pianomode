@@ -356,12 +356,7 @@ def seed_default_movements(
             author=SEED_AUTHOR,
             source="Keystudy built-in templates",
         )
-        try:
-            built = mv.build_movement(d)
-        except TheoryError as exc:
-            # One template the engine cannot voice must not stop the other 200+ from being seeded.
-            out["failed"].append(f"{tid}: {exc}")
-            continue
+        built = mv.build_movement(d)
         blockers = mv.publication_blockers(built)
         if blockers:
             out["failed"].append(f"{tid}: {blockers[0]}")

@@ -18,6 +18,9 @@ from app.models.user import User
 from app.services.file_store import FileStore, get_file_store
 from tests.conftest import ORIGIN
 
+# New accounts are on the free tier; these tests exercise the full version.
+pytestmark = pytest.mark.usefixtures("everyone_is_paid")
+
 MIDI = b"MThd\x00\x00\x00\x06\x00\x01\x00\x01\x01\xe0MTrk\x00\x00\x00\x04\x00\xff\x2f\x00"
 B64 = base64.b64encode(MIDI).decode()
 

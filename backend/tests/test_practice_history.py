@@ -11,6 +11,9 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.models.user import User
 from app.services import movement_service, practice_service
 
+# New accounts are on the free tier; these tests exercise the full version.
+pytestmark = pytest.mark.usefixtures("everyone_is_paid")
+
 SCORE = "/api/v1/practice/score"
 WAIT = "/api/v1/practice/wait-results"
 HIST = "/api/v1/practice/history"

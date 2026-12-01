@@ -26,8 +26,13 @@ export type SoundStyle = "feel" | "block";
 
 /** The notes a version plays: the meter's `comping` pattern (or `playback` for responses from an
  *  older server), or in "block" style the held chords of `playback`. */
-export const compingOf = (version: Pick<Version, "comping" | "playback">, style: SoundStyle = "feel"): PlaybackEvent[] =>
-  style === "block" ? (version.playback ?? version.comping ?? []) : (version.comping ?? version.playback ?? []);
+export const compingOf = (version: Pick<Version, "comping" | "playback">, style: SoundStyle = "feel"): PlaybackEvent[] => {
+  // An EMPTY list counts as missing: movements published before the comping pattern existed come
+  // back from the API with `comping: []`, and `??` alone would pick that and play nothing.
+  const comping = version.comping?.length ? version.comping : undefined;
+  const playback = version.playback?.length ? version.playback : undefined;
+  return style === "block" ? (playback ?? comping ?? []) : (comping ?? playback ?? []);
+};
 
 /** Notes to schedule, starting from `fromBeat` (0 = from the top). Notes already finished are
  *  dropped; a note that is mid-way keeps only its remaining length. Muted hands are left out. */

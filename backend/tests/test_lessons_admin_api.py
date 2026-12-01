@@ -8,6 +8,9 @@ from fastapi.testclient import TestClient
 
 from app.models.user import Role, User
 
+# New accounts are on the free tier; these tests exercise the full version.
+pytestmark = pytest.mark.usefixtures("everyone_is_paid")
+
 A = "/api/v1/admin/lessons"
 L = "/api/v1/lessons"
 EDUCATOR = "teacher@example.com"

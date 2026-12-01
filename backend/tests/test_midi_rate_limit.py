@@ -8,6 +8,9 @@ from fastapi.testclient import TestClient
 
 from app.models.user import User
 
+# New accounts are on the free tier; these tests exercise the full version.
+pytestmark = pytest.mark.usefixtures("everyone_is_paid")
+
 P = "/api/v1/theory"
 MIDI = {
     "ppq": 480,

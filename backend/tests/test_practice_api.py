@@ -10,6 +10,9 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.models.user import User
 from app.services import movement_service
 
+# New accounts are on the free tier; these tests exercise the full version.
+pytestmark = pytest.mark.usefixtures("everyone_is_paid")
+
 URL = "/api/v1/practice/score"
 MV = "/api/v1/movements"
 

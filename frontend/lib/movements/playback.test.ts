@@ -4,6 +4,7 @@ import {
   BOTH_HANDS,
   beatSeconds,
   centreMidi,
+  compingOf,
   eventsFrom,
   overlayFromStep,
   resumeBeat,
@@ -131,5 +132,28 @@ describe("small helpers", () => {
     expect(transitionLabel("archived", "draft")).toBe("Restore");
     expect(transitionLabel("approved", "published")).toBe("Publish");
     expect(transitionLabel("draft", "under_review")).toBe("Submit for review");
+  });
+});
+
+describe("compingOf: movements published before comping existed still play", () => {
+  const ev = (midi: number) => ({ midi, hand: "R" as const, start_beat: 0, duration_beats: 1, chord_index: 0, velocity: 80 });
+  const playback = [ev(60), ev(64)];
+  const comping = [ev(48), ev(60), ev(64), ev(67)];
+
+  it("uses the comping pattern in feel style and the held chords in block style", () => {
+    expect(compingOf({ comping, playback }, "feel")).toBe(comping);
+    expect(compingOf({ comping, playback }, "block")).toBe(playback);
+  });
+  it("falls back to the held chords when comping is an empty list (what the API sends for old snapshots)", () => {
+    expect(compingOf({ comping: [], playback }, "feel")).toBe(playback);
+    expect(compingOf({ comping: [], playback }, "block")).toBe(playback);
+  });
+  it("falls back to comping when there is no playback, and to nothing when there is neither", () => {
+    expect(compingOf({ comping, playback: [] }, "block")).toBe(comping);
+    expect(compingOf({ comping: [], playback: [] }, "feel")).toEqual([]);
+  });
+  it("scheduling an old snapshot yields notes, not silence", () => {
+    const old = { comping: [], playback };
+    expect(eventsFrom(old, 0, BOTH_HANDS).flatMap((e) => e.notes).sort()).toEqual([60, 64]);
   });
 });

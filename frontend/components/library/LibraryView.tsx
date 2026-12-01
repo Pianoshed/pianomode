@@ -147,7 +147,7 @@ export function LibraryView({ initial, canOpen }: { initial: LibraryList; canOpe
                       <p className="truncate font-semibold">{item.title}</p>
                       <p className="text-sm text-muted">
                         {KIND_LABEL[item.kind]}
-                        {item.file_name ? ` · ${item.file_name} (${formatBytes(item.file_size)})` : ""} · Saved {relativeDay(item.updated_at)}
+                        {item.file_name ? ` · ${item.file_name} (${formatBytes(item.file_size)})` : ""} · Saved <span suppressHydrationWarning>{relativeDay(item.updated_at)}</span>
                       </p>
                     </>
                   )}

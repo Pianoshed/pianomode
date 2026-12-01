@@ -1,4 +1,5 @@
 from collections.abc import Callable, Iterator
+from datetime import timedelta
 
 import pytest
 from fastapi import FastAPI
@@ -13,6 +14,7 @@ from app.core.security import hash_password
 from app.main import create_app
 from app.models import Base
 from app.models.base import utcnow
+from app.models.billing import Subscription
 from app.models.user import Role, User, UserRole
 from app.services.email import InMemoryEmailSender, get_email_sender
 
@@ -62,7 +64,21 @@ def client(app: FastAPI) -> Iterator[TestClient]:
 
 
 @pytest.fixture
-def make_user(session_factory: sessionmaker[Session]) -> Callable[..., User]:
+def _paid_default() -> dict[str, bool]:
+    return {"on": False}
+
+
+@pytest.fixture
+def everyone_is_paid(_paid_default: dict[str, bool]) -> None:
+    """Make every user `make_user` creates a subscriber (the full version). New accounts are on
+    the free tier, so tests of the paid tools use this; tests of the free tier do not."""
+    _paid_default["on"] = True
+
+
+@pytest.fixture
+def make_user(
+    session_factory: sessionmaker[Session], _paid_default: dict[str, bool]
+) -> Callable[..., User]:
     def _make(
         email: str = "learner@example.com",
         *,
@@ -70,6 +86,7 @@ def make_user(session_factory: sessionmaker[Session]) -> Callable[..., User]:
         verified: bool = True,
         active: bool = True,
         password: str = PASSWORD,
+        paid: bool | None = None,
     ) -> User:
         with session_factory() as s:
             user = User(
@@ -82,6 +99,15 @@ def make_user(session_factory: sessionmaker[Session]) -> Callable[..., User]:
             )
             s.add(user)
             s.commit()
+            if (paid if paid is not None else _paid_default["on"]) and roles == (Role.LEARNER,):
+                s.add(
+                    Subscription(
+                        user_id=user.id,
+                        plan_code="individual",
+                        current_period_end=utcnow() + timedelta(days=30),
+                    )
+                )
+                s.commit()
             return user
 
     return _make
