@@ -40,13 +40,13 @@ export function whiteSpan(span: ViewSpan): { start: number; whites: number } {
   return { start, whites: Math.max(1, end - start) };
 }
 
-/** Five octaves of white keys (5 x 7). On a phone the lesson keyboards show at least this many, so
+/** Three octaves of white keys (3 x 7). On a phone the lesson keyboards show at least this many, so
  *  the notes of both hands fit on screen with no swiping. */
-export const FIVE_OCTAVES = 35;
+export const THREE_OCTAVES = 21;
 
 /** A window of at least `octaves` octaves that fills the width exactly, centred on `around` (the
  *  notes being taught). Keys are small on a phone, but every note of both hands is visible. */
-export function octaveView(boxWidth: number, around: ViewSpan | null | undefined, octaves = 5): View {
+export function octaveView(boxWidth: number, around: ViewSpan | null | undefined, octaves = 3): View {
   const wanted = octaves * 7;
   const base = whiteSpan(around ?? { low: 48, high: 72 });
   const whites = Math.min(52, Math.max(wanted, base.whites + 2));

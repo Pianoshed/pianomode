@@ -110,6 +110,27 @@ export class PianoAudio {
   private volume = 0.8;
   private a4 = 440;
 
+  constructor() {
+    // Phones only let sound start after a finished tap, not at the moment a finger lands, so keys
+    // that play on touch-down need the audio unlocked by the first tap anywhere on the page.
+    this.arm();
+  }
+
+  private armed = false;
+  private arm(): void {
+    if (this.armed || typeof window === "undefined") return;
+    this.armed = true;
+    const events = ["pointerup", "touchend", "click", "keydown"] as const;
+    const unlock = () => {
+      void this.resume().then((ok) => {
+        if (!ok) return;
+        for (const e of events) window.removeEventListener(e, unlock, true);
+        this.armed = false;
+      });
+    };
+    for (const e of events) window.addEventListener(e, unlock, true);
+  }
+
   get ready(): boolean {
     return this.ctx !== null && this.ctx.state === "running";
   }
@@ -132,8 +153,17 @@ export class PianoAudio {
       this.out.gain.value = this.volume;
       this.out.connect(comp).connect(this.ctx.destination);
     }
-    if (this.ctx.state === "suspended") await this.ctx.resume();
-    return this.ctx.state === "running";
+    if (this.ctx.state === "suspended") {
+      // A browser that has not had a tap yet leaves this promise waiting for ever, so do not wait
+      // on it: carry on, and let the first finished tap (see `arm`) start the sound.
+      const pending = this.ctx.resume().catch(() => undefined);
+      await Promise.race([pending, new Promise((r) => setTimeout(r, 150))]);
+    }
+    if (this.ctx.state !== "running") {
+      this.arm();
+      return false;
+    }
+    return true;
   }
 
   setVolume(volume: number): void {
@@ -148,7 +178,9 @@ export class PianoAudio {
   private start(midi: number, velocity: number, layers: readonly Layer[], when: number): Voice[] {
     const ctx = this.ctx;
     const out = this.out;
-    if (!ctx || !out) return [];
+    // Nothing is built while the browser is still blocking sound, so touches before the first tap
+    // do not pile up silent notes (or fill the console with "not allowed to start" warnings).
+    if (!ctx || !out || ctx.state !== "running") return [];
     const voices = planLayers(layers, midi, velocity, this.a4).map(
       (plan) => new Voice(ctx, out, plan, midi, when, (v) => this.forget(v)),
     );

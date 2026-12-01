@@ -280,12 +280,12 @@ describe("overlayForMoment", () => {
 
 describe("piano roll geometry", () => {
   const view = makeRollView(response.notes!, 16, 40);
-  it("always shows at least five octaves, on whole octaves, and stays inside the MIDI range", () => {
-    expect(view.hi - view.lo + 1).toBeGreaterThanOrEqual(60);
+  it("always shows at least three octaves, on whole octaves, and stays inside the MIDI range", () => {
+    expect(view.hi - view.lo + 1).toBeGreaterThanOrEqual(36);
     expect(view.lo % 12).toBe(0);
     expect((view.hi + 1) % 12).toBe(0);
     const empty = makeRollView([], 10, 40);
-    expect(empty.hi - empty.lo + 1).toBe(60);
+    expect(empty.hi - empty.lo + 1).toBe(36);
     expect(empty.lo).toBeLessThanOrEqual(48);
     expect(empty.hi).toBeGreaterThanOrEqual(72);
     const extreme = makeRollView([{ midi: 0 }, { midi: 127 }], 5, 40);

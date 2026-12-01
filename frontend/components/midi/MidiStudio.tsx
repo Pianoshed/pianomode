@@ -145,7 +145,7 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
   const segments = analysis?.response.segments ?? [];
   const total = analysis ? totalSeconds(analysis.response) : 0;
   const pxPerSec = Math.min(60, Math.max(4, 6000 / Math.max(total, 1)));
-  // Five octaves are always shown; on a phone the rows are thinner so they still fit the screen.
+  // Three octaves are always shown; on a phone the rows are thinner so they still fit the screen.
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const read = () => setNarrow(window.innerWidth < 640);
@@ -583,7 +583,7 @@ export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId
               <PianoKeyboard
                 keyWidth={prefs.keyWidth}
                 onFit={setFitW}
-                minOctaves={5}
+                minOctaves={3}
                 centreOn={pitchRange}
                 held={new Set()}
                 overlay={overlay}

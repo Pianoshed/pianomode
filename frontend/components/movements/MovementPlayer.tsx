@@ -406,7 +406,7 @@ export function MovementPlayer(source: Source & { initial?: InitialSettings }) {
             keyWidth={prefs.keyWidth}
             onFit={setFitW}
             span={span}
-            minOctaves={5}
+            minOctaves={3}
             centreOn={rangeSpan}
             focus={focus}
             guides={guides}

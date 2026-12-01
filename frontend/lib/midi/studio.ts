@@ -270,10 +270,10 @@ export const rollY = (v: RollView, midi: number): number => v.top + (v.hi - midi
 export const rollWidth = (v: RollView): number => v.left + Math.max(1, v.duration) * v.pxPerSec + 8;
 export const rollHeight = (v: RollView): number => v.top + (v.hi - v.lo + 1) * v.rowH + 4;
 
-/** The roll always covers at least five octaves (60 semitones), starting and ending on whole
+/** The roll always covers at least three octaves (36 semitones), starting and ending on whole
  *  octaves and centred on the music, so both hands are on screen and the rows are always the same
  *  shape. Music wider than that gets as many octaves as it needs. */
-export const MIN_ROLL_SEMITONES = 60;
+export const MIN_ROLL_SEMITONES = 36;
 export function makeRollView(notes: readonly Pick<NoteOut, "midi">[], duration: number, pxPerSec: number, rowH = 8): RollView {
   const pitches = notes.map((n) => n.midi);
   const lowNote = pitches.length ? Math.min(...pitches) : 48;

@@ -445,7 +445,7 @@ export function AudioAnalyzer({ projectId }: { projectId?: string } = {}) {
             className={buttonStyles({ variant: "secondary" })}
             onClick={() => {
               const loaded = exampleAudio();
-              void begin(new Blob([encodeWav(loaded.samples, SAMPLE_RATE)], { type: "audio/wav" }), "C - Am - F - G7 (example).wav", loaded);
+              void begin(new Blob([encodeWav(loaded.samples, SAMPLE_RATE) as BlobPart], { type: "audio/wav" }), "C - Am - F - G7 (example).wav", loaded);
             }}
           >
             <FileAudio aria-hidden className="h-4 w-4" /> Try an example

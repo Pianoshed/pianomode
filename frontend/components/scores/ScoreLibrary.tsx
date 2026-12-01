@@ -86,7 +86,7 @@ export function ScoreLibrary() {
   return (
     <div className="space-y-5">
       <Notice>
-        {SCORES.length.toLocaleString()} original practice scores, free to download and share. They are exercises written for this app, not transcriptions of published pieces. Preview one, download the .mid, or open it in the MIDI Studio, where you can slow it down and see every chord.
+        {SCORES.length.toLocaleString("en-US")} original practice scores, free to download and share. They are exercises written for this app, not transcriptions of published pieces. Preview one, download the .mid, or open it in the MIDI Studio, where you can slow it down and see every chord.
       </Notice>
 
       <section aria-label="Find a score" className="grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
@@ -125,9 +125,9 @@ export function ScoreLibrary() {
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted" role="status">{filtered.length.toLocaleString()} score{filtered.length === 1 ? "" : "s"}</p>
+        <p className="text-sm text-muted" role="status">{filtered.length.toLocaleString("en-US")} score{filtered.length === 1 ? "" : "s"}</p>
         <button type="button" disabled={!filtered.length} onClick={exportAll} className={buttonStyles({ variant: "secondary" })}>
-          <FolderDown aria-hidden className="h-4 w-4" /> Download these {filtered.length.toLocaleString()} as .zip
+          <FolderDown aria-hidden className="h-4 w-4" /> Download these {filtered.length.toLocaleString("en-US")} as .zip
         </button>
       </div>
       {problem ? <Notice tone="error">{problem}</Notice> : null}

@@ -52,22 +52,22 @@ describe("a window onto the keyboard", () => {
   });
 });
 
-import { FIVE_OCTAVES, octaveView } from "./fit";
+import { THREE_OCTAVES, octaveView } from "./fit";
 
-describe("five octaves on a phone", () => {
-  it("shows at least 35 white keys filling the width, around the music", () => {
+describe("three octaves on a phone", () => {
+  it("shows at least 21 white keys filling the width, around the music", () => {
     const v = octaveView(360, { low: 55, high: 76 });
     expect(v.mode).toBe("span");
     if (v.mode === "span") {
-      expect(v.whites).toBeGreaterThanOrEqual(FIVE_OCTAVES);
+      expect(v.whites).toBeGreaterThanOrEqual(THREE_OCTAVES);
       expect(v.keyWidth * v.whites).toBeLessThanOrEqual(360);
       expect(v.start).toBeGreaterThanOrEqual(0);
       expect(v.start + v.whites).toBeLessThanOrEqual(52);
     }
   });
-  it("widens for music wider than five octaves, and copes with no music", () => {
+  it("widens for music wider than three octaves, and copes with no music", () => {
     const wide = octaveView(360, { low: 28, high: 100 });
-    if (wide.mode === "span") expect(wide.whites).toBeGreaterThan(35);
+    if (wide.mode === "span") expect(wide.whites).toBeGreaterThan(21);
     expect(octaveView(360, null).mode).toBe("span");
   });
 });
