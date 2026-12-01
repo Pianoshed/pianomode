@@ -9790,6 +9790,5824 @@
         "reharmonization"
       ],
       "movement_template": "ii_v_i"
+    },
+    {
+      "id": "gospel-passing-dominants",
+      "title": "Passing dominants: a V7 before every chord",
+      "level": "advanced",
+      "summary": "Lead into any chord with its own dominant seventh, and chain them round the circle of fifths.",
+      "objectives": [
+        "Place a dominant seventh a fifth above the chord you are heading for.",
+        "Play a chain of dominants such as E7, A7, D7, G7 into the tonic.",
+        "Colour the passing dominant with a flat 9 when the target is minor."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "A dominant for every target",
+          "body": [
+            "Any chord can be approached by the dominant seventh that sits a fifth above it. In C major the chord on D minor is led into by A7, the chord on A minor by E7, and the chord on G by D7. The passing dominant is not part of the key, but it points so strongly at its target that the ear accepts it at once.",
+            "In gospel the passing dominant is often played on the last beat before a change, so the harmony leans forward all the time. It lasts as long as the passing chord needs and no longer."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "A7",
+                "Dm7",
+                "G7",
+                "C"
+              ],
+              "caption": "I, V7/ii, ii7, V7, I: A7 leads to D minor.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "E7",
+                "Am7",
+                "D7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "I, V7/vi, vi7, V7/V, V7, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Chains of dominants",
+          "body": [
+            "When each dominant leads to another dominant instead of to a tonic, you get a chain. E7 goes to A7, A7 to D7, D7 to G7 and G7 to C. Every chord is the V7 of the next one, so the bass moves down a fifth each time.",
+            "A chain is a fast way to travel a long distance. Start it as late as you like and the same chain will still arrive on time."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "E7",
+                "A7",
+                "D7",
+                "G7",
+                "C"
+              ],
+              "caption": "A chain of dominants falling by fifths into I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                3,
+                3,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Colouring the passing dominant",
+          "body": [
+            "When the target is a minor chord, a flat 9 on the passing dominant gives the sound its darkest pull: A7b9 into Dm9. When the target is major, a plain 7th or a 13th is warmer.",
+            "Choose the colour by listening to the target. The passing chord should sound as if it is asking a question and the target as if it answers."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "A7b9",
+                "Dm9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "A7b9 into Dm9, then G13 into Cmaj9.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "chain_of_dominants",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "secondary dominants",
+        "chains"
+      ]
+    },
+    {
+      "id": "gospel-sharp-one-and-flat-three-diminished",
+      "title": "Diminished passing chords on the way up and down",
+      "level": "advanced",
+      "summary": "Use the diminished seventh chord a half step above a chord to climb to the next one.",
+      "objectives": [
+        "Play I, #i°7, ii7 and ii7, #ii°7, iii7 as rising passing steps.",
+        "Hear why the diminished chord leans up to the next chord.",
+        "Use a descending diminished chord between iii and ii."
+      ],
+      "prerequisites": [
+        "diminished-passing-chords",
+        "gospel-walkups-and-runs"
+      ],
+      "sections": [
+        {
+          "heading": "Rising by half steps",
+          "body": [
+            "A diminished seventh chord built on the note a half step above a chord's root pulls up to the next chord: going from C#dim7 to Dm7, the C sharp rises a half step to D and the E rises a half step to F. It is also a dominant seventh with a flat 9 and no root (C#dim7 holds the notes of A7b9 without the A), which is why it sounds so strongly directed.",
+            "Between I and ii, the diminished chord on the raised first degree (C#dim7 in C) moves smoothly to Dm7. Between ii and iii, the one on the raised second degree (D#dim7) moves to Em7."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "C#dim7",
+                "Dm7",
+                "D#dim7",
+                "Em7",
+                "Fmaj7"
+              ],
+              "caption": "I, #i°7, ii7, #ii°7, iii7, IV: a diminished chord on every sharp.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Falling by half steps",
+          "body": [
+            "The same chord can lead downward. A diminished seventh chord built a half step above the target is a leading-tone chord, so Ebdim7 can sit between Em7 and Dm7, and Dbdim7 between Dm7 and C. The bass walks down while the harmony stays rich.",
+            "A diminished seventh chord repeats its shape every three semitones, so each shape can be named from four roots. Choose the name that gives the bass line you want."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "Ebdim7",
+                "Dm7",
+                "Dbdim7",
+                "C/G"
+              ],
+              "caption": "iii7, bIII°7, ii7, bII°7, I6/4: a descending passing line.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Keep the diminished chord short",
+          "body": [
+            "A diminished chord is a passing chord, not a destination. Give it half a bar or less, play it on a weak beat and move on. Held for a whole bar it sounds unsettled.",
+            "Always know which chord it is leading to. If you cannot name the target, the passing chord has no job to do."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C#dim7",
+                "Dm7",
+                "G7",
+                "C"
+              ],
+              "caption": "A short passing diminished chord inside a I, ii, V, I turn.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "dim_run_ii_to_vi",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "diminished",
+        "walk-up"
+      ]
+    },
+    {
+      "id": "gospel-chromatic-bass-walkdown",
+      "title": "The chromatic bass walk-down",
+      "level": "advanced",
+      "summary": "Descend from I to V one half step at a time, changing the chord above each bass note.",
+      "objectives": [
+        "Play the descending line I, I/7, I7/b7, IV/6, iv/b6, I/5.",
+        "Choose chords that make each bass note belong to a chord.",
+        "Hear the b6 as the colour that makes the walk-down sound gospel."
+      ],
+      "prerequisites": [
+        "passing-chords-and-chromatic-bass",
+        "slash-chords-and-pedal-points"
+      ],
+      "sections": [
+        {
+          "heading": "One note at a time",
+          "body": [
+            "The walk-down starts on the tonic and steps down by half step through the seventh, the flat seventh, the sixth and the flat sixth before landing on the fifth. Each bass note needs a chord that includes it, and the right-hand chords are chosen to make that happen.",
+            "The first steps keep the C chord on top and let the bass fall under it: C, then C over B, then C7 over B flat. Then F over A and F minor over A flat carry the line down to C over G."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "C/B",
+                "C7/Bb",
+                "F/A",
+                "Fm/Ab",
+                "C/G"
+              ],
+              "caption": "I, I/7, I7/b7, IV/6, iv/b6, I6/4.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Landing on the dominant",
+          "body": [
+            "The walk-down ends on the fifth of the key, which is the root of V. From the C chord over G you can go straight to G7 and then home, so the walk-down is a long way of saying I to V.",
+            "A shorter version stops after the sixth: C, C/B, C7/Bb, F/A, then G7. Use the short version when the song is moving quickly."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/B",
+                "C7/Bb",
+                "F/A",
+                "G7",
+                "C"
+              ],
+              "caption": "A short walk-down: I, I/7, I7/b7, IV/6, V7, I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                3,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Practising it",
+          "body": [
+            "Practise the line in the left hand alone until it is automatic, then add one chord at a time on top. Play it slowly and listen to the half steps in the bass.",
+            "Then play it in other keys. The shape stays the same; only the starting note changes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "G/F#",
+                "G7/F",
+                "C/E",
+                "Cm/Eb",
+                "G/D"
+              ],
+              "caption": "The same walk-down in G.",
+              "octave": 4,
+              "key": "G major",
+              "octaves": [
+                4,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "passing chords",
+        "bass lines",
+        "slash chords"
+      ]
+    },
+    {
+      "id": "gospel-stepwise-bass-with-inversions",
+      "title": "Stepwise bass lines through inversions",
+      "level": "advanced",
+      "summary": "Keep the bass moving by step while the chords change above it.",
+      "objectives": [
+        "Write a descending bass line from I to V using inversions.",
+        "Write an ascending bass line from I to V using inversions.",
+        "Choose chords whose inversion puts the wanted note in the bass."
+      ],
+      "prerequisites": [
+        "slash-chords-and-pedal-points",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "Descending by step",
+          "body": [
+            "A bass line that descends by step is easy to hear and easy to follow. Start on the tonic, then use the chord that has the next note down as its third or its fifth: C, G over B, A minor, C over G, F, C over E, D minor, G.",
+            "Notice that the chords themselves are plain triads. All the interest is in the bass, and the bass is what the congregation or the singer follows."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G/B",
+                "Am",
+                "C/G",
+                "F",
+                "C/E",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "A descending bass line from the tonic to the dominant.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ascending by step",
+          "body": [
+            "The ascending line works the same way. C, C over E, F, F over A, G, G over B, then back to C: the bass climbs the scale and each note is the third of a chord.",
+            "Inversions keep the voices close together, so the right hand moves very little while the left hand climbs."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/E",
+                "F",
+                "F/A",
+                "G",
+                "G/B",
+                "C"
+              ],
+              "caption": "An ascending bass line using first inversions.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Choosing the inversion",
+          "body": [
+            "Before you play, write the bass line you want as a list of notes. Then ask for each note: which chord of the key has this note as its root, third or fifth? Pick the one that fits the harmony of the moment.",
+            "When two chords are possible, choose the one that keeps the top notes close to where they were."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Am7/G",
+                "F",
+                "Dm7/F",
+                "E7",
+                "Am7"
+              ],
+              "caption": "A bass line from A down to F, with chords chosen to carry it.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "passing_bass_descending_scale",
+      "tags": [
+        "gospel",
+        "bass lines",
+        "inversions",
+        "passing chords"
+      ]
+    },
+    {
+      "id": "gospel-tritone-passing-chords",
+      "title": "Tritone passing chords",
+      "level": "expert",
+      "summary": "Replace a passing dominant with the dominant a tritone away and slide to the target by half step.",
+      "objectives": [
+        "Swap a passing V7 for its tritone substitute.",
+        "Hear the bass sliding down a half step to the target.",
+        "Use the bII7 before the tonic and before the dominant."
+      ],
+      "prerequisites": [
+        "tritone-substitution-in-practice",
+        "gospel-passing-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "Two dominants with the same heart",
+          "body": [
+            "G7 and Db7 share the same two important notes, the third and the seventh, swapped over. That is why either can lead to C. The tritone substitute puts a bass note a half step above the target, and the bass then slides down onto it.",
+            "In gospel this half-step slide gives a smooth, sliding bass under a chord that still sounds like a dominant."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "Db7",
+                "Cmaj7"
+              ],
+              "caption": "ii7, bII7, I: the bass slides from D to D flat to C.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Db13",
+                "Cmaj9"
+              ],
+              "caption": "The same line with a 9th, a 13th and a major 9th.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "In front of other chords",
+          "body": [
+            "The trick works in front of any target. Before the minor chord on D, use Ab7 as the substitute for A7: Ab7 to Dm7. Before F, use Gb7: Gb7 to Fmaj7.",
+            "Use the substitute on the weak beat of the bar, and let the target land on the next strong beat."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Ab7",
+                "Dm7",
+                "Db7",
+                "Cmaj7"
+              ],
+              "caption": "I, bVI7 as a substitute for V7/ii, ii7, bII7, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Mixing the two",
+          "body": [
+            "Because both dominants lead to the same place, you can alternate: play the usual V7 one time round and the tritone substitute the next. Listeners hear the same direction with a different bass.",
+            "Keep the melody in mind. The melody note may be a chord tone of one dominant and a tension of the other. Check that the melody still sounds right."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7",
+                "Dm7",
+                "Db7",
+                "Cmaj7"
+              ],
+              "caption": "The same ii, V, I played first with V7 and then with the tritone substitute.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "substitution",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "tritone_sub_ii_v_i",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "tritone substitution",
+        "bass lines"
+      ]
+    },
+    {
+      "id": "gospel-chromatic-planing-and-side-slipping",
+      "title": "Planing and side-slipping chords",
+      "level": "expert",
+      "summary": "Slide a chord shape up or down a half step before landing, so the ear is led home by a chromatic neighbour.",
+      "objectives": [
+        "Play a chord, its upper neighbour and the target in turn.",
+        "Slide a chord shape from a half step below.",
+        "Choose when to use planing and when to stay inside the key."
+      ],
+      "prerequisites": [
+        "parallel-voicings",
+        "gospel-chromatic-bass-walkdown"
+      ],
+      "sections": [
+        {
+          "heading": "Sliding in from above",
+          "body": [
+            "Planing means moving the same chord shape in parallel. In gospel, a chord is often played a half step above its target first, then slid down to the target. The shape is the same, so the ear hears a slide rather than a new chord.",
+            "Play D minor 9, then E flat minor 9, then back to D minor 9, then G13 and C major 9. The second chord is the side-step and the third brings you back to the home chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Ebm9",
+                "Dm9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "A side-step up a half step and back, then ii, V, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Sliding in from below",
+          "body": [
+            "The other direction is just as useful. Play the shape a half step below the target and slide up: Db minor 9 to D minor 9. The chord from below feels like a pickup note leading to a strong beat.",
+            "A slide from below is lighter and more hopeful. A slide from above is heavier and bluesier."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dbm9",
+                "Dm9",
+                "Db13",
+                "Cmaj9"
+              ],
+              "caption": "A slide from below into ii, then the tritone substitute into I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Taste",
+          "body": [
+            "Side-slipping steps outside the key for a moment, and that is the whole point. It works because the chord is the same shape and because it is short. Use it once or twice in a verse and not on every chord.",
+            "Make sure everyone playing with you knows what you are doing. A bass player who stays in the key will clash with a side-step unless you have agreed on it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Fmaj9",
+                "Gbmaj9",
+                "Fmaj9",
+                "Bb9",
+                "Fmaj9"
+              ],
+              "caption": "A side-step on IV in F major.",
+              "octave": 4,
+              "key": "F major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "substitution",
+          "difficulty": "expert",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "passing chords",
+        "planing",
+        "side-slipping"
+      ]
+    },
+    {
+      "id": "gospel-3-6-2-5-turnaround",
+      "title": "The 3-6-2-5 turnaround with passing dominants",
+      "level": "advanced",
+      "summary": "End a phrase with iii, VI7, ii, V7, the turnaround that gospel borrows from jazz.",
+      "objectives": [
+        "Play iii7, VI7, ii7, V7 into the tonic.",
+        "Add flat 9s and 13ths to the dominants.",
+        "Connect two turnarounds into an eight-bar phrase."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "gospel-passing-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "iii, VI, ii, V",
+          "body": [
+            "The turnaround moves by falling fifths: E minor to A, A to D minor, D minor to G, G to C. Making the A chord a dominant seventh (A7) gives the whole cycle a pull. It is the most common way to end a line in many gospel songs.",
+            "Count it as one chord a bar, or two chords a bar for a faster feel. Either way it ends on I."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "A7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "iii7, VI7, ii7, V7, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Dressing it",
+          "body": [
+            "Add a flat 9 to A7 to lean into the D minor, and a 13th or a sharp 9 to G7 to lean into C. The tension is released when the tonic arrives.",
+            "If the melody holds a long note over the turnaround, choose voicings that keep that note in the chords, either as a chord tone or as a tension."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em9",
+                "A7b9",
+                "Dm9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "The turnaround with extensions and a flat 9.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "A7#9",
+                "Dm7",
+                "G7#9",
+                "Cmaj7"
+              ],
+              "caption": "The turnaround with sharp 9s.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Using it as a phrase ending",
+          "body": [
+            "Because it lands on I, the turnaround makes a good end to an eight-bar phrase. Play I and IV in the first half, then the turnaround in the second.",
+            "Used twice in a row, it also works as a vamp when you need to wait for the singer."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Fmaj7",
+                "Em7",
+                "A7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "I, IV, then the turnaround back to I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "seven_three_six_two_five_one",
+      "tags": [
+        "gospel",
+        "turnaround",
+        "passing chords",
+        "cycle"
+      ]
+    },
+    {
+      "id": "gospel-augmented-passing-chords",
+      "title": "Augmented passing chords",
+      "level": "advanced",
+      "summary": "Raise the fifth of a chord to make it lean toward the next one.",
+      "objectives": [
+        "Play I, I+, IV and V7#5, I.",
+        "Hear the raised fifth as a step that wants to move up.",
+        "Use an augmented chord only as a passing colour."
+      ],
+      "prerequisites": [
+        "gospel-progressions",
+        "extensions"
+      ],
+      "sections": [
+        {
+          "heading": "The raised fifth",
+          "body": [
+            "An augmented chord is a major triad whose fifth is raised a half step. That one note wants to climb to the sixth of the chord, which is the third of the next chord in a I to IV move.",
+            "So C, C augmented, F is natural: the G sharp climbs to A, which is the third of F. The augmented chord is the bridge between the two."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Caug",
+                "F",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "I, I+, IV, I6/4, V7, I: the raised fifth climbs to the third of IV.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "On the dominant",
+          "body": [
+            "The same idea on the dominant gives G7 sharp 5. The raised fifth of G7 is D sharp, and it climbs a half step to E, the third of the C chord. The sound is tense and bright.",
+            "G7#5 is the chord to use when you want the last dominant before the final tonic to sound urgent."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7#5",
+                "Cmaj7"
+              ],
+              "caption": "ii7, V7#5, I: the raised fifth climbs to the third.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "D7#5",
+                "Gmaj7"
+              ],
+              "caption": "The same move one step round, ii, V, I in G.",
+              "octave": 4,
+              "key": "G major"
+            }
+          ]
+        },
+        {
+          "heading": "Passing only",
+          "body": [
+            "An augmented chord has no root of its own, because every note can be the root. It sounds suspended in mid-air, and that is its job. Keep it short.",
+            "If you need it to last, use an inversion of the chord that keeps the melody note on top."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "Faug",
+                "Bb",
+                "F/C",
+                "C7",
+                "F"
+              ],
+              "caption": "The same pattern in F.",
+              "octave": 4,
+              "key": "F major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "passing chords",
+        "augmented",
+        "chromatic"
+      ]
+    },
+    {
+      "id": "gospel-two-five-to-the-four",
+      "title": "Two-five to the four",
+      "level": "advanced",
+      "summary": "Treat the IV chord as a temporary tonic and lead to it with its own ii and V.",
+      "objectives": [
+        "Play ii7 and V7 of IV before arriving on IV.",
+        "Add extensions to the ii-V of IV.",
+        "Follow it with the minor iv or return to I."
+      ],
+      "prerequisites": [
+        "gospel-passing-dominants",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "A temporary home",
+          "body": [
+            "In C major the IV chord is F. Its own ii is G minor 7 and its own V is C7. Play G minor 7, C7 and F and the IV chord sounds like a new tonic, even if only for a bar.",
+            "Notice that C7 is the tonic chord with a flat seventh added. That one note, B flat, is what turns the I chord into a pull toward IV."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Gm7",
+                "C7",
+                "Fmaj7"
+              ],
+              "caption": "I, ii7/IV, I7 (V7/IV), IV: a ii-V to the four.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "With colour",
+          "body": [
+            "Make the ii a 9th chord and the V a 13th chord. G minor 9 and C13 lead to F major 9 with all the richness of a full gospel sound.",
+            "You can also stretch it: play the ii-V once, arrive on IV, and then return with a plain C to start the next phrase."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Gm9",
+                "C13",
+                "Fmaj9"
+              ],
+              "caption": "The same ii-V to IV with extensions.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "After the four",
+          "body": [
+            "After the four you can step to the minor iv (Fm7) for the classic gospel turn, then back to I over the fifth in the bass. Or you can go straight to ii and carry on with the turnaround.",
+            "Whatever follows, keep the ii-V short. It is a signpost and not the destination."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Gm7",
+                "C7",
+                "Fmaj7",
+                "Fm7",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "I, ii-V to IV, iv, I6/4, V7, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "gospel_two_five_to_four",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "ii-V",
+        "IV chord"
+      ]
+    },
+    {
+      "id": "gospel-secondary-dominants-over-inversions",
+      "title": "Secondary dominants over inversions",
+      "level": "advanced",
+      "summary": "Make the passing dominant belong to a rising bass line by playing it in first inversion.",
+      "objectives": [
+        "Play a passing dominant with its third in the bass.",
+        "Build a rising bass line out of dominants and their targets.",
+        "Recognise the bass line as a major scale in disguise."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "gospel-stepwise-bass-with-inversions"
+      ],
+      "sections": [
+        {
+          "heading": "The third in the bass",
+          "body": [
+            "A dominant seventh with its third in the bass has the leading tone of its target under it. D7 over F sharp has F sharp in the bass, which wants to rise to G. The passing chord is then also part of a rising bass line.",
+            "C, D7 over F sharp, G: the bass goes C, F sharp, G. The F sharp is a chromatic step that makes the arrival on G feel earned."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "D7/F#",
+                "G",
+                "G7",
+                "C"
+              ],
+              "caption": "I, V7/V in first inversion, V, V7, I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A chain of them",
+          "body": [
+            "String several together and the bass line rises by half steps and whole steps in turn: C, D7 over F sharp, G, E7 over G sharp, A minor, A7 over C sharp, D minor, G7.",
+            "Each dominant is a V7 over its own third, and each target is a plain chord. The result is a bass line that moves in half steps and tones, all of it chords of the key or its passing dominants."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "D7/F#",
+                "G",
+                "E7/G#",
+                "Am7",
+                "A7/C#",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "A rising line built from first-inversion dominants.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Hearing the scale",
+          "body": [
+            "Play only the bass notes of the chain and you will hear a line that rises through the key, with chromatic notes added as passing tones. The chords are explaining the line.",
+            "Use this when you want movement but want to keep the right hand still. The right hand can sit on a single note while the chords change underneath."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "A7/C#",
+                "D",
+                "B7/D#",
+                "Em7",
+                "E7/G#",
+                "Am7",
+                "D7",
+                "G"
+              ],
+              "caption": "The same idea in G major.",
+              "octave": 4,
+              "key": "G major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "passing chords",
+        "secondary dominants",
+        "inversions"
+      ]
+    },
+    {
+      "id": "gospel-diatonic-climb-with-sevenths",
+      "title": "The diatonic climb with sevenths and ninths",
+      "level": "advanced",
+      "summary": "Climb from I to V through the scale, putting a seventh or ninth on every chord.",
+      "objectives": [
+        "Play I, ii, iii, IV, V with sevenths and ninths.",
+        "Choose extensions that keep each top voice moving by step.",
+        "Land on a 13th chord before the tonic."
+      ],
+      "prerequisites": [
+        "gospel-walkups-and-runs",
+        "extensions"
+      ],
+      "sections": [
+        {
+          "heading": "Up the scale",
+          "body": [
+            "A diatonic climb uses the chord built on each step of the scale. In C that gives C, D minor, E minor, F, G. Adding sevenths and ninths makes each step richer: C major 9, D minor 9, E minor 7, F major 9, G13.",
+            "Because every chord is from the key, no step needs a special explanation. The climb is the scale itself, played as chords."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Dm9",
+                "Em7",
+                "Fmaj9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "I, ii, iii, IV, V13, I with sevenths and ninths.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Keeping the top still",
+          "body": [
+            "Choose voicings so that every voice moves by the smallest step available. In the close voicings below, the notes of one chord slide to the nearest notes of the next, so the climb sounds like one line rather than four separate chords.",
+            "If the melody sits above the chords, keep the voicings under it and let it be the top voice."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Cmaj7",
+                "Dm7",
+                "Em7",
+                "Fmaj7"
+              ],
+              "recipe": "close",
+              "caption": "Close voicings of I, ii, iii, IV that move by small steps.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Arriving",
+          "body": [
+            "The climb is a long preparation. Save the strongest chord for the end: a V13 in the bar before the last. Then resolve to a major 9 or a 6/9 and let the chord ring.",
+            "A slow climb with a pause on the last chord is a classic way to end a song."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Dm7",
+                "Em7",
+                "F",
+                "G7",
+                "C6/9"
+              ],
+              "caption": "A plain climb with a 6/9 ending.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "gospel_diatonic_climb_1_to_4",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "diatonic",
+        "extensions"
+      ]
+    },
+    {
+      "id": "gospel-backdoor-passing-chords",
+      "title": "The backdoor: bVII7 as a passing chord",
+      "level": "advanced",
+      "summary": "Return to the tonic from IV through the flat-seven dominant instead of V7.",
+      "objectives": [
+        "Play IV, bVII7, I as a backdoor cadence.",
+        "Use the minor iv to lead into bVII7.",
+        "Decide when a backdoor sounds better than V7."
+      ],
+      "prerequisites": [
+        "backdoor-ii-v",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "A softer way home",
+          "body": [
+            "The chord on the flat seventh degree is a dominant seventh in disguise: B flat 7 in C major contains the notes that point down to the tonic. It goes to I like V7 does, but it comes from the parallel minor and sounds warmer and more relaxed.",
+            "The usual form is IV, bVII7, I. In C that is F, B flat 7, C. In the B flat 7 chord the A flat falls to G and the D falls to C, so the chord still resolves down into the tonic, while the bass rises a whole step from B flat to C."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Fmaj7",
+                "Bb7",
+                "Cmaj7"
+              ],
+              "caption": "IV, bVII7, I: the backdoor cadence.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "With the minor four",
+          "body": [
+            "The full backdoor ii-V is iv7 and bVII7. In C major that is F minor 7 and B flat 7. The F minor is borrowed from C minor and gives the sound its colour.",
+            "Follow it with a major 7th or a 6/9 on the tonic. The softness of the resolution is part of the effect."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm7",
+                "Bb7",
+                "Cmaj7"
+              ],
+              "caption": "iv7, bVII7, I: the backdoor ii-V.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm9",
+                "Bb13",
+                "Cmaj9"
+              ],
+              "caption": "The same cadence with extensions.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Choosing it",
+          "body": [
+            "Use V7 when you want a strong, direct close. Use the backdoor when you want to sound gentle or to end a slow song. Many songs use V7 for the main close and the backdoor for the tag.",
+            "You can also use both: backdoor first, then V7 as a second ending."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Fmaj7",
+                "Fm7",
+                "Bb7",
+                "Cmaj7",
+                "G7",
+                "C"
+              ],
+              "caption": "A backdoor close followed by a V7 close.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "backdoor_turnaround_i_vi_iv7_bvii7",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "backdoor",
+        "borrowed chords"
+      ]
+    },
+    {
+      "id": "gospel-descending-diminished-chain",
+      "title": "A descending chain of diminished chords",
+      "level": "advanced",
+      "summary": "Walk down to the tonic through diminished chords that slide by half steps.",
+      "objectives": [
+        "Play a descending line of diminished chords between diatonic chords.",
+        "Explain why each diminished chord leads to the next chord.",
+        "End the line on the tonic or the I6/4."
+      ],
+      "prerequisites": [
+        "diminished-passing-chords",
+        "gospel-sharp-one-and-flat-three-diminished"
+      ],
+      "sections": [
+        {
+          "heading": "Down through the half steps",
+          "body": [
+            "Between two diatonic chords a whole step apart there is a note in the middle, and a diminished seventh chord built on that note works as a passing chord. Going down, the line is E minor, E flat dim, D minor, D flat dim, C.",
+            "Each diminished chord sits a half step above the next chord's root, so most of its notes fall by a half step into the chord that follows. The line sounds like a slide down the keyboard."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "Ebdim7",
+                "Dm7",
+                "Dbdim7",
+                "Cmaj7"
+              ],
+              "caption": "iii7, bIII°7, ii7, bII°7, I: a descending chain.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "After the chain",
+          "body": [
+            "The chain lands on the tonic. From there, close the phrase in the usual way with ii, V and I. The whole line is then E minor, E flat dim, D minor, D flat dim, C major 7, D minor, G7, C.",
+            "The bass notes fall by half steps from E to C and then make the familiar step from ii to V and I. The listener hears a long slide followed by a firm close."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "Ebdim7",
+                "Dm7",
+                "Dbdim7",
+                "Cmaj7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "The chain followed by ii, V, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Light touch",
+          "body": [
+            "A chain of three or four passing chords can sound busy if it is repeated. Use it once at the end of a section or at the end of a song, not at every change.",
+            "Play the diminished chords on the off-beat, shorter than the diatonic chords, and the line will sound like a slide rather than a list."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Abdim7",
+                "Gm7",
+                "Gbdim7",
+                "F/C"
+              ],
+              "caption": "The same chain a fifth below, in F major.",
+              "octave": 4,
+              "key": "F major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "dim_run_descending_iii_to_I",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "diminished",
+        "descending"
+      ]
+    },
+    {
+      "id": "gospel-suspended-passing-chords",
+      "title": "Suspended chords as passing chords",
+      "level": "advanced",
+      "summary": "Delay the arrival of a chord with a suspended chord that resolves by step.",
+      "objectives": [
+        "Play IV, Fsus4 and F so the third arrives late.",
+        "Use V7sus4 before V7 to postpone the dominant.",
+        "Chain suspensions so each one resolves into the next."
+      ],
+      "prerequisites": [
+        "suspended-chords-in-progressions",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "Holding back the third",
+          "body": [
+            "In a sus4 chord the fourth takes the place of the third. The fourth then falls a half step or a whole step to the third, and the chord resolves. The pause makes the arrival feel bigger.",
+            "In gospel, the sus4 is often played on the first beat of a bar and resolved on the third beat, so each chord is in two stages."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "Fsus4",
+                "F",
+                "C/G",
+                "G7sus4",
+                "G7",
+                "C"
+              ],
+              "caption": "IV, IVsus4, IV, I6/4, V7sus4, V7, I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The dominant that waits",
+          "body": [
+            "V7sus4 is the most useful suspended chord. It has the sound of a dominant without the leading tone, so there is no strong pull yet. When the fourth falls to the third, the pull arrives.",
+            "Hold the sus chord longer to build the wait. Resolve it quickly to end the wait."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7sus4",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "ii7, V7sus4, V7, I.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "G7sus4",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "ii9, V7sus4, V13, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Chains of suspensions",
+          "body": [
+            "A suspension can resolve into a chord that has a suspension of its own. Csus4 resolves to C, which is then the V of F, and F can take a sus4 before it resolves. Chain them and the harmony never quite settles until the last chord.",
+            "Play the resolutions on the beat so the listener can follow the chain."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Csus4",
+                "C",
+                "Fsus4",
+                "F",
+                "Gsus4",
+                "G7",
+                "C"
+              ],
+              "caption": "Each chord is suspended before it is resolved.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "sus_delay_iv_v7sus_v7_i",
+      "tags": [
+        "gospel",
+        "passing chords",
+        "suspensions",
+        "sus4"
+      ]
+    },
+    {
+      "id": "gospel-key-change-up-a-half-step",
+      "title": "Key change up a half step",
+      "level": "advanced",
+      "summary": "Lift the last chorus by a half step using the dominant of the new key.",
+      "objectives": [
+        "Arrive in the new key through its own V7 or its own ii-V.",
+        "Choose the point in the song where the lift will have most effect.",
+        "Hear why the half-step lift feels bright and sudden."
+      ],
+      "prerequisites": [
+        "modulation-basics",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "The lift",
+          "body": [
+            "Gospel songs often finish with a key change that lifts the energy for the last chorus. The most common lift is up a half step, from C to D flat, or up a whole step. Everything in the song stays the same; only the key changes.",
+            "The change needs a bridge. The simplest bridge is the dominant seventh of the new key: A flat 7 leads to D flat. Play the last chord of the old key, then the new V7, then the new I."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C/G",
+                "G7",
+                "C",
+                "Ab7",
+                "Db",
+                "Gb",
+                "Ab7",
+                "Db"
+              ],
+              "caption": "The last chorus in C, then A flat 7 leads up a half step to D flat.",
+              "octave": 4,
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A ii-V bridge",
+          "body": [
+            "A ii-V of the new key gives a longer run-up. In D flat the ii-V is E flat minor 7 and A flat 7. Play them after the last chord of the old key and the new key arrives as if it had always been the home.",
+            "The ii-V takes one bar or two. Make the dominant the last beat before the new key starts."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C",
+                "Ebm7",
+                "Ab7",
+                "Db"
+              ],
+              "caption": "A ii-V of the new key leads up from C to D flat.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Where to use it",
+          "body": [
+            "Use the lift once, usually at the start of the final chorus. A lift in the middle of the song uses up the effect, and a second lift soon after sounds like a mistake.",
+            "Tell the singer the new key before you play it. A half-step lift is high for many voices and the singer needs to be ready."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Db",
+                "Gb",
+                "Db/Ab",
+                "Ab7",
+                "Db"
+              ],
+              "caption": "The final chorus in D flat.",
+              "octave": 4,
+              "key": "Db major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "modulation",
+        "key change",
+        "half step"
+      ]
+    },
+    {
+      "id": "gospel-key-change-up-a-whole-step",
+      "title": "Key change up a whole step",
+      "level": "advanced",
+      "summary": "Move up two half steps with a ii-V or a suspended dominant into the new key.",
+      "objectives": [
+        "Lead into a key a whole step higher with its own ii-V.",
+        "Use a suspended dominant to build the wait before the new key.",
+        "Choose between a half-step and a whole-step lift."
+      ],
+      "prerequisites": [
+        "modulation-basics",
+        "gospel-key-change-up-a-half-step"
+      ],
+      "sections": [
+        {
+          "heading": "Up to D",
+          "body": [
+            "A whole-step lift takes C to D. The ii-V of D is E minor 7 and A7, and it falls neatly after the C chord that ends the old chorus. E minor 7 is also the iii chord of C, so the ear hears it as part of the old key for a moment before the A7 changes things.",
+            "That one shared chord is the pivot between the two keys. It softens the change without taking away its lift."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C",
+                "Em7",
+                "A7",
+                "D"
+              ],
+              "caption": "The ii-V of D leads up a whole step from C.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Making the wait",
+          "body": [
+            "A7sus4 before A7 holds back the dominant so the arrival is bigger. The congregation hears the suspended chord, the band holds, and then the dominant resolves into the new key.",
+            "Hold the suspension for a full bar when the band is ready for a build. In a faster song, give it two beats."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G7",
+                "C",
+                "Em7",
+                "A7sus4",
+                "A7",
+                "D"
+              ],
+              "caption": "A suspended dominant builds the wait.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Half step or whole step",
+          "body": [
+            "A half-step lift is sharper and more sudden, and it suits a short song. A whole-step lift is warmer and gives a gradual rise. You can lift once by a half step and once by a whole step in a long medley, but each time the singer must be able to reach the new notes.",
+            "Check the singer's highest note in the new key before you decide."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "D",
+                "G",
+                "D/A",
+                "A7",
+                "D"
+              ],
+              "caption": "The final chorus in D.",
+              "octave": 4,
+              "key": "D major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "modulation",
+        "key change",
+        "whole step"
+      ]
+    },
+    {
+      "id": "gospel-modulation-by-diminished-pivot",
+      "title": "Modulation by diminished pivot",
+      "level": "advanced",
+      "summary": "Use a diminished seventh chord that belongs to both keys to slide into the new one.",
+      "objectives": [
+        "Name the key a diminished seventh chord leads to.",
+        "Use C sharp dim 7 to move from C up to D.",
+        "Use C dim 7 to move from C up to D flat."
+      ],
+      "prerequisites": [
+        "diminished-passing-chords",
+        "gospel-key-change-up-a-whole-step"
+      ],
+      "sections": [
+        {
+          "heading": "A chord that points two ways",
+          "body": [
+            "A diminished seventh chord is the same shape four times over, so one chord can lead to four different tonics. C sharp dim 7 contains the notes of the leading-tone chord of D, and so does E dim 7, G dim 7 and B flat dim 7 (they are the same chord).",
+            "That makes it a good pivot: from the old key, play the diminished chord as a passing chord, then resolve it to the new tonic."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C/G",
+                "C#dim7",
+                "D",
+                "G",
+                "A7",
+                "D"
+              ],
+              "caption": "C#dim7 pivots from C up a whole step to D.",
+              "octave": 4,
+              "octaves": [
+                4,
+                4,
+                3,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Up a half step",
+          "body": [
+            "The leading-tone chord of D flat is C diminished 7, built on the note a half step below the new tonic. Play C, C dim 7, then D flat, and the key has shifted up a half step in three chords.",
+            "Follow the new tonic with a IV chord and its V7 to confirm the key."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "Cdim7",
+                "Db",
+                "Gb",
+                "Ab7",
+                "Db"
+              ],
+              "caption": "Cdim7 pivots from C up a half step to D flat.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Choosing the target",
+          "body": [
+            "Because a diminished chord has four names, you choose the target by the bass note. Put the note a half step below the target in the bass and the chord points that way.",
+            "Keep the diminished chord short and play it on a weak beat. Its job is to lead, not to be heard as a chord in its own right."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "C",
+                "G/D",
+                "G#dim7",
+                "A",
+                "D",
+                "E7",
+                "A"
+              ],
+              "caption": "G#dim7 pivots from G up a whole step to A.",
+              "octave": 4,
+              "octaves": [
+                4,
+                4,
+                3,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "modulation",
+        "diminished",
+        "pivot"
+      ]
+    },
+    {
+      "id": "gospel-modulation-by-common-chord",
+      "title": "Modulation by common chord",
+      "level": "advanced",
+      "summary": "Find a chord that belongs to both keys and use it as the hinge of the change.",
+      "objectives": [
+        "Find a chord that has a Roman numeral in both the old and the new key.",
+        "Move from C to G with A minor 7 as the pivot.",
+        "Move from a major key to its relative minor and back."
+      ],
+      "prerequisites": [
+        "modulation-techniques-advanced",
+        "gospel-key-change-up-a-whole-step"
+      ],
+      "sections": [
+        {
+          "heading": "One chord, two jobs",
+          "body": [
+            "A pivot chord is a chord that exists in both keys. A minor 7 is the vi chord of C and the ii chord of G. Play it in C, and then follow it as if it were ii in G: D7, then G.",
+            "The change is smooth because the ear takes the pivot chord in the old key and re-interprets it in the new one without any jump."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "Am7",
+                "D7",
+                "G",
+                "C",
+                "D7",
+                "G"
+              ],
+              "caption": "Am7 is vi in C and ii in G; D7 and G confirm the new key.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "To the relative minor",
+          "body": [
+            "The relative minor is the closest of all relatives, because it uses the same notes. D minor 7 and E7 lead into A minor, and the key has changed with only one new note, the G sharp in E7.",
+            "The same pivot works backwards. From A minor, the chords F and G lead back to C."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "Dm7",
+                "E7",
+                "Am",
+                "Dm7",
+                "E7",
+                "Am"
+              ],
+              "caption": "A move from C major to its relative minor, A minor.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Confirming the new key",
+          "body": [
+            "After the pivot, play at least one cadence in the new key: its V7 and its I. One chord is not enough to establish a key, and without a cadence the music seems to drift.",
+            "Then return to the old key the same way, by the shared chord, or stay in the new key until the end."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "C",
+                "G/D",
+                "D7",
+                "G"
+              ],
+              "caption": "A cadence in G to confirm the new key.",
+              "octave": 4,
+              "key": "G major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 4
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "modulation",
+        "pivot chord",
+        "common chord"
+      ]
+    },
+    {
+      "id": "gospel-vamp-and-the-lift",
+      "title": "Building the vamp and the lift",
+      "level": "advanced",
+      "summary": "Repeat a short vamp, build it, and lift to a new key at the climax of the song.",
+      "objectives": [
+        "Vamp on a short progression until the singer or the preacher is ready.",
+        "Add a one-bar bridge that leads into the new key.",
+        "Keep the same vamp in the new key so the change is easy to follow."
+      ],
+      "prerequisites": [
+        "vamping-in-styles",
+        "gospel-key-change-up-a-whole-step"
+      ],
+      "sections": [
+        {
+          "heading": "The vamp",
+          "body": [
+            "A vamp is a short progression that repeats for as long as needed. The usual gospel vamp is I, IV, I, V: four chords a bar each. It holds the song steady while a singer or a speaker has room to take the moment.",
+            "Start quietly with a steady bass and a light right hand. Each repeat, add a little more, so the vamp grows without changing the chords."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "A four-bar vamp in C.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The one-bar bridge",
+          "body": [
+            "To lift, play the vamp until the leader gives the sign, then spend one bar on the dominant of the new key. A7 for D, or Ab7 for D flat, then the first chord of the vamp in the new key.",
+            "The bridge bar is short but is the heart of the moment. The new key starts on the downbeat after it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G",
+                "A7",
+                "D",
+                "G",
+                "D",
+                "A"
+              ],
+              "caption": "The vamp in C, a bar of A7, then the same vamp in D.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "The same vamp, higher",
+          "body": [
+            "Keep the vamp the same in the new key. The same four chords, the same rhythm, but a whole step higher. The only thing that has changed is the pitch, and that is what makes the lift exciting.",
+            "You can lift again after a few rounds. Two lifts of a whole step each take C to E."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "D",
+                "G",
+                "D",
+                "A"
+              ],
+              "caption": "The same four-bar vamp in D.",
+              "octave": 4,
+              "key": "D major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "vamp_gospel_shout_i_iv_i_v",
+      "tags": [
+        "gospel",
+        "vamp",
+        "modulation",
+        "build"
+      ]
+    },
+    {
+      "id": "gospel-major-third-key-changes",
+      "title": "Major-third key changes",
+      "level": "expert",
+      "summary": "Move up a major third, a leap that divides the octave into three equal keys.",
+      "objectives": [
+        "Reach a key a major third above through its dominant.",
+        "Notice that three major-third steps return to the starting key.",
+        "Use the major-third change for a large, dramatic lift."
+      ],
+      "prerequisites": [
+        "gospel-key-change-up-a-whole-step",
+        "chromatic-mediants-in-film"
+      ],
+      "sections": [
+        {
+          "heading": "A big step",
+          "body": [
+            "A major third is four half steps. From C that is E. The key of E has no chord in common with C, so a direct change is bold, and the ear takes it as a large leap upward.",
+            "The bridge is the dominant of E, which is B7. Play the last C chord, then B7, then E. The B in B7 is a half step below the old tonic, C, so the bass moves by the smallest step even though the key moves a long way."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C",
+                "B7",
+                "E",
+                "A",
+                "B7",
+                "E"
+              ],
+              "caption": "B7 leads from C up a major third to E.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "The other way",
+          "body": [
+            "A major third down from C is A flat. The dominant of A flat is E flat 7. Play C, then E flat 7, then A flat. The keys of C, E and A flat divide the octave into three equal parts, and going from one to the next is always the same size of step.",
+            "Three of these steps bring you back to C. It is a closed circle of keys."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C",
+                "Eb7",
+                "Ab",
+                "Db",
+                "Eb7",
+                "Ab"
+              ],
+              "caption": "Eb7 leads from C up a major third to A flat.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Using it well",
+          "body": [
+            "A change by a major third is dramatic and should be saved for a moment that needs it. It works well after a long, quiet passage when the song needs a surprise.",
+            "The singer must be able to follow. Plan the new key carefully, because three of these changes in a row will have the singer an octave higher than they began."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "E",
+                "A",
+                "E/B",
+                "B7",
+                "E"
+              ],
+              "caption": "The final chorus in E.",
+              "octave": 4,
+              "key": "E major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "modal_interchange",
+          "difficulty": "expert",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "cinematic_mediants",
+      "tags": [
+        "gospel",
+        "modulation",
+        "major third",
+        "chromatic mediant"
+      ]
+    },
+    {
+      "id": "gospel-rootless-left-hand-voicings",
+      "title": "Rootless voicings for gospel piano",
+      "level": "expert",
+      "summary": "Leave the root to the bass player and play the third and seventh with extensions in the left hand.",
+      "objectives": [
+        "Play a Type A and a Type B rootless voicing of ii, V and I.",
+        "Add a 9th or a 13th to a rootless voicing.",
+        "Know when a rootless voicing is the wrong choice."
+      ],
+      "prerequisites": [
+        "bill-evans-voicings",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "No root",
+          "body": [
+            "A rootless voicing leaves out the root of the chord, because the bass player or the organ pedals already have it. The remaining notes are the third, the fifth or a ninth, and the seventh. The sound is lighter and the chord can include richer colours.",
+            "Type A has the third on the bottom and Type B has the seventh on the bottom. The two types let you move from one chord to the next with very little motion."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "rootless_a",
+              "caption": "Type A rootless voicings of ii, V and I.",
+              "octave": 3
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "rootless_b",
+              "caption": "Type B rootless voicings of the same chords.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Colour tones",
+          "body": [
+            "Because the root is missing, the ninth and the thirteenth can sit in the voicing without muddying the bass. Dm9, G13 and Cmaj9 have more colour than the plain sevenths and need no extra notes.",
+            "Gospel players use these voicings under the melody, with the right hand on a triad or on the tune."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm9",
+                "G13",
+                "Cmaj9"
+              ],
+              "recipe": "rootless_a",
+              "caption": "Rootless voicings with a 9th and a 13th.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "When not to use them",
+          "body": [
+            "If you are playing alone, there is no bass to supply the root, and a rootless voicing leaves a hole. Add the root in the left hand or play a different voicing.",
+            "Also avoid them when the bass player is playing something unrelated to the chord. A rootless voicing depends on the bass to complete it."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Am7",
+                "D7",
+                "Gmaj7"
+              ],
+              "recipe": "rootless_b",
+              "caption": "ii, V, I in G with Type B voicings.",
+              "octave": 3
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "expert",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "ii_v_i",
+      "tags": [
+        "gospel",
+        "voicings",
+        "rootless",
+        "left hand"
+      ]
+    },
+    {
+      "id": "gospel-quartal-right-hand-stacks",
+      "title": "Stacked fourths in the right hand",
+      "level": "advanced",
+      "summary": "Build the right hand from perfect fourths for an open, modern gospel sound.",
+      "objectives": [
+        "Play three- and four-note stacks of fourths over a chord.",
+        "Choose the top note to follow the melody.",
+        "Move a stack in parallel from chord to chord."
+      ],
+      "prerequisites": [
+        "quartal-voicings",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Fourths, not thirds",
+          "body": [
+            "A quartal voicing stacks perfect fourths instead of thirds. The result is an open shape that holds notes of an 11th or a 13th chord without stacking them as thirds.",
+            "That openness is why the sound is popular in modern gospel and worship: with no third at the bottom, a quartal stack does not sound clearly major or minor, so it can be placed over many chords."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "quartal",
+              "caption": "Quartal voicings of ii, V and I.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Moving in parallel",
+          "body": [
+            "Because the shape is the same, a quartal stack can slide up or down the keyboard and take on different chord meanings. The notes stay the same distance apart and only the position changes.",
+            "In a line like A minor 7, D minor 7, G7, C major 7 the roots rise by fourths and the stack follows, so each position is a new chord."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Am7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "recipe": "quartal",
+              "caption": "A stack of fourths moving through vi, ii, V, I.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Choosing the top note",
+          "body": [
+            "Pick the stack whose top note matches the melody. When the melody changes, move the whole stack to the next position that has the new note on top.",
+            "Keep the left hand simple: a root and a fifth, or a single bass note. The right hand does the colour."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Fmaj7",
+                "Em7",
+                "Dm7",
+                "Cmaj7"
+              ],
+              "recipe": "quartal",
+              "caption": "A descending line over a stack of fourths.",
+              "octave": 4
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "quartal",
+        "right hand"
+      ]
+    },
+    {
+      "id": "gospel-slash-chord-colours",
+      "title": "Slash chord colours over a fixed bass",
+      "level": "advanced",
+      "summary": "Keep one bass note and change the chord above it, so a single note holds many colours.",
+      "objectives": [
+        "Play several chords over a C bass and name the colour each makes.",
+        "Use a slash chord as a suspended or an eleventh chord.",
+        "Return to the plain chord to resolve the colour."
+      ],
+      "prerequisites": [
+        "polychords-and-slash-voicings",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "A fixed bass",
+          "body": [
+            "When the left hand holds a C and the right hand plays other chords above it, each chord becomes an upper structure over a C. B flat over C has the notes of a C9sus4 without its fifth. F over C is the plain IV over a tonic pedal. G minor 7 over C is a full C9sus4, and D minor 7 over C is a C13sus4 colour.",
+            "The bass stays the same. Only the right hand changes, so it is easy to play and easy to hear."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Bb/C",
+                "F/C",
+                "Gm7/C",
+                "Dm7/C",
+                "C"
+              ],
+              "caption": "A C bass with different chords above it.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Over the dominant",
+          "body": [
+            "The same trick on the dominant gives suspended colours. D minor 7 over G is a full G9sus4, F over G is the same chord without the fifth, and A minor 7 over G adds the 13th.",
+            "Play them as a group, and then end on the plain G7 or G, and the tension resolves at the end."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "Dm7/G",
+                "F/G",
+                "Am7/G",
+                "G7",
+                "C"
+              ],
+              "caption": "A G bass with different chords above it, then home.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                3,
+                4,
+                4,
+                4,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Resolving",
+          "body": [
+            "These chords are colours, not destinations. After a few bars of slash colours, return to a plain chord so the ear hears the resolution. The tension is released and the colour becomes meaningful.",
+            "A good rule is to use the colour for the first half of the bar and the plain chord for the second half."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "Eb/F",
+                "Bb/F",
+                "Gm7/F",
+                "F"
+              ],
+              "caption": "The same idea over an F bass.",
+              "octave": 4,
+              "key": "F major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "triad_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "slash chords",
+        "pedal"
+      ]
+    },
+    {
+      "id": "gospel-six-nine-and-add-nine-chords",
+      "title": "Six-nine and add-nine chords",
+      "level": "advanced",
+      "summary": "Use the 6/9 and add9 chords as bright, stable tonic and subdominant colours.",
+      "objectives": [
+        "Play a 6/9 chord and an add9 chord and hear the difference.",
+        "Use 6/9 as a final chord and add9 as a resting chord.",
+        "Mix them with sevenths in a gospel turnaround."
+      ],
+      "prerequisites": [
+        "extensions",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Two bright chords",
+          "body": [
+            "A 6/9 chord has a sixth and a ninth added to a major triad and no seventh. An add9 chord has only the ninth added, and no seventh or sixth. Both are major in character, and both are more open than a plain triad.",
+            "Use the 6/9 when you want a rounded, settled sound and the add9 when you want a lighter, floating one."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6/9",
+                "F6/9",
+                "C6/9",
+                "G13",
+                "C6/9"
+              ],
+              "caption": "6/9 chords with a 13th chord on the dominant.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cadd9",
+                "Fadd9",
+                "Cadd9",
+                "Gsus4",
+                "G7",
+                "Cadd9"
+              ],
+              "caption": "add9 chords with a suspended dominant.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "As endings",
+          "body": [
+            "A 6/9 chord makes a lovely last chord because it has no leading seventh and no tension that wants to resolve. The song ends on a chord that is complete without being heavy.",
+            "Add9 chords are more common in the middle of the song because they have a lighter edge and do not close the music completely."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "G13",
+                "C6/9"
+              ],
+              "caption": "ii9, V13, then a 6/9 ending.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "In a turnaround",
+          "body": [
+            "Mix the colours: use 6/9 for the tonic, major 9 for the subdominant and a dominant 13th on the way home. Each chord has its own colour and the progression has a full range of sounds.",
+            "If the melody is on the ninth of the chord, a 6/9 or add9 fits it exactly."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6/9",
+                "Am9",
+                "Dm9",
+                "G13",
+                "C6/9"
+              ],
+              "caption": "I, vi9, ii9, V13, I with 6/9 chords.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "6/9",
+        "add9"
+      ]
+    },
+    {
+      "id": "gospel-seconds-and-sus2-clusters",
+      "title": "Seconds, sus2 chords and clusters",
+      "level": "advanced",
+      "summary": "Fill the right hand with neighbouring notes to give the chord a shimmering gospel crunch.",
+      "objectives": [
+        "Play a sus2 chord and resolve it to a major triad.",
+        "Use a cluster of seconds on top of a chord.",
+        "Keep the cluster light so it does not blur the bass."
+      ],
+      "prerequisites": [
+        "suspended-chords-in-progressions",
+        "gospel-six-nine-and-add-nine-chords"
+      ],
+      "sections": [
+        {
+          "heading": "The suspended second",
+          "body": [
+            "A sus2 chord replaces the third with the second. It is neither major nor minor, and it has a bright, open sound. In gospel it is often used between two chords as a moment of air.",
+            "The second falls to the third of the chord or rises to the fourth. Resolve by step in either direction."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Csus2",
+                "C",
+                "Fsus2",
+                "F",
+                "Gsus4",
+                "G7",
+                "C"
+              ],
+              "caption": "sus2 chords resolving to triads.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Adding a neighbour",
+          "body": [
+            "A cluster is a group of notes a step apart. Add the second or the ninth next to a chord note and the chord shimmers. Keep clusters in the right hand above the middle of the piano, where they sound bright and not harsh.",
+            "One neighbouring note is enough. Two or three together make a tone cluster that can sound like noise unless the passage calls for it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cadd9",
+                "Fadd9",
+                "Dm9",
+                "G7sus4",
+                "Cadd9"
+              ],
+              "caption": "add9 and sus chords as gentle clusters.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Keep the bass clear",
+          "body": [
+            "A cluster in the right hand works because the left hand is clear. Play a single bass note or an open fifth below, and let the cluster ring above it.",
+            "Move the cluster as a shape. When the chord changes, slide the same group of notes to the next chord and adjust only the notes that must change."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dsus2",
+                "Gsus2",
+                "Asus4",
+                "D"
+              ],
+              "caption": "The same idea in D major.",
+              "octave": 4,
+              "key": "D major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "triad_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "sus2",
+        "clusters"
+      ]
+    },
+    {
+      "id": "gospel-thirteenth-chord-voicings",
+      "title": "Thirteenth chords everywhere",
+      "level": "expert",
+      "summary": "Use dominant 13th chords on I, IV and V for the full-bodied gospel blues sound.",
+      "objectives": [
+        "Play a dominant 13th chord on the tonic, the subdominant and the dominant.",
+        "Voice the 13th with a rootless shape.",
+        "Move between 13th chords by half steps."
+      ],
+      "prerequisites": [
+        "extensions",
+        "gospel-rootless-left-hand-voicings"
+      ],
+      "sections": [
+        {
+          "heading": "Dominant everywhere",
+          "body": [
+            "In blues-flavoured gospel, the tonic and the subdominant are often played as dominant chords too. C13, F13 and G13 give a rich, bluesy sound where every chord has a flat seventh and a sixth above it.",
+            "The 13th sounds full because it has the sixth, the flat seventh and the third in a single shape. You do not need to play all the notes of the chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C13",
+                "F13",
+                "C13",
+                "G13",
+                "C13"
+              ],
+              "caption": "I13, IV13, I13, V13, I13: dominant chords on every degree.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "A rootless shape",
+          "body": [
+            "A rootless 13th can be played with the third and the flat seventh in the left hand and the 13th and the 9th in the right. Let the bass supply the root, and keep the middle thin.",
+            "These are the same shapes as the rootless voicings, with the extensions chosen from the key."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "C13",
+                "F13",
+                "G13"
+              ],
+              "recipe": "rootless_b",
+              "caption": "Rootless voicings of I13, IV13 and V13.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Sliding",
+          "body": [
+            "A 13th chord shape can slide by half steps to give a blues-gospel colour: play E flat 13 and then D13 and C13 as a descending line. The chords are dominants, and each one slides into the next.",
+            "Use the slide at the end of a phrase, where the bass is steady and the right hand moves."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Eb13",
+                "D13",
+                "Db13",
+                "C13"
+              ],
+              "caption": "A 13th chord sliding down by half steps.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "substitution",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "13th chords",
+        "blues"
+      ]
+    },
+    {
+      "id": "gospel-minor-eleventh-and-ninth-chords",
+      "title": "Minor 9th and 11th chords",
+      "level": "advanced",
+      "summary": "Use deep minor chords on ii, iii and vi to give a gospel progression emotional weight.",
+      "objectives": [
+        "Play a minor 9th and a minor 11th chord.",
+        "Use vi11 and ii11 in a progression to V13.",
+        "Voice the minor 11th with a stack of fourths."
+      ],
+      "prerequisites": [
+        "minor-chord-extensions",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Deep minors",
+          "body": [
+            "A minor 9th adds the ninth to a minor seventh chord. A minor 11th adds the eleventh as well. Both are rich without being harsh, because the minor third and the eleventh do not clash when the chord has no major third.",
+            "In C major the vi and ii chords make good minor 9ths and 11ths, and they lead naturally to a dominant 13th."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am11",
+                "Dm11",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "vi11, ii11, V13, I with deep minor chords.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Voicing the 11th",
+          "body": [
+            "A minor 11th is easy to voice with fourths. Two stacked fourths from the root, such as A, D and G over A, give the root, the eleventh and the seventh in three notes. Add the ninth on top for a fuller sound.",
+            "Use the stack in the right hand and let the left hand play the root and a fifth."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Am11",
+                "Dm11",
+                "G13",
+                "Cmaj9"
+              ],
+              "recipe": "quartal",
+              "caption": "Quartal voicings of the same chords.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Chains of minor chords",
+          "body": [
+            "A line of minor chords is a good setting for a slow song. iii, vi, ii, V: E minor 9, A minor 9, D minor 9, G13. Every chord is a different shade of the same colour.",
+            "Give each chord a full bar, let the voices change by step and end with a major chord for the release."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em9",
+                "Am9",
+                "Dm9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "iii9, vi9, ii9, V13, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "minor_extensions_i9_iv7_iiø7_v7b9",
+      "tags": [
+        "gospel",
+        "voicings",
+        "minor 11th",
+        "minor 9th"
+      ]
+    },
+    {
+      "id": "gospel-two-hand-block-voicings",
+      "title": "Two-hand block voicings",
+      "level": "advanced",
+      "summary": "Split a chord between the hands: root and fifth below, a four-note shape above.",
+      "objectives": [
+        "Play a root in the left hand and a drop 2 voicing in the right.",
+        "Keep the right-hand shape close to the previous one.",
+        "Choose a voicing that fits under the melody."
+      ],
+      "prerequisites": [
+        "drop-2-voicings",
+        "two-hand-chord-placement"
+      ],
+      "sections": [
+        {
+          "heading": "Root below, colour above",
+          "body": [
+            "Put the root of the chord in the left hand, an octave or two below middle C, and play the rest in the right. The right-hand shape is a four-note chord, and the left hand holds it steady.",
+            "A drop 2 voicing is a good choice for the right hand because it spreads the notes and leaves room for the left hand."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Cmaj7",
+                "Fmaj7",
+                "Dm7",
+                "G7"
+              ],
+              "recipe": "drop2",
+              "caption": "Drop 2 voicings with the root added in the left hand.",
+              "octave": 3,
+              "left_root": true
+            }
+          ]
+        },
+        {
+          "heading": "Smooth motion",
+          "body": [
+            "Choose each shape so that it sits close to the one before. The right hand should move by step or not at all, and the left hand supplies the leaps.",
+            "Where the melody is on top, pick the shape whose top note matches it. Each chord has four possible tops, so there is always a choice."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7",
+                "Am7"
+              ],
+              "recipe": "drop2",
+              "caption": "ii, V, I, vi with the root in the left hand.",
+              "octave": 3,
+              "left_root": true
+            }
+          ]
+        },
+        {
+          "heading": "Open voicings",
+          "body": [
+            "Drop 3 voicings open the chord further, which suits a slow ballad. The left hand plays the root and the right hand is spread over a wider range.",
+            "Use them for the last chord of a phrase, where the sound can ring."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Fmaj7",
+                "Bb7",
+                "Gm7",
+                "C7"
+              ],
+              "recipe": "drop3",
+              "caption": "Drop 3 voicings in F with a bass root.",
+              "octave": 3,
+              "left_root": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "block chords",
+        "two hands"
+      ]
+    },
+    {
+      "id": "gospel-organ-style-chords-and-pedal-bass",
+      "title": "Organ-style chords and pedal bass",
+      "level": "advanced",
+      "summary": "Play on the keyboard the way a gospel organist plays: held chords above a bass note that rarely moves.",
+      "objectives": [
+        "Hold a tonic pedal under changing chords.",
+        "Use inversions that keep the right hand close.",
+        "Connect two chords by sliding one note at a time."
+      ],
+      "prerequisites": [
+        "slash-chords-and-pedal-points",
+        "gospel-slash-chord-colours"
+      ],
+      "sections": [
+        {
+          "heading": "A bass that holds",
+          "body": [
+            "The organ is the traditional gospel keyboard, and it holds notes for as long as the key is down. An organist plays a long bass note on the pedals or the left hand, and the chords change above it. The bass is the anchor and the chords are the story.",
+            "On a piano the effect is made with a held bass and a sustained pedal. The chord changes are played gently and let the bass ring under them."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F/C",
+                "G/C",
+                "F/C",
+                "C"
+              ],
+              "caption": "I, IV and V over a C pedal.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Keeping the hand close",
+          "body": [
+            "The right hand changes the chord with the smallest possible movement. Going from C to F over C, the C stays and the E and G each move up one step. The result is a smooth flow of chords with very little hand movement.",
+            "Choose the inversion of each chord that is nearest to the one before it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Dm7/C",
+                "Em7/C",
+                "Fmaj7/C",
+                "C"
+              ],
+              "caption": "A C pedal under a stepwise rise of chords.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Sliding notes",
+          "body": [
+            "An organist often slides a single finger from one chord note to the next, instead of lifting the whole hand. That is a fill, and it connects chords as if the sound never stopped.",
+            "On the piano, play the connecting notes lightly and quickly so that they join the chords without calling attention to themselves."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/E",
+                "F",
+                "F/A",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "A chord line with the bass stepping through its notes.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "triad_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "voicings",
+        "organ",
+        "pedal point"
+      ]
+    },
+    {
+      "id": "gospel-borrowed-flat-six-and-flat-seven",
+      "title": "Borrowed chords: bVI and bVII",
+      "level": "advanced",
+      "summary": "Borrow the flat-six and flat-seven chords from the parallel minor to make a major-key song sound bigger.",
+      "objectives": [
+        "Play I, bVII, IV, I and I, bVI, bVII, I.",
+        "Hear the flat chords as a lift rather than a darkening.",
+        "Approach the tonic from bVII in a gospel vamp."
+      ],
+      "prerequisites": [
+        "modal-interchange",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "The flat seven",
+          "body": [
+            "The chord built on the flat seventh degree is borrowed from the parallel minor, or from the Mixolydian mode. In C major it is B flat. It sounds broad and open and gives a gospel progression a sense of release.",
+            "I, bVII, IV, I is a favourite shape: C, B flat, F, C. The B flat steps up to the C, and the F gives it a plagal close."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Bb",
+                "F",
+                "C"
+              ],
+              "caption": "I, bVII, IV, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "The flat six and flat seven together",
+          "body": [
+            "Add the flat six, and the chord roots rise to the tonic by whole steps: A flat, B flat, C. This is I, bVI, bVII, I, and it is the classic lift of a big, climactic ending.",
+            "Each chord is a major triad and the roots move by whole step. The effect is powerful because the three chords have the same shape and each is a step higher."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Ab",
+                "Bb",
+                "C"
+              ],
+              "caption": "I, bVI, bVII, I: a lift to the tonic.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "With the minor four",
+          "body": [
+            "The minor iv chord is also borrowed from the parallel minor. Put it before the flat six and flat seven and the whole group has the same colour: F minor, A flat, B flat, C.",
+            "Use these chords in the last chorus, where the song is at its strongest, and return to plain diatonic chords for the verses."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "Fm",
+                "Ab",
+                "Bb",
+                "C"
+              ],
+              "caption": "I, IV, iv, bVI, bVII, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "adv_i_bvii7_iv_i",
+      "tags": [
+        "gospel",
+        "borrowed chords",
+        "bVII",
+        "bVI"
+      ]
+    },
+    {
+      "id": "gospel-deceptive-cadences",
+      "title": "Deceptive cadences",
+      "level": "advanced",
+      "summary": "Lead the ear to expect the tonic, and go somewhere else.",
+      "objectives": [
+        "Play V7 to vi and V7 to bVI as deceptive cadences.",
+        "Use a deceptive cadence to extend a phrase.",
+        "Resolve the deception with a final authentic cadence."
+      ],
+      "prerequisites": [
+        "cadences",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "V to vi",
+          "body": [
+            "A deceptive cadence ends a phrase on a chord other than the expected tonic. The usual choice is vi. After G7, the ear expects C, and A minor takes its place. A minor shares two notes with C, so it sounds close to the tonic but gentler and unfinished.",
+            "The phrase must go on, and the deception is a signal to the listener that there is more to come."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "Am",
+                "F",
+                "G7",
+                "C"
+              ],
+              "caption": "I, IV, V7, vi, IV, V7, I: a deceptive cadence then a true close.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "V to bVI",
+          "body": [
+            "The gospel favourite is the dominant to the flat six: G7 to A flat. It is a bigger surprise because A flat is outside the key, and it sounds like a deliberate lift. From A flat you can go to B flat and then to C, as in the borrowed bVI, bVII, I.",
+            "Use it to extend the final chorus by a few bars when the song needs to carry on."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "Ab",
+                "Bb",
+                "C"
+              ],
+              "caption": "I, IV, V7, bVI, bVII, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Resolving the deception",
+          "body": [
+            "A deceptive cadence needs a true cadence after it, or the music will feel lost. Repeat the last phrase and this time resolve V to I. The two cadences work as a question and an answer.",
+            "Do not deceive the ear every time. The effect depends on the listener's expectation, and if the expectation is always broken it disappears."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Am",
+                "Dm7",
+                "G7",
+                "C"
+              ],
+              "caption": "ii7, V7, vi, ii7, V7, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "classical_deceptive_cadence",
+      "tags": [
+        "gospel",
+        "cadences",
+        "deceptive cadence"
+      ]
+    },
+    {
+      "id": "gospel-plagal-amen-and-minor-four",
+      "title": "The plagal amen and the minor four",
+      "level": "advanced",
+      "summary": "Close a phrase with IV to I, and give the IV chord a minor twist before it resolves.",
+      "objectives": [
+        "Play the plagal amen, IV to I.",
+        "Insert a minor iv or a minor 6 between IV and I.",
+        "Use the amen as a tag after a full cadence."
+      ],
+      "prerequisites": [
+        "gospel-shout-and-embellished-chords",
+        "cadences"
+      ],
+      "sections": [
+        {
+          "heading": "The amen",
+          "body": [
+            "The plagal cadence is IV to I, F to C in the key of C. It is called the amen cadence because it is the chord change heard at the end of many hymns. It sounds gentle and settled, with none of the pull of V7.",
+            "In gospel it often comes after a full authentic cadence, as a second close: a final amen after the last V7 to I."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G7",
+                "C",
+                "F",
+                "C"
+              ],
+              "caption": "V7 to I, then the amen: IV to I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "The minor twist",
+          "body": [
+            "Put the minor iv between the major IV and the tonic: F, F minor, C. The A of the IV falls to the A flat of the minor iv, and then to the G of the C chord. This line of falling notes is the signature gospel colour.",
+            "A minor 6 chord has the same effect with an added sixth. F minor 6 contains the notes of D half-diminished 7, and it leads gracefully back to the tonic."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "Fm",
+                "C"
+              ],
+              "caption": "IV, iv, I: the minor twist.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fmaj7",
+                "Fm6",
+                "C/G"
+              ],
+              "caption": "IVmaj7, iv6, I6/4.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "As a tag",
+          "body": [
+            "A tag repeats the last phrase of a song to bring it to rest. Use the amen as a tag: play it, then play it again slower and add the minor twist the second time.",
+            "Finish on a chord with no seventh, a plain triad or a 6/9, so the ending is complete."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "F",
+                "Fm",
+                "C6/9"
+              ],
+              "caption": "A two-fold amen with a minor twist and a 6/9 close.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "gospel_walkup_plagal_amen",
+      "tags": [
+        "gospel",
+        "cadences",
+        "plagal",
+        "minor iv"
+      ]
+    },
+    {
+      "id": "gospel-turnaround-endings",
+      "title": "Turnaround endings",
+      "level": "advanced",
+      "summary": "Finish a phrase with a short chord sequence that leaves the ear ready to begin again.",
+      "objectives": [
+        "Play I, vi, ii, V and I, VI7, ii, V as turnarounds.",
+        "Play the I, bIII7, bVI7, bII7 chromatic turnaround.",
+        "Choose a turnaround to match the energy of the song."
+      ],
+      "prerequisites": [
+        "gospel-3-6-2-5-turnaround",
+        "reharmonization-techniques"
+      ],
+      "sections": [
+        {
+          "heading": "The basic turnaround",
+          "body": [
+            "A turnaround is a one- or two-bar progression that leads from the end of one chorus to the beginning of the next. The most common one is I, vi, ii, V: C major 7, A minor 7, D minor 7, G7. Each chord leads to the next and the last one leads back to C.",
+            "Play it quietly under a vocal tag or loudly as a band hit. The harmony is the same in both."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Am7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "I, vi, ii, V: the basic turnaround.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "With a dominant on vi",
+          "body": [
+            "Change the vi to a dominant seventh and the whole line has more pull. C major 7, A7, D minor 7, G7: the A7 points firmly at D minor and gives the turnaround a bluesy edge.",
+            "Add a flat 9 to the A7 for a darker colour."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "A7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "I, VI7, ii, V: the turnaround with a dominant on VI.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "A7b9",
+                "Dm9",
+                "G13"
+              ],
+              "caption": "The same turnaround with a flat 9 and extensions.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "A chromatic turnaround",
+          "body": [
+            "After the tonic come three dominant sevenths: E flat 7, A flat 7 and D flat 7. Each is the V7 of the next one, and the last, D flat 7, slides down a half step to C when the turnaround repeats.",
+            "It is a jazz idea that gospel players use at the end of a verse. It sounds surprising and sophisticated."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Eb7",
+                "Ab7",
+                "Db7"
+              ],
+              "caption": "I, bIII7, bVI7, bII7: a chromatic turnaround.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "substitution",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "adv_i_biii7_bvi_bii7",
+      "tags": [
+        "gospel",
+        "turnaround",
+        "endings",
+        "reharmonization"
+      ]
+    },
+    {
+      "id": "gospel-tag-endings",
+      "title": "Tag endings",
+      "level": "advanced",
+      "summary": "Repeat the last phrase and slow it down to bring a song to a close.",
+      "objectives": [
+        "Build a tag from the last two chords of a song.",
+        "Use bVII, IV, I as a closing tag.",
+        "Slow and thin the texture for the last chord."
+      ],
+      "prerequisites": [
+        "gospel-plagal-amen-and-minor-four",
+        "gospel-turnaround-endings"
+      ],
+      "sections": [
+        {
+          "heading": "Repeat and slow down",
+          "body": [
+            "A tag is the last phrase of a song played again, usually slower and sometimes at a different dynamic. The harmony is a short cadence repeated two or three times. The leader signals each repeat, and the last one holds.",
+            "The chords of a tag are simple. The listener should hear the song settling, not a new idea."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G7",
+                "C",
+                "F",
+                "C",
+                "F",
+                "C"
+              ],
+              "caption": "A cadence followed by a repeated amen as a tag.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "bVII, IV, I",
+          "body": [
+            "The flat seven, four, one tag is B flat, F, C in the key of C. The roots rise by fifths and each chord is major, and the last chord is the tonic. It sounds warm and full.",
+            "It is often used at the very end of a song, as the last three chords, and it is easy to play on a steady bass note."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bb",
+                "F",
+                "C"
+              ],
+              "caption": "bVII, IV, I: a closing tag.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Bb",
+                "F/Bb",
+                "C/Bb"
+              ],
+              "caption": "The same chords over a B flat bass.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The last chord",
+          "body": [
+            "End on a chord without a seventh: a major triad, a 6/9 or an add9. Hold it, and let the sound die away. Thin the texture as you go: lift the left hand off the bass and leave the right-hand chord ringing.",
+            "Never end on a dominant seventh chord, because it leaves the ear hanging."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "C/E",
+                "Dm7",
+                "C/G",
+                "C6/9"
+              ],
+              "caption": "A descending line ending on a 6/9 chord.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "classical_amen_plagal",
+      "tags": [
+        "gospel",
+        "endings",
+        "tag",
+        "cadences"
+      ]
+    },
+    {
+      "id": "gospel-altered-dominants-sharp-nine-and-flat-nine",
+      "title": "Altered dominants in gospel: #9 and b9",
+      "level": "expert",
+      "summary": "Use the flat 9 and sharp 9 on the dominant to give a gospel cadence its bite.",
+      "objectives": [
+        "Play V7b9 and V7#9 into the tonic.",
+        "Use the altered scale colours over a V7alt.",
+        "Choose between a flat 9 and a sharp 9 by the mood of the song."
+      ],
+      "prerequisites": [
+        "altered-dominants",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "The flat nine",
+          "body": [
+            "A dominant seventh with a flat ninth has a dark, tense sound. G7b9 contains an A flat that wants to fall to the G of the tonic, and a B that wants to rise to C. In gospel it makes a strong ending for a minor or a major cadence.",
+            "The flat 9 works well before a minor chord because it shares the colour of the minor scale."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "G7b9",
+                "Cmaj9"
+              ],
+              "caption": "ii9, V7b9, I: a flat 9 on the dominant.",
+              "octave": 4,
+              "key": "C major"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7b5",
+                "G7b9",
+                "Cm9"
+              ],
+              "caption": "iiø7, V7b9, i9: the same chord in a minor ii-V-i.",
+              "octave": 4,
+              "key": "C minor"
+            }
+          ]
+        },
+        {
+          "heading": "The sharp nine",
+          "body": [
+            "The sharp 9 gives the dominant a bluesy bite, with both a major third and a minor third in the same chord. G7#9 is the chord of rock and soul, and it fits a gospel shout perfectly.",
+            "Use it where the music is loud and active, and let it resolve to a dominant ninth or a major chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "G7#9",
+                "C9"
+              ],
+              "caption": "ii9, V7#9, I9: a sharp 9 with a blues resolution.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "The altered dominant",
+          "body": [
+            "G7alt is a dominant seventh with both a flat 9 and a sharp 9 and with a flat or a sharp fifth. It is the most tense of all the dominant chords, and it needs to resolve.",
+            "Leave the altered dominant for the end of a phrase and resolve it to a clear tonic chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7alt",
+                "Cmaj7"
+              ],
+              "caption": "ii7, V7alt, I.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "substitution",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "altered_ii_v_i_b9",
+      "tags": [
+        "gospel",
+        "altered dominants",
+        "7b9",
+        "7#9"
+      ]
+    },
+    {
+      "id": "gospel-minor-key-harmony",
+      "title": "Gospel in a minor key",
+      "level": "advanced",
+      "summary": "Use the minor ii-V-i, the VI chord and the flat-nine dominant for a soulful minor gospel sound.",
+      "objectives": [
+        "Play i7, iv7, V7b9, i7 in a minor key.",
+        "Play i, VI, iiø, V7b9, i as a minor turnaround.",
+        "Use the major V or the harmonic minor for the cadence."
+      ],
+      "prerequisites": [
+        "ii-v-i-in-minor",
+        "minor-key-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "i, iv, V, i",
+          "body": [
+            "In a minor key, the basic gospel progression is i7, iv7, V7 and i7. In A minor that is A minor 7, D minor 7, E7 and A minor 7. The V is a major chord borrowed from the harmonic minor, and it gives the cadence its strong pull.",
+            "Add a flat 9 to the E7 and the cadence becomes darker and more serious."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Dm7",
+                "E7b9",
+                "Am7"
+              ],
+              "caption": "i7, iv7, V7b9, i7 in A minor.",
+              "octave": 4,
+              "key": "A minor"
+            }
+          ]
+        },
+        {
+          "heading": "A minor turnaround",
+          "body": [
+            "The minor turnaround moves from i to VI, then to the half-diminished chord on ii, to V7b9 and back to i. In A minor that is A minor, F, B half-diminished and E7 flat 9.",
+            "The VI chord is a major chord built on the sixth degree. It gives the progression a hopeful colour inside the minor key."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "Bm7b5",
+                "E7b9",
+                "Am"
+              ],
+              "caption": "i, VI, iiø7, V7b9, i in A minor.",
+              "octave": 4,
+              "key": "A minor"
+            }
+          ]
+        },
+        {
+          "heading": "The shout in minor",
+          "body": [
+            "A minor gospel shout vamp can use i7 and iv7 only: A minor 7 and D minor 7, repeated, with an E7 sharp 9 on the last bar to lead round. The minor colour is dark but the energy is high.",
+            "The sharp 9 on the dominant suits the shout, and it resolves back to the minor tonic with no strain."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Dm7",
+                "Am7",
+                "E7#9"
+              ],
+              "caption": "A minor shout vamp with a sharp 9 dominant.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 4
+        }
+      ],
+      "revision": 1,
+      "movement_template": "minor_turnaround_i_VI_ii_V",
+      "tags": [
+        "gospel",
+        "minor",
+        "cadences",
+        "ii-V-i"
+      ]
+    },
+    {
+      "id": "gospel-vi-ii-v-and-the-three-seven-chord",
+      "title": "The vi-ii-V and the III7 into vi",
+      "level": "advanced",
+      "summary": "Treat the vi chord as a goal, and lead to it with a dominant on the third degree.",
+      "objectives": [
+        "Play I, vi, ii, V with seventh and extended chords.",
+        "Lead to vi with III7 instead of iii.",
+        "Use both in a sixteen-bar gospel verse."
+      ],
+      "prerequisites": [
+        "gospel-3-6-2-5-turnaround",
+        "secondary-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "I, vi, ii, V",
+          "body": [
+            "The vi chord is the most useful minor chord in the major key, because it can stand in for the tonic. I to vi to ii to V keeps the music moving by fifths from vi onward: A minor to D minor to G, and then back to C.",
+            "Add sevenths and ninths to each chord. C major 9, A minor 9, D minor 9, G13."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Am9",
+                "Dm9",
+                "G13"
+              ],
+              "caption": "I, vi, ii, V with extensions.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "III7 into vi",
+          "body": [
+            "A dominant on the third degree leads straight to vi. E7 resolves to A minor, and the G sharp in the E7 is the leading tone of A minor. The chord is a secondary dominant, V7 of vi.",
+            "I, III7, vi, V7 of V, V7, I is a long chain of dominants that all fall by fifths: E7, A minor, D7, G7, C."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "E7",
+                "Am7",
+                "D7",
+                "G7",
+                "C"
+              ],
+              "caption": "I, III7, vi, II7, V7, I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Putting it together",
+          "body": [
+            "A sixteen-bar verse can alternate the two ideas. Play I, vi, ii, V for the first four bars, and I, III7, vi, II7 and V for the next four. Each phrase uses a different route to the same place.",
+            "The change is slight, but it prevents the verse from sounding like a loop."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Am7",
+                "Dm7",
+                "G7",
+                "Cmaj7",
+                "E7",
+                "Am7",
+                "D7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "Two routes through the same turnaround.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "i_vi_ii_v",
+      "tags": [
+        "gospel",
+        "turnaround",
+        "vi chord",
+        "III7"
+      ]
+    },
+    {
+      "id": "gospel-circle-of-fifths-chains",
+      "title": "Chains round the circle of fifths",
+      "level": "advanced",
+      "summary": "Fall through the chords of the key by fifths, with or without passing dominants.",
+      "objectives": [
+        "Play I, IV, vii°, iii, vi, ii, V, I as a diatonic chain.",
+        "Replace some chords with dominants for a more urgent chain.",
+        "Count the chain backward from V to know where to start."
+      ],
+      "prerequisites": [
+        "gospel-passing-dominants",
+        "diatonic-harmony"
+      ],
+      "sections": [
+        {
+          "heading": "The diatonic circle",
+          "body": [
+            "Each chord of the key can lead to the one a fifth below it. In C the chain is C, F, B half-diminished, E minor, A minor, D minor, G, C. Every chord belongs to the key and each leads to the next.",
+            "The B half-diminished chord is the only unusual one, and a good way to replace it is with E7 for a stronger pull."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Fmaj7",
+                "Bm7b5",
+                "Em7",
+                "Am7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "The full chain of fifths in C major.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "With dominants",
+          "body": [
+            "Make some of the minor chords into dominants. Cmaj7, Fmaj7, Bm7b5, E7b9, Am9, D9, G13, Cmaj9. The E7 leads strongly to A minor, and the D9 leads strongly to G. The chain is then half diatonic and half dominant.",
+            "Each dominant makes the music lean forward, and the major seventh chords make it relax. The two kinds of chord alternate."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Fmaj7",
+                "Bm7b5",
+                "E7b9",
+                "Am9",
+                "D9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "A chain with dominants on iii and II.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Starting late",
+          "body": [
+            "You do not have to play the whole chain. Start the chain as close to the end as you like: the last four chords are Am7, Dm7, G7, C. The last two are G7 and C.",
+            "Count back from the chord you want to reach, down by fifths, and you will always know where to begin."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "The last four steps of the chain.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "diatonic_circle_of_fifths",
+      "tags": [
+        "gospel",
+        "circle of fifths",
+        "chains",
+        "cycle"
+      ]
+    },
+    {
+      "id": "gospel-line-cliches",
+      "title": "Line clichés in gospel",
+      "level": "advanced",
+      "summary": "Keep the chord and let one note move by half step through the chord.",
+      "objectives": [
+        "Play a major line cliché I, Imaj7, I7, I6.",
+        "Play a minor line cliché i, i(maj7), i7, i6.",
+        "Use a line cliché to fill a long chord."
+      ],
+      "prerequisites": [
+        "line-cliches-and-inner-voices",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "One note moving",
+          "body": [
+            "A line cliché holds a chord while one voice walks by half steps. The root and the fifth stay, and one voice falls by half steps from the root through the major 7th and the flat 7th to the 6th. The chord changes name at every step, but it is still the same chord.",
+            "The major version is C, C major 7, C7, C6. The inner voice runs B, B flat, A."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Cmaj7",
+                "C7",
+                "C6"
+              ],
+              "caption": "I, Imaj7, I7, I6: a falling inner voice in a major chord.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "In minor",
+          "body": [
+            "The minor line cliché starts with the minor triad and the line falls from the root to the major 7th, the minor 7th and the 6th. A minor, A minor major 7, A minor 7, A minor 6.",
+            "It is popular in slow, dramatic songs, and it fills a long chord with movement."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "AmMaj7",
+                "Am7",
+                "Am6"
+              ],
+              "caption": "i, i(maj7), i7, i6: the minor line cliché.",
+              "octave": 4,
+              "key": "A minor"
+            }
+          ]
+        },
+        {
+          "heading": "As a way to fill time",
+          "body": [
+            "Use a line cliché when a chord lasts two or four bars, and you want to keep the music alive without changing the harmony. Give each step one bar or one beat, depending on the tempo.",
+            "Follow it with the chord a fourth above: the line leads naturally into IV, or into the chord with the 6th as its third."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Cmaj7",
+                "C7",
+                "C6",
+                "F",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "A line cliché followed by IV and a full close.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "inner_major_line_cliche",
+      "tags": [
+        "gospel",
+        "line cliche",
+        "inner voice",
+        "chords"
+      ]
+    },
+    {
+      "id": "gospel-the-four-chord-family",
+      "title": "The IV chord and its relatives",
+      "level": "advanced",
+      "summary": "Colour the subdominant with sevenths, sixths and a dominant on the fourth degree.",
+      "objectives": [
+        "Play IV as a major 7th, a 6th and a dominant 9th.",
+        "Play IV over the dominant bass.",
+        "Use the dominant IV to prepare a return to I."
+      ],
+      "prerequisites": [
+        "gospel-two-five-to-the-four",
+        "extensions"
+      ],
+      "sections": [
+        {
+          "heading": "Three colours of IV",
+          "body": [
+            "The IV chord can take a major 7th for a dreamy colour, a 6th for a warm and settled colour, or a flat 7th for a bluesy colour. F major 7, F6 and F9 all sit on the same root with a different feeling.",
+            "In a long verse, change the colour each time the IV chord comes round, and the repetition will never sound the same."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Fmaj7",
+                "F6",
+                "Dm7",
+                "G7sus4",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "IV as major 7th, then as a 6th, then back home.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "IV over the dominant",
+          "body": [
+            "F over a G bass has the sound of G9sus4 without its fifth, and it is a good alternative to the plain G7. It has the colour of the IV and the function of V, so it connects the two chords.",
+            "Resolve it to G7 or to G, or go directly to C."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F/G",
+                "G7",
+                "C"
+              ],
+              "caption": "I, IV over V, V7, I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The dominant IV",
+          "body": [
+            "A dominant 9th on the IV is a blues sound: F9 in C. It is the IV chord played as a dominant, as in a twelve-bar blues, and it makes the IV sound more active.",
+            "C7, F9, C7, G13 is a full blues-gospel verse that uses dominant chords on every degree."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "F9",
+                "C7",
+                "G13",
+                "C7"
+              ],
+              "caption": "I7, IV9, I7, V13, I7.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "IV chord",
+        "subdominant",
+        "colour"
+      ]
+    },
+    {
+      "id": "gospel-tonic-substitutions",
+      "title": "Tonic substitutions: iii and vi over a C bass",
+      "level": "advanced",
+      "summary": "Play the minor chords on the third and sixth degrees over a tonic bass to colour the home chord.",
+      "objectives": [
+        "Play Em7 and Am7 over a C bass.",
+        "Name the resulting chords as Cmaj7 and C6.",
+        "Use them to keep a long tonic chord moving."
+      ],
+      "prerequisites": [
+        "slash-chords-and-pedal-points",
+        "gospel-slash-chord-colours"
+      ],
+      "sections": [
+        {
+          "heading": "Three chords, one bass",
+          "body": [
+            "The chords on the third and sixth degrees share two notes with the tonic. When they are played over a C bass they make tonic chords with extra notes: E minor 7 over C is C major 7, and A minor 7 over C is C6.",
+            "The bass does not move. Only the right-hand chord changes, and the harmony stays on the tonic while the colour changes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Em7/C",
+                "Am7/C",
+                "C"
+              ],
+              "caption": "A C bass with C, Cmaj7, C6 and C sounds above it.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A long tonic",
+          "body": [
+            "A long tonic chord can be filled in this way for a full four bars. C for one bar, E minor 7 over C for one bar, A minor 7 over C for one bar, and C for a bar.",
+            "Keep the voicings close. The right hand moves by one or two notes, and the left hand holds the bass."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Em7/C",
+                "Am9/C",
+                "Cmaj9"
+              ],
+              "caption": "The same plan with a major 9 and a minor 9.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Leading on",
+          "body": [
+            "After a long tonic, lead to the subdominant. The last of the substitute chords, the A minor 7, is the same as the C6. From there the motion to F or to D minor is natural, because it shares notes with both.",
+            "The substitutes also work in the middle of a phrase, between I and IV."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Em7/C",
+                "Am7/C",
+                "Fmaj7",
+                "G7",
+                "C"
+              ],
+              "caption": "A filled tonic followed by IV, V and I.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "triad_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "tonic",
+        "slash chords",
+        "substitution"
+      ]
+    },
+    {
+      "id": "gospel-twelve-eight-ballad-feel",
+      "title": "The 12/8 gospel ballad",
+      "level": "advanced",
+      "summary": "Play slow gospel in 12/8, where each beat divides into three and the chords roll like waves.",
+      "objectives": [
+        "Count 12/8 as four beats of three.",
+        "Play a four-chord progression across four bars of 12/8.",
+        "Sustain a chord for two bars and arrive on the next beat."
+      ],
+      "prerequisites": [
+        "waltz-and-compound-time-progressions",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "Four beats of three",
+          "body": [
+            "12/8 has four main beats, and each is divided into three. You count it one-and-a, two-and-a, three-and-a, four-and-a. The rolling triple feel is the basis of many slow gospel songs and of soul ballads.",
+            "The chords usually change on the first beat of the bar, and sometimes on the third. Play the left hand on beats one and three and let the right hand fill in the threes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G/B",
+                "Am7",
+                "F"
+              ],
+              "caption": "I, V6, vi7, IV in 12/8, one chord a bar.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                4
+              ],
+              "time_signature": [
+                12,
+                8
+              ],
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Longer chords",
+          "body": [
+            "A slow ballad gives some chords two bars, to let the singer breathe. Hold the chord, and play small decorations on beats two and four.",
+            "When a chord lasts two bars, change the voicing in the second bar so the harmony does not stand still."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "A phrase in 12/8 with a long final chord.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                12,
+                8
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Picking the tempo",
+          "body": [
+            "A gospel ballad is slow, so slow that the second half of each beat is a surprise. Count the three small notes of each beat and your playing will stay even.",
+            "Feel the four main beats, but know that the eighth notes are the unit. If the eighth notes are steady, the whole feel is steady."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "A7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "A turnaround in 12/8.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 60
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "twelve_eight_worship_i_v_vi_iv",
+      "tags": [
+        "gospel",
+        "12/8",
+        "ballad",
+        "compound time"
+      ]
+    },
+    {
+      "id": "gospel-six-eight-hymn-feel",
+      "title": "The 6/8 hymn and slow march",
+      "level": "advanced",
+      "summary": "Play gospel in 6/8, two big beats of three, for hymns and slow marches.",
+      "objectives": [
+        "Count 6/8 as two beats of three.",
+        "Play I, IV, I, V in 6/8 as a vamp.",
+        "Use a minor progression in 6/8 for a prayerful sound."
+      ],
+      "prerequisites": [
+        "waltz-and-compound-time-progressions",
+        "gospel-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "Two beats of three",
+          "body": [
+            "6/8 is felt in two beats, and each beat divides into three. You count it one-two-three, four-five-six, with the stress on one and four. It is the swing of a slow march or a lullaby, and many hymns are written in it.",
+            "The left hand plays the bass on one and four. The right hand fills in the other four eighth notes in a steady rock."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F/C",
+                "C",
+                "G7"
+              ],
+              "caption": "A four-bar vamp in 6/8.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3
+              ],
+              "time_signature": [
+                6,
+                8
+              ],
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "In minor",
+          "body": [
+            "A minor key in 6/8 has a prayerful and sorrowful sound. A minor, F, C, G is the usual progression: vi, IV, I, V in C, or i, VI, III, VII in A minor.",
+            "Keep the playing quiet, and give the chords space. A rock in the right hand and a steady bass are enough."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "A minor progression in 6/8.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                6,
+                8
+              ],
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Going to the shout",
+          "body": [
+            "A hymn in 6/8 can build into a shout. Speed up, add a bass walk, and put 7ths on the chords: C7, F7, C7, G7. The same feel becomes a lively praise.",
+            "The change is gradual, and the left hand drives it. A steady bass makes the faster tempo feel natural."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "F7",
+                "C7",
+                "G7"
+              ],
+              "caption": "A shout vamp in 6/8.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "loop": true,
+              "tempo": 110
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "vamp_six_eight_gospel_i_iv_i_v",
+      "tags": [
+        "gospel",
+        "6/8",
+        "hymn",
+        "compound time"
+      ]
+    },
+    {
+      "id": "gospel-shuffle-and-praise-break",
+      "title": "The shuffle and the praise break",
+      "level": "advanced",
+      "summary": "Drive a fast gospel song with a triplet shuffle and a four-chord praise break.",
+      "objectives": [
+        "Feel a shuffle as long and short notes in a triplet.",
+        "Play a praise break on four dominant chords.",
+        "Lift the energy with the left hand."
+      ],
+      "prerequisites": [
+        "gospel-twelve-eight-ballad-feel",
+        "vamping-in-styles"
+      ],
+      "sections": [
+        {
+          "heading": "Long and short",
+          "body": [
+            "A shuffle plays the first and third notes of each triplet, and rests on the second. The result is a long note followed by a short one, with a swing that makes people move. It sits in 12/8 at a quick tempo.",
+            "Count each beat as one-two-three and play on the one and the three of every group. The short note is the one you leave out in the middle."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "F7",
+                "C7",
+                "G7"
+              ],
+              "caption": "A shuffle vamp in 12/8.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "loop": true,
+              "tempo": 96
+            }
+          ]
+        },
+        {
+          "heading": "The praise break",
+          "body": [
+            "A praise break is a short, fast section where the music drives the congregation to its feet. It is usually four chords repeated over and over. The chords are dominants, and the repetition builds energy.",
+            "I7, IV7, I7, V7 is the most common one. Play it for as long as the leader calls for."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "F7",
+                "C7",
+                "G7"
+              ],
+              "caption": "I7, IV7, I7, V7: a praise break.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true,
+              "tempo": 132
+            }
+          ]
+        },
+        {
+          "heading": "Driving from the left hand",
+          "body": [
+            "The left hand does the driving. Keep the bass in a steady pattern, with the root on the first beat and the fifth on the third. The right hand plays short chords on the off-beats.",
+            "Play every bar the same way. The power of the break comes from the steadiness, not from variation."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C9",
+                "F9",
+                "C9",
+                "G9"
+              ],
+              "caption": "The same break with 9th chords.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true,
+              "tempo": 132
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "vamp_gospel_shout_i_iv_i_v",
+      "tags": [
+        "gospel",
+        "shuffle",
+        "praise break",
+        "vamp"
+      ]
+    },
+    {
+      "id": "gospel-shout-rhythms-and-anticipations",
+      "title": "Shout rhythms and anticipations",
+      "level": "advanced",
+      "summary": "Play the chord a half beat early so the groove leans forward.",
+      "objectives": [
+        "Split a bar into half-bar chords.",
+        "Anticipate the next chord by an eighth note.",
+        "Keep the pulse steady while the chords push forward."
+      ],
+      "prerequisites": [
+        "syncopation-and-anticipation",
+        "gospel-shout-and-embellished-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Half-bar chords",
+          "body": [
+            "In a shout, the chords change fast. Two chords in a bar, each half a bar long, give the music a busy, driving feel. The harmony is simple, but the rhythm of the changes carries the energy.",
+            "Count the bar and place the chord on beat one and beat three. The second chord arrives exactly half way through."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C9",
+                "F9",
+                "C9",
+                "G13"
+              ],
+              "caption": "A shout with chords of different lengths.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                0.5,
+                0.5,
+                1
+              ],
+              "tempo": 104
+            }
+          ]
+        },
+        {
+          "heading": "Anticipation",
+          "body": [
+            "An anticipation plays the next chord an eighth note before it is due. The listener hears the new chord on the and of the beat before, and the bar seems to lean forward. It is the heartbeat of gospel shout playing.",
+            "Anticipate the chord that comes on beat one by playing it on the and of four. The effect is a push into the next bar."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/E",
+                "F",
+                "F/A",
+                "G",
+                "G/B",
+                "C",
+                "C"
+              ],
+              "caption": "A shout in half-bar chords.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                1,
+                1
+              ],
+              "tempo": 104
+            }
+          ]
+        },
+        {
+          "heading": "Keeping time",
+          "body": [
+            "While the chords push forward, the pulse must not move. Tap your foot on every beat, and make sure the anticipated chords fall between the taps, not on them.",
+            "Practise with a metronome on beats two and four. If the anticipations stay locked to the click, the groove will be steady."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "Cmaj7",
+                "Cmaj7"
+              ],
+              "caption": "A turnaround with a push at the end.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                0.5,
+                0.5,
+                1,
+                1
+              ],
+              "tempo": 96
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "rhythm",
+        "syncopation",
+        "anticipation"
+      ]
+    },
+    {
+      "id": "gospel-left-hand-bounce-and-bass-patterns",
+      "title": "The gospel left hand: bounce and bass lines",
+      "level": "advanced",
+      "summary": "Drive the band from the left hand with octaves, fifths and a walking line.",
+      "objectives": [
+        "Play a root-fifth bounce under a four-chord vamp.",
+        "Connect chords with a stepwise walking bass.",
+        "Leave space for the bass player when there is one."
+      ],
+      "prerequisites": [
+        "left-hand-bass-patterns",
+        "accompaniment-patterns"
+      ],
+      "sections": [
+        {
+          "heading": "Root and fifth",
+          "body": [
+            "The simplest gospel left hand plays the root of the chord on beat one and the fifth on beat three. Add an octave on beat one for more weight. The pattern is steady and it supports every chord.",
+            "Play the pattern with a slight accent on beat two and four in the right hand, and the groove will have a backbeat."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/E",
+                "F",
+                "G"
+              ],
+              "caption": "I, I/3, IV, V with a rising bass.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Walking between chords",
+          "body": [
+            "When one chord is about to change to another, walk to the new root by step. From C to F, play C, D, E on the last three beats and land on F. The walk fills the gap and leads the ear.",
+            "Use the notes of the scale for the walk, and add a chromatic note when it leads to a chord tone."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/E",
+                "F",
+                "F/A",
+                "G",
+                "G/B",
+                "C",
+                "C"
+              ],
+              "caption": "Half-bar chords with the bass walking by step.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5
+            }
+          ]
+        },
+        {
+          "heading": "Making room",
+          "body": [
+            "If a bass player is present, the left hand should not duplicate the line. Play higher, in thirds and sixths, or play only on the off-beats. The two hands and the bass guitar must fit together.",
+            "In a trio, agree who plays the walk. Two walking lines in different registers are one too many."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Am7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "A turnaround with the left hand playing off the beat.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true,
+              "tempo": 100
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "left hand",
+        "bass",
+        "groove"
+      ]
+    },
+    {
+      "id": "gospel-intros-and-building-a-vamp",
+      "title": "Intros and building a vamp",
+      "level": "advanced",
+      "summary": "Start a song with a simple chord idea, and grow it into a full vamp.",
+      "objectives": [
+        "Open a song with a short, quiet introduction.",
+        "Build the vamp by adding notes, not chords.",
+        "Count the band in and set the tempo with the vamp."
+      ],
+      "prerequisites": [
+        "vamping-in-styles",
+        "worship-piano"
+      ],
+      "sections": [
+        {
+          "heading": "A short opening",
+          "body": [
+            "A gospel introduction is short, two or four bars. It sets the key, the tempo and the mood of the song before the singer starts. The simplest intro is the last two bars of the chorus, or the vamp played softly.",
+            "Use an add9 or a sus chord for the first chord. It opens the sound without committing to the song's harmony yet."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cadd9",
+                "Fadd9",
+                "Cadd9",
+                "G"
+              ],
+              "caption": "A quiet four-bar introduction.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 72
+            }
+          ]
+        },
+        {
+          "heading": "Building the vamp",
+          "body": [
+            "Start the vamp with the root and the fifth alone. The next time round, add the third. The next, add the seventh, then the ninth. The chords do not change, but the sound gets bigger with every pass.",
+            "Add rhythm in the same way: first whole notes, then half notes, then quarter notes, then eighth notes. When the vamp is full, the leader will know it is time to sing."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "The basic vamp.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true,
+              "tempo": 96
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Fmaj9",
+                "Cmaj9",
+                "G13"
+              ],
+              "caption": "The same vamp with full colour.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true,
+              "tempo": 96
+            }
+          ]
+        },
+        {
+          "heading": "Setting the tempo",
+          "body": [
+            "The vamp is also how you set the tempo for the singers and the band. Play it at the speed of the song, and play it steadily for at least two rounds. If the tempo is wrong the leader will tell you, and you can adjust.",
+            "Never change the tempo while the singer is on a long note. Wait until the phrase has ended."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Dm7",
+                "G7",
+                "Cmaj7"
+              ],
+              "caption": "A turnaround to lead into the singer.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 88
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "vamp_i_iv_worship",
+      "tags": [
+        "gospel",
+        "intro",
+        "vamp",
+        "arranging"
+      ]
+    },
+    {
+      "id": "gospel-fills-and-call-and-response",
+      "title": "Fills and call and response",
+      "level": "advanced",
+      "summary": "Answer the singer's phrase with a short run, and leave space when the voice is singing.",
+      "objectives": [
+        "Use the blues scale for a gospel fill.",
+        "Land the fill on a chord tone of the next chord.",
+        "Play only in the gaps between vocal phrases."
+      ],
+      "prerequisites": [
+        "pentatonic-and-blues-scales",
+        "gospel-walkups-and-runs"
+      ],
+      "sections": [
+        {
+          "heading": "Call and response",
+          "body": [
+            "Gospel is full of call and response. The singer or the leader sings a line, and the congregation or the instruments answer. The pianist's fill is an answer: short, in the gap, and finishing before the next phrase begins.",
+            "A fill does not repeat the melody. It adds a comment: a run, a chord hit or a short lick."
+          ],
+          "examples": [
+            {
+              "type": "scale",
+              "root": "C",
+              "scale": "major_blues",
+              "caption": "The C major blues scale: a gospel fill takes its notes from here.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Minor-flavoured fills",
+          "body": [
+            "Mix the minor pentatonic with the major to get the sound of gospel. The flat third in a major-key fill is the blue note. It is played briefly, passing, and moves to the major third.",
+            "End the fill on a chord tone of the chord that is coming. The listener hears the fill as part of the harmony."
+          ],
+          "examples": [
+            {
+              "type": "scale",
+              "root": "C",
+              "scale": "minor_pentatonic",
+              "caption": "The C minor pentatonic scale: the source of the blue notes.",
+              "octave": 4
+            }
+          ]
+        },
+        {
+          "heading": "Leaving space",
+          "body": [
+            "A good accompanist plays less when the singer sings and more when the singer stops. Keep the chords soft and sustained under the voice. Save the fills for the end of the phrase.",
+            "Count the length of the singer's phrase and plan the fill to fit exactly in the gap."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "A phrase with fills in the gaps at the end of each line.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 76
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "scale_construct",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "fills",
+        "call and response",
+        "blues scale"
+      ]
+    },
+    {
+      "id": "gospel-accompanying-a-vocalist",
+      "title": "Accompanying a vocalist",
+      "level": "advanced",
+      "summary": "Support a singer with steady harmony, clear changes and room to breathe.",
+      "objectives": [
+        "Choose a key that suits the singer.",
+        "Support the voice with sustained chords and clear bass notes.",
+        "Follow the singer through changes of tempo."
+      ],
+      "prerequisites": [
+        "harmonizing-a-melody",
+        "accompaniment-patterns"
+      ],
+      "sections": [
+        {
+          "heading": "Choosing the key",
+          "body": [
+            "The key decides how the singer sounds. Ask for the highest and lowest notes of the song, and choose a key that puts the highest note near the top of the singer's comfortable range. It may be a different key from the one in the book.",
+            "Transpose before the rehearsal, not during it. Practise the song in the new key until it is as easy as the original."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Am7",
+                "F",
+                "G"
+              ],
+              "caption": "A simple progression to learn in any key.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "loop": true,
+              "tempo": 66
+            }
+          ]
+        },
+        {
+          "heading": "Steady support",
+          "body": [
+            "Under the voice, play sustained chords with the bass clear. Change the chord on the beat, and make sure the singer can find the new note. Avoid busy playing that competes with the melody.",
+            "If the singer's pitch drifts, play the root of each chord on the beat so that the singer can find it again."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G/B",
+                "Am7",
+                "F",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "A steady line of chords under a melody.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                4,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 66
+            }
+          ]
+        },
+        {
+          "heading": "Following",
+          "body": [
+            "A singer may slow down at the end of a phrase, hold a note, or rush. Watch and listen. Be ready to wait, and play the next chord only when the singer has finished.",
+            "A good accompanist is never ahead of the singer. The chord should arrive just as the singer needs it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "C/E",
+                "Dm7",
+                "C/G",
+                "G7sus4",
+                "G7",
+                "C"
+              ],
+              "caption": "A phrase with a long wait on the sus chord before the end.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 60
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "accompaniment",
+        "vocalist",
+        "arranging"
+      ]
+    },
+    {
+      "id": "gospel-reharmonizing-a-hymn",
+      "title": "Reharmonizing a hymn",
+      "level": "expert",
+      "summary": "Take a plain I, IV, V hymn and give every bar a richer chord without losing the tune.",
+      "objectives": [
+        "Replace plain chords with extended chords.",
+        "Add passing dominants and tritone substitutes.",
+        "Keep the melody note inside every new chord."
+      ],
+      "prerequisites": [
+        "reharmonization-techniques",
+        "gospel-passing-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "The plain version",
+          "body": [
+            "Most hymns are built from I, IV and V with a few ii and vi chords. The harmony is simple and clear, and it serves the tune well. Reharmonizing means keeping the melody and replacing the chords.",
+            "Start by playing the plain chords, so the new chords can be compared with them."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7",
+                "C"
+              ],
+              "caption": "A plain I, IV, I, V7, I hymn.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Richer chords",
+          "body": [
+            "Replace each chord with a richer one that contains the same melody note. C becomes C major 9, F becomes F major 9, and G7 becomes G13. Add a ii before the V and a passing dominant before the ii.",
+            "The new line is Cmaj9, Fmaj9, E minor 7, A7 flat 9, D minor 9, G13, Cmaj9. It is the same hymn with a wider range of colour."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Fmaj9",
+                "Em7",
+                "A7b9",
+                "Dm9",
+                "G13",
+                "Cmaj9"
+              ],
+              "caption": "The hymn reharmonized with passing dominants and extensions.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        },
+        {
+          "heading": "Checking the melody",
+          "body": [
+            "Before using a new chord, check the melody note. If the melody is on a chord tone or an acceptable extension, the chord fits. If the melody is a flat 9 on a major chord, the chord is wrong.",
+            "Play the melody over the new chords slowly. The harmony should enrich it and not fight it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "E7",
+                "Am",
+                "D7",
+                "G",
+                "C"
+              ],
+              "caption": "A simple reharmonization with passing dominants.",
+              "octave": 4,
+              "key": "C major"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "substitution",
+          "difficulty": "expert",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "hymn",
+        "reharmonization",
+        "arranging"
+      ]
     }
   ]
 }
