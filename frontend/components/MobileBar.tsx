@@ -42,7 +42,7 @@ export function MobileBar({
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
         }}
-        className="m-0 mr-auto h-dvh max-h-none w-72 max-w-[85vw] bg-bg p-0 text-fg backdrop:bg-black/50"
+        className="ks-drawer m-0 mr-auto h-dvh max-h-none w-72 max-w-[85vw] bg-bg p-0 text-fg shadow-2xl"
       >
         <div className="flex h-full flex-col gap-4 overflow-y-auto p-4">
           <div className="flex items-center justify-between">

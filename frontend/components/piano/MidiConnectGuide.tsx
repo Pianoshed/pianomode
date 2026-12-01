@@ -12,7 +12,7 @@ const STEPS: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: "Open Keystudy in Chrome or Edge",
+    title: "Open MyPianoBuddy in Chrome or Edge",
     body: "These browsers can talk to MIDI keyboards. Safari and all iPhone/iPad browsers cannot, so use a computer or an Android phone.",
   },
   {
@@ -53,7 +53,7 @@ export function MidiConnectGuide({ className = "", defaultOpen = false }: { clas
 
       <div className="ks-details-body space-y-6 border-t border-line px-4 pb-5 pt-4 text-sm">
         <p className="max-w-[64ch] text-muted">
-          Any digital piano or MIDI keyboard with USB or Bluetooth works. Keystudy only listens to the keys you press; it does not change anything on your piano.
+          Any digital piano or MIDI keyboard with USB or Bluetooth works. MyPianoBuddy only listens to the keys you press; it does not change anything on your piano.
         </p>
 
         <ol className="space-y-3">

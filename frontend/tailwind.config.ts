@@ -14,6 +14,7 @@ const config: Config = {
         fg: token("fg"),
         muted: token("muted"),
         accent: token("accent"),
+        gold: token("gold"),
         "accent-fg": token("accentfg"),
         "accent-soft": token("accentsoft"),
         danger: token("danger"),
@@ -37,7 +38,7 @@ const config: Config = {
       },
       animation: { "subscribe-pulse": "subscribe-pulse 2s ease-out infinite" },
       fontFamily: {
-        sans: ['"Schibsted Grotesk Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ['"Manrope Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },

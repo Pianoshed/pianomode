@@ -6,7 +6,7 @@ export function groupSecret(secret: string): string {
 /** The recovery codes as a text file the person can keep. */
 export function recoveryCodesText(codes: readonly string[], account: string): string {
   return [
-    "Keystudy recovery codes",
+    "MyPianoBuddy recovery codes",
     `Account: ${account}`,
     "",
     "Each code works once, if you lose your authenticator app.",

@@ -17,7 +17,7 @@ function RecoveryCodes({ codes, account, onDone }: { codes: string[]; account: s
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "keystudy-recovery-codes.txt";
+    a.download = "mypianobuddy-recovery-codes.txt";
     a.click();
     URL.revokeObjectURL(url);
   }

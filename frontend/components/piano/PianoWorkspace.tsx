@@ -33,7 +33,7 @@ const TABS: { id: Tab; label: string }[] = [
 const TAB_HELP: Record<Tab, string> = {
   chord: "Choose a root note and chord type to see which keys to press, with bass and right-hand notes marked.",
   scale: "Choose a key and scale to see its notes on the keyboard and the suggested fingering for each hand.",
-  identify: "Play keys on screen or on your piano and Keystudy names the chord you are holding.",
+  identify: "Play keys on screen or on your piano and MyPianoBuddy names the chord you are holding.",
 };
 const LABEL_CHOICES: { value: LabelMode; label: string }[] = [
   { value: "c", label: "C keys with octave" },
@@ -490,7 +490,7 @@ export function PianoWorkspace() {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Card title="Theory on the keys" tag={<LevelTag level="beginner" compact />} help="Pick a chord or scale to see exactly which keys to press, or play keys and let Keystudy name them.">
+        <Card title="Theory on the keys" tag={<LevelTag level="beginner" compact />} help="Pick a chord or scale to see exactly which keys to press, or play keys and let MyPianoBuddy name them.">
           <div role="tablist" aria-label="Theory tools" className="mb-5 flex flex-wrap gap-1 border-b border-line">
             {TABS.map((t, i) => (
               <button

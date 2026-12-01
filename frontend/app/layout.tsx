@@ -1,18 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: { default: "Keystudy", template: "%s · Keystudy" },
-  description: "A piano practice workspace: keyboard, lessons, MIDI and chord analysis.",
+  title: { default: "MyPianoBuddy", template: "%s · MyPianoBuddy" },
+  description: "Learn, practice, play. A piano practice workspace: keyboard, lessons, MIDI and chord analysis.",
+  applicationName: "MyPianoBuddy",
 };
 
 // Fill the phone edge to edge (including behind the notch, kept clear with safe-area padding) and
 // never let the page be zoomed out wider than the screen.
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F3EB" },
+    { media: "(prefers-color-scheme: dark)", color: "#150929" },
+  ],
+};
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Per-request nonce from middleware.ts. Reading it makes pages render per request.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Check, Lock } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Brand } from "@/components/Brand";
+import { Brand, Tagline } from "@/components/Brand";
 import { KeyStrip } from "@/components/KeyStrip";
 import { NavIcon } from "@/components/NavIcon";
 import { LegalLinks } from "@/components/legal/LegalLinks";
@@ -14,7 +14,7 @@ import type { IconName } from "@/lib/nav";
 import { getCurrentUser } from "@/lib/user";
 
 export const metadata: Metadata = {
-  title: { absolute: "Keystudy: learn piano by seeing every note" },
+  title: { absolute: "MyPianoBuddy: learn, practice, play piano" },
   description:
     "Chords, scales and melodies on an 88-key keyboard you can play. Start free, upgrade for the Practice Room, MIDI Studio, Audio Analyzer and every lesson.",
 };
@@ -73,7 +73,7 @@ function Cell({ value, locked }: { value: string | boolean; locked?: boolean }) 
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 py-12 sm:py-16">
+    <section id={id} aria-labelledby={`${id}-title`} className="ks-reveal scroll-mt-6 py-12 sm:py-16">
       <h2 id={`${id}-title`} className="max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h2>
       {intro ? <p className="mt-3 max-w-[60ch] text-lg text-muted">{intro}</p> : null}
       <div className="mt-8">{children}</div>
@@ -115,7 +115,7 @@ export default async function LandingPage() {
             Stop guessing which keys. See them, hear them, play them.
           </h1>
           <p className="ks-rise ks-d1 mt-5 max-w-[56ch] text-lg text-muted">
-            Keystudy puts every chord, scale and melody on a keyboard you can play, with left and right hands colour-coded.
+            MyPianoBuddy puts every chord, scale and melody on a keyboard you can play, with left and right hands colour-coded.
             Learn what to press, then practise it until it sticks.
           </p>
           <div className="ks-rise ks-d2 mt-8 flex flex-wrap items-center gap-3">
@@ -222,7 +222,7 @@ export default async function LandingPage() {
         </Section>
 
         {mode !== "full" ? (
-          <section aria-labelledby="final-title" className="mb-12 rounded-2xl border border-line bg-surface p-6 sm:p-10">
+          <section aria-labelledby="final-title" className="ks-reveal mb-12 rounded-2xl border border-line bg-surface p-6 sm:p-10">
             <h2 id="final-title" className="max-w-[26ch] text-2xl font-extrabold tracking-tight sm:text-3xl">
               {mode === "guest" ? "Your first chord is free. Make it today." : "Ready for the whole studio?"}
             </h2>
@@ -238,7 +238,7 @@ export default async function LandingPage() {
           </section>
         ) : null}
       </main>
-      <footer className="pt-2"><LegalLinks /></footer>
+      <footer className="space-y-3 border-t border-line pt-6"><Tagline /><LegalLinks /></footer>
     </div>
   );
 }

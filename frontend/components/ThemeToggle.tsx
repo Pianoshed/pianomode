@@ -15,9 +15,19 @@ const OPTIONS: { value: ThemeChoice; label: string; Icon: typeof Sun }[] = [
   { value: "dark", label: "Dark", Icon: Moon },
 ];
 
+let themingTimer: number | undefined;
+
 function apply(choice: ThemeChoice) {
   const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.dataset.theme = resolveTheme(choice, dark);
+  const root = document.documentElement;
+  // Ease the colours for a moment (see .ks-theming in globals.css), then drop the class so
+  // nothing else is slowed down. People who prefer reduced motion get an instant switch.
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("ks-theming");
+    window.clearTimeout(themingTimer);
+    themingTimer = window.setTimeout(() => root.classList.remove("ks-theming"), 400);
+  }
+  root.dataset.theme = resolveTheme(choice, dark);
 }
 
 export function ThemeToggle() {
