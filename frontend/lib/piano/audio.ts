@@ -235,7 +235,7 @@ export class PianoAudio {
   schedule(events: readonly ScheduledEvent[], tempo: number, layers: readonly Layer[], velocity = 84): Playback {
     const ctx = this.ctx;
     if (!ctx) return { stop: () => undefined, seconds: 0 };
-    const spb = 60 / Math.min(400, Math.max(20, tempo));
+    const spb = 60 / Math.min(400, Math.max(5, tempo)); // slow practice speeds go well below 20
     const t0 = ctx.currentTime + 0.06;
     const voices: Voice[] = [];
     let end = 0;

@@ -9,6 +9,7 @@ import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { failureText } from "@/lib/api";
 import { type AnalyzeResponse, type Grid, type Hand, type Prefer, analyzeMidi } from "@/lib/midi/api";
+import { SoundPanel } from "@/components/piano/SoundPanel";
 import { SaveToLibrary } from "@/components/library/SaveToLibrary";
 import { getItem, getItemFile } from "@/lib/library/api";
 import { restoreMidiProject, serializeMidiProject } from "@/lib/library/midiProject";
@@ -45,7 +46,7 @@ import {
 } from "@/lib/midi/studio";
 import { PianoAudio, type Playback } from "@/lib/piano/audio";
 import { keyFor } from "@/lib/piano/keys";
-import { DEFAULT_PREFS, type Prefs, loadPrefs } from "@/lib/piano/prefs";
+import { DEFAULT_PREFS, type Prefs, loadPrefs, savePrefs } from "@/lib/piano/prefs";
 import { useStickyScrollPadding } from "@/lib/useStickyScrollPadding";
 import { ChordTimeline } from "./ChordTimeline";
 import { PianoRoll } from "./PianoRoll";
@@ -61,6 +62,11 @@ const HAND_FILTERS: { value: HandFilter; label: string }[] = [
   { value: "R", label: "Right hand only" },
 ];
 const card = "rounded-xl border border-line bg-surface p-5";
+/** Playback speed as a share of the written tempo. Slow speeds are for learning a chord by ear. */
+const SPEED_MIN = 0.25;
+const SPEED_MAX = 1.5;
+const SPEED_PRESETS = [0.25, 0.5, 0.75, 1] as const;
+const speedText = (s: number) => `${Math.round(s * 100)}%`;
 
 function defaultStates(p: ParsedMidi): Record<number, TrackState> {
   return Object.fromEntries(p.tracks.filter((t) => t.noteCount > 0).map((t) => [t.index, { hand: null, muted: t.drumsOnly, solo: false } as TrackState]));
@@ -93,6 +99,9 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
   const [time, setTime] = useState(0);
   const [audioProblem, setAudioProblem] = useState<string | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  const [prefsLoaded, setPrefsLoaded] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [sustain, setSustain] = useState(false);
   const [dragging, setDragging] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -101,7 +110,18 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
   const audioRef = useRef<PianoAudio | null>(null);
   const run = useRef<{ startedAt: number; base: number; scheduledUntil: number; pbs: Playback[]; timer: number; raf: number } | null>(null);
   const audio = useCallback(() => (audioRef.current ??= new PianoAudio()), []);
-  useEffect(() => setPrefs(loadPrefs(window.localStorage)), []);
+  useEffect(() => {
+    setPrefs(loadPrefs(window.localStorage));
+    setPrefsLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (prefsLoaded) savePrefs(window.localStorage, prefs);
+  }, [prefsLoaded, prefs]);
+  useEffect(() => {
+    audio().setVolume(prefs.volume);
+    audio().setTuning(prefs.a4);
+  }, [audio, prefs.volume, prefs.a4]);
+  useEffect(() => audio().setSustain(sustain), [audio, sustain]);
 
   // ------------------------------------------------------------------ derived data
   const win: Window | null = useMemo(() => {
@@ -130,8 +150,8 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
   const serverKey = JSON.stringify([fromBar, edits, grid, prefer, keyChoice, tracks.map((t) => [t.index, trackStates[t.index]?.muted ?? false, trackStates[t.index]?.solo ?? false])]);
 
   // ------------------------------------------------------------------ playback
-  const live = useRef({ notes: notesH, filter: handFilter, layers: prefs.layers, total });
-  live.current = { notes: notesH, filter: handFilter, layers: prefs.layers, total };
+  const live = useRef({ notes: notesH, filter: handFilter, layers: prefs.layers, total, speed });
+  live.current = { notes: notesH, filter: handFilter, layers: prefs.layers, total, speed };
 
   const stopPlayback = useCallback(() => {
     const r = run.current;
@@ -158,21 +178,26 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
       const base = from >= live.current.total - 0.05 ? 0 : from;
       const r = { startedAt: performance.now(), base, scheduledUntil: base, pbs: [] as Playback[], timer: 0, raf: 0 };
       run.current = r;
-      const clock = () => base + (performance.now() - r.startedAt) / 1000;
+      // `speed` is fixed for the length of a run (changing it restarts from the same place), so the
+      // song clock is simply real time scaled by it.
+      const speed = live.current.speed;
+      const clock = () => base + (speed * (performance.now() - r.startedAt)) / 1000;
       // Notes are handed to the audio engine about a second ahead, a little at a time: it limits
       // how many voices it keeps when notes are scheduled, so scheduling a whole piece would cut
       // the early notes off.
       const pump = () => {
         if (run.current !== r) return;
         const { events, until } = pumpEvents(live.current.notes, r.scheduledUntil, clock(), live.current.filter);
-        if (events.length) r.pbs.push(a.schedule(events, 60, live.current.layers));
+        // Events are in song seconds. At 60 "beats" a minute one beat is one song second, and the
+        // tempo passed on is scaled by the speed, so 50% speed stretches every gap to twice as long.
+        if (events.length) r.pbs.push(a.schedule(events, 60 * speed, live.current.layers));
         r.scheduledUntil = until;
         if (until < live.current.total + 1) r.timer = window.setTimeout(pump, PUMP_MS);
       };
       let lastShown = -1;
       const tick = () => {
         if (run.current !== r) return;
-        const t = Math.max(base, clock() - AUDIO_LATENCY_SEC);
+        const t = Math.max(base, clock() - AUDIO_LATENCY_SEC * speed);
         if (t >= live.current.total + 0.15) {
           stopPlayback();
           setTime(0);
@@ -200,6 +225,15 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
     if (run.current) void startPlayback(Math.max(0, time));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [handFilter]);
+
+  // Changing the speed while playing carries on from the same place at the new speed.
+  const lastSpeed = useRef(speed);
+  useEffect(() => {
+    if (lastSpeed.current === speed) return;
+    lastSpeed.current = speed;
+    if (run.current) void startPlayback(Math.max(0, time));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [speed]);
 
   const sound = useCallback(
     async (notes: readonly number[], seconds: number) => {
@@ -499,6 +533,27 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
                     {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
                     {playing ? "Stop" : "Play"}
                   </button>
+                  <label className="flex items-center gap-2 text-sm">
+                    <span className="font-medium">Speed</span>
+                    <input
+                      type="range"
+                      min={SPEED_MIN}
+                      max={SPEED_MAX}
+                      step={0.05}
+                      value={speed}
+                      aria-label="Playback speed"
+                      onChange={(e) => setSpeed(Math.round(Number(e.target.value) * 20) / 20)}
+                      className="w-28 accent-[rgb(var(--c-accent))]"
+                    />
+                    <span className="w-10 tabular-nums text-muted">{speedText(speed)}</span>
+                  </label>
+                  <div role="group" aria-label="Speed presets" className="flex gap-1">
+                    {SPEED_PRESETS.map((p) => (
+                      <button key={p} type="button" aria-pressed={speed === p} onClick={() => setSpeed(p)} className={buttonStyles({ variant: speed === p ? "primary" : "secondary" })}>
+                        {speedText(p)}
+                      </button>
+                    ))}
+                  </div>
                   <select aria-label="Which hand to hear" className={`${selectClass} w-44`} value={handFilter} onChange={(e) => setHandFilter(e.target.value as HandFilter)}>
                     {HAND_FILTERS.map((h) => <option key={h.value} value={h.value}>{h.label}</option>)}
                   </select>
@@ -633,6 +688,23 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
                     setPrefer(c.prefer);
                   }}
                 />
+
+                <section aria-label="Sound" className={card}>
+                  <h2 className="mb-3 text-base font-semibold">Sound</h2>
+                  <p className="mb-3 text-xs text-muted">Pick the instruments used for playback and for the keys above. Use the Speed control to slow the music down while you learn a chord.</p>
+                  <SoundPanel
+                    layers={prefs.layers}
+                    volume={prefs.volume}
+                    sustain={sustain}
+                    onLayers={(layers) => setPrefs((p) => ({ ...p, layers }))}
+                    onVolume={(volume) => setPrefs((p) => ({ ...p, volume }))}
+                    onSustain={setSustain}
+                    onStop={() => {
+                      stopPlayback();
+                      setSustain(false);
+                    }}
+                  />
+                </section>
 
                 <section aria-label="Key and settings" className={`${card} space-y-4`}>
                   <div>
