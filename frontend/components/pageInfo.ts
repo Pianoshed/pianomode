@@ -33,6 +33,11 @@ export const PAGE_INFO = {
     tags: ["Loop", "Slow down"],
     tip: "Slow enough to play it cleanly is the right speed. Raise the tempo only once it feels easy.",
   },
+  scores: {
+    level: "advanced",
+    tags: ["1,400+ scores", "Free", "Export .mid"],
+    tip: "Preview at 50% speed first. When a score feels right, download it or open it in the MIDI Studio to see each chord.",
+  },
   progressions: {
     level: "beginner",
     tags: ["Voicings", "Both hands"],

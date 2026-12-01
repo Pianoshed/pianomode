@@ -44,6 +44,7 @@ import {
   windowFrom,
   withHands,
 } from "@/lib/midi/studio";
+import { findScore, scoreFileName, scoreToMidi } from "@/lib/scores/catalog";
 import { PianoAudio, type Playback } from "@/lib/piano/audio";
 import { keyFor } from "@/lib/piano/keys";
 import { DEFAULT_PREFS, type Prefs, loadPrefs, savePrefs } from "@/lib/piano/prefs";
@@ -72,7 +73,7 @@ function defaultStates(p: ParsedMidi): Record<number, TrackState> {
   return Object.fromEntries(p.tracks.filter((t) => t.noteCount > 0).map((t) => [t.index, { hand: null, muted: t.drumsOnly, solo: false } as TrackState]));
 }
 
-export function MidiStudio({ projectId }: { projectId?: string } = {}) {
+export function MidiStudio({ projectId, scoreId }: { projectId?: string; scoreId?: string } = {}) {
   const [fileName, setFileName] = useState<string | null>(null);
   const [project, setProject] = useState<{ id: string; title: string } | null>(null);
   const [projectLoading, setProjectLoading] = useState(Boolean(projectId));
@@ -360,6 +361,16 @@ export function MidiStudio({ projectId }: { projectId?: string } = {}) {
       setProjectLoading(false);
     })();
   }, [projectId, loadBuffer]);
+  // A score chosen in the Score Library: write its MIDI file here and show it.
+  const scoreRequested = useRef(false);
+  useEffect(() => {
+    if (!scoreId || projectId || scoreRequested.current) return;
+    scoreRequested.current = true;
+    const s = findScore(scoreId);
+    if (!s) return setLoadError("That score could not be found in the Score Library.");
+    const bytes = scoreToMidi(s);
+    void loadBuffer(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer, scoreFileName(s));
+  }, [scoreId, projectId, loadBuffer]);
   const loadExample = async () => {
     const res = await fetch("/examples/c-am-f-g.mid");
     if (!res.ok) return setLoadError("The example could not be loaded.");

@@ -14,6 +14,7 @@ describe("navigation", () => {
     for (const s of [
       "dashboard",
       "piano",
+      "scores",
       "learn",
       "progressions",
       "theory",

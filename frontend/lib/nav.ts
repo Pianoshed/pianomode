@@ -59,6 +59,12 @@ export const NAV_SECTIONS: readonly NavSection[] = [
         summary: "An 88-key keyboard you can play, with chords and notes shown on the keys.",
       },
       {
+        slug: "scores",
+        label: "Score Library",
+        icon: "midi",
+        summary: "Over a thousand free advanced MIDI scores to preview, export and learn.",
+      },
+      {
         slug: "practice",
         access: "paid",
         label: "Practice Room",
