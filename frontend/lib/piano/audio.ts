@@ -12,7 +12,7 @@ const LOOKAHEAD = 1.5;
 const PUMP_MS = 80;
 /** Oscillators are what cost CPU, not notes: a choir note is ten of them, a bell eight. Capping the
  *  total keeps big chords and layered sounds from overloading the audio thread (crackle, lag). */
-const MAX_OSCILLATORS = 140;
+const MAX_OSCILLATORS = 240;
 /** A decaying note is silent (-80 dB) after this many time constants; it is stopped then even if
  *  the key is still held, instead of burning CPU on a note nobody can hear. */
 const SILENT_AFTER_TAU = 9;
@@ -21,6 +21,8 @@ class Voice {
   private readonly oscillators: OscillatorNode[] = [];
   private readonly releaseGain: GainNode;
   private ended = false;
+  /** True once a release is scheduled and has begun, so the note is only a fading tail. */
+  releasedAt = Infinity;
   readonly midi: number;
   readonly when: number; // audio-clock second the note starts sounding
   /** How many oscillators this note costs. */
@@ -88,6 +90,7 @@ class Voice {
   /** Let go at `when` (audio-clock seconds). */
   release(when: number, seconds = this.plan.release): void {
     if (this.ended) return;
+    this.releasedAt = Math.min(this.releasedAt, when);
     this.releaseGain.gain.setValueAtTime(1, when);
     this.releaseGain.gain.setTargetAtTime(0, when, seconds / 4);
     const stopAt = when + seconds * 1.4 + 0.05;
@@ -215,11 +218,21 @@ export class PianoAudio {
       return total > MAX_OSCILLATORS;
     };
     while (overBudget()) {
+      // Fading tails go first (nobody hears them go); a note still being held is the last resort,
+      // so fast passages keep every note that is meant to sound.
       let victim: Voice | undefined;
       for (const v of this.all) {
-        if (v.when <= ctx.currentTime + 0.01) {
+        if (v.releasedAt <= ctx.currentTime && v.when <= ctx.currentTime + 0.01) {
           victim = v;
           break;
+        }
+      }
+      if (!victim) {
+        for (const v of this.all) {
+          if (v.when <= ctx.currentTime + 0.01) {
+            victim = v;
+            break;
+          }
         }
       }
       if (!victim) break;
