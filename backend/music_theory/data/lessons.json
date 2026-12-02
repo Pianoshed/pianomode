@@ -515,7 +515,9 @@
               ],
               "caption": "The seven diatonic triads of C major, with their Roman numerals.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 88,
+              "lead": false
             }
           ]
         },
@@ -581,7 +583,15 @@
               ],
               "caption": "I-IV-V-I in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -593,7 +603,15 @@
               ],
               "caption": "I-V-vi-IV in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -604,7 +622,15 @@
               ],
               "caption": "ii-V-I with seventh chords in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 92,
+              "vamp": "praise",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -657,7 +683,9 @@
               ],
               "caption": "Authentic cadence in C major: V to I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 76,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -667,7 +695,10 @@
               ],
               "caption": "Plagal cadence in C major: IV to I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 64,
+              "lead": true
             }
           ]
         },
@@ -685,7 +716,15 @@
               ],
               "caption": "A half cadence ends on V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -695,7 +734,10 @@
               ],
               "caption": "Deceptive cadence: V to vi.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 72,
+              "lead": true
             }
           ]
         }
@@ -825,7 +867,10 @@
               ],
               "caption": "I, V7/V, V in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 80,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -836,7 +881,15 @@
               ],
               "caption": "I, V7/vi, vi in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -884,7 +937,15 @@
               ],
               "caption": "The minor iv borrowed into C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -896,7 +957,15 @@
               ],
               "caption": "Flat VI and flat VII borrowed into C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -1525,7 +1594,10 @@
               ],
               "caption": "ii-V-I as written.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 68,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -1536,7 +1608,15 @@
               ],
               "caption": "The same, with the tritone substitute for V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -1794,7 +1874,9 @@
                 "E"
               ],
               "caption": "The tonic chords of five keys, each a fifth above the last. Each key has one more sharp than the one before.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 96,
+              "lead": true
             }
           ]
         },
@@ -1831,7 +1913,9 @@
               ],
               "caption": "A circle progression in C major: vi7, ii7, V7, Imaj7. Each root falls by a fifth.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": false
             }
           ]
         }
@@ -2264,7 +2348,15 @@
                 "G7"
               ],
               "caption": "Dm7 to G7: the IV7 chord in the key of D Dorian contains the raised sixth (B).",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 92,
+              "vamp": "praise",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -2661,7 +2753,15 @@
               ],
               "caption": "The ii-V-I in C: one bebop scale for each chord.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -2713,7 +2813,9 @@
               ],
               "caption": "I-IV-V-I in C.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 64,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -2724,7 +2826,15 @@
                 "G"
               ],
               "caption": "I-IV-V-I in G: the same progression a fifth higher.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -2735,7 +2845,15 @@
                 "Bb"
               ],
               "caption": "I-IV-V-I in Bb.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -2825,7 +2943,10 @@
                 "G7"
               ],
               "caption": "The skeleton of a blues: I7, IV7, I7, V7.",
-              "octave": 4
+              "octave": 4,
+              "pattern": "alberti",
+              "tempo": 76,
+              "lead": true
             }
           ]
         },
@@ -2905,7 +3026,15 @@
               ],
               "caption": "I-V-vi-IV.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -2916,7 +3045,15 @@
               ],
               "caption": "ii-V-I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 92,
+              "vamp": "praise",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -2927,7 +3064,10 @@
                 "E"
               ],
               "caption": "i-VII-VI-V: the Andalusian cadence.",
-              "octave": 4
+              "octave": 4,
+              "pattern": "one_five_three",
+              "tempo": 92,
+              "lead": true
             }
           ]
         },
@@ -3010,7 +3150,10 @@
               ],
               "caption": "Root position for every chord: the hand has to travel up and down the keyboard.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "alberti",
+              "tempo": 64,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -3328,7 +3471,9 @@
               ],
               "caption": "A ii-V-I in C. Follow the guide tones: C to B, then F to E.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -3411,7 +3556,11 @@
               "time_signature": [
                 4,
                 4
-              ]
+              ],
+              "vamp": "laidback",
+              "tempo": 80,
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -3471,7 +3620,11 @@
               "time_signature": [
                 4,
                 4
-              ]
+              ],
+              "vamp": "drive",
+              "tempo": 104,
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4232,7 +4385,15 @@
               ],
               "caption": "I-V-vi-IV.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 72,
+              "vamp": "pad",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4244,7 +4405,15 @@
               ],
               "caption": "vi-IV-I-V: the same chords starting on the minor.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 72,
+              "vamp": "pad",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4256,7 +4425,15 @@
               ],
               "caption": "IV-I-V-vi.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 76,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -4277,7 +4454,15 @@
               ],
               "caption": "I-vi-IV-V: the 1950s progression.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4289,7 +4474,10 @@
               ],
               "caption": "I-IV-V-IV: a rock riff progression.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "down_up",
+              "tempo": 92,
+              "lead": true
             }
           ]
         },
@@ -4310,7 +4498,15 @@
               ],
               "caption": "I-bVI-bVII-I: the rock cadence.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "root_octave",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4322,7 +4518,15 @@
               ],
               "caption": "I-bVII-IV-I: Mixolydian rock.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 72,
+              "vamp": "pad",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -4380,7 +4584,15 @@
               ],
               "caption": "A worship loop in C: I-V-vi-IV.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4392,7 +4604,10 @@
               ],
               "caption": "I-vi-IV-V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "down_up",
+              "tempo": 96,
+              "lead": true
             }
           ]
         },
@@ -4478,7 +4693,15 @@
               ],
               "caption": "I-iii-IV-V: the top line can climb E, G, A, B.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -4499,7 +4722,10 @@
               ],
               "caption": "IV-iv-I: the plagal motion with a minor iv.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 88,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -4510,7 +4736,9 @@
               ],
               "caption": "bVII-IV-I: the backdoor ending.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 92,
+              "lead": true
             }
           ]
         },
@@ -4530,7 +4758,15 @@
               ],
               "caption": "vii° - V7/vi - vi in C: the 7-3-6.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4639,7 +4875,15 @@
                 "G7"
               ],
               "caption": "The skeleton of a minor blues: i7, iv7, i7, V7.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 92,
+              "vamp": "praise",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -4711,7 +4955,15 @@
                 "Am"
               ],
               "caption": "i-iv-V-i in A minor.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -4731,7 +4983,15 @@
                 "E"
               ],
               "caption": "i-VII-VI-V: the Andalusian cadence.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4742,7 +5002,9 @@
                 "G"
               ],
               "caption": "i-VI-III-VII.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -4762,7 +5024,15 @@
                 "A"
               ],
               "caption": "i-iv-V-I with a Picardy third.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 96,
+              "vamp": "bossa",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -4839,7 +5109,15 @@
               ],
               "caption": "A deceptive cadence: V7 goes to vi.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58,
+              "vamp": "shuffle",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -4864,7 +5142,9 @@
               ],
               "caption": "The Pachelbel progression in C: I-V-vi-iii-IV-I-IV-V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": true
             }
           ]
         },
@@ -4884,7 +5164,9 @@
                 "E"
               ],
               "caption": "The Romanesca in A minor: III-VII-i-V.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 84,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -4953,7 +5235,15 @@
               ],
               "caption": "A major ii-V-I in C.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4963,7 +5253,9 @@
                 "Cm7"
               ],
               "caption": "A minor ii-V-i in C minor.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 68,
+              "lead": true
             }
           ]
         },
@@ -4984,7 +5276,9 @@
               ],
               "caption": "I-vi-ii-V in C.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 80,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -4996,7 +5290,15 @@
               ],
               "caption": "I-V7/ii-ii-V: the secondary dominant version.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -5016,7 +5318,9 @@
               ],
               "caption": "A tritone substitution: Db7 replaces G7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 72,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -5027,7 +5331,10 @@
               ],
               "caption": "The backdoor ii-V: iv7-bVII7-I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "down_up",
+              "tempo": 80,
+              "lead": true
             }
           ]
         }
@@ -5106,7 +5413,15 @@
               ],
               "caption": "A ii-V-I with a flat nine on the dominant.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5117,7 +5432,15 @@
               ],
               "caption": "The same progression with a sharp nine.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -5189,7 +5512,15 @@
                 "Am6"
               ],
               "caption": "A minor line cliché: the line moves A, G, F#.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -5210,7 +5541,15 @@
               ],
               "caption": "I-I+-I6-IV: the inner line climbs G, G#, A on the way to IV.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 62,
+              "vamp": "juju",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -5274,7 +5613,9 @@
               ],
               "caption": "I - #i°7 - ii7 - V7: a bossa-style turnaround.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 80,
+              "lead": false
             },
             {
               "type": "chord",
@@ -5302,7 +5643,14 @@
               ],
               "caption": "A common-tone diminished chord: I - i°7 - I - V - I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true
             }
           ]
         },
@@ -5389,7 +5737,14 @@
               ],
               "caption": "A bossa phrase: Imaj7, II7, ii7, bII7, Imaj7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true
             },
             {
               "type": "sequence",
@@ -5476,7 +5831,15 @@
                 "Bb"
               ],
               "caption": "The Phrygian progression: i-bII-bIII-bII.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "scale",
@@ -5542,7 +5905,15 @@
               ],
               "caption": "I-bIII-bVI-bVII: cinematic mediants.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -5562,7 +5933,15 @@
                 "F"
               ],
               "caption": "i-III-VII-VI in A minor.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5574,7 +5953,9 @@
               ],
               "caption": "I-bIII-bVII-IV in C.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": true
             }
           ]
         },
@@ -5599,7 +5980,15 @@
                 "D"
               ],
               "caption": "I-II: the Lydian vamp.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -5684,7 +6073,15 @@
               ],
               "caption": "Imaj9-iii7-vi9-ii9.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5696,7 +6093,10 @@
               ],
               "caption": "ii9-V13-Imaj9-vi9.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up",
+              "tempo": 76,
+              "lead": true
             }
           ]
         },
@@ -5991,7 +6391,11 @@
               "time_signature": [
                 12,
                 8
-              ]
+              ],
+              "vamp": "rolling12",
+              "tempo": 54,
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -6007,7 +6411,11 @@
               "time_signature": [
                 6,
                 8
-              ]
+              ],
+              "vamp": "lift68",
+              "tempo": 60,
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -6084,7 +6492,10 @@
               ],
               "caption": "A diatonic walk-up from I to IV.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "down_up",
+              "tempo": 80,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -6098,7 +6509,9 @@
               ],
               "caption": "A chromatic walk-up from I to IV: diminished chords fill the half steps.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": false
             }
           ]
         },
@@ -6278,7 +6691,9 @@
               ],
               "caption": "The three chords your five-finger positions will later fit into.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 88,
+              "lead": true
             }
           ]
         }
@@ -6387,7 +6802,9 @@
                 "Cm"
               ],
               "caption": "C major, then C minor. Only the middle note moved down.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 68,
+              "lead": false
             },
             {
               "type": "sequence",
@@ -6396,7 +6813,15 @@
                 "Am"
               ],
               "caption": "Same change on A: the third drops by a half step.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -6536,7 +6961,15 @@
                 "C"
               ],
               "caption": "Sus2, then sus4, then the plain major chord.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 72,
+              "vamp": "pad",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -6617,7 +7050,10 @@
                 "Am7"
               ],
               "caption": "Same notes; the root you hear changes the name.",
-              "octave": 4
+              "octave": 4,
+              "pattern": "alberti",
+              "tempo": 96,
+              "lead": true
             }
           ]
         }
@@ -6898,7 +7334,10 @@
               ],
               "caption": "Starts on C: feels major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 92,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -6910,7 +7349,15 @@
               ],
               "caption": "Starts on Am: feels minor, same chords.",
               "octave": 4,
-              "key": "A minor"
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "root_octave",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -6965,7 +7412,15 @@
               ],
               "caption": "I, IV, V, I in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "root_octave",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -6977,7 +7432,15 @@
               ],
               "caption": "The same pattern in G major.",
               "octave": 4,
-              "key": "G major"
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 84,
+              "vamp": "pulse",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -6998,7 +7461,10 @@
               ],
               "caption": "A variation: I, V, IV, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 68,
+              "lead": true
             }
           ]
         }
@@ -7068,7 +7534,9 @@
               ],
               "caption": "Practise one chord change at a time, then join them.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 76,
+              "lead": true
             }
           ]
         }
@@ -7140,7 +7608,10 @@
               ],
               "caption": "The minor iv chord borrowed into C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "alberti",
+              "tempo": 64,
+              "lead": true
             }
           ]
         }
@@ -7215,7 +7686,15 @@
               ],
               "caption": "Try playing these with the fewest finger movements.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -7289,7 +7768,9 @@
               ],
               "caption": "A ii-V-I made of ninth chords.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": true
             }
           ]
         }
@@ -7338,7 +7819,15 @@
               ],
               "caption": "Sus4 resolves to the third, then to the tonic.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 96,
+              "vamp": "bossa",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -7359,7 +7848,15 @@
               ],
               "caption": "A floating loop built on sus chords.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -7574,7 +8071,10 @@
                 4,
                 4
               ],
-              "tempo": 90
+              "tempo": 90,
+              "vamp": "bossa",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -7600,7 +8100,10 @@
                 4,
                 4
               ],
-              "tempo": 100
+              "tempo": 100,
+              "vamp": "praise",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -7653,7 +8156,10 @@
                 4,
                 4
               ],
-              "tempo": 110
+              "tempo": 110,
+              "vamp": "bossa",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -7717,7 +8223,15 @@
               ],
               "caption": "ii-V-i in C minor.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 62,
+              "vamp": "juju",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -7737,7 +8251,15 @@
               ],
               "caption": "Same progression with a flat nine.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -7792,7 +8314,15 @@
               ],
               "caption": "A simple harmonization using I, IV, V7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -7814,7 +8344,14 @@
               ],
               "caption": "A fuller harmonization with vi and ii.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         }
@@ -7974,7 +8511,15 @@
               ],
               "caption": "A chorus lift: IV, V, iii, vi.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8025,7 +8570,15 @@
               ],
               "caption": "I, IV, V7, I in G major.",
               "octave": 4,
-              "key": "G major"
+              "key": "G major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -8046,7 +8599,15 @@
               ],
               "caption": "The same pattern in C.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8095,7 +8656,15 @@
               ],
               "caption": "Em is the pivot; D7 then pulls to G.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 92,
+              "vamp": "praise",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -8118,7 +8687,10 @@
               ],
               "caption": "C major, then V7 of G leads to G major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 88,
+              "lead": true
             }
           ]
         }
@@ -8172,7 +8744,15 @@
               ],
               "caption": "The original.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -8184,7 +8764,10 @@
               ],
               "caption": "With IV replaced by ii and the last I by vi.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 92,
+              "lead": true
             }
           ]
         },
@@ -8205,7 +8788,15 @@
               ],
               "caption": "A circle of substitutions: iii, vi, ii, V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 80,
+              "vamp": "laidback",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8275,7 +8866,15 @@
               ],
               "caption": "ii, then V with an upper-structure triad, then I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8323,7 +8922,9 @@
               ],
               "caption": "Original ii-V-I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 76,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -8355,7 +8956,15 @@
               ],
               "caption": "Dm7, Abm7, Db7, Cmaj7: a ii-V built on the substitute.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8404,7 +9013,15 @@
               ],
               "caption": "The backdoor ii-V-I in C.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -8427,7 +9044,14 @@
               ],
               "caption": "Front door then back door.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         }
@@ -8564,7 +9188,15 @@
               ],
               "caption": "A basic turnaround.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -8576,7 +9208,15 @@
               ],
               "caption": "Reharmonized with tritone substitutes.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -8597,7 +9237,15 @@
               ],
               "caption": "A secondary dominant added: A7 leads to Dm7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8659,7 +9307,10 @@
                 4,
                 4
               ],
-              "tempo": 100
+              "tempo": 100,
+              "vamp": "funk",
+              "lead": true,
+              "loop": false
             }
           ]
         },
@@ -8683,7 +9334,9 @@
               ],
               "caption": "Chromatic colour chords typical of ragtime.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": true
             }
           ]
         }
@@ -8764,7 +9417,15 @@
               ],
               "caption": "Extended chords for a fuller gospel sound.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -8838,7 +9499,10 @@
               ],
               "caption": "A slow turnaround for ballad playing.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up",
+              "tempo": 76,
+              "lead": true
             }
           ]
         }
@@ -8975,7 +9639,9 @@
               ],
               "caption": "C major to G major using V7/V as the lead-in.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": true
             }
           ]
         },
@@ -8999,7 +9665,10 @@
               ],
               "caption": "A rising key change by step.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 80,
+              "lead": true
             }
           ]
         }
@@ -9053,7 +9722,9 @@
               ],
               "caption": "Tonic to the mediants and back.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -9074,7 +9745,15 @@
               ],
               "caption": "Mysterious film harmony.",
               "octave": 4,
-              "key": "A minor"
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -9208,7 +9887,15 @@
               ],
               "caption": "iv, German sixth (sounds like Ab7), V, i.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -9229,7 +9916,15 @@
               ],
               "caption": "A short phrase ending on the German sixth and dominant.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -9305,7 +10000,15 @@
               ],
               "caption": "A minor-key vamp with extended chords.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -9388,7 +10091,9 @@
                 4
               ],
               "tempo": 120,
-              "loop": true
+              "loop": true,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         }
@@ -9438,7 +10143,10 @@
               ],
               "caption": "I9, IV9, I9, V13.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "alberti",
+              "tempo": 72,
+              "lead": true
             }
           ]
         },
@@ -9462,7 +10170,14 @@
               ],
               "caption": "A jazz-blues pattern with a passing diminished chord.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         }
@@ -9538,7 +10253,14 @@
               ],
               "caption": "The first five chords, as a loop of pairs.",
               "octave": 4,
-              "key": "B major"
+              "key": "B major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "afrobeat_fela",
+              "lead": true
             }
           ]
         }
@@ -9593,7 +10315,15 @@
               ],
               "caption": "The original: I, IV, V, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -9605,7 +10335,10 @@
               ],
               "caption": "Its negative: i, v, iv, i.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 80,
+              "lead": true
             }
           ]
         },
@@ -9626,7 +10359,15 @@
               ],
               "caption": "A mix of original and negative chords.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "afrobeat_fela",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -9676,7 +10417,14 @@
               ],
               "caption": "A chain of ii-Vs that lands on I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true
             }
           ]
         },
@@ -9772,7 +10520,15 @@
               ],
               "caption": "Parallel movement typical of modal jazz.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -9829,7 +10585,15 @@
               ],
               "caption": "Four ways to alter the dominant.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -9849,7 +10613,9 @@
               ],
               "caption": "ii-V-I with an altered dominant.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 92,
+              "lead": true
             }
           ]
         }
@@ -9904,7 +10670,15 @@
               ],
               "caption": "A simple tune frame to arrange.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -9925,7 +10699,15 @@
               ],
               "caption": "A tag with chromatic mediants.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -9975,7 +10757,10 @@
               ],
               "caption": "Original: I, VI7, ii, V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "alberti",
+              "tempo": 76,
+              "lead": true
             }
           ]
         },
@@ -9997,7 +10782,14 @@
               ],
               "caption": "One possible reharmonization.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 98,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         }
@@ -10049,7 +10841,9 @@
               ],
               "caption": "I, V7/ii, ii7, V7, I: A7 leads to D minor.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 72,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -10063,7 +10857,9 @@
               ],
               "caption": "I, V7/vi, vi7, V7/V, V7, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -10114,7 +10910,14 @@
               ],
               "caption": "A7b9 into Dm9, then G13 into Cmaj9.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true
             }
           ]
         }
@@ -10174,7 +10977,14 @@
               ],
               "caption": "I, #i°7, ii7, #ii°7, iii7, IV: a diminished chord on every sharp.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true
             }
           ]
         },
@@ -10196,7 +11006,14 @@
               ],
               "caption": "iii7, bIII°7, ii7, bII°7, I6/4: a descending passing line.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         },
@@ -10218,7 +11035,14 @@
               ],
               "caption": "A short passing diminished chord inside a I, ii, V, I turn.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         }
@@ -10583,7 +11407,14 @@
               ],
               "caption": "I, bVI7 as a substitute for V7/ii, ii7, bII7, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true
             }
           ]
         },
@@ -10606,7 +11437,14 @@
               ],
               "caption": "The same ii, V, I played first with V7 and then with the tritone substitute.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "afrobeat_fela",
+              "lead": true
             }
           ]
         }
@@ -10665,7 +11503,14 @@
               ],
               "caption": "A side-step up a half step and back, then ii, V, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true
             }
           ]
         },
@@ -10686,7 +11531,9 @@
               ],
               "caption": "A slide from below into ii, then the tritone substitute into I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 80,
+              "lead": false
             }
           ]
         },
@@ -10708,7 +11555,14 @@
               ],
               "caption": "A side-step on IV in F major.",
               "octave": 4,
-              "key": "F major"
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "shout",
+              "lead": true
             }
           ]
         }
@@ -10766,7 +11620,14 @@
               ],
               "caption": "iii7, VI7, ii7, V7, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         },
@@ -10788,7 +11649,14 @@
               ],
               "caption": "The turnaround with extensions and a flat 9.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 62,
+              "vamp": "juju",
+              "lead": true
             },
             {
               "type": "sequence",
@@ -10801,7 +11669,14 @@
               ],
               "caption": "The turnaround with sharp 9s.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58,
+              "vamp": "shuffle",
+              "lead": true
             }
           ]
         },
@@ -10825,7 +11700,14 @@
               ],
               "caption": "I, IV, then the turnaround back to I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true
             }
           ]
         }
@@ -10913,7 +11795,15 @@
               ],
               "caption": "ii7, V7#5, I: the raised fifth climbs to the third.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -10924,7 +11814,15 @@
               ],
               "caption": "The same move one step round, ii, V, I in G.",
               "octave": 4,
-              "key": "G major"
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -11012,7 +11910,15 @@
               ],
               "caption": "I, ii7/IV, I7 (V7/IV), IV: a ii-V to the four.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -11033,7 +11939,15 @@
               ],
               "caption": "The same ii-V to IV with extensions.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -11058,7 +11972,14 @@
               ],
               "caption": "I, ii-V to IV, iv, I6/4, V7, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true
             }
           ]
         }
@@ -11255,7 +12176,10 @@
               ],
               "caption": "I, ii, iii, IV, V13, I with sevenths and ninths.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -11299,7 +12223,14 @@
               ],
               "caption": "A plain climb with a 6/9 ending.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 62,
+              "vamp": "juju",
+              "lead": true
             }
           ]
         }
@@ -11356,7 +12287,15 @@
               ],
               "caption": "IV, bVII7, I: the backdoor cadence.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -11376,7 +12315,15 @@
               ],
               "caption": "iv7, bVII7, I: the backdoor ii-V.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -11387,7 +12334,15 @@
               ],
               "caption": "The same cadence with extensions.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -11411,7 +12366,14 @@
               ],
               "caption": "A backdoor close followed by a V7 close.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true
             }
           ]
         }
@@ -11470,7 +12432,14 @@
               ],
               "caption": "iii7, bIII°7, ii7, bII°7, I: a descending chain.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         },
@@ -11495,7 +12464,14 @@
               ],
               "caption": "The chain followed by ii, V, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true
             }
           ]
         },
@@ -11517,7 +12493,14 @@
               ],
               "caption": "The same chain a fifth below, in F major.",
               "octave": 4,
-              "key": "F major"
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true
             }
           ]
         }
@@ -11608,7 +12591,15 @@
               ],
               "caption": "ii7, V7sus4, V7, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -11620,7 +12611,15 @@
               ],
               "caption": "ii9, V7sus4, V13, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -11644,7 +12643,14 @@
               ],
               "caption": "Each chord is suspended before it is resolved.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58,
+              "vamp": "shuffle",
+              "lead": true
             }
           ]
         }
@@ -11742,7 +12748,14 @@
                 "Db"
               ],
               "caption": "A ii-V of the new key leads up from C to D flat.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true
             }
           ]
         },
@@ -11830,7 +12843,14 @@
                 "D"
               ],
               "caption": "The ii-V of D leads up a whole step from C.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true
             }
           ]
         },
@@ -11853,7 +12873,10 @@
                 "D"
               ],
               "caption": "A suspended dominant builds the wait.",
-              "octave": 4
+              "octave": 4,
+              "pattern": "one_five_three",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -11976,7 +12999,9 @@
                 "Db"
               ],
               "caption": "Cdim7 pivots from C up a half step to D flat.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 80,
+              "lead": false
             }
           ]
         },
@@ -12070,7 +13095,9 @@
                 "G"
               ],
               "caption": "Am7 is vi in C and ii in G; D7 and G confirm the new key.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -12094,7 +13121,9 @@
                 "Am"
               ],
               "caption": "A move from C major to its relative minor, A minor.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -12309,7 +13338,9 @@
                 "E"
               ],
               "caption": "B7 leads from C up a major third to E.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 64,
+              "lead": true
             }
           ]
         },
@@ -12334,7 +13365,9 @@
                 "Ab"
               ],
               "caption": "Eb7 leads from C up a major third to A flat.",
-              "octave": 4
+              "octave": 4,
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -12755,7 +13788,9 @@
               ],
               "caption": "6/9 chords with a 13th chord on the dominant.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 64,
+              "lead": false
             },
             {
               "type": "sequence",
@@ -12769,7 +13804,10 @@
               ],
               "caption": "add9 chords with a suspended dominant.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "down_up",
+              "tempo": 96,
+              "lead": true
             }
           ]
         },
@@ -12789,7 +13827,15 @@
               ],
               "caption": "ii9, V13, then a 6/9 ending.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -12811,7 +13857,9 @@
               ],
               "caption": "I, vi9, ii9, V13, I with 6/9 chords.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 76,
+              "lead": true
             }
           ]
         }
@@ -12871,7 +13919,10 @@
               ],
               "caption": "sus2 chords resolving to triads.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "alberti",
+              "tempo": 92,
+              "lead": true
             }
           ]
         },
@@ -12893,7 +13944,10 @@
               ],
               "caption": "add9 and sus chords as gentle clusters.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up",
+              "tempo": 72,
+              "lead": true
             }
           ]
         },
@@ -12914,7 +13968,10 @@
               ],
               "caption": "The same idea in D major.",
               "octave": 4,
-              "key": "D major"
+              "key": "D major",
+              "pattern": "up_down",
+              "tempo": 96,
+              "lead": true
             }
           ]
         }
@@ -12972,7 +14029,14 @@
               ],
               "caption": "I13, IV13, I13, V13, I13: dominant chords on every degree.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "afrobeat_fela",
+              "lead": true
             }
           ]
         },
@@ -13013,7 +14077,9 @@
               ],
               "caption": "A 13th chord sliding down by half steps.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 80,
+              "lead": true
             }
           ]
         }
@@ -13070,7 +14136,15 @@
               ],
               "caption": "vi11, ii11, V13, I with deep minor chords.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -13113,7 +14187,14 @@
               ],
               "caption": "iii9, vi9, ii9, V13, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58,
+              "vamp": "shuffle",
+              "lead": true
             }
           ]
         }
@@ -13400,7 +14481,15 @@
               ],
               "caption": "I, bVII, IV, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -13421,7 +14510,9 @@
               ],
               "caption": "I, bVI, bVII, I: a lift to the tonic.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 92,
+              "lead": true
             }
           ]
         },
@@ -13444,7 +14535,14 @@
               ],
               "caption": "I, IV, iv, bVI, bVII, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true
             }
           ]
         }
@@ -13505,7 +14603,14 @@
               ],
               "caption": "I, IV, V7, vi, IV, V7, I: a deceptive cadence then a true close.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true
             }
           ]
         },
@@ -13528,7 +14633,14 @@
               ],
               "caption": "I, IV, V7, bVI, bVII, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58,
+              "vamp": "shuffle",
+              "lead": true
             }
           ]
         },
@@ -13551,7 +14663,14 @@
               ],
               "caption": "ii7, V7, vi, ii7, V7, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         }
@@ -13609,7 +14728,14 @@
               ],
               "caption": "V7 to I, then the amen: IV to I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         },
@@ -13629,7 +14755,15 @@
               ],
               "caption": "IV, iv, I: the minor twist.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -13668,7 +14802,14 @@
               ],
               "caption": "A two-fold amen with a minor twist and a 6/9 close.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true
             }
           ]
         }
@@ -13726,7 +14867,9 @@
               ],
               "caption": "I, vi, ii, V: the basic turnaround.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": false
             }
           ]
         },
@@ -13747,7 +14890,15 @@
               ],
               "caption": "I, VI7, ii, V: the turnaround with a dominant on VI.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -13759,7 +14910,15 @@
               ],
               "caption": "The same turnaround with a flat 9 and extensions.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -13780,7 +14939,9 @@
               ],
               "caption": "I, bIII7, bVI7, bII7: a chromatic turnaround.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 92,
+              "lead": true
             }
           ]
         }
@@ -13841,7 +15002,9 @@
               ],
               "caption": "A cadence followed by a repeated amen as a tag.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": true
             }
           ]
         },
@@ -13861,7 +15024,15 @@
               ],
               "caption": "bVII, IV, I: a closing tag.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -13963,7 +15134,9 @@
               ],
               "caption": "ii9, V7b9, I: a flat 9 on the dominant.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": false
             },
             {
               "type": "sequence",
@@ -13974,7 +15147,15 @@
               ],
               "caption": "iiø7, V7b9, i9: the same chord in a minor ii-V-i.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -13994,7 +15175,9 @@
               ],
               "caption": "ii9, V7#9, I9: a sharp 9 with a blues resolution.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 88,
+              "lead": false
             }
           ]
         },
@@ -14014,7 +15197,10 @@
               ],
               "caption": "ii7, V7alt, I.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up_down",
+              "tempo": 64,
+              "lead": true
             }
           ]
         }
@@ -14072,7 +15258,15 @@
               ],
               "caption": "i7, iv7, V7b9, i7 in A minor.",
               "octave": 4,
-              "key": "A minor"
+              "key": "A minor",
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 62,
+              "vamp": "juju",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -14094,7 +15288,10 @@
               ],
               "caption": "i, VI, iiø7, V7b9, i in A minor.",
               "octave": 4,
-              "key": "A minor"
+              "key": "A minor",
+              "pattern": "down_up",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -14120,7 +15317,10 @@
                 4,
                 4
               ],
-              "loop": true
+              "loop": true,
+              "vamp": "montuno",
+              "tempo": 100,
+              "lead": true
             }
           ]
         }
@@ -14178,7 +15378,15 @@
               ],
               "caption": "I, vi, ii, V with extensions.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -14236,7 +15444,14 @@
               ],
               "caption": "Two routes through the same turnaround.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         }
@@ -14298,7 +15513,9 @@
               ],
               "caption": "The full chain of fifths in C major.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": true
             }
           ]
         },
@@ -14323,7 +15540,10 @@
               ],
               "caption": "A chain with dominants on iii and II.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "alberti",
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -14344,7 +15564,15 @@
               ],
               "caption": "The last four steps of the chain.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -14402,7 +15630,10 @@
               ],
               "caption": "I, Imaj7, I7, I6: a falling inner voice in a major chord.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 76,
+              "lead": true
             }
           ]
         },
@@ -14423,7 +15654,10 @@
               ],
               "caption": "i, i(maj7), i7, i6: the minor line cliché.",
               "octave": 4,
-              "key": "A minor"
+              "key": "A minor",
+              "pattern": "up",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -14448,7 +15682,14 @@
               ],
               "caption": "A line cliché followed by IV and a full close.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         }
@@ -14509,7 +15750,14 @@
               ],
               "caption": "IV as major 7th, then as a 6th, then back home.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true
             }
           ]
         },
@@ -14558,7 +15806,10 @@
               ],
               "caption": "I7, IV9, I7, V13, I7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up",
+              "tempo": 68,
+              "lead": true
             }
           ]
         }
@@ -14814,7 +16065,10 @@
                 12,
                 8
               ],
-              "tempo": 60
+              "tempo": 60,
+              "vamp": "juju",
+              "lead": true,
+              "loop": false
             }
           ]
         }
@@ -14909,7 +16163,10 @@
                 6,
                 8
               ],
-              "loop": true
+              "loop": true,
+              "vamp": "rolling",
+              "tempo": 66,
+              "lead": true
             }
           ]
         },
@@ -14936,7 +16193,9 @@
                 8
               ],
               "loop": true,
-              "tempo": 110
+              "tempo": 110,
+              "vamp": "rolling",
+              "lead": true
             }
           ]
         }
@@ -15646,7 +16905,9 @@
                 4
               ],
               "loop": true,
-              "tempo": 66
+              "tempo": 66,
+              "vamp": "amapiano",
+              "lead": true
             }
           ]
         },
@@ -15780,7 +17041,14 @@
               ],
               "caption": "A plain I, IV, I, V7, I hymn.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true
             }
           ]
         },
@@ -15804,7 +17072,14 @@
               ],
               "caption": "The hymn reharmonized with passing dominants and extensions.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60,
+              "vamp": "lift68",
+              "lead": true
             }
           ]
         },
@@ -15827,7 +17102,14 @@
               ],
               "caption": "A simple reharmonization with passing dominants.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 98,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         }
@@ -15914,7 +17196,15 @@
               ],
               "caption": "G7♭9 and B°7: the diminished chord is the dominant with the root taken away.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -15926,7 +17216,9 @@
               ],
               "caption": "Tonic, dominant, tonic, dominant: I6 and vii°7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": true
             }
           ]
         },
@@ -16595,7 +17887,15 @@
               ],
               "caption": "Minor ii-V-i, with Cm6 on the tonic.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -16606,7 +17906,15 @@
               ],
               "caption": "The same changes with Fm6 as the ii chord: same notes as Dm7♭5.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -16813,7 +18121,15 @@
               ],
               "caption": "A7♭9 to Dm7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -16823,7 +18139,9 @@
               ],
               "caption": "C♯°7 to Dm7: the same notes with the root A taken away.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 96,
+              "lead": false
             }
           ]
         },
@@ -16846,7 +18164,9 @@
               ],
               "caption": "From I up to IV: each passing diminished chord leads to the chord above it.",
               "octave": 3,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 92,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -16862,7 +18182,10 @@
               ],
               "caption": "From IV up to the tonic: the line carries on through V, vi and vii.",
               "octave": 3,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "up",
+              "tempo": 68,
+              "lead": true
             }
           ]
         },
@@ -16886,7 +18209,14 @@
               ],
               "caption": "From the tonic down: each diminished chord sits a half step above the chord it leads to.",
               "octave": 3,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true
             },
             {
               "type": "sequence",
@@ -16901,7 +18231,14 @@
               ],
               "caption": "The scale coming home: F♯°7 to F6, then down to C6.",
               "octave": 3,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 66,
+              "vamp": "rolling",
+              "lead": true
             }
           ]
         }
@@ -16959,7 +18296,9 @@
               ],
               "caption": "ii-V-I with the tonic as a sixth chord.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 88,
+              "lead": false
             },
             {
               "type": "sequence",
@@ -16989,7 +18328,15 @@
               ],
               "caption": "ii-V-I with the diminished chord standing for V7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 102,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -17002,7 +18349,10 @@
               ],
               "caption": "Then rock between tonic and dominant: C6, B°7, C6.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "one_five_three",
+              "tempo": 84,
+              "lead": true
             }
           ]
         },
@@ -17023,7 +18373,10 @@
               ],
               "caption": "The basic turnaround: I6, #i°7, ii7, V7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "pattern": "down_up",
+              "tempo": 88,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -17039,7 +18392,14 @@
               ],
               "caption": "The longer turnaround: up the scale through two diminished chords, then iii, VI7, ii, V7.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true
             }
           ]
         },
@@ -17058,7 +18418,10 @@
               ],
               "caption": "Minor ii-V-i with a minor sixth tonic.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "pattern": "down_up",
+              "tempo": 92,
+              "lead": true
             },
             {
               "type": "sequence",
@@ -17069,7 +18432,15 @@
               ],
               "caption": "Fm6 for ii and the diminished chord for V.",
               "octave": 4,
-              "key": "C minor"
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -17430,7 +18801,10 @@
                 "D"
               ],
               "caption": "C and D triads over a C chord: root, third, fifth, then ninth, sharp eleventh, thirteenth.",
-              "octave": 4
+              "octave": 4,
+              "pattern": "alberti",
+              "tempo": 88,
+              "lead": true
             }
           ]
         },
@@ -17449,7 +18823,15 @@
                 "C"
               ],
               "caption": "Dm and C triads over a D chord.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -17502,7 +18884,14 @@
               ],
               "caption": "The Dameron turnaround, then home.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             },
             {
               "type": "sequence",
@@ -17515,7 +18904,9 @@
               ],
               "caption": "A version with every chord a dominant seventh.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "tempo": 68,
+              "lead": false
             }
           ]
         }
@@ -17587,7 +18978,9 @@
               ],
               "caption": "The rest of the A section: to IV, back to I, and a final turnaround.",
               "octave": 3,
-              "key": "Bb major"
+              "key": "Bb major",
+              "tempo": 64,
+              "lead": true
             }
           ]
         },
@@ -17607,7 +19000,9 @@
               ],
               "caption": "The bridge: each dominant seventh resolves down a fifth to the next.",
               "octave": 3,
-              "key": "Bb major"
+              "key": "Bb major",
+              "tempo": 76,
+              "lead": true
             }
           ]
         }
@@ -17658,7 +19053,14 @@
                 "Cmaj7"
               ],
               "caption": "A major seventh chord planing up and back by whole steps.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108,
+              "vamp": "drive",
+              "lead": true
             }
           ]
         },
@@ -17685,7 +19087,14 @@
                 "C7#5"
               ],
               "caption": "Dominant chords with a raised fifth, moved in whole steps.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 104,
+              "vamp": "funk",
+              "lead": true
             }
           ]
         },
@@ -17704,7 +19113,15 @@
                 "Cadd9"
               ],
               "caption": "Added-note and suspended chords, left open.",
-              "octave": 4
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 110,
+              "vamp": "amapiano",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -18187,7 +19604,10 @@
                 4,
                 4
               ],
-              "tempo": 72
+              "tempo": 72,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": false
             }
           ]
         },
@@ -18436,7 +19856,10 @@
                 4,
                 4
               ],
-              "tempo": 100
+              "tempo": 100,
+              "vamp": "montuno",
+              "lead": true,
+              "loop": false
             }
           ]
         },
@@ -18633,7 +20056,10 @@
                 4,
                 4
               ],
-              "tempo": 112
+              "tempo": 112,
+              "vamp": "highlife",
+              "lead": true,
+              "loop": true
             }
           ]
         },
@@ -18696,7 +20122,10 @@
                 4,
                 4
               ],
-              "tempo": 108
+              "tempo": 108,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": true
             }
           ]
         }
@@ -18806,7 +20235,10 @@
                 4,
                 4
               ],
-              "tempo": 100
+              "tempo": 100,
+              "vamp": "afrobeats",
+              "lead": true,
+              "loop": false
             }
           ]
         },
@@ -19641,7 +21073,10 @@
                 4,
                 4
               ],
-              "tempo": 96
+              "tempo": 96,
+              "vamp": "funk",
+              "lead": true,
+              "loop": false
             }
           ]
         },
@@ -20090,7 +21525,10 @@
                 4,
                 4
               ],
-              "tempo": 90
+              "tempo": 90,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -20107,7 +21545,10 @@
                 4,
                 4
               ],
-              "tempo": 90
+              "tempo": 90,
+              "vamp": "funk",
+              "lead": true,
+              "loop": true
             }
           ]
         },

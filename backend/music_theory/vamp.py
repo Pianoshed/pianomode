@@ -141,7 +141,7 @@ VAMPS: Final[dict[str, tuple[tuple[int, int], tuple[tuple[Hit, ...], ...], str]]
                 *[("R", f"tone{k % 3}", 0.5 * k, 0.5, 70 if k % 3 == 0 else 62) for k in range(6)],
             ),
         ),
-        "bass on 1 and 4, right hand rolling root, third, fifth on every group of three",
+        "bass on 1 and 4, right hand rolling up through the three chord tones on every group of three",
     ),
     "rolling12": (
         (12, 8),
@@ -152,7 +152,7 @@ VAMPS: Final[dict[str, tuple[tuple[int, int], tuple[tuple[Hit, ...], ...], str]]
                 *[("R", f"tone{k % 3}", 0.5 * k, 0.5, 70 if k % 3 == 0 else 62) for k in range(12)],
             ),
         ),
-        "bass on each of the four beats, right hand rolling root, third, fifth on every beat",
+        "bass on each of the four beats, right hand rolling up through the three chord tones on every beat",
     ),
     "shuffle": (
         (12, 8),
@@ -279,6 +279,76 @@ def describe(style: str) -> str:
     return VAMPS[style][2]
 
 
+RH_LOW: Final = 55  # lowest note the right hand is led to (G3)
+RH_HIGH: Final = 81  # highest (A5)
+
+
+def lead_voices(
+    chords: Sequence[Sequence[int]],
+    floors: Sequence[int] | None = None,
+    *,
+    high: int = RH_HIGH,
+    centre: int = 66,
+) -> list[tuple[int, ...]]:
+    """Re-voice a list of chords so each moves as little as possible from the one before.
+
+    Each chord becomes the inversion (and octave) nearest the previous chord, no lower than its
+    floor (`RH_LOW` unless `floors` says otherwise) and no higher than `high`. The pitch classes
+    are unchanged. The first chord is placed nearest `centre`. A chord that cannot fit the window
+    keeps its original notes. Deterministic.
+    """
+    out: list[tuple[int, ...]] = []
+    prev: list[int] | None = None
+    for k, chord in enumerate(chords):
+        tones = sorted(set(chord))
+        n = len(tones)
+        if n == 0:
+            out.append(tuple(chord))
+            continue
+        low = max(RH_LOW, floors[k]) if floors is not None else RH_LOW
+        cands: list[list[int]] = []
+        for inv in range(n):
+            base = tones[inv:] + [t + 12 for t in tones[:inv]]
+            for shift in range(-36, 37, 12):
+                v = [x + shift for x in base]
+                if v[0] >= low and v[-1] <= high:
+                    cands.append(v)
+        if not cands:
+            out.append(tuple(chord))
+            prev = list(tones)
+            continue
+
+        def cost(v: list[int], prev: list[int] | None = prev) -> tuple[float, float, int]:
+            mid = abs(sum(v) / len(v) - centre)
+            if prev is None:
+                return (mid, mid, v[0])
+            if len(prev) == len(v):
+                move = sum(abs(a - b) for a, b in zip(v, prev, strict=True))
+            else:  # a chord with a different number of notes: compare the outer notes
+                move = abs(v[0] - prev[0]) + abs(v[-1] - prev[-1])
+            return (move + 0.25 * mid, mid, v[0])
+
+        best = min(cands, key=cost)
+        prev = best
+        out.append(tuple(best))
+    return out
+
+
+def lead_right_hands(chunks: Sequence[Chunk]) -> list[Chunk]:
+    """The same chords with the right hand voice-led.
+
+    The lesson engine builds every chord in root position at one octave, so a vamp over C, Am, F, G
+    would leap up to Am, back down to F and so on, which is not how anybody plays a vamp. Each chord
+    here is re-voiced by `lead_voices`, kept a fourth or more above its bass note. Only the order
+    of the notes and their octave change.
+    """
+    floors = [c.left[0] + 5 if c.left else RH_LOW for c in chunks]
+    voiced = lead_voices([c.right for c in chunks], floors)
+    return [
+        Chunk(c.beat, c.duration, c.left, v, c.index) for c, v in zip(chunks, voiced, strict=True)
+    ]
+
+
 def _fifth(root: int, notes: Sequence[int]) -> int:
     for gap in (7, 6, 8):
         if any((m - root) % 12 == gap for m in notes):
@@ -292,7 +362,7 @@ def vamp_comping(chunks: Sequence[Chunk], styles: Sequence[str], num: int, den: 
         return []
     bar = bar_length(num, den)
     out: list[CompNote] = []
-    for c, style in zip(chunks, styles, strict=True):
+    for c, style in zip(lead_right_hands(chunks), styles, strict=True):
         patterns = VAMPS[style][1]
         root = c.left[0]
         tones = sorted(c.right)

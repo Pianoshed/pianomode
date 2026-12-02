@@ -12,6 +12,10 @@ unknown exercise kinds, malformed examples (they are built at load time) and emp
 An example can sound its chords together (the default) or as an arpeggio: `"pattern": "up_down"`
 (see `PATTERNS`). The notes shown are the same either way; only the playback changes.
 
+One exception to "no notes in the data": a `midi` example holds the notes of a short MIDI file the
+author uploaded (`notes`, a flat list of pitch, start beat, length in beats and velocity). The
+engine still validates and builds it (items, play steps, meter, clicks); it is never trusted raw.
+
 Limits: lessons are authored in English only; examples are built at one octave of the author's
 choosing; prerequisites are advice for the learner and are never enforced by this module.
 """
@@ -41,16 +45,18 @@ from music_theory.meter import (
     pulse_length,
     valid_time_signature,
 )
-from music_theory.notes import parse_note
+from music_theory.identify import identify_chord
+from music_theory.notes import note_from_midi, parse_note
 from music_theory.roman import analyze_chord
 from music_theory.scales import make_scale
 from music_theory.validation import parse_key
 from music_theory.vamp import STYLES as VAMP_STYLES
-from music_theory.vamp import style_meter, vamp_comping
+from music_theory.vamp import lead_right_hands, lead_voices, style_meter, vamp_comping
 from music_theory.voicing_recipes import build_voicings
 
 LESSON_SCHEMA_VERSION: Final = 1
 DATA_FILE: Final = Path(__file__).parent / "data" / "lessons.json"
+EXAMPLE_TYPES: Final = ("chord", "scale", "interval", "sequence", "voicing", "midi")
 LEVELS: Final = ("beginner", "intermediate", "advanced", "expert")
 DEFAULT_GOAL: Final = 3
 MAX_GOAL: Final = 20
@@ -72,7 +78,7 @@ def _bad(message: str, code: str = "invalid_lesson") -> LessonError:
 
 @dataclass(frozen=True)
 class ExampleSpec:
-    type: Literal["chord", "scale", "interval", "sequence", "voicing"]
+    type: Literal["chord", "scale", "interval", "sequence", "voicing", "midi"]
     caption: str
     data: dict[str, Any]
 
@@ -198,6 +204,20 @@ def _chord_item(symbol: str, octave: int, key: Key | None, where: str) -> Exampl
         midi=tuple(n.midi for n in notes),
         detail=detail,
     )
+
+
+def _voice_led(items: tuple[ExampleItem, ...]) -> tuple[ExampleItem, ...]:
+    """The same chords as nearby inversions (`"lead": true`): each moves as little as it can from
+    the one before, like a player's hand would. Names and numerals are unchanged; the notes are
+    the same pitch classes, listed lowest first in their new octaves."""
+    voiced = lead_voices([it.midi for it in items], high=84, centre=62)
+    out: list[ExampleItem] = []
+    for it, v in zip(items, voiced, strict=True):
+        spelling = {m % 12: n for m, n in zip(it.midi, it.notes, strict=True)}
+        out.append(
+            ExampleItem(it.label, tuple(spelling[m % 12] for m in v), tuple(v), it.detail)
+        )
+    return tuple(out)
 
 
 def _per_chord(value: Any, n: int, kind: type, name: str, where: str) -> list[Any] | None:
@@ -395,9 +415,9 @@ def _timing(
         loop=loop,
     )
     if vamp:
-        made = vamp_comping(chunks, vamp, num, den)
+        made = vamp_comping(chunks, vamp, num, den)  # voice-leads the right hand itself
     elif comp == "meter" and pattern == "block":
-        made = comp_across_bars(chunks, num, den)
+        made = comp_across_bars(lead_right_hands(chunks), num, den)
     else:
         made = []
     comping = tuple(
@@ -445,6 +465,127 @@ def _build_voicing_example(spec: ExampleSpec, where: str) -> BuiltExample:
     return BuiltExample("sequence", spec.caption, items, steps, tempo, meter, comping)
 
 
+MIDI_MAX_NOTES: Final = 400
+MIDI_MAX_MOMENTS: Final = 96  # distinct moments (notes that start together) shown as parts
+MIDI_MAX_BEATS: Final = 128.0
+MIDI_SPLIT: Final = 60  # notes below middle C are the left hand
+_GROUP_EPS: Final = 0.04  # beats: notes this close together start "together"
+
+
+def _midi_notes(d: dict[str, Any], where: str) -> list[tuple[int, float, float, int]]:
+    raw = d.get("notes")
+    if (
+        not isinstance(raw, list)
+        or not raw
+        or len(raw) % 4
+        or len(raw) > 4 * MIDI_MAX_NOTES
+        or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in raw)
+    ):
+        raise _bad(
+            f"{where}: notes must be a list of pitch, start, length, velocity for each of 1 to "
+            f"{MIDI_MAX_NOTES} notes.",
+            "invalid_example",
+        )
+    notes: list[tuple[int, float, float, int]] = []
+    for i in range(0, len(raw), 4):
+        pitch, start, length, vel = raw[i : i + 4]
+        if int(pitch) != pitch or not 21 <= pitch <= 108:
+            raise _bad(f"{where}: note {i // 4 + 1} is not a piano key (21 to 108).", "invalid_example")
+        if not 0 <= start <= MIDI_MAX_BEATS or not 0 < length <= MIDI_MAX_BEATS:
+            raise _bad(f"{where}: note {i // 4 + 1} has a bad start or length.", "invalid_example")
+        if int(vel) != vel or not 1 <= vel <= 127:
+            raise _bad(f"{where}: note {i // 4 + 1} has a velocity outside 1 to 127.", "invalid_example")
+        notes.append((int(pitch), round(float(start), 3), round(float(length), 3), int(vel)))
+    if max(n[1] + n[2] for n in notes) > MIDI_MAX_BEATS + 1e-6:
+        raise _bad(f"{where}: the music is longer than {MIDI_MAX_BEATS:g} beats.", "invalid_example")
+    return sorted(notes, key=lambda n: (n[1], n[0]))
+
+
+def _moment_label(midis: tuple[int, ...]) -> tuple[str, tuple[str, ...], str | None]:
+    """A chord name when the notes make one, otherwise the note names."""
+    names = tuple(str(note_from_midi(m).name) for m in midis)
+    if len(midis) >= 3:
+        try:
+            found = identify_chord(list(midis), max_candidates=1)
+            if found.candidates:
+                top = found.candidates[0]
+                return str(top.symbol), names, None
+        except TheoryError:
+            pass
+    return " ".join(names), names, None
+
+
+def _build_midi_example(spec: ExampleSpec, where: str) -> BuiltExample:
+    """An uploaded MIDI clip as an example: the keyboard follows it, and it plays with the same
+    metronome, count-in, repeat and tempo controls as any other metered example."""
+    d = spec.data
+    notes = _midi_notes(d, where)
+    ts = d.get("time_signature", [4, 4])
+    if (
+        not isinstance(ts, list)
+        or len(ts) != 2
+        or not all(isinstance(x, int) and not isinstance(x, bool) for x in ts)
+        or not valid_time_signature(ts[0], ts[1])
+    ):
+        raise _bad(f"{where}: time_signature must look like [4, 4] or [6, 8].", "invalid_example")
+    num, den = ts
+    tempo = d.get("tempo", default_tempo(num, den))
+    if isinstance(tempo, bool) or not isinstance(tempo, int) or not MIN_TEMPO <= tempo <= MAX_TEMPO:
+        raise _bad(f"{where}: tempo must be {MIN_TEMPO} to {MAX_TEMPO}.", "invalid_example")
+    loop = d.get("loop", False)
+    if not isinstance(loop, bool):
+        raise _bad(f"{where}: loop must be true or false.", "invalid_example")
+
+    # Group notes that start together into moments: each is one part of the example.
+    moments: list[list[tuple[int, float, float, int]]] = []
+    for n in notes:
+        if moments and n[1] - moments[-1][0][1] <= _GROUP_EPS:
+            moments[-1].append(n)
+        else:
+            moments.append([n])
+    if len(moments) > MIDI_MAX_MOMENTS:
+        raise _bad(
+            f"{where}: {len(moments)} separate moments is too many to show as parts "
+            f"({MIDI_MAX_MOMENTS} at most). Upload a shorter clip.",
+            "invalid_example",
+        )
+    bar, unit = bar_length(num, den), pulse_length(den)
+    end = max(n[1] + n[2] for n in notes)
+    total = max(bar, -(-round(end / bar, 6) // 1) * bar)  # whole bars, at least one
+    items: list[ExampleItem] = []
+    steps: list[PlayStep] = []
+    comping: list[CompEvent] = []
+    for i, group in enumerate(moments):
+        start = group[0][1]
+        midis = tuple(sorted({n[0] for n in group}))
+        label, names, detail = _moment_label(midis)
+        items.append(ExampleItem(label=label, notes=names, midi=midis, detail=detail))
+        bar_no, count = bar_position(start, num, den)
+        steps.append(
+            PlayStep(midis, round(start, 4), round(max(n[2] for n in group), 4), i, bar_no, count)
+        )
+        for pitch, st, length, vel in group:
+            comping.append(
+                CompEvent(pitch, "L" if pitch < MIDI_SPLIT else "R", st, length, i, vel)
+            )
+    feel = feel_of(num, den)
+    meter = MeterInfo(
+        time_signature=(num, den),
+        bar_beats=round(bar, 4),
+        total_beats=round(total, 4),
+        bars=round(total / bar, 4),
+        click=tuple(ClickMark(a, acc) for a, acc in click_pattern(num, den)),
+        counting=feel.counting,
+        felt_beat=feel.felt_beat,
+        felt_name=feel.felt_name,
+        compound=feel.compound,
+        groups=feel.groups,
+        loop=loop,
+    )
+    _ = unit
+    return BuiltExample("midi", spec.caption, tuple(items), tuple(steps), tempo, meter, tuple(comping))
+
+
 def build_example(spec: ExampleSpec) -> BuiltExample:
     """Build one example with the engine. Raises LessonError if the spec cannot be built."""
     where = f"example {spec.caption!r}"
@@ -486,10 +627,17 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         # `octave` places the root-position chord; an inversion sits above it, so an author who
         # wants close voicings gives a lower octave to the inverted chords.
         items = tuple(_chord_item(s, o, key, where) for s, o in zip(symbols, octaves, strict=True))
+        lead = d.get("lead", False)
+        if not isinstance(lead, bool):
+            raise _bad(f"{where}: lead must be true or false.", "invalid_example")
+        if lead and "octaves" not in d:
+            items = _voice_led(items)
         steps, tempo, meter, comping = _timing(d, items, where, 2.0)
         return BuiltExample("sequence", spec.caption, items, steps, tempo, meter, comping)
     if spec.type == "voicing":
         return _build_voicing_example(spec, where)
+    if spec.type == "midi":
+        return _build_midi_example(spec, where)
     if spec.type == "scale":
         octave = _octave(d, where)
         try:
@@ -571,7 +719,7 @@ def _parse_lesson(raw: dict[str, Any]) -> Lesson:
         examples = []
         for e in s.get("examples", []):
             etype = e.get("type")
-            if etype not in ("chord", "scale", "interval", "sequence", "voicing"):
+            if etype not in EXAMPLE_TYPES:
                 raise _bad(f"{sw}: unknown example type {etype!r}.", "invalid_example")
             data = {k: v for k, v in e.items() if k not in ("type", "caption")}
             examples.append(ExampleSpec(etype, _text(e, "caption", sw, limit=200), data))

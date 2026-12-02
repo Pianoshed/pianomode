@@ -275,8 +275,10 @@ export class PianoAudio {
       timer = undefined;
       if (stopped) return;
       const horizon = ctx.currentTime + LOOKAHEAD - origin;
-      while (next < sorted.length && sorted[next].startSeconds <= horizon) {
-        const n = sorted[next++];
+      for (;;) {
+        const n = sorted[next];
+        if (!n || n.startSeconds > horizon) break;
+        next++;
         const on = Math.max(ctx.currentTime, origin + n.startSeconds);
         const off = on + n.durationSeconds * 0.96;
         for (const v of this.start(n.midi, velocity, layers, on)) {

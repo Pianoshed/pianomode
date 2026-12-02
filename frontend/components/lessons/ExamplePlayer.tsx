@@ -2,6 +2,7 @@
 
 import { Check, Hand, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ExampleRoll } from "@/components/lessons/ExampleRoll";
 import { MeterStrip } from "@/components/movements/MeterStrip";
 import { PianoKeyboard } from "@/components/piano/PianoKeyboard";
 import { prettyNote } from "@/components/piano/shared";
@@ -293,6 +294,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
         onKeyDown={(n, v) => keyDown(n, v, "pointer")}
         onKeyUp={(n) => keyUp(n, "pointer")}
       />
+      {example.type === "midi" ? <ExampleRoll example={example} activeItem={index} /> : null}
       <figcaption className="mt-3 text-sm">{prettyNote(example.caption)}</figcaption>
       {meter && feel ? (
         <div className="mt-3 space-y-3 rounded-lg bg-surface-2 p-3">

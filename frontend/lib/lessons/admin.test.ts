@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { definitionFromForm, emptyForm, formFromDefinition, lessonTransitionLabel, paragraphs, words } from "./admin";
+import { definitionFromForm, emptyForm, formFromDefinition, lessonTransitionLabel, meterOfVamp, paragraphs, parseMeter, words } from "./admin";
 
 describe("lesson authoring helpers", () => {
   it("splits paragraphs on blank lines and words on spaces, commas and semicolons", () => {
@@ -62,5 +62,32 @@ describe("lesson authoring helpers", () => {
     expect(lessonTransitionLabel("published", "approved")).toBe("Unpublish");
     expect(lessonTransitionLabel("published", "archived")).toBe("Archive");
     expect(lessonTransitionLabel("archived", "draft")).toBe("Restore");
+  });
+
+  it("sends the sound settings of a progression as the engine expects them", () => {
+    const f = emptyForm();
+    f.sections[0]!.examples = [
+      { type: "sequence", caption: "c", fields: { chords: "C Am F G", octave: "4", time_signature: "4/4", vamp: "drive", tempo: "100", loop: "true", lead: "true" } },
+    ];
+    expect(definitionFromForm(f).sections[0]!.examples[0]).toEqual({
+      type: "sequence", caption: "c", chords: ["C", "Am", "F", "G"], octave: 4, tempo: 100, time_signature: [4, 4], vamp: "drive", loop: true, lead: true,
+    });
+  });
+
+  it("keeps an uploaded MIDI clip's notes as numbers and round-trips them", () => {
+    const f = emptyForm();
+    f.sections[0]!.examples = [{ type: "midi", caption: "clip", fields: { notes: "60 0 1 80 64 1 1 80", tempo: "90", time_signature: "3/4" } }];
+    const d = definitionFromForm(f);
+    expect(d.sections[0]!.examples[0]).toEqual({ type: "midi", caption: "clip", notes: [60, 0, 1, 80, 64, 1, 1, 80], tempo: 90, time_signature: [3, 4] });
+    expect(definitionFromForm(formFromDefinition(d)).sections[0]!.examples[0]).toEqual(d.sections[0]!.examples[0]);
+  });
+
+  it("knows the meter a groove is written for", () => {
+    expect(meterOfVamp("shuffle")).toBe("12/8");
+    expect(meterOfVamp("lift68")).toBe("6/8");
+    expect(meterOfVamp("drive")).toBe("4/4");
+    expect(meterOfVamp("nope")).toBeNull();
+    expect(parseMeter("6/8")).toEqual([6, 8]);
+    expect(parseMeter("six eight")).toBe("six eight");
   });
 });

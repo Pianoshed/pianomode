@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ExampleEditor } from "@/components/admin/ExampleEditor";
 import { ExamplePlayer } from "@/components/lessons/ExamplePlayer";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
@@ -9,7 +10,6 @@ import {
   type AdminLesson,
   type AdminLessonSummary,
   type AdminStatus,
-  EXAMPLE_FIELDS,
   type ExampleForm,
   LEVEL_OPTIONS,
   type LessonForm,
@@ -27,7 +27,6 @@ import {
   setLessonStatus,
   updateLesson,
 } from "@/lib/lessons/admin";
-import type { ExampleType } from "@/lib/lessons/api";
 import { type ExerciseKind, listKinds } from "@/lib/theory/exercisesApi";
 
 const STATUS_LABEL: Record<AdminStatus, string> = {
@@ -35,7 +34,6 @@ const STATUS_LABEL: Record<AdminStatus, string> = {
 };
 const field = "min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm focus-visible:outline-2 focus-visible:outline-accent";
 const area = `${field} min-h-24 py-2`;
-const EXAMPLE_TYPES: ExampleType[] = ["chord", "scale", "interval", "sequence"];
 
 function Label({ text, children, hint }: { text: string; children: React.ReactNode; hint?: string }) {
   return (
@@ -185,30 +183,12 @@ export function LessonAdmin() {
                     <Label text={`Section ${i + 1} heading`}><input className={field} value={s.heading} onChange={(e) => setSection(i, { heading: e.target.value })} required maxLength={120} /></Label>
                     <Label text="Text" hint="Separate paragraphs with a blank line."><textarea className={area} value={s.body} onChange={(e) => setSection(i, { body: e.target.value })} required /></Label>
                     {s.examples.map((ex, k) => (
-                      <div key={k} className="space-y-3 rounded-lg bg-surface-2 p-3">
-                        <div className="flex flex-wrap items-end gap-3">
-                          <Label text="Example type">
-                            <select className={`${field} w-40`} value={ex.type} onChange={(e) => setExample(i, k, { type: e.target.value as ExampleType, fields: {} })}>
-                              {EXAMPLE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
-                            </select>
-                          </Label>
-                          <button type="button" className={buttonStyles({ variant: "secondary" })}
-                            onClick={() => setSection(i, { examples: s.examples.filter((_, m) => m !== k) })}>Remove example</button>
-                        </div>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {EXAMPLE_FIELDS[ex.type].map((fd) => (
-                            <Label key={fd.key} text={fd.label}>
-                              <input className={`${field} font-mono`} placeholder={fd.hint} value={ex.fields[fd.key] ?? ""}
-                                onChange={(e) => setExample(i, k, { fields: { ...ex.fields, [fd.key]: e.target.value } })} />
-                            </Label>
-                          ))}
-                        </div>
-                        <Label text="Caption (what the learner should notice)"><input className={field} value={ex.caption} onChange={(e) => setExample(i, k, { caption: e.target.value })} required maxLength={200} /></Label>
-                      </div>
+                      <ExampleEditor key={k} ex={ex} onChange={(patch) => setExample(i, k, patch)}
+                        onRemove={() => setSection(i, { examples: s.examples.filter((_, m) => m !== k) })} />
                     ))}
                     <div className="flex flex-wrap gap-2">
                       <button type="button" className={buttonStyles({ variant: "secondary" })} disabled={s.examples.length >= 6}
-                        onClick={() => setSection(i, { examples: [...s.examples, emptyExample()] })}>Add example</button>
+                        onClick={() => setSection(i, { examples: [...s.examples, emptyExample("sequence")] })}>Add progression or MIDI example</button>
                       {form.sections.length > 1 ? (
                         <button type="button" className={buttonStyles({ variant: "secondary" })}
                           onClick={() => setForm((f) => f && { ...f, sections: f.sections.filter((_, j) => j !== i) })}>Remove section</button>

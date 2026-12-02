@@ -5,7 +5,7 @@ import { type ApiResult, api } from "@/lib/api";
 
 export type Level = "beginner" | "intermediate" | "advanced" | "expert";
 export type LessonStatus = "not_started" | "in_progress" | "practised";
-export type ExampleType = "chord" | "scale" | "interval" | "sequence";
+export type ExampleType = "chord" | "scale" | "interval" | "sequence" | "voicing" | "midi";
 
 export type ExampleItem = { label: string; notes: string[]; midi: number[]; detail: string | null };
 export type PlayStep = { notes: number[]; start: number; duration: number; item: number; bar?: number | null; count?: number | null };

@@ -6,6 +6,7 @@ import { selectClass } from "@/components/piano/shared";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { type ApiResult, api, failureText } from "@/lib/api";
+import { type CustomChord, METERS, barBeats, customChordsText, parseCustomChords } from "@/lib/movements/customChords";
 import {
   type AdminMovement,
   type AdminSummary,
@@ -30,12 +31,21 @@ const field = "min-h-11 w-full rounded-lg border border-line bg-surface px-3 tex
 type FormState = {
   name: string; template_id: string; tonic: string; tags: string; theory_explanation: string;
   tempo: number; author: string; source: string;
+  /** "library": a chord pattern from the library. "own": chords typed in by the author. */
+  source_kind: "library" | "own"; custom: string; mode: "major" | "minor"; time_signature: string;
 };
-const EMPTY: FormState = { name: "", template_id: "", tonic: "C", tags: "", theory_explanation: "", tempo: 80, author: "", source: "" };
+const EMPTY: FormState = {
+  name: "", template_id: "", tonic: "C", tags: "", theory_explanation: "", tempo: 80, author: "", source: "",
+  source_kind: "library", custom: "", mode: "major", time_signature: "4/4",
+};
 
 function fromDefinition(d: Record<string, unknown>): FormState {
-  const key = (d.key ?? {}) as { tonic?: string };
+  const key = (d.key ?? {}) as { tonic?: string; mode?: string };
+  const ts = Array.isArray(d.time_signature) ? (d.time_signature as number[]).join("/") : "4/4";
+  const own = (d.custom_chords as CustomChord[] | undefined) ?? [];
   return {
+    source_kind: own.length ? "own" : "library", custom: customChordsText(own, barBeats(ts)),
+    mode: key.mode === "minor" ? "minor" : "major", time_signature: METERS.includes(ts) ? ts : "4/4",
     name: String(d.name ?? ""), template_id: String(d.template_id ?? ""), tonic: key.tonic ?? "C",
     tags: ((d.tags as string[] | undefined) ?? []).join(", "),
     theory_explanation: String(d.theory_explanation ?? ""), tempo: Number(d.tempo ?? 80),
@@ -57,11 +67,17 @@ function MovementForm({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!tpl) return setError("Choose a chord pattern.");
+    const own = f.source_kind === "own";
+    const parsed = own ? parseCustomChords(f.custom, barBeats(f.time_signature)) : null;
+    if (own && parsed?.problem) return setError(parsed.problem);
+    if (!own && !tpl) return setError("Choose a chord pattern.");
     setBusy(true);
     setError(null);
     const body: Record<string, unknown> = {
-      name: f.name.trim(), key: { tonic: f.tonic, mode: tpl.mode }, template_id: tpl.id, tempo: f.tempo,
+      name: f.name.trim(), tempo: f.tempo,
+      ...(own
+        ? { key: { tonic: f.tonic, mode: f.mode }, custom_chords: parsed?.chords ?? [], time_signature: f.time_signature.split("/").map(Number) }
+        : { key: { tonic: f.tonic, mode: tpl?.mode ?? "major" }, template_id: tpl?.id }),
       tags: f.tags.split(",").map((t) => t.trim()).filter(Boolean),
       theory_explanation: f.theory_explanation,
       ...(f.author.trim() ? { author: f.author.trim() } : {}), ...(f.source.trim() ? { source: f.source.trim() } : {}),
@@ -81,14 +97,41 @@ function MovementForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block text-sm"><span className="mb-1.5 block font-medium">Name</span>
           <input required maxLength={120} className={field} value={f.name} onChange={(e) => set("name", e.target.value)} /></label>
-        <label className="block text-sm"><span className="mb-1.5 block font-medium">Chord pattern</span>
-          <select required className={selectClass} value={f.template_id} onChange={(e) => set("template_id", e.target.value)}>
-            <option value="">Choose…</option>
-            {templates.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.mode})</option>)}
-          </select></label>
+        <fieldset className="sm:col-span-2">
+          <legend className="mb-1.5 text-sm font-medium">Where the chords come from</legend>
+          <div className="flex flex-wrap gap-2">
+            {([["library", "A pattern from the library"], ["own", "Chords I type in (a new progression)"]] as const).map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={f.source_kind === v} onClick={() => set("source_kind", v)}
+                className={`min-h-11 rounded-lg border px-3 text-sm font-semibold ${f.source_kind === v ? "border-accent bg-accent-soft" : "border-line bg-surface hover:bg-surface-2"}`}>{label}</button>
+            ))}
+          </div>
+        </fieldset>
+        {f.source_kind === "library" ? (
+          <label className="block text-sm"><span className="mb-1.5 block font-medium">Chord pattern</span>
+            <select required className={selectClass} value={f.template_id} onChange={(e) => set("template_id", e.target.value)}>
+              <option value="">Choose…</option>
+              {templates.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.mode})</option>)}
+            </select></label>
+        ) : (
+          <label className="block text-sm sm:col-span-2"><span className="mb-1.5 block font-medium">Chords</span>
+            <input required className={`${field} font-mono`} value={f.custom} onChange={(e) => set("custom", e.target.value)} placeholder="Dm7 G7 Cmaj7 A7:2 D7:2" />
+            <span className="mt-1 block text-xs text-muted">Chord symbols separated by spaces, written in the key chosen below. Add :beats to change how long one lasts (G7:2 is two beats). Without it a chord lasts one bar. Up to 16 chords.</span></label>
+        )}
+        {f.source_kind === "own" ? (
+          <>
+            <label className="block text-sm"><span className="mb-1.5 block font-medium">Mode</span>
+              <select className={selectClass} value={f.mode} onChange={(e) => set("mode", e.target.value as "major" | "minor")}>
+                <option value="major">Major</option><option value="minor">Minor</option>
+              </select></label>
+            <label className="block text-sm"><span className="mb-1.5 block font-medium">Time signature</span>
+              <select className={selectClass} value={f.time_signature} onChange={(e) => set("time_signature", e.target.value)}>
+                {METERS.map((m) => <option key={m} value={m}>{m}</option>)}
+              </select></label>
+          </>
+        ) : null}
         <label className="block text-sm"><span className="mb-1.5 block font-medium">Key</span>
           <select className={selectClass} value={f.tonic} onChange={(e) => set("tonic", e.target.value)}>
-            {TONICS.map((t) => <option key={t} value={t}>{t}{tpl ? ` ${tpl.mode}` : ""}</option>)}
+            {TONICS.map((t) => <option key={t} value={t}>{t}{f.source_kind === "own" ? ` ${f.mode}` : tpl ? ` ${tpl.mode}` : ""}</option>)}
           </select></label>
         <label className="block text-sm"><span className="mb-1.5 block font-medium">Tempo (BPM)</span>
           <input type="number" min={20} max={300} className={field} value={f.tempo} onChange={(e) => set("tempo", Number(e.target.value))} /></label>

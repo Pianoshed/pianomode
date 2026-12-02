@@ -52,7 +52,7 @@ class MeterOut(Resp):
 
 
 class ExampleOut(Resp):
-    type: Literal["chord", "scale", "interval", "sequence"]
+    type: Literal["chord", "scale", "interval", "sequence", "midi"]
     caption: str
     items: list[ExampleItemOut]
     play: list[PlayStepOut]

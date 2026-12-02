@@ -18,26 +18,30 @@ LessonStatus = Literal["draft", "under_review", "approved", "published", "archiv
 LessonKey = Annotated[str, Field(min_length=2, max_length=64, pattern=r"^[a-z0-9][a-z0-9-]*$")]
 Text = Annotated[str, Field(min_length=1, max_length=2000)]
 _SCALAR = (str, int, float, bool)
+MAX_MIDI_VALUES = 4 * 400  # 400 notes of pitch, start, length, velocity
 
 
 class ExampleIn(Req):
     """`type` and `caption` plus the fields that type needs, for example `symbol`/`octave` for a
     chord, `root`/`scale` for a scale, `lower`/`upper` for an interval, `chords`/`key` for a
-    sequence, `chords`/`recipe` for a voicing."""
+    sequence, `chords`/`recipe` for a voicing, `notes` for an uploaded MIDI clip."""
 
     model_config = ConfigDict(extra="allow")
-    type: Literal["chord", "scale", "interval", "sequence", "voicing"]
+    type: Literal["chord", "scale", "interval", "sequence", "voicing", "midi"]
     caption: Annotated[str, Field(min_length=1, max_length=200)]
 
     @model_validator(mode="after")
     def _bounded_extras(self) -> "ExampleIn":
         extra = self.model_extra or {}
-        if len(extra) > 8:
-            raise ValueError("An example takes at most 8 fields besides type and caption.")
+        if len(extra) > 14:
+            raise ValueError("An example takes at most 14 fields besides type and caption.")
         for key, value in extra.items():
+            # A MIDI example carries its notes as one flat list (pitch, start, length, velocity for
+            # each note); the engine checks every value. All other lists stay short.
+            limit = MAX_MIDI_VALUES if (self.type == "midi" and key == "notes") else 12
             ok = isinstance(value, _SCALAR) or (
                 isinstance(value, list)
-                and len(value) <= 12
+                and len(value) <= limit
                 and all(isinstance(v, _SCALAR) for v in value)
             )
             if not ok or len(key) > 24 or (isinstance(value, str) and len(value) > 80):

@@ -47,7 +47,7 @@ const rootPc = (label: string): number | null => {
 export function overlayForItem(example: Pick<Example, "type" | "items">, index: number): Overlay | null {
   const item: ExampleItem | undefined = example.items[index];
   if (!item || item.midi.length === 0) return null;
-  const root = example.type === "scale" ? nameToPc(example.items[0]?.notes[0] ?? "") : example.type === "interval" ? null : rootPc(item.label);
+  const root = example.type === "scale" ? nameToPc(example.items[0]?.notes[0] ?? "") : example.type === "interval" || example.type === "midi" ? null : rootPc(item.label);
   const marks = new Map<number, Mark>();
   const spelling: Record<number, string> = {};
   item.midi.forEach((m, i) => {
