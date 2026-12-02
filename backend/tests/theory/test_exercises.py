@@ -326,7 +326,7 @@ def test_secondary_dominant_v7_of_v_in_c_is_d7() -> None:
 
 
 def test_ii_v_i_progression_spells_dm7_g7_cmaj7() -> None:
-    for seed in range(3000):
+    for seed in range(20000):  # the library has hundreds of templates now; the first hit is seed 7399
         ex = generate_exercise("progression_build", "intermediate", seed)
         if ex.prompt.startswith("Write ii–V–I in C major as chord symbols (ii7 V7 Imaj7)"):
             assert validate_answer(ex.id, ["Dm7", "G7", "Cmaj7"]).correct

@@ -69,13 +69,13 @@ _WORDS = (
 
 
 def _tidy(symbol: str) -> str:
-    """Accept what people actually type: a lowercase root (a#7), and accidentals or the quality
+    """Accept what people actually type: a lowercase root before an accidental (a#7), and accidentals or the quality
     written out (Asharp7, A flat 7, A minor b5). Spaces are ignored in the suffix anyway."""
     text = symbol.strip()
     for pattern, short in _WORDS:
         text = pattern.sub(short, text)
     text = re.sub(r"^([A-Ga-g])\s+(?=[#b♯♭])", r"\1", text)  # "A #7" and "A sharp 7" mean A#7
-    if text and text[0] in "abcdefg":
+    if len(text) > 1 and text[0] in "abcdefg" and text[1] in "#b♯♭m":  # a#7, bm7 yes; a bare c7 is not a root
         text = text[0].upper() + text[1:]
     return text
 

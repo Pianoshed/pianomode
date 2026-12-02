@@ -240,7 +240,8 @@ def test_max_leap_is_a_hard_limit_when_it_can_be_met() -> None:
 
 
 def test_impossible_max_leap_is_relaxed_and_reported_not_hidden() -> None:
-    c = constraints_for_skill("intermediate", max_leap=3)
+    c = constraints_for_skill("intermediate", max_leap=3, rh_range=(55, 84))
+    c = constraints_for_skill("intermediate", max_leap=3, rh_range=(55, 90))
     pinned = {0: v((36,), (60, 64, 67, 71)), 1: v((38,), (74, 77, 81, 84))}  # forced far apart
     result = voice_chords(chords("Cmaj7 Dm7"), c, fixed=pinned)
     assert result.relaxed_leap_limit and result.warnings

@@ -197,7 +197,18 @@ def test_reset_script_turns_it_off_for_a_lost_phone(me, clock, session_factory, 
 # =============================================================== export
 
 
+def pay_up(session_factory) -> None:
+    """The library is a paid tool, so the account needs a plan before it can save anything."""
+    with session_factory() as s:
+        user = s.scalar(select(User).where(User.email == "a@example.com"))
+        billing_service.admin_grant(
+            s, user=user, plan_code="individual", months=1, institution_name=None,
+            settings=Settings(),
+        )
+
+
 def test_export_has_everything_and_no_secrets(me, session_factory) -> None:
+    pay_up(session_factory)
     me.post("/api/v1/library", json={"kind": "audio", "title": "Take", "data": {"v": 1}})
     with session_factory() as s:
         user = s.scalar(select(User).where(User.email == "a@example.com"))
@@ -207,14 +218,6 @@ def test_export_has_everything_and_no_secrets(me, session_factory) -> None:
             )
         )
         s.commit()
-        billing_service.admin_grant(
-            s,
-            user=user,
-            plan_code="individual",
-            months=1,
-            institution_name=None,
-            settings=Settings(),
-        )
     r = me.get("/api/v1/account/export")
     assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
     d = r.json()
@@ -327,6 +330,7 @@ def delete(c: TestClient, **over):
 def test_delete_erases_personal_data_but_keeps_payment_records(
     me, second, session_factory, tmp_path: Path
 ) -> None:
+    pay_up(session_factory)
     item = me.post(
         "/api/v1/library",
         json={"kind": "midi", "title": "Etude", "file_name": "e.mid", "file_base64": MIDI},
@@ -341,14 +345,6 @@ def test_delete_erases_personal_data_but_keeps_payment_records(
             )
         )
         s.commit()
-        billing_service.admin_grant(
-            s,
-            user=user,
-            plan_code="individual",
-            months=1,
-            institution_name=None,
-            settings=Settings(),
-        )
 
     assert delete(me).status_code == 204
     assert me.get("/api/v1/auth/me").status_code == 401

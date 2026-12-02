@@ -137,16 +137,18 @@ RECIPES: Final[dict[Level, LevelRecipe]] = {
     "intermediate": LevelRecipe(
         "intermediate", "sevenths", "intermediate", "balanced", "pop",
         "Seventh chords with octave or root-and-fifth bass and basic inversions on the right.",
+        {"required_tones": frozenset({"seventh"})},
     ),
     "advanced": LevelRecipe(
         "advanced", "sevenths", "advanced", "smooth", "jazz",
         "Shell and guide-tone left hand; smooth rootless and drop-2 right-hand voicings.",
+        {"required_tones": frozenset({"seventh"})},
     ),
     "expert": LevelRecipe(
         "expert", "sevenths", "expert", "smooth", "jazz",
         "Tenths and open shells below; spread, upper-structure and altered voicings above, "
         "with tritone substitutes where a dominant resolves down a fifth.",
-        {"tensions": ("M9",)},
+        {"tensions": ("M9",), "required_tones": frozenset({"seventh"})},
         substitutions=True,
     ),
 }  # fmt: skip

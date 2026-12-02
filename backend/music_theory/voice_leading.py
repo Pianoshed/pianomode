@@ -62,7 +62,7 @@ class VoiceLeadingWeights:
     dissonance: float = 1.0
     parallels: float = 1.0
     span: float = 0.2  # per semitone a hand stretches beyond a ninth
-    register: float = 0.15  # per octave away from the preferred register
+    register: float = 0.6  # per octave away from the preferred register
     clustering: float = 1.0
     inversion: float = 1.0  # not matching the preferred inversion
     root_position: float = 0.0  # extra push toward root-position right hands
@@ -246,6 +246,8 @@ def static_cost(
         register += abs(_mean(v.left) - lh_c) / 12
     if v.right:
         register += abs(_mean(v.right) - rh_c) / 12
+    if v.left and v.right:
+        register += max(0, v.right[0] - v.left[-1] - 12) / 12  # hands drifting apart
     inversion = 0.0
     if c.preferred_inversion is not None and v.rh_inversion != c.preferred_inversion:
         inversion = 1.0

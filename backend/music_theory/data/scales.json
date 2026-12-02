@@ -448,7 +448,7 @@
     "P1",
     "m2",
     "m3",
-    "M3",
+    "d4",
     "d5",
     "m6",
     "m7"
@@ -557,7 +557,7 @@
    "name": "Lydian #2",
    "formula": [
     "P1",
-    "m3",
+    "A2",
     "M3",
     "A4",
     "P5",
@@ -579,10 +579,10 @@
     "P1",
     "m2",
     "m3",
-    "M3",
+    "d4",
     "d5",
     "m6",
-    "M6"
+    "d7"
    ],
    "family": "harmonic_minor_mode",
    "aliases": [
@@ -670,7 +670,7 @@
    "name": "Hungarian major",
    "formula": [
     "P1",
-    "m3",
+    "A2",
     "M3",
     "A4",
     "P5",
@@ -706,7 +706,7 @@
     "M3",
     "A4",
     "A5",
-    "m7",
+    "A6",
     "M7"
    ],
    "family": "exotic",
@@ -1002,9 +1002,7 @@
     "m7"
    ],
    "family": "pentatonic",
-   "aliases": [
-    "insen"
-   ],
+   "aliases": [],
    "description": "A Japanese pentatonic scale with a lowered second."
   },
   {

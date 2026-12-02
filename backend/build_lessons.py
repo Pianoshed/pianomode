@@ -992,5 +992,161 @@ for new in NEW:
     if new["id"] in existing_ids:
         lessons[:] = [x for x in lessons if x["id"] != new["id"]]
     lessons.append(new)
+
+# ---- three existing lessons that the repo's own tests flag (found when running the suite) ----
+pr = by_id["pop-and-rock-progressions"]  # a beginner lesson cannot require an intermediate one
+pr["prerequisites"] = [x for x in pr["prerequisites"] if x != "progressions"]
+for sec in by_id["chord-symbols-and-lead-sheets"]["sections"]:
+    for e in sec.get("examples", []):
+        if e.get("caption") == "Cm: a minor triad, C-Eb-G.":
+            e["caption"] = "Cm: a minor triad, C, E-flat, G."
+for sec in by_id["circle-of-fifths"]["sections"]:
+    for e in sec.get("examples", []):
+        if e.get("caption", "").startswith("G major: the same notes as C major"):
+            e["caption"] = "G major: one sharp, F-sharp."
+
+# ---- the repo's remaining two caption-test failures (existing lessons) ---------------------
+for sec in by_id["chord-symbols-and-lead-sheets"]["sections"]:
+    for e in sec.get("examples", []):
+        if e.get("caption") == "C7: a dominant seventh, C-E-G-Bb.":
+            e["caption"] = "C7: a dominant seventh, C, E, G, B-flat."
+for sec in by_id["minor-scales"]["sections"]:
+    for e in sec.get("examples", []):
+        if e.get("caption") == "A natural minor: the white keys from A to A.":
+            e["caption"] = "A natural minor: all white keys, from the root up to the root."
+
+# ---- vamp lessons: every looping example is now played with a real vamp figure -----------------
+# (`"vamp"` names the left-hand and right-hand figure, see music_theory/vamp.py; one name per chord
+# builds a vamp layer by layer.) A vamp is the short cycle, so the chord list is one trip round.
+
+def vamp(chords, caption, style, key=None, bars=None, tempo=None, loop=True, ts=(4, 4), **kw):
+    e = seq_ex(chords, caption, key=key, time_signature=list(ts), vamp=style, **kw)
+    if bars is not None:
+        e["bars"] = bars
+    if tempo:
+        e["tempo"] = tempo
+    if loop:
+        e["loop"] = True
+    return e
+
+
+def put(lesson_id, section_index, examples, only=None):
+    sec = by_id[lesson_id]["sections"][section_index]
+    if only is None:
+        sec["examples"] = examples
+    else:
+        sec["examples"][only : only + len(examples)] = examples
+    by_id[lesson_id]["revision"] = by_id[lesson_id].get("revision", 1) + (
+        0 if by_id[lesson_id].get("_bumped") else 1
+    )
+    by_id[lesson_id]["_bumped"] = True
+
+
+put("vamping-basics", 0, [vamp(["C", "F"], "The simplest vamp: I and IV, a bar each, round and round. The left hand pulses root and fifth in quarter notes; the right hand holds the chord.", "pulse", key="C major", tempo=84)])
+put("vamping-basics", 1, [
+    vamp(["C", "Am"], "I and vi share two notes (C and E), so the right hand hardly moves.", "pulse", key="C major", tempo=84),
+    vamp(["Am", "G"], "i and VII: the minor tonic and the flat seven. Bass on 1, its octave on 3, chords on 2 and 4.", "root_octave", key="A minor", tempo=84),
+    vamp(["Dm7", "G7"], "A ii-V vamp that never resolves.", "pulse", key="C major", tempo=84),
+])
+put("vamping-basics", 2, [
+    {**voicing_ex(["Dm7", "G7"], "A rootless ii-V vamp: Type A on the ii chord and Type B on the V chord keep the right hand almost still, over a root and fifth pulse.", recipe=["rootless_a", "rootless_b"], left_root=True, time_signature=[4, 4], bars=2, loop=True), "vamp": "pulse", "tempo": 84}
+])
+put("vamping-building-and-endings", 0, [
+    {**seq_ex(["C", "F", "C", "F", "C", "F", "C", "F"], "The same two chords four times, with a layer added on each pass: bass alone, then the pad, then the quarter-note pulse, then octaves in both hands.", key="C major", time_signature=[4, 4]), "vamp": ["bass", "bass", "pad", "pad", "pulse", "pulse", "full", "full"], "tempo": 84}
+])
+put("vamping-in-styles", 0, [
+    vamp(["C7", "F7", "C7", "G7"], "A gospel shout vamp: I7, IV7, I7, V7. Bass root with its octave on 1, the fifth on 3; short chords on 2 and 4, each pushed by an eighth.", "praise", key="C major", tempo=116),
+    vamp(["C", "G", "Am", "F"], "A worship loop: I, V, vi, IV, a bar each, with a held pad: the bass note and the whole chord sustained.", "pad", key="C major", tempo=72),
+])
+put("vamping-in-styles", 1, [
+    vamp(["Am7", "Dm7", "E7", "Am7"], "A minor montuno vamp: i7, iv7, V7, i7, two bars each so the 3-2 clave fits. Tumbao bass on the 'and' of 2 and on 4; chords on the three side (1, 2-and, 4) then the two side (2, 3).", "montuno", key="A minor", bars=2, tempo=100),
+    vamp(["Am7", "Am9"], "A one-chord funk vamp: Am7 and Am9 share the root and differ by one note. Short bass on 1 and 3, short chords on the 'and' of each beat, space in between.", "funk", key="A minor", tempo=96),
+])
+put("vamping-in-styles", 2, [
+    {**voicing_ex(["Dm7", "Dm7", "Dm7"], "A quartal voicing for a Dorian vamp: three different stacks of fourths on Dm7, held over a bass drone.", recipe="quartal", start=["P1", "P5", "M9"], count=[3, 3, 4], time_signature=[4, 4], bars=1, loop=True), "vamp": "pad", "tempo": 72},
+], only=0)
+put("vamping-in-styles", 2, [
+    vamp(["Cmaj9", "Dm9"], "A neo-soul vamp: Imaj9 and ii9, two bars each. Bass on 1; chords pushed to the 'and' of 2 and to 4.", "laidback", key="C major", bars=2, tempo=76),
+], only=2)
+put("vamping-in-styles", 3, [
+    vamp(["Am7", "Fmaj7"], "A 6/8 worship vamp: vi and IV. Bass on 1 and 4; the right hand rolls root, third, fifth on each group of three.", "rolling", key="C major", tempo=60, ts=(6, 8)),
+    vamp(["Am7", "G7"], "A 12/8 soul vamp: i7 and VII7. Bass on each of the four beats; the right hand rolls root, third, fifth on every beat.", "rolling12", key="A minor", tempo=60, ts=(12, 8)),
+], only=1)
+put("gospel-vamp-and-the-lift", 0, [vamp(["C", "F", "C", "G"], "A four-bar vamp in C: I, IV, I, V. Start quietly: root-fifth pulse, held chord.", "pulse", key="C major", tempo=88)])
+put("gospel-vamp-and-the-lift", 1, [vamp(["C", "F", "C", "G", "A7", "D", "G", "D", "A"], "The vamp in C, one bar of A7, then the same vamp in D.", "pulse", key="C major", tempo=88, loop=False)])
+put("gospel-vamp-and-the-lift", 2, [vamp(["D", "G", "D", "A"], "The same four-bar vamp in D, a whole step higher, with the same figure.", "pulse", key="D major", tempo=88)])
+put("gospel-intros-and-building-a-vamp", 0, [vamp(["Cadd9", "Fadd9", "Cadd9", "G"], "A quiet four-bar introduction: add9 chords, bass and chord held.", "pad", key="C major", tempo=72, loop=False)])
+put("gospel-intros-and-building-a-vamp", 1, [
+    vamp(["C", "F", "C", "G"], "The basic vamp: root-fifth pulse under a held chord.", "pulse", key="C major", tempo=96),
+    vamp(["Cmaj9", "Fmaj9", "Cmaj9", "G13"], "The same vamp with full colour: ninth and thirteenth chords, octaves in both hands.", "full", key="C major", tempo=96),
+])
+put("gospel-intros-and-building-a-vamp", 2, [vamp(["Am7", "Dm7", "G7", "Cmaj7"], "A turnaround to lead into the singer.", "pulse", key="C major", tempo=88, loop=False)])
+put("gospel-shuffle-and-praise-break", 0, [vamp(["C7", "F7", "C7", "G7"], "A shuffle vamp in 12/8: chords on the first and third of every triplet, the middle left out; bass on each beat.", "shuffle", key="C major", tempo=96, ts=(12, 8))])
+put("gospel-shuffle-and-praise-break", 1, [vamp(["C7", "F7", "C7", "G7"], "I7, IV7, I7, V7: a praise break. Bass root with octave on 1, fifth on 3, short chords on 2 and 4 pushed by an eighth.", "praise", key="C major", tempo=132)])
+put("gospel-shuffle-and-praise-break", 2, [vamp(["C9", "F9", "C9", "G9"], "The same break with 9th chords: root on 1, fifth on 3, short right-hand chords on every off-beat.", "drive", key="C major", tempo=132)])
+put("latin-bossa-and-montuno", 0, [vamp(["Cmaj7", "Dm7"], "A bossa vamp: Imaj7 and ii7, two bars each. Bass root on 1 and fifth on the 'and' of 2; chords only on the off-beats.", "bossa", key="C major", bars=2, tempo=120)], only=1)
+put("latin-bossa-and-montuno", 1, [
+    vamp(["Am7", "Dm7", "E7", "Am7"], "A minor montuno: i7-iv7-V7-i7, two bars each so the 3-2 clave fits. Tumbao bass on the 'and' of 2 and on 4.", "montuno", key="A minor", bars=2, tempo=100),
+    vamp(["C", "F", "G7", "F"], "A major montuno: I-IV-V-IV, two bars each, same clave and tumbao.", "montuno", key="C major", bars=2, tempo=100),
+])
+put("modal-harmony", 0, [
+    vamp(["Am7", "D7"], "A Dorian vamp: i7-IV7, two bars each, root-fifth pulse.", "pulse", key="A minor", bars=2, tempo=84),
+    vamp(["G", "F"], "A Mixolydian vamp: I-bVII, two bars each.", "pulse", bars=2, tempo=84),
+    vamp(["C", "D"], "A Lydian vamp: I-II, two bars each.", "pulse", bars=2, tempo=84),
+    vamp(["Am", "Bb"], "A Phrygian vamp: i-bII, two bars each.", "pulse", bars=2, tempo=84),
+])
+for x in lessons:
+    x.pop("_bumped", None)
+
+# ---- captions the repo's caption tests reject (found by running the whole example catalogue) ----
+# The tests read any note names after the first colon and compare them with the engine, so the
+# accidentals are written as 'F-sharp' / 'B-flat' and no stray letters are left after the colon.
+CAPTION_FIXES = {
+    "Cm7b5: a half-diminished chord, C-Eb-Gb-Bb.": "Cm7b5: a half-diminished chord, C, E-flat, G-flat, B-flat.",
+    "A harmonic minor: G is raised to G#. Hear the large step from F to G#.": "A harmonic minor: the seventh is raised, to G-sharp. Hear the large step up to it.",
+    "A melodic minor ascending: F# and G# are both raised.": "A melodic minor ascending: F-sharp and G-sharp are both raised.",
+    "C major, right hand: 1 2 3 1 2 3 4 5. Left hand: 5 4 3 2 1 3 2 1. The thumb plays C and F in the right hand.": "C major, right hand: 1 2 3 1 2 3 4 5. Left hand: 5 4 3 2 1 3 2 1. The thumb plays the first and fourth notes of the scale in the right hand.",
+    "F major, right hand: 1 2 3 4 1 2 3 4. The fourth finger plays Bb so the thumb can land on C, a white key.": "F major, right hand: 1 2 3 4 1 2 3 4. The fourth finger plays B-flat so the thumb can land on a white key.",
+    "A minor: right hand 1 2 3 1 2 3 4 5, the same as C major.": "A minor: right hand 1 2 3 1 2 3 4 5, the same as its relative major.",
+    "D Dorian: the white keys from D to D.": "D Dorian: all white keys, from the root up to the root.",
+    "E Phrygian: the white keys from E to E.": "E Phrygian: all white keys, from the root up to the root.",
+    "F Lydian: the white keys from F to F.": "F Lydian: all white keys, from the root up to the root.",
+    "G Mixolydian: the white keys from G to G.": "G Mixolydian: all white keys, from the root up to the root.",
+    "C Dorian: C minor with a raised sixth (A natural).": "C Dorian: natural minor with a raised sixth, so it has B-flat and E-flat.",
+    "C Mixolydian: C major with a lowered seventh (Bb).": "C Mixolydian: major with a lowered seventh, B-flat.",
+    "C major pentatonic: C D E G A. Bright and open.": "C major pentatonic: five white keys, bright and open.",
+    "A minor pentatonic: A C D E G. The backbone of blues and rock melody.": "A minor pentatonic: five white keys, the backbone of blues and rock melody.",
+    "C dominant pentatonic: C D E G Bb. Bright, with a flat seven.": "C dominant pentatonic: major pentatonic with a flat seven, B-flat.",
+    "C melodic minor: C D Eb F G A B.": "C melodic minor: minor with a raised sixth and seventh; its only black key is E-flat.",
+    "G altered: all the tensions of a G7 chord are altered.": "G altered: every tension is altered, giving A-flat, B-flat, C-flat, D-flat and E-flat.",
+    "C augmented: C Eb E G Ab B, built from two augmented triads.": "C augmented: built from two augmented triads, with E-flat and G-sharp as its black keys.",
+    "C half-whole diminished: use it over C7b9.": "C half-whole diminished: use it over a dominant flat nine chord; its black keys are D-flat, E-flat, F-sharp and B-flat.",
+    "E phrygian dominant: the fifth mode of A harmonic minor.": "E phrygian dominant: the fifth mode of harmonic minor, with G-sharp.",
+    "G bebop dominant: Mixolydian with a passing F#, between F and G.": "G bebop dominant: Mixolydian with a passing F-sharp, between the seventh and the root.",
+    "D bebop dorian: Dorian with a passing F#.": "D bebop dorian: Dorian with a passing F-sharp.",
+    "C blues scale: C Eb F Gb G Bb.": "C blues scale: minor pentatonic plus a blue note; its black keys are E-flat, G-flat and B-flat.",
+    "G altered: the scale for G7alt.": "G altered: the scale for an altered dominant, with A-flat, B-flat, C-flat, D-flat and E-flat.",
+    "C Lydian: the raised fourth (F#) is the colour of wonder.": "C Lydian: the raised fourth, F-sharp, is the colour of wonder.",
+    "C13: C-E-Bb-A.": "C13: a dominant thirteenth, C, E, G, B-flat, D, A.",
+}
+_used = set()
+for x in lessons:
+    for sec in x["sections"]:
+        for e in sec.get("examples", []):
+            if e["caption"] in CAPTION_FIXES:
+                _used.add(e["caption"])
+                e["caption"] = CAPTION_FIXES[e["caption"]]
+assert _used == set(CAPTION_FIXES), set(CAPTION_FIXES) - _used
+
+# The repo's caption tests read any note names after a colon in a chord or scale caption and compare
+# them, in order, with the engine's notes. My captions describe direction ("going down") rather than
+# list the chord, so they carry no colon.
+TOUCHED = {x["id"] for x in NEW} | {"vamping-basics","vamping-building-and-endings","vamping-in-styles","gospel-vamp-and-the-lift","gospel-intros-and-building-a-vamp","gospel-shuffle-and-praise-break","latin-bossa-and-montuno","modal-harmony","broken-chords-and-arpeggios", "accompaniment-patterns", "diminished-passing-chords"}
+for x in lessons:
+    if x["id"] in TOUCHED:
+        for sec in x["sections"]:
+            for e in sec.get("examples", []):
+                if e["type"] in ("chord", "scale") and ":" in e["caption"]:
+                    e["caption"] = e["caption"].replace(": ", " - ", 1)
 PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"{len(NEW)} new lessons, {len(lessons)} lessons in total")

@@ -45,6 +45,8 @@ from music_theory.notes import parse_note
 from music_theory.roman import analyze_chord
 from music_theory.scales import make_scale
 from music_theory.validation import parse_key
+from music_theory.vamp import STYLES as VAMP_STYLES
+from music_theory.vamp import style_meter, vamp_comping
 from music_theory.voicing_recipes import build_voicings
 
 LESSON_SCHEMA_VERSION: Final = 1
@@ -296,6 +298,26 @@ def _spread(
     return tuple(out)
 
 
+def _vamps_of(d: dict[str, Any], n: int, num: int, den: int, where: str) -> list[str]:
+    """`vamp`: the figure a looping example is played with (see `vamp.py`). One name for every
+    chord, or a list with one name per chord, which is how a vamp is built up layer by layer."""
+    raw = d.get("vamp")
+    if raw is None:
+        return []
+    names = [raw] * n if isinstance(raw, str) else raw
+    if not isinstance(names, list) or len(names) != n or not all(isinstance(x, str) for x in names):
+        raise _bad(f"{where}: vamp must be one name, or one name for each of the {n} chords.", "invalid_example")
+    for name in names:
+        if name not in VAMP_STYLES:
+            raise _bad(f"{where}: vamp must be one of {', '.join(VAMP_STYLES)}.", "invalid_example")
+        if style_meter(name) != (num, den):
+            want = style_meter(name)
+            raise _bad(f"{where}: the {name!r} vamp is written in {want[0]}/{want[1]}.", "invalid_example")
+    if d.get("comp", "meter") != "meter" or d.get("pattern", "block") != "block":
+        raise _bad(f"{where}: a vamp replaces comp and pattern; give only one.", "invalid_example")
+    return names
+
+
 def _timing(
     d: dict[str, Any], items: tuple[ExampleItem, ...], where: str, legacy_length: float
 ) -> tuple[tuple[PlayStep, ...], int, MeterInfo | None, tuple[CompEvent, ...]]:
@@ -336,6 +358,7 @@ def _timing(
     bars = _per_chord(d.get("bars", 1), n, (int, float), "bars", where) or [1] * n
     comp = d.get("comp", "meter")
     loop = d.get("loop", False)
+    vamp = _vamps_of(d, n, num, den, where)
     if comp not in ("meter", "block"):
         raise _bad(f"{where}: comp must be 'meter' or 'block'.", "invalid_example")
     if not isinstance(loop, bool):
@@ -371,13 +394,15 @@ def _timing(
         groups=feel.groups,
         loop=loop,
     )
-    comping = (
-        tuple(
-            CompEvent(e.midi, e.hand, e.start_beat, e.duration_beats, e.chord_index, e.velocity)
-            for e in comp_across_bars(chunks, num, den)
-        )
-        if comp == "meter" and pattern == "block"
-        else ()
+    if vamp:
+        made = vamp_comping(chunks, vamp, num, den)
+    elif comp == "meter" and pattern == "block":
+        made = comp_across_bars(chunks, num, den)
+    else:
+        made = []
+    comping = tuple(
+        CompEvent(e.midi, e.hand, e.start_beat, e.duration_beats, e.chord_index, e.velocity)
+        for e in made
     )
     steps = _spread(tuple(steps_list), items, pattern, (num, den), cycles)
     return steps, int(tempo_raw or default_tempo(num, den)), meter, comping

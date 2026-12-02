@@ -66,7 +66,7 @@ def paystack() -> FakePaystack:
 def billing_overrides(app: FastAPI, paystack: FakePaystack) -> None:
     app.dependency_overrides[get_paystack_client] = lambda: paystack
     app.dependency_overrides[get_settings] = lambda: Settings(
-        paystack_secret_key=SECRET, trial_days=7, cors_origins=["http://localhost:3000"]
+        paystack_secret_key=SECRET, trial_days=0, cors_origins=["http://localhost:3000"]
     )
 
 
@@ -115,20 +115,25 @@ def test_plans_are_public_and_priced_in_kobo(client: TestClient) -> None:
     assert body["currency"] == "NGN"
 
 
-def test_new_account_gets_a_trial_then_loses_access_when_it_ends(
-    client: TestClient, make_user: Callable[..., User], sign_in, session_factory
+def test_new_account_is_on_the_free_tier_until_it_pays_then_loses_access_when_it_ends(
+    client: TestClient, make_user: Callable[..., User], sign_in, session_factory, paystack
 ) -> None:
     make_user("a@example.com")
     sign_in("a@example.com")
-    assert client.get("/api/v1/lessons").status_code == 200
     st = status(client)
-    assert st["entitlement"]["source"] == "trial" and st["entitlement"]["days_left"] in (6, 7)
+    assert st["entitlement"]["source"] == "none"  # no trial: subscribe to unlock
+    r = client.get("/api/v1/practice/history")
+    assert r.status_code == 402 and r.json()["error"]["details"]["reason"] == "none"
+
+    pay(client, paystack, "individual", 1)
+    assert status(client)["entitlement"]["source"] == "individual"
+    assert client.get("/api/v1/practice/history").status_code == 200
 
     with session_factory() as s:
         sub = s.scalar(select(Subscription))
         sub.current_period_end = utcnow() - timedelta(minutes=1)
         s.commit()
-    r = client.get("/api/v1/lessons")
+    r = client.get("/api/v1/practice/history")
     assert r.status_code == 402
     assert r.json()["error"]["code"] == "subscription_required"
     assert r.json()["error"]["details"]["reason"] == "expired"
@@ -167,12 +172,11 @@ def test_individual_payment_grants_30_days_per_month_and_stacks(
     assert end2 - end1 == timedelta(days=30)
 
 
-def test_paying_during_trial_does_not_keep_trial_days(
+def test_first_payment_starts_a_30_day_plan(
     client: TestClient, make_user, sign_in, paystack, session_factory
 ) -> None:
     make_user("a@example.com")
     sign_in("a@example.com")
-    status(client)  # starts the trial
     pay(client, paystack, "individual", 1)
     end, plan = sub_end(session_factory, "a@example.com")
     assert plan == "individual" and end - utcnow() <= timedelta(days=30)
@@ -199,7 +203,7 @@ def test_underpayment_is_rejected(
     paystack.outcome[ref] = ("success", 100)  # paid 1 naira
     v = client.post("/api/v1/billing/verify", json={"reference": ref}).json()
     assert v["payment"]["status"] == "failed"
-    assert v["entitlement"]["source"] == "trial"
+    assert v["entitlement"]["source"] == "none"
 
 
 def test_abandoned_payment_stays_pending_and_can_be_retried(
@@ -317,7 +321,7 @@ def test_webhook_rejects_bad_or_missing_signature(
         == 401
     )
     assert client.post("/api/v1/billing/webhooks/paystack", content=raw).status_code == 401
-    assert status(client)["entitlement"]["source"] == "trial"
+    assert status(client)["entitlement"]["source"] == "none"
 
 
 def test_webhook_ignores_unknown_reference_and_other_events(client: TestClient) -> None:
@@ -422,6 +426,10 @@ def test_a_seat_login_works_on_one_device_at_a_time(
 def test_normal_accounts_can_still_use_several_devices(
     client: TestClient, make_user, sign_in, app: FastAPI
 ) -> None:
+    app.dependency_overrides[get_settings] = lambda: Settings(
+        paystack_secret_key=SECRET, trial_days=0, single_session=False,
+        cors_origins=["http://localhost:3000"],
+    )
     make_user("a@example.com")
     sign_in("a@example.com")
     with TestClient(app, headers=ORIGIN) as second:
@@ -515,7 +523,7 @@ def test_when_the_institution_plan_ends_seats_lose_access_and_owner_cannot_add(
         sub = s.scalar(select(Subscription).where(Subscription.institution_id.is_not(None)))
         sub.current_period_end = utcnow() - timedelta(days=1)
         s.commit()
-    r = other_client.get("/api/v1/lessons")
+    r = other_client.get("/api/v1/practice/history")
     assert r.status_code == 402 and r.json()["error"]["details"]["reason"] == "institution_expired"
     r = owner.post("/api/v1/institution/seats", json={"names": ["Late"]})
     assert r.status_code == 403 and r.json()["error"]["code"] == "institution_expired"

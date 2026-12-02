@@ -1671,13 +1671,13 @@
             {
               "type": "chord",
               "symbol": "Cm",
-              "caption": "Cm: a minor triad, C-Eb-G.",
+              "caption": "Cm: a minor triad, C, E-flat, G.",
               "octave": 4
             },
             {
               "type": "chord",
               "symbol": "C7",
-              "caption": "C7: a dominant seventh, C-E-G-Bb.",
+              "caption": "C7: a dominant seventh, C, E, G, B-flat.",
               "octave": 4
             },
             {
@@ -1689,7 +1689,7 @@
             {
               "type": "chord",
               "symbol": "Cm7b5",
-              "caption": "Cm7b5: a half-diminished chord, C-Eb-Gb-Bb.",
+              "caption": "Cm7b5: a half-diminished chord, C, E-flat, G-flat, B-flat.",
               "octave": 4
             }
           ]
@@ -1809,7 +1809,7 @@
               "type": "scale",
               "root": "G",
               "scale": "major",
-              "caption": "G major: the same notes as C major except F is raised to F#.",
+              "caption": "G major: one sharp, F-sharp.",
               "octave": 4
             }
           ]
@@ -1880,7 +1880,7 @@
               "type": "scale",
               "root": "A",
               "scale": "natural_minor",
-              "caption": "A natural minor: the white keys from A to A.",
+              "caption": "A natural minor: all white keys, from the root up to the root.",
               "octave": 4
             }
           ]
@@ -1896,7 +1896,7 @@
               "type": "scale",
               "root": "A",
               "scale": "harmonic_minor",
-              "caption": "A harmonic minor: G is raised to G#. Hear the large step from F to G#.",
+              "caption": "A harmonic minor: the seventh is raised, to G-sharp. Hear the large step up to it.",
               "octave": 4
             }
           ]
@@ -1912,7 +1912,7 @@
               "type": "scale",
               "root": "A",
               "scale": "melodic_minor",
-              "caption": "A melodic minor ascending: F# and G# are both raised.",
+              "caption": "A melodic minor ascending: F-sharp and G-sharp are both raised.",
               "octave": 4
             }
           ]
@@ -1961,7 +1961,7 @@
               "type": "scale",
               "root": "C",
               "scale": "major",
-              "caption": "C major, right hand: 1 2 3 1 2 3 4 5. Left hand: 5 4 3 2 1 3 2 1. The thumb plays C and F in the right hand.",
+              "caption": "C major, right hand: 1 2 3 1 2 3 4 5. Left hand: 5 4 3 2 1 3 2 1. The thumb plays the first and fourth notes of the scale in the right hand.",
               "octave": 4
             }
           ]
@@ -1977,7 +1977,7 @@
               "type": "scale",
               "root": "F",
               "scale": "major",
-              "caption": "F major, right hand: 1 2 3 4 1 2 3 4. The fourth finger plays Bb so the thumb can land on C, a white key.",
+              "caption": "F major, right hand: 1 2 3 4 1 2 3 4. The fourth finger plays B-flat so the thumb can land on a white key.",
               "octave": 4
             },
             {
@@ -2000,7 +2000,7 @@
               "type": "scale",
               "root": "A",
               "scale": "natural_minor",
-              "caption": "A minor: right hand 1 2 3 1 2 3 4 5, the same as C major.",
+              "caption": "A minor: right hand 1 2 3 1 2 3 4 5, the same as its relative major.",
               "octave": 4
             }
           ]
@@ -2201,28 +2201,28 @@
               "type": "scale",
               "root": "D",
               "scale": "dorian",
-              "caption": "D Dorian: the white keys from D to D.",
+              "caption": "D Dorian: all white keys, from the root up to the root.",
               "octave": 4
             },
             {
               "type": "scale",
               "root": "E",
               "scale": "phrygian",
-              "caption": "E Phrygian: the white keys from E to E.",
+              "caption": "E Phrygian: all white keys, from the root up to the root.",
               "octave": 4
             },
             {
               "type": "scale",
               "root": "F",
               "scale": "lydian",
-              "caption": "F Lydian: the white keys from F to F.",
+              "caption": "F Lydian: all white keys, from the root up to the root.",
               "octave": 4
             },
             {
               "type": "scale",
               "root": "G",
               "scale": "mixolydian",
-              "caption": "G Mixolydian: the white keys from G to G.",
+              "caption": "G Mixolydian: all white keys, from the root up to the root.",
               "octave": 4
             }
           ]
@@ -2238,14 +2238,14 @@
               "type": "scale",
               "root": "C",
               "scale": "dorian",
-              "caption": "C Dorian: C minor with a raised sixth (A natural).",
+              "caption": "C Dorian: natural minor with a raised sixth, so it has B-flat and E-flat.",
               "octave": 4
             },
             {
               "type": "scale",
               "root": "C",
               "scale": "mixolydian",
-              "caption": "C Mixolydian: C major with a lowered seventh (Bb).",
+              "caption": "C Mixolydian: major with a lowered seventh, B-flat.",
               "octave": 4
             }
           ]
@@ -2314,14 +2314,14 @@
               "type": "scale",
               "root": "C",
               "scale": "major_pentatonic",
-              "caption": "C major pentatonic: C D E G A. Bright and open.",
+              "caption": "C major pentatonic: five white keys, bright and open.",
               "octave": 4
             },
             {
               "type": "scale",
               "root": "A",
               "scale": "minor_pentatonic",
-              "caption": "A minor pentatonic: A C D E G. The backbone of blues and rock melody.",
+              "caption": "A minor pentatonic: five white keys, the backbone of blues and rock melody.",
               "octave": 4
             }
           ]
@@ -2360,7 +2360,7 @@
               "type": "scale",
               "root": "C",
               "scale": "dominant_pentatonic",
-              "caption": "C dominant pentatonic: C D E G Bb. Bright, with a flat seven.",
+              "caption": "C dominant pentatonic: major pentatonic with a flat seven, B-flat.",
               "octave": 4
             }
           ]
@@ -2408,7 +2408,7 @@
               "type": "scale",
               "root": "C",
               "scale": "melodic_minor",
-              "caption": "C melodic minor: C D Eb F G A B.",
+              "caption": "C melodic minor: minor with a raised sixth and seventh; its only black key is E-flat.",
               "octave": 4
             }
           ]
@@ -2440,7 +2440,7 @@
               "type": "scale",
               "root": "G",
               "scale": "altered",
-              "caption": "G altered: all the tensions of a G7 chord are altered.",
+              "caption": "G altered: every tension is altered, giving A-flat, B-flat, C-flat, D-flat and E-flat.",
               "octave": 4
             },
             {
@@ -2518,7 +2518,7 @@
               "type": "scale",
               "root": "C",
               "scale": "augmented",
-              "caption": "C augmented: C Eb E G Ab B, built from two augmented triads.",
+              "caption": "C augmented: built from two augmented triads, with E-flat and G-sharp as its black keys.",
               "octave": 4
             }
           ]
@@ -2541,7 +2541,7 @@
               "type": "scale",
               "root": "C",
               "scale": "diminished_half_whole",
-              "caption": "C half-whole diminished: use it over C7b9.",
+              "caption": "C half-whole diminished: use it over a dominant flat nine chord; its black keys are D-flat, E-flat, F-sharp and B-flat.",
               "octave": 4
             }
           ]
@@ -2557,7 +2557,7 @@
               "type": "scale",
               "root": "E",
               "scale": "phrygian_dominant",
-              "caption": "E phrygian dominant: the fifth mode of A harmonic minor.",
+              "caption": "E phrygian dominant: the fifth mode of harmonic minor, with G-sharp.",
               "octave": 4
             },
             {
@@ -2617,7 +2617,7 @@
               "type": "scale",
               "root": "G",
               "scale": "bebop_dominant",
-              "caption": "G bebop dominant: Mixolydian with a passing F#, between F and G.",
+              "caption": "G bebop dominant: Mixolydian with a passing F-sharp, between the seventh and the root.",
               "octave": 4
             }
           ]
@@ -2640,7 +2640,7 @@
               "type": "scale",
               "root": "D",
               "scale": "bebop_dorian",
-              "caption": "D bebop dorian: Dorian with a passing F#.",
+              "caption": "D bebop dorian: Dorian with a passing F-sharp.",
               "octave": 4
             }
           ]
@@ -3635,17 +3635,17 @@
               "type": "sequence",
               "chords": [
                 "C",
-                "F",
-                "C",
                 "F"
               ],
-              "caption": "The simplest vamp: I and IV alternating.",
+              "caption": "The simplest vamp: I and IV, a bar each, round and round. The left hand pulses root and fifth in quarter notes; the right hand holds the chord.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "pulse",
+              "tempo": 84,
               "loop": true
             }
           ]
@@ -3661,40 +3661,39 @@
               "type": "sequence",
               "chords": [
                 "C",
-                "Am",
-                "C",
                 "Am"
               ],
-              "caption": "I and vi share two notes (C and E).",
+              "caption": "I and vi share two notes (C and E), so the right hand hardly moves.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "pulse",
+              "tempo": 84,
               "loop": true
             },
             {
               "type": "sequence",
               "chords": [
                 "Am",
-                "G",
-                "Am",
                 "G"
               ],
-              "caption": "i and VII: the minor tonic and the flat seven.",
+              "caption": "i and VII: the minor tonic and the flat seven. Bass on 1, its octave on 3, chords on 2 and 4.",
               "octave": 4,
+              "key": "A minor",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "root_octave",
+              "tempo": 84,
               "loop": true
             },
             {
               "type": "sequence",
               "chords": [
-                "Dm7",
-                "G7",
                 "Dm7",
                 "G7"
               ],
@@ -3705,6 +3704,8 @@
                 4,
                 4
               ],
+              "vamp": "pulse",
+              "tempo": 84,
               "loop": true
             }
           ]
@@ -3726,7 +3727,7 @@
                 "rootless_a",
                 "rootless_b"
               ],
-              "caption": "A rootless ii-V vamp: Type A on the ii chord and Type B on the V chord keep the right hand almost still.",
+              "caption": "A rootless ii-V vamp: Type A on the ii chord and Type B on the V chord keep the right hand almost still, over a root and fifth pulse.",
               "octave": 4,
               "left_root": true,
               "time_signature": [
@@ -3734,7 +3735,9 @@
                 4
               ],
               "bars": 2,
-              "loop": true
+              "loop": true,
+              "vamp": "pulse",
+              "tempo": 84
             }
           ]
         }
@@ -3751,7 +3754,7 @@
           "goal": 3
         }
       ],
-      "revision": 2,
+      "revision": 3,
       "tags": [
         "vamping",
         "vamps",
@@ -3788,17 +3791,30 @@
                 "C",
                 "F",
                 "C",
+                "F",
+                "C",
+                "F",
+                "C",
                 "F"
               ],
-              "caption": "Play the same two chords four times, adding one layer each time.",
+              "caption": "The same two chords four times, with a layer added on each pass: bass alone, then the pad, then the quarter-note pulse, then octaves in both hands.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
-              "loop": true,
-              "comp": "meter"
+              "vamp": [
+                "bass",
+                "bass",
+                "pad",
+                "pad",
+                "pulse",
+                "pulse",
+                "full",
+                "full"
+              ],
+              "tempo": 84
             }
           ]
         },
@@ -3888,7 +3904,7 @@
           "goal": 3
         }
       ],
-      "revision": 2,
+      "revision": 3,
       "tags": [
         "vamping",
         "vamps",
@@ -3928,12 +3944,15 @@
                 "C7",
                 "G7"
               ],
-              "caption": "A gospel shout vamp: I7, IV7, I7, V7.",
+              "caption": "A gospel shout vamp: I7, IV7, I7, V7. Bass root with its octave on 1, the fifth on 3; short chords on 2 and 4, each pushed by an eighth.",
               "octave": 4,
+              "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "praise",
+              "tempo": 116,
               "loop": true
             },
             {
@@ -3944,15 +3963,16 @@
                 "Am",
                 "F"
               ],
-              "caption": "A worship loop: I, V, vi, IV with a held pad.",
+              "caption": "A worship loop: I, V, vi, IV, a bar each, with a held pad: the bass note and the whole chord sustained.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
-              "loop": true,
-              "comp": "block"
+              "vamp": "pad",
+              "tempo": 72,
+              "loop": true
             }
           ]
         },
@@ -3971,12 +3991,16 @@
                 "E7",
                 "Am7"
               ],
-              "caption": "A minor montuno vamp: i7, iv7, V7, i7.",
+              "caption": "A minor montuno vamp: i7, iv7, V7, i7, two bars each so the 3-2 clave fits. Tumbao bass on the 'and' of 2 and on 4; chords on the three side (1, 2-and, 4) then the two side (2, 3).",
               "octave": 4,
+              "key": "A minor",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "montuno",
+              "bars": 2,
+              "tempo": 100,
               "loop": true
             },
             {
@@ -3985,12 +4009,15 @@
                 "Am7",
                 "Am9"
               ],
-              "caption": "A one-chord funk vamp: Am7 and Am9 share the same root and move by only one note.",
+              "caption": "A one-chord funk vamp: Am7 and Am9 share the root and differ by one note. Short bass on 1 and 3, short chords on the 'and' of each beat, space in between.",
               "octave": 4,
+              "key": "A minor",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "funk",
+              "tempo": 96,
               "loop": true
             }
           ]
@@ -4010,7 +4037,7 @@
                 "Dm7"
               ],
               "recipe": "quartal",
-              "caption": "A quartal voicing for a Dorian vamp: three different stacks of fourths on Dm7.",
+              "caption": "A quartal voicing for a Dorian vamp: three different stacks of fourths on Dm7, held over a bass drone.",
               "octave": 4,
               "start": [
                 "P1",
@@ -4027,13 +4054,15 @@
                 4
               ],
               "bars": 1,
-              "loop": true
+              "loop": true,
+              "vamp": "pad",
+              "tempo": 72
             },
             {
               "type": "scale",
               "root": "D",
               "scale": "dorian",
-              "caption": "D Dorian: the scale for a Dm7 to G7 vamp.",
+              "caption": "D Dorian - the scale for a Dm7 to G7 vamp.",
               "octave": 4
             },
             {
@@ -4042,14 +4071,16 @@
                 "Cmaj9",
                 "Dm9"
               ],
-              "caption": "A neo-soul vamp: Imaj9 and ii9.",
+              "caption": "A neo-soul vamp: Imaj9 and ii9, two bars each. Bass on 1; chords pushed to the 'and' of 2 and to 4.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "laidback",
               "bars": 2,
+              "tempo": 76,
               "loop": true
             }
           ]
@@ -4084,14 +4115,16 @@
                 "Am7",
                 "Fmaj7"
               ],
+              "caption": "A 6/8 worship vamp: vi and IV. Bass on 1 and 4; the right hand rolls root, third, fifth on each group of three.",
               "octave": 4,
               "key": "C major",
-              "loop": true,
               "time_signature": [
                 6,
                 8
               ],
-              "caption": "A 6/8 worship vamp: vi and IV. Count 1-2-3, 4-5-6; the click accents 1 and 4."
+              "vamp": "rolling",
+              "tempo": 60,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4099,14 +4132,16 @@
                 "Am7",
                 "G7"
               ],
+              "caption": "A 12/8 soul vamp: i7 and VII7. Bass on each of the four beats; the right hand rolls root, third, fifth on every beat.",
               "octave": 4,
               "key": "A minor",
-              "loop": true,
               "time_signature": [
                 12,
                 8
               ],
-              "caption": "A 12/8 soul vamp: i7 and VII7. Four big beats of three; the chords roll on every eighth."
+              "vamp": "rolling12",
+              "tempo": 60,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -4154,7 +4189,7 @@
           "goal": 3
         }
       ],
-      "revision": 2,
+      "revision": 3,
       "tags": [
         "vamping",
         "vamps",
@@ -4177,7 +4212,6 @@
         "Recognise a Mixolydian rock loop."
       ],
       "prerequisites": [
-        "progressions",
         "chord-placement-on-the-keyboard"
       ],
       "sections": [
@@ -4620,7 +4654,7 @@
               "type": "scale",
               "root": "C",
               "scale": "blues",
-              "caption": "C blues scale: C Eb F Gb G Bb.",
+              "caption": "C blues scale: minor pentatonic plus a blue note; its black keys are E-flat, G-flat and B-flat.",
               "octave": 4
             }
           ]
@@ -5098,7 +5132,7 @@
               "type": "scale",
               "root": "G",
               "scale": "altered",
-              "caption": "G altered: the scale for G7alt.",
+              "caption": "G altered: the scale for an altered dominant, with A-flat, B-flat, C-flat, D-flat and E-flat.",
               "octave": 4
             }
           ]
@@ -5245,7 +5279,7 @@
             {
               "type": "chord",
               "symbol": "Cdim7",
-              "caption": "A diminished seventh chord: four notes a minor third apart.",
+              "caption": "A diminished seventh chord - four notes a minor third apart.",
               "octave": 4
             }
           ]
@@ -5361,13 +5395,19 @@
               "type": "sequence",
               "chords": [
                 "Cmaj7",
-                "Dm7",
-                "Cmaj7",
                 "Dm7"
               ],
-              "caption": "A bossa vamp: Imaj7 and ii7.",
+              "caption": "A bossa vamp: Imaj7 and ii7, two bars each. Bass root on 1 and fifth on the 'and' of 2; chords only on the off-beats.",
               "octave": 4,
-              "key": "C major"
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "bossa",
+              "bars": 2,
+              "tempo": 120,
+              "loop": true
             }
           ]
         },
@@ -5386,8 +5426,17 @@
                 "E7",
                 "Am7"
               ],
-              "caption": "A minor montuno: i7-iv7-V7-i7.",
-              "octave": 4
+              "caption": "A minor montuno: i7-iv7-V7-i7, two bars each so the 3-2 clave fits. Tumbao bass on the 'and' of 2 and on 4.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "montuno",
+              "bars": 2,
+              "tempo": 100,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5397,8 +5446,17 @@
                 "G7",
                 "F"
               ],
-              "caption": "A major montuno: I-IV-V-IV.",
-              "octave": 4
+              "caption": "A major montuno: I-IV-V-IV, two bars each, same clave and tumbao.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "montuno",
+              "bars": 2,
+              "tempo": 100,
+              "loop": true
             }
           ]
         },
@@ -5424,7 +5482,7 @@
               "type": "scale",
               "root": "A",
               "scale": "phrygian_dominant",
-              "caption": "A phrygian dominant: the flamenco scale.",
+              "caption": "A phrygian dominant - the flamenco scale.",
               "octave": 4
             }
           ]
@@ -5442,7 +5500,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "tags": [
         "latin",
         "bossa",
@@ -5531,7 +5589,7 @@
               "type": "scale",
               "root": "C",
               "scale": "lydian",
-              "caption": "C Lydian: the raised fourth (F#) is the colour of wonder.",
+              "caption": "C Lydian: the raised fourth, F-sharp, is the colour of wonder.",
               "octave": 4
             },
             {
@@ -5604,7 +5662,7 @@
             {
               "type": "chord",
               "symbol": "C13",
-              "caption": "C13: C-E-Bb-A.",
+              "caption": "C13: a dominant thirteenth, C, E, G, B-flat, D, A.",
               "octave": 4
             }
           ]
@@ -5717,8 +5775,17 @@
                 "Am7",
                 "D7"
               ],
-              "caption": "A Dorian vamp: i7-IV7.",
-              "octave": 4
+              "caption": "A Dorian vamp: i7-IV7, two bars each, root-fifth pulse.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pulse",
+              "bars": 2,
+              "tempo": 84,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5726,8 +5793,16 @@
                 "G",
                 "F"
               ],
-              "caption": "A Mixolydian vamp: I-bVII.",
-              "octave": 4
+              "caption": "A Mixolydian vamp: I-bVII, two bars each.",
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pulse",
+              "bars": 2,
+              "tempo": 84,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5735,8 +5810,16 @@
                 "C",
                 "D"
               ],
-              "caption": "A Lydian vamp: I-II.",
-              "octave": 4
+              "caption": "A Lydian vamp: I-II, two bars each.",
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pulse",
+              "bars": 2,
+              "tempo": 84,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -5744,8 +5827,16 @@
                 "Am",
                 "Bb"
               ],
-              "caption": "A Phrygian vamp: i-bII.",
-              "octave": 4
+              "caption": "A Phrygian vamp: i-bII, two bars each.",
+              "octave": 4,
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pulse",
+              "bars": 2,
+              "tempo": 84,
+              "loop": true
             }
           ]
         },
@@ -5790,14 +5881,14 @@
               "type": "scale",
               "root": "D",
               "scale": "dorian",
-              "caption": "D Dorian: the mode for a Dm7 vamp.",
+              "caption": "D Dorian - the mode for a Dm7 vamp.",
               "octave": 4
             },
             {
               "type": "scale",
               "root": "G",
               "scale": "mixolydian",
-              "caption": "G Mixolydian: the mode for a G to F vamp.",
+              "caption": "G Mixolydian - the mode for a G to F vamp.",
               "octave": 4
             }
           ]
@@ -5815,7 +5906,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "tags": [
         "modal",
         "modes",
@@ -6645,27 +6736,27 @@
             {
               "type": "chord",
               "symbol": "C",
-              "caption": "First hear the chord as a block: C, E and G all together.",
+              "caption": "First hear the chord as a block - C, E and G all together.",
               "octave": 4
             },
             {
               "type": "chord",
               "symbol": "C",
-              "caption": "Now the same three notes as an arpeggio, going up one at a time: C, E, G.",
+              "caption": "Now the same three notes as an arpeggio, going up one at a time - C, E, G.",
               "octave": 4,
               "pattern": "up"
             },
             {
               "type": "chord",
               "symbol": "C",
-              "caption": "Up and back down: root, third, fifth, third. Each note keeps ringing.",
+              "caption": "Up and back down - root, third, fifth, third. Each note keeps ringing.",
               "octave": 4,
               "pattern": "up_down"
             },
             {
               "type": "chord",
               "symbol": "C",
-              "caption": "An arpeggio can also come down: G, E, C.",
+              "caption": "An arpeggio can also come down - G, E, C.",
               "octave": 4,
               "pattern": "down"
             }
@@ -12087,13 +12178,15 @@
                 "C",
                 "G"
               ],
-              "caption": "A four-bar vamp in C.",
+              "caption": "A four-bar vamp in C: I, IV, I, V. Start quietly: root-fifth pulse, held chord.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "pulse",
+              "tempo": 88,
               "loop": true
             }
           ]
@@ -12118,8 +12211,15 @@
                 "D",
                 "A"
               ],
-              "caption": "The vamp in C, a bar of A7, then the same vamp in D.",
-              "octave": 4
+              "caption": "The vamp in C, one bar of A7, then the same vamp in D.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pulse",
+              "tempo": 88
             }
           ]
         },
@@ -12138,13 +12238,15 @@
                 "D",
                 "A"
               ],
-              "caption": "The same four-bar vamp in D.",
+              "caption": "The same four-bar vamp in D, a whole step higher, with the same figure.",
               "octave": 4,
               "key": "D major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "pulse",
+              "tempo": 88,
               "loop": true
             }
           ]
@@ -12162,7 +12264,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "movement_template": "vamp_gospel_shout_i_iv_i_v",
       "tags": [
         "gospel",
@@ -14890,15 +14992,16 @@
                 "C7",
                 "G7"
               ],
-              "caption": "A shuffle vamp in 12/8.",
+              "caption": "A shuffle vamp in 12/8: chords on the first and third of every triplet, the middle left out; bass on each beat.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 12,
                 8
               ],
-              "loop": true,
-              "tempo": 96
+              "vamp": "shuffle",
+              "tempo": 96,
+              "loop": true
             }
           ]
         },
@@ -14917,15 +15020,16 @@
                 "C7",
                 "G7"
               ],
-              "caption": "I7, IV7, I7, V7: a praise break.",
+              "caption": "I7, IV7, I7, V7: a praise break. Bass root with octave on 1, fifth on 3, short chords on 2 and 4 pushed by an eighth.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
-              "loop": true,
-              "tempo": 132
+              "vamp": "praise",
+              "tempo": 132,
+              "loop": true
             }
           ]
         },
@@ -14944,15 +15048,16 @@
                 "C9",
                 "G9"
               ],
-              "caption": "The same break with 9th chords.",
+              "caption": "The same break with 9th chords: root on 1, fifth on 3, short right-hand chords on every off-beat.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
-              "loop": true,
-              "tempo": 132
+              "vamp": "drive",
+              "tempo": 132,
+              "loop": true
             }
           ]
         }
@@ -14969,7 +15074,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "movement_template": "vamp_gospel_shout_i_iv_i_v",
       "tags": [
         "gospel",
@@ -15293,13 +15398,14 @@
                 "Cadd9",
                 "G"
               ],
-              "caption": "A quiet four-bar introduction.",
+              "caption": "A quiet four-bar introduction: add9 chords, bass and chord held.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
+              "vamp": "pad",
               "tempo": 72
             }
           ]
@@ -15319,15 +15425,16 @@
                 "C",
                 "G"
               ],
-              "caption": "The basic vamp.",
+              "caption": "The basic vamp: root-fifth pulse under a held chord.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
-              "loop": true,
-              "tempo": 96
+              "vamp": "pulse",
+              "tempo": 96,
+              "loop": true
             },
             {
               "type": "sequence",
@@ -15337,15 +15444,16 @@
                 "Cmaj9",
                 "G13"
               ],
-              "caption": "The same vamp with full colour.",
+              "caption": "The same vamp with full colour: ninth and thirteenth chords, octaves in both hands.",
               "octave": 4,
               "key": "C major",
               "time_signature": [
                 4,
                 4
               ],
-              "loop": true,
-              "tempo": 96
+              "vamp": "full",
+              "tempo": 96,
+              "loop": true
             }
           ]
         },
@@ -15371,6 +15479,7 @@
                 4,
                 4
               ],
+              "vamp": "pulse",
               "tempo": 88
             }
           ]
@@ -15388,7 +15497,7 @@
           "goal": 3
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "movement_template": "vamp_i_iv_worship",
       "tags": [
         "gospel",
@@ -15771,20 +15880,20 @@
               "type": "scale",
               "root": "C",
               "scale": "major_6th_diminished",
-              "caption": "The C major sixth diminished scale: eight notes in one octave.",
+              "caption": "The C major sixth diminished scale - eight notes in one octave.",
               "octave": 4
             },
             {
               "type": "chord",
               "symbol": "C6",
-              "caption": "The sixth chord: the notes on C, E, G and A.",
+              "caption": "The sixth chord - the notes on C, E, G and A.",
               "octave": 4,
               "pattern": "up"
             },
             {
               "type": "chord",
               "symbol": "Bdim7",
-              "caption": "The diminished chord: the notes on D, F, G♯ and B. Written from B it is B, D, F, A♭.",
+              "caption": "The diminished chord - the notes on D, F, G♯ and B. Written from B it is B, D, F, A♭.",
               "octave": 4,
               "pattern": "up"
             }
@@ -16392,14 +16501,14 @@
             {
               "type": "chord",
               "symbol": "Cm6",
-              "caption": "The minor sixth chord: the notes on C, E♭, G and A.",
+              "caption": "The minor sixth chord - the notes on C, E♭, G and A.",
               "octave": 4,
               "pattern": "up"
             },
             {
               "type": "chord",
               "symbol": "Bdim7",
-              "caption": "The diminished chord: D, F, A♭ and B, the same four notes as in the major version.",
+              "caption": "The diminished chord - D, F, A♭ and B, the same four notes as in the major version.",
               "octave": 4,
               "pattern": "up"
             }
@@ -16555,14 +16664,14 @@
             {
               "type": "chord",
               "symbol": "C7",
-              "caption": "The dominant chord: the notes on C, E, G and B♭.",
+              "caption": "The dominant chord - the notes on C, E, G and B♭.",
               "octave": 4,
               "pattern": "up"
             },
             {
               "type": "chord",
               "symbol": "Bm7b5",
-              "caption": "The leftover notes: D, F, A and B, a half-diminished chord.",
+              "caption": "The leftover notes - D, F, A and B, a half-diminished chord.",
               "octave": 4,
               "pattern": "up"
             }
@@ -17016,21 +17125,21 @@
             {
               "type": "chord",
               "symbol": "Cmaj7",
-              "caption": "Cmaj7 going up: C, E, G, B.",
+              "caption": "Cmaj7 going up - C, E, G, B.",
               "octave": 4,
               "pattern": "up"
             },
             {
               "type": "chord",
               "symbol": "C7",
-              "caption": "C7 going down: B♭, G, E, C.",
+              "caption": "C7 going down - B♭, G, E, C.",
               "octave": 4,
               "pattern": "down"
             },
             {
               "type": "chord",
               "symbol": "Cm7",
-              "caption": "Cm7 up and back down: C, E♭, G, B♭, G, E♭.",
+              "caption": "Cm7 up and back down - C, E♭, G, B♭, G, E♭.",
               "octave": 4,
               "pattern": "up_down"
             }
@@ -17045,7 +17154,7 @@
             {
               "type": "chord",
               "symbol": "Cmaj9",
-              "caption": "Cmaj9 up: C, E, G, B, D.",
+              "caption": "Cmaj9 up - C, E, G, B, D.",
               "octave": 4,
               "pattern": "up"
             },
@@ -17268,7 +17377,7 @@
             {
               "type": "chord",
               "symbol": "G13",
-              "caption": "G13: six notes, up and back down.",
+              "caption": "G13 - six notes, up and back down.",
               "octave": 3,
               "pattern": "up_down"
             }

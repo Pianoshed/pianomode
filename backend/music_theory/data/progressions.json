@@ -5498,7 +5498,7 @@
       "id": "vamp_i_bvii_mixolydian",
       "name": "I–bVII (Mixolydian vamp)",
       "mode": "major",
-      "difficulty": "intermediate",
+      "difficulty": "advanced",
       "styles": [
         "rock",
         "modal",
@@ -5530,7 +5530,7 @@
       "id": "vamp_gospel_shout_i_iv_i_v",
       "name": "I–IV–I–V (gospel shout vamp)",
       "mode": "major",
-      "difficulty": "intermediate",
+      "difficulty": "advanced",
       "styles": [
         "gospel",
         "vamp"
@@ -6032,7 +6032,7 @@
       "id": "vamp_six_eight_gospel_i_iv_i_v",
       "name": "I–IV–I–V (6/8 gospel vamp)",
       "mode": "major",
-      "difficulty": "intermediate",
+      "difficulty": "advanced",
       "styles": [
         "gospel",
         "6/8",

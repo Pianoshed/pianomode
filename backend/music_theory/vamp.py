@@ -1,0 +1,231 @@
+"""Vamp figures: how a short repeating chord pattern is actually played.
+
+A vamp is a one- or two-chord loop, and what makes it a vamp is the *figure* played on it: a left
+hand bass pattern and a right hand rhythm, the same every bar. The plain meter comping in `meter.py`
+(bass on 1 and 3, chords on 2 and 4) is only a generic accompaniment, so lessons name a figure here
+instead: `"vamp": "gospel"` or, to build a vamp up layer by layer, one figure per chord.
+
+Pure functions, no audio. Times are in quarter-note beats from the start of the bar. A figure may be
+two bars long (a clave pattern is): it is cycled over the bars. Hits are
+`(hand, what, at, length, velocity)`, where `what` is a root, fifth or octave in the bass, the whole
+chord, the chord with its top note doubled, or the n-th chord tone (a broken chord).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Final
+
+from music_theory.meter import EPS, Chunk, CompNote, bar_length
+
+Hit = tuple[str, str, float, float, int]  # hand, what, start in bar, length, velocity
+
+
+def _quarters(hand: str, what: str, vel: int, bars: int = 4, length: float = 1.0) -> list[Hit]:
+    return [(hand, what, float(i), length, vel) for i in range(bars)]
+
+
+# name -> (time signature it is written for, the bar patterns it cycles through, description)
+VAMPS: Final[dict[str, tuple[tuple[int, int], tuple[tuple[Hit, ...], ...], str]]] = {
+    "bass": (
+        (4, 4),
+        (((("L", "root", 0.0, 4.0, 72)),),),
+        "bass note alone, held the whole bar",
+    ),
+    "pad": (
+        (4, 4),
+        ((("L", "root", 0.0, 4.0, 62), ("R", "chord", 0.0, 4.0, 56)),),
+        "bass note and chord held the whole bar",
+    ),
+    "pulse": (
+        (4, 4),
+        (
+            (
+                ("L", "root", 0.0, 1.0, 80), ("L", "fifth", 1.0, 1.0, 70),
+                ("L", "root", 2.0, 1.0, 76), ("L", "fifth", 3.0, 1.0, 70),
+                ("R", "chord", 0.0, 4.0, 56),
+            ),
+        ),
+        "root and fifth in quarter notes under a held chord",
+    ),
+    "root_octave": (
+        (4, 4),
+        (
+            (
+                ("L", "root", 0.0, 2.0, 80), ("L", "octave", 2.0, 2.0, 72),
+                ("R", "chord", 1.0, 1.0, 64), ("R", "chord", 3.0, 1.0, 64),
+            ),
+        ),
+        "root on beat 1, octave on beat 3, chords on beats 2 and 4",
+    ),
+    "full": (
+        (4, 4),
+        (
+            tuple(_quarters("L", "root_octave", 82))
+            + tuple(_quarters("R", "chord_top_octave", 76)),
+        ),
+        "octaves in both hands on every beat",
+    ),
+    "praise": (
+        (4, 4),
+        (
+            (
+                ("L", "root_octave", 0.0, 1.0, 88), ("L", "fifth", 2.0, 1.0, 80),
+                ("R", "chord", 1.0, 0.5, 74), ("R", "chord", 1.5, 0.5, 66),
+                ("R", "chord", 3.0, 0.5, 74), ("R", "chord", 3.5, 0.5, 66),
+            ),
+        ),
+        "bass root with its octave on beat 1 and fifth on beat 3; short chords on beats 2 and 4, each pushed by an eighth",
+    ),
+    "drive": (
+        (4, 4),
+        (
+            (
+                ("L", "root", 0.0, 1.0, 88), ("L", "fifth", 2.0, 1.0, 80),
+                ("R", "chord", 0.5, 0.4, 70), ("R", "chord", 1.5, 0.4, 70),
+                ("R", "chord", 2.5, 0.4, 70), ("R", "chord", 3.5, 0.4, 70),
+            ),
+        ),
+        "root on beat 1, fifth on beat 3, short right-hand chords on every off-beat",
+    ),
+    "montuno": (
+        (4, 4),
+        (  # 3-2 son clave: the three side (1, 2-and, 4), then the two side (2, 3)
+            (
+                ("L", "root", 1.5, 1.5, 84), ("L", "fifth", 3.0, 1.0, 80),
+                ("R", "chord", 0.0, 0.9, 72), ("R", "chord", 1.5, 0.9, 74), ("R", "chord", 3.0, 0.9, 72),
+            ),
+            (
+                ("L", "root", 1.5, 1.5, 84), ("L", "fifth", 3.0, 1.0, 80),
+                ("R", "chord", 1.0, 0.9, 72), ("R", "chord", 2.0, 0.9, 72),
+            ),
+        ),
+        "tumbao bass on the 'and' of 2 and on 4; chords locked to a 3-2 clave over two bars",
+    ),
+    "funk": (
+        (4, 4),
+        (
+            (
+                ("L", "root", 0.0, 0.5, 90), ("L", "root", 2.0, 0.5, 84),
+                ("R", "chord", 0.5, 0.25, 74), ("R", "chord", 1.5, 0.25, 74),
+                ("R", "chord", 2.5, 0.25, 74), ("R", "chord", 3.5, 0.25, 74),
+            ),
+        ),
+        "short bass on 1 and 3, short chords on the 'and' of every beat, space between",
+    ),
+    "laidback": (
+        (4, 4),
+        (
+            (
+                ("L", "root", 0.0, 2.0, 74),
+                ("R", "chord", 1.5, 1.0, 66), ("R", "chord", 3.0, 1.0, 66),
+            ),
+        ),
+        "bass on 1, chords pushed to the 'and' of 2 and to beat 4",
+    ),
+    "bossa": (
+        (4, 4),
+        (
+            (
+                ("L", "root", 0.0, 1.5, 78), ("L", "fifth", 1.5, 2.5, 72),
+                ("R", "chord", 0.5, 1.0, 62), ("R", "chord", 2.5, 1.0, 62),
+            ),
+        ),
+        "bass root on 1 then fifth on the 'and' of 2; chords only on off-beats",
+    ),
+    "rolling": (
+        (6, 8),
+        (
+            (
+                ("L", "root", 0.0, 1.5, 80), ("L", "fifth", 1.5, 1.5, 72),
+                *[("R", f"tone{k % 3}", 0.5 * k, 0.5, 70 if k % 3 == 0 else 62) for k in range(6)],
+            ),
+        ),
+        "bass on 1 and 4, right hand rolling root, third, fifth on every group of three",
+    ),
+    "rolling12": (
+        (12, 8),
+        (
+            (
+                ("L", "root", 0.0, 1.5, 80), ("L", "fifth", 1.5, 1.5, 72),
+                ("L", "root", 3.0, 1.5, 76), ("L", "fifth", 4.5, 1.5, 72),
+                *[("R", f"tone{k % 3}", 0.5 * k, 0.5, 70 if k % 3 == 0 else 62) for k in range(12)],
+            ),
+        ),
+        "bass on each of the four beats, right hand rolling root, third, fifth on every beat",
+    ),
+    "shuffle": (
+        (12, 8),
+        (
+            (
+                ("L", "root", 0.0, 1.0, 84), ("L", "fifth", 1.5, 1.0, 76),
+                ("L", "root", 3.0, 1.0, 82), ("L", "fifth", 4.5, 1.0, 76),
+                *[
+                    ("R", "chord", 1.5 * g + off, 0.5, 72 if off == 0.0 else 64)
+                    for g in range(4)
+                    for off in (0.0, 1.0)
+                ],
+            ),
+        ),
+        "long-short swing: chords on the first and third of every triplet, the middle left out",
+    ),
+}
+STYLES: Final = tuple(VAMPS)
+
+
+def style_meter(style: str) -> tuple[int, int]:
+    return VAMPS[style][0]
+
+
+def describe(style: str) -> str:
+    return VAMPS[style][2]
+
+
+def _fifth(root: int, notes: Sequence[int]) -> int:
+    for gap in (7, 6, 8):
+        if any((m - root) % 12 == gap for m in notes):
+            return root + gap
+    return root + 7
+
+
+def vamp_comping(chunks: Sequence[Chunk], styles: Sequence[str], num: int, den: int) -> list[CompNote]:
+    """The notes of a vamp: each chord gets its own figure, laid on the bar grid."""
+    if not chunks:
+        return []
+    bar = bar_length(num, den)
+    out: list[CompNote] = []
+    for c, style in zip(chunks, styles, strict=True):
+        patterns = VAMPS[style][1]
+        root = c.left[0]
+        tones = sorted(c.right)
+        c_end = c.beat + c.duration
+        first_bar = int(max(c.beat, 0.0) // bar + EPS)
+        g = first_bar
+        while g * bar < c_end - EPS:
+            for hand, what, at, length, vel in patterns[g % len(patterns)]:
+                t = g * bar + at
+                if t < c.beat - EPS or t >= c_end - EPS:
+                    continue
+                t1 = min(t + length, c_end)
+                dur = round((t1 - t) * 0.97, 4)
+                if dur <= EPS:
+                    continue
+                if what == "root":
+                    notes = [root]
+                elif what == "fifth":
+                    notes = [_fifth(root, tones)]
+                elif what == "octave":
+                    notes = [root + 12]
+                elif what == "root_octave":
+                    notes = [root, root + 12]
+                elif what == "chord":
+                    notes = list(tones)
+                elif what == "chord_top_octave":
+                    notes = [*tones, tones[-1] + 12]
+                else:  # tone0, tone1, tone2: a broken chord, root-third-fifth
+                    notes = [tones[min(int(what[4:]), len(tones) - 1)]]
+                for m in notes:
+                    out.append(CompNote(m, hand, round(t, 4), dur, vel, c.index))
+            g += 1
+    out.sort(key=lambda e: (e.start_beat, e.hand, e.midi))
+    return out

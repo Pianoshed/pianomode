@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.api.deps import require_roles
+from app.core.config import Settings, get_settings
 from app.models.base import utcnow
 from app.models.user import OneTimeToken, Role, User, UserSession
 from app.services.email import InMemoryEmailSender
@@ -169,6 +170,7 @@ def test_password_reset_flow(
 def test_change_password_keeps_current_session_only(
     app: FastAPI, client: TestClient, make_user: Callable[..., User], sign_in: Callable[..., None]
 ) -> None:
+    app.dependency_overrides[get_settings] = lambda: Settings(single_session=False)
     make_user()
     sign_in()
     with TestClient(app, headers={"Origin": "http://localhost:3000"}) as other:

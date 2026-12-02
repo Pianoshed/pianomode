@@ -151,12 +151,12 @@ def test_nothing_for_plans_far_from_ending(make_user, session_factory) -> None:
     assert run(session_factory, InMemoryEmailSender()).sent == 0
 
 
-def test_trial_wording(make_user, session_factory) -> None:
+def test_leftover_trial_rows_get_no_reminder(make_user, session_factory) -> None:
+    """There are no trials any more: an old trial row never opens access, so it is not written to."""
     make_user("a@example.com")
     add_sub(session_factory, "a@example.com", timedelta(days=1, hours=2), plan="trial")
     out = InMemoryEmailSender()
-    run(session_factory, out)
-    assert "trial" in out.messages[0].subject and "free trial" in out.messages[0].body
+    assert run(session_factory, out).sent == 0 and not out.messages
 
 
 def test_renewal_starts_a_fresh_set_of_reminders(make_user, session_factory) -> None:

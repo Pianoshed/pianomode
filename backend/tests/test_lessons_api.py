@@ -77,12 +77,9 @@ def test_lesson_detail_has_engine_built_examples(api: TestClient) -> None:
     assert kinds == ["triad_build", "triad_identify", "ear_chord_quality"]
     assert d["practice"][2]["ear_training"] is True and d["practice"][0]["ear_training"] is False
     assert [p["id"] for p in d["prerequisites"]] == ["intervals", "major-scale"]
-    assert [n["id"] for n in d["next"]] == [
-        "inversions",
-        "seventh-chords",
-        "diatonic-harmony",
-        "ear-training",
-    ]
+    nxt = [n["id"] for n in d["next"]]  # lessons added later also build on triads
+    assert {"inversions", "seventh-chords", "diatonic-harmony", "ear-training"} <= set(nxt)
+    assert nxt[:4] == ["inversions", "seventh-chords", "diatonic-harmony", "ear-training"]
 
 
 def test_roman_numerals_in_a_lesson_come_from_the_engine(api: TestClient) -> None:

@@ -156,6 +156,8 @@ GOOD = {
     "PIANO_PUBLIC_WEB_URL": "https://piano.example",
     "PIANO_TRUSTED_PROXIES": "1",
     "PIANO_REDIS_URL": "redis://:s3cret@redis:6379/0",
+    "PIANO_CORS_ORIGINS": "[\"https://piano.example\"]",
+    "PIANO_DATABASE_URL": "postgresql+psycopg://piano_app:Zx9kQ2mV7rT4@db.internal:5432/piano",
 }
 
 

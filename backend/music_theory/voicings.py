@@ -15,7 +15,7 @@ from typing import Any, Literal
 from music_theory.chords import Chord
 from music_theory.errors import TheoryError
 from music_theory.intervals import Interval, parse_interval, transpose_name
-from music_theory.notes import NoteName
+from music_theory.notes import NoteName, spell_pitch_class
 
 Skill = Literal["beginner", "intermediate", "advanced", "expert"]
 SKILLS: tuple[Skill, ...] = ("beginner", "intermediate", "advanced", "expert")
@@ -32,10 +32,14 @@ RH_STYLES = (
 )  # fmt: skip
 
 _SKILL_DEFAULTS: dict[str, dict[str, Any]] = {
-    "beginner": dict(max_span=9, max_notes_per_hand=3, lh_range=(36, 60), rh_range=(55, 79)),
-    "intermediate": dict(max_span=12, max_notes_per_hand=4, lh_range=(36, 62), rh_range=(55, 84)),
-    "advanced": dict(max_span=14, max_notes_per_hand=4, lh_range=(33, 64), rh_range=(53, 88)),
-    "expert": dict(max_span=16, max_notes_per_hand=5, lh_range=(28, 67), rh_range=(48, 91)),
+    "beginner": dict(max_span=9, max_notes_per_hand=3, lh_range=(36, 58), rh_range=(55, 74),
+                     lh_center=47, rh_center=64),
+    "intermediate": dict(max_span=12, max_notes_per_hand=4, lh_range=(36, 58), rh_range=(55, 76),
+                         lh_center=47, rh_center=65),
+    "advanced": dict(max_span=14, max_notes_per_hand=4, lh_range=(33, 60), rh_range=(53, 77),
+                     lh_center=47, rh_center=65),
+    "expert": dict(max_span=16, max_notes_per_hand=5, lh_range=(28, 62), rh_range=(50, 79),
+                   lh_center=46, rh_center=66),
 }  # fmt: skip
 
 
@@ -245,6 +249,17 @@ def _role_name(interval: Interval, in_chord: bool) -> str:
     }.get(interval.number, f"{interval.number}th")  # fmt: skip
 
 
+def _readable(chord: Chord, name: NoteName) -> NoteName:
+    """Respell tensions that come out as double accidentals or Cb/Fb/E#/B# (Bbb, Ebb, Fb...)."""
+    odd = abs(name.accidental) == 2 or (name.letter, name.accidental) in (
+        ("C", -1), ("F", -1), ("E", 1), ("B", 1),
+    )
+    if not odd:
+        return name
+    flats = chord.root.accidental < 0 or (chord.root.letter == "F" and chord.root.accidental == 0)
+    return spell_pitch_class(name.pitch_class, "flats" if flats else "sharps")
+
+
 def voiced_notes(chord: Chord, voicing: Voicing) -> list[VoicedNote]:
     """Label every sounding note with its hand, spelling and role in the chord."""
     by_pc: dict[int, tuple[NoteName, str]] = {}
@@ -252,7 +267,7 @@ def voiced_notes(chord: Chord, voicing: Voicing) -> list[VoicedNote]:
         by_pc.setdefault(_pc(chord, iv), (transpose_name(chord.root, iv), _role_name(iv, True)))
     for tension in voicing.tensions:
         iv = parse_interval(tension)
-        by_pc.setdefault(_pc(chord, iv), (transpose_name(chord.root, iv), "tension"))
+        by_pc.setdefault(_pc(chord, iv), (_readable(chord, transpose_name(chord.root, iv)), "tension"))
     out = []
     lowest = voicing.lowest
     for hand, notes in (("L", voicing.left), ("R", voicing.right)):
