@@ -17810,6 +17810,3338 @@
         "voicings",
         "jazz"
       ]
+    },
+    {
+      "id": "naija-afrobeats-minor-loops",
+      "title": "Afrobeats minor-key loops",
+      "level": "intermediate",
+      "summary": "Play the repeating minor-key loops that sit under so much current Nigerian pop, and learn why they never feel finished.",
+      "objectives": [
+        "Play i-VI-III-VII and i-VII-VI-VII loops in a minor key.",
+        "Explain why a loop that never lands on a strong V keeps the groove moving.",
+        "Keep the right hand small and the left hand steady so the loop can run for minutes."
+      ],
+      "prerequisites": [
+        "minor-key-progressions",
+        "vamping-basics"
+      ],
+      "sections": [
+        {
+          "heading": "A loop, not a journey",
+          "body": [
+            "Much current Afrobeats and afro-fusion is built on a short loop of three or four chords that repeats under the whole verse and chorus. The harmony does not travel to a goal; the groove, the drums and the singer's melody do the moving. That is why the chords are often simple triads or sevenths.",
+            "In A minor the most common loop is Am, F, C, G (i, VI, III, VII). Notice it never lands on E or E7. Without a dominant pulling home, nothing ever feels finished, and the loop can run as long as the singer wants."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "i, VI, III, VII in A minor: the loop to learn first. One chord a bar, left hand root and fifth.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "afrobeats",
+              "tempo": 104,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Two more loops to know",
+          "body": [
+            "Swap the order and the mood changes. Am, G, F, G (i, VII, VI, VII) rocks between the minor tonic and the flat seven, with the VI as a gentle pivot. It sounds bright and slightly hypnotic.",
+            "A third loop is Am, Dm, Am, Em or Am, Dm, G, C: minor i and iv with a major III or VII to lift the ear. Listen to how current Nigerian hits hold one of these shapes for a whole verse and change only the top note of the chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "G",
+                "F",
+                "G"
+              ],
+              "caption": "i, VII, VI, VII: rocking between tonic and the flat seven.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "afrobeats",
+              "tempo": 104,
+              "loop": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "Dm",
+                "G",
+                "C"
+              ],
+              "caption": "i, iv, VII, III: a loop that circles the relative major.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "laidback",
+              "tempo": 96,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Hands and ears",
+          "body": [
+            "Keep the left hand on roots and fifths and let the right hand sit in one small area, a third or a fourth wide. Move by the smallest distance between chords and you will hear the loop breathe.",
+            "Songs to listen for this sound in include Rema's Calm Down, CKay's Love Nwantiti and many Burna Boy and Asake records. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "intermediate",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "intermediate",
+          "goal": 4
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "afrobeats",
+        "naija",
+        "minor",
+        "loops",
+        "vamp"
+      ]
+    },
+    {
+      "id": "naija-afrobeats-extended-colours",
+      "title": "Afrobeats colours: sevenths, ninths and add9",
+      "level": "advanced",
+      "summary": "Colour the loops with seventh, ninth and add9 chords the way Nigerian producers and keyboardists do.",
+      "objectives": [
+        "Upgrade a triad loop to m7, m9, maj9 and add9 chords.",
+        "Choose a voicing that keeps the top note steady while the chords change.",
+        "Explain why the same loop can sound plain or rich with the same bass."
+      ],
+      "prerequisites": [
+        "naija-afrobeats-minor-loops",
+        "ninth-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Same bass, richer chords",
+          "body": [
+            "Take Am, F, C, G and colour each chord: Am9, Fmaj9, Cadd9, G6/9 or Gsus. The roots do not change, so the groove and the bass player are undisturbed; only the colour in the right hand changes.",
+            "An add9 chord is a triad with the ninth added and no seventh. It is open and bright and sits very comfortably in pop, worship and afro-fusion."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am9",
+                "Fmaj9",
+                "Cadd9",
+                "G6"
+              ],
+              "caption": "The same loop with colour: i9, VImaj9, IIIadd9, VII6.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "afrobeats",
+              "tempo": 104,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Keep the top note still",
+          "body": [
+            "Pick a note that exists in every chord of the loop and keep it on top as a pedal. E is in Am, C and (as the fifth of) Am9; the note D works over F, G and Am9. A single held top note makes a loop feel luxurious.",
+            "Try rootless or close voicings that move by step underneath the still top note."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Am7",
+                "Fmaj7",
+                "Cmaj7",
+                "G7"
+              ],
+              "recipe": "close",
+              "caption": "Close seventh-chord voicings of the loop, each rolled from the bottom to the top. Add the ninth on top yourself.",
+              "octave": 4,
+              "pattern": "up",
+              "tempo": 70
+            }
+          ]
+        },
+        {
+          "heading": "Where to use them",
+          "body": [
+            "Use plain triads in the first verse, sevenths in the second and ninths in the chorus, so the loop grows without changing speed. Producers in Lagos build tracks exactly this way: the chords stay put while the layers thicken.",
+            "Tems, Wizkid, Fireboy DML and Ayra Starr records often have this richer, smoother sound. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "afrobeats",
+        "naija",
+        "extensions",
+        "add9",
+        "voicings"
+      ]
+    },
+    {
+      "id": "naija-fela-afrobeat-vamps",
+      "title": "Fela-style Afrobeat vamps",
+      "level": "advanced",
+      "summary": "Play the long, hypnotic one- and two-chord vamps of classic Afrobeat, with dominant ninths and minor sevenths.",
+      "objectives": [
+        "Build a groove on one chord with 9th and minor 7th colour.",
+        "Alternate a minor 7th and a dominant 9th as a two-chord vamp.",
+        "Use space and repetition instead of chord changes to build energy."
+      ],
+      "prerequisites": [
+        "modal-harmony",
+        "vamping-in-styles"
+      ],
+      "sections": [
+        {
+          "heading": "One chord is enough",
+          "body": [
+            "Fela Kuti's Afrobeat is built on long vamps. A song may sit on one or two chords for ten minutes while the horns, the guitars, the Rhodes-style keyboard and the singers layer on top. The harmony is almost always a minor seventh or a dominant ninth, never a plain triad.",
+            "Start with Cm7 or C9 and a left-hand bass that locks to the drummer. If the rhythm is right, one chord will carry the whole room."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "F9"
+              ],
+              "caption": "A Dorian-flavoured two-chord vamp: i7 and IV9, two bars each, with a funky short bass.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "afrobeat_fela",
+              "bars": 2,
+              "tempo": 108,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Colour and space",
+          "body": [
+            "Keep the right hand to a short, percussive stab: a minor seventh voicing, a ninth chord, a quick rest. Silence is part of the sound, so leave beats empty and let the bass and drums answer.",
+            "To raise energy without changing chords, add a high shimmering voice, double the bass in octaves or move the stab to the off-beat."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "C9"
+              ],
+              "caption": "Gm7 to C9: the Dorian minor ii-to-V shape used as a standing vamp, never resolving.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "funk",
+              "bars": 2,
+              "tempo": 104,
+              "loop": true
+            },
+            {
+              "type": "voicing",
+              "chords": [
+                "Cm7",
+                "F9"
+              ],
+              "recipe": [
+                "rootless_a",
+                "rootless_b"
+              ],
+              "caption": "Rootless voicings for the vamp: very little hand movement.",
+              "octave": 4,
+              "left_root": true,
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 2,
+              "loop": true,
+              "vamp": "funk",
+              "tempo": 104
+            }
+          ]
+        },
+        {
+          "heading": "Listen for it",
+          "body": [
+            "Study the grooves of Fela Kuti's Zombie, Water No Get Enemy and Lady, the Afrobeat of Femi Kuti and Seun Kuti, and the Afrobeat-influenced sound that modern Nigerian artists carry on. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page.",
+            "Practise on a metronome in 4/4 and, once it grooves, count the bar in sixteenth notes: 1 e & a, 2 e & a, 3 e & a, 4 e & a."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "afrobeat",
+        "fela",
+        "naija",
+        "vamp",
+        "dorian"
+      ]
+    },
+    {
+      "id": "naija-afro-fusion-smooth-ballads",
+      "title": "Afro-fusion smooth ballads",
+      "level": "advanced",
+      "summary": "Play the slow, silky R&B-leaning side of Nigerian pop with major sevenths, minor ninths and walking inversions.",
+      "objectives": [
+        "Play a slow afro-fusion progression with maj7, m9 and sus chords.",
+        "Smooth a bass line by step with slash chords.",
+        "Hold a soft pad and add one light syncopated stab."
+      ],
+      "prerequisites": [
+        "neo-soul-and-rnb-harmony",
+        "slash-chords-and-pedal-points"
+      ],
+      "sections": [
+        {
+          "heading": "Soft chords, slow pulse",
+          "body": [
+            "The mellow side of Nigerian pop leans on neo-soul harmony: Imaj9, iii7, vi9, ii9 and a sus chord before the dominant. The tempo is slower than the dance records, but the same heavy off-beat pulse sits underneath.",
+            "Play the pad with both hands, chords held for a full bar, and add a single light stab on the 'and' of 2 or the 'and' of 4."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "Em7",
+                "Am9",
+                "Dm9",
+                "Gsus",
+                "G7"
+              ],
+              "caption": "I, iii, vi, ii, V-sus, V7: smooth, slow and soulful.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 72
+            }
+          ]
+        },
+        {
+          "heading": "Walking the bass",
+          "body": [
+            "Move the bass by step: C, C/B, Am7, Am7/G, F, F/E. The chords above hardly change, but the line underneath makes them feel as if they are floating.",
+            "Do this with Fmaj9 and Em7 and listen for the ache of a downward line."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Cmaj7/B",
+                "Am7",
+                "Am7/G",
+                "Fmaj7",
+                "Fmaj7/E",
+                "Dm9",
+                "G7sus4"
+              ],
+              "caption": "A downward bass line with fixed upper notes, half a bar each.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4,
+                3
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5,
+              "tempo": 72
+            }
+          ]
+        },
+        {
+          "heading": "Where to hear it",
+          "body": [
+            "Listen to the slower, more melodic records of Tems, Wizkid, Tiwa Savage, Simi and Fireboy DML. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "afro-fusion",
+        "naija",
+        "neo-soul",
+        "ballad",
+        "slash chords"
+      ]
+    },
+    {
+      "id": "naija-amapiano-influenced-grooves",
+      "title": "Amapiano-influenced Naija grooves",
+      "level": "advanced",
+      "summary": "Borrow the laid-back, sparse chord work of amapiano-style records now common in Nigerian pop.",
+      "objectives": [
+        "Play a two-bar minor-ninth loop over a sparse, patient bass.",
+        "Use stabs and rests to leave room for the log-drum bass line.",
+        "Build a track by adding one layer at a time."
+      ],
+      "prerequisites": [
+        "naija-afrobeats-extended-colours",
+        "comping-and-rhythmic-feel"
+      ],
+      "sections": [
+        {
+          "heading": "Space is the point",
+          "body": [
+            "Amapiano came from South Africa and has been all over Nigerian pop in recent years. The harmony is usually a minor seventh or minor ninth chord, played softly and sparsely, with a deep, bouncing bass line underneath. There is a lot of empty bar.",
+            "Play Dm9 for two bars, Gm9 for two, then back. Pick one rhythm, such as a short stab on the 'and' of 2 and a second on 4, and keep it exact."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Gm9"
+              ],
+              "caption": "i9 and iv9 held two bars each, with chords pushed to the off-beat.",
+              "octave": 4,
+              "key": "D minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "amapiano",
+              "bars": 2,
+              "tempo": 112,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Build it layer by layer",
+          "body": [
+            "Start with the bass note alone. Then add the pad. Then add the short stabs. Then add the high melody figure. Each pass the loop stays the same and the track grows.",
+            "That layering is the same idea you use to build a gospel vamp, but the feel is cooler and the dynamics smaller."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Dm9",
+                "Gm9",
+                "Gm9"
+              ],
+              "caption": "Four passes with a layer added each time: bass, pad, stabs, full.",
+              "octave": 4,
+              "key": "D minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": [
+                "bass",
+                "pad",
+                "laidback",
+                "funk"
+              ],
+              "bars": 2,
+              "tempo": 112
+            }
+          ]
+        },
+        {
+          "heading": "Listen, then make it yours",
+          "body": [
+            "Listen to amapiano records and to Nigerian records that borrow the sound, then play the chords in your own voicing. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "amapiano",
+        "naija",
+        "groove",
+        "vamp",
+        "minor 9th"
+      ]
+    },
+    {
+      "id": "naija-afrobeats-pre-chorus-lifts",
+      "title": "Afrobeats pre-chorus lifts and bridges",
+      "level": "advanced",
+      "summary": "Use borrowed chords, a V-of-vi and a sus build-up to lift a song from verse to chorus.",
+      "objectives": [
+        "Add a borrowed bVII or bVI to lift a loop.",
+        "Build tension with a sus chord and release it on the chorus downbeat.",
+        "Use a dominant of vi (the secondary V) once to change the colour."
+      ],
+      "prerequisites": [
+        "naija-afrobeats-minor-loops",
+        "gospel-borrowed-flat-six-and-flat-seven"
+      ],
+      "sections": [
+        {
+          "heading": "From loop to lift",
+          "body": [
+            "The verse loop is steady. The pre-chorus gives the ear something new. One good trick is to move to the IV chord and then to a sus chord, so the chorus loop feels like arrival.",
+            "In C major try F, G, Am, then Gsus into C. Or use the minor key: Fm, G, Am, Gsus into C."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "C",
+                "G",
+                "F",
+                "Fm",
+                "Gsus",
+                "G"
+              ],
+              "caption": "Four bars of loop, then a pre-chorus lift: IV, borrowed iv, sus, V.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100
+            }
+          ]
+        },
+        {
+          "heading": "A secondary dominant for colour",
+          "body": [
+            "Play E7 in the key of C major. It is the dominant of A minor, so it pulls the ear to the vi chord with a sharp, bright note, G sharp. One bar of E7 in the pre-chorus is enough to change the mood before the chorus loop returns.",
+            "Keep the bass line moving by a half step if you can, for example G to G sharp to A."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "C",
+                "E7",
+                "Am",
+                "Dm",
+                "G",
+                "C"
+              ],
+              "caption": "A pre-chorus with one secondary dominant, V7/vi.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100
+            }
+          ]
+        },
+        {
+          "heading": "Drop and return",
+          "body": [
+            "Producers often drop most of the chords for a bar before the chorus. You can do the same: play only the bass, then land on the chorus chord with everything. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "afrobeats",
+        "naija",
+        "borrowed chords",
+        "secondary dominant",
+        "pre-chorus"
+      ]
+    },
+    {
+      "id": "naija-highlife-basics-i-iv-v",
+      "title": "Highlife basics: I, IV and V",
+      "level": "intermediate",
+      "summary": "Play the bright major-key core of highlife and learn the left-hand bounce and right-hand answer that make it dance.",
+      "objectives": [
+        "Play I, IV, V7 and I in a happy highlife bounce.",
+        "Use chord inversions so the top note sings like a guitar.",
+        "Count a highlife bar with a steady pulse and a lifted off-beat."
+      ],
+      "prerequisites": [
+        "three-chord-songs",
+        "accompaniment-patterns"
+      ],
+      "sections": [
+        {
+          "heading": "The bright core",
+          "body": [
+            "Highlife is the West African dance music that grew from Ghana and Nigeria in the twentieth century. Most of it sits on a few major chords: I, IV, V7 and sometimes vi and ii. The harmony is simple; the interest is in the guitar lines, horns and the lilting groove.",
+            "Start with C, F, G7, C. Play the bass on 1 and 3 and short chords on the off-beats, as in the praise vamps you already know, but lighter."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C"
+              ],
+              "caption": "I, IV, V7, I in a bright highlife bounce.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "highlife",
+              "tempo": 116,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Inversions like a guitar",
+          "body": [
+            "Highlife guitarists play in small shapes high on the neck. On the piano, use first and second inversions so the right hand stays close: C/E, F/A, G7/B and back. The top note walks gently up and down.",
+            "Keep the right hand around middle C and let the left hand carry only the root."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F/A",
+                "C/G",
+                "G7"
+              ],
+              "caption": "A close-position highlife phrase: C, F/A, C/G, G7.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C/E",
+                "F",
+                "G7"
+              ],
+              "caption": "C, C/E, F, G7: a rising bass line under the same family.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112
+            }
+          ]
+        },
+        {
+          "heading": "Songs and sound",
+          "body": [
+            "Listen to Victor Olaiya, Rex Lawson, Celestine Ukwu, Osita Osadebe, Oliver De Coque, Sir Victor Uwaifo and Prince Nico Mbarga. Songs like Sweet Mother show how few chords the style needs. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "roman_numeral",
+          "difficulty": "intermediate",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "intermediate",
+          "goal": 4
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "highlife",
+        "naija",
+        "I-IV-V",
+        "inversions",
+        "dance"
+      ]
+    },
+    {
+      "id": "naija-highlife-sixths-and-six-nine",
+      "title": "Highlife sixths and six-nine chords",
+      "level": "advanced",
+      "summary": "Replace plain triads with sixth and six-nine chords for the sweet, open sound of highlife guitar and horns.",
+      "objectives": [
+        "Play C6, F6 and G7 in place of C, F and G.",
+        "Build a 6/9 chord and use it as an ending.",
+        "Play ii-V-I with a 6/9 on the I."
+      ],
+      "prerequisites": [
+        "naija-highlife-basics-i-iv-v",
+        "sixth-chords-intro"
+      ],
+      "sections": [
+        {
+          "heading": "The sweet sixth",
+          "body": [
+            "Add the sixth above the root and a plain triad turns sweet. C6 is C, E, G, A; F6 is F, A, C, D; G6 is G, B, D, E. Highlife and swing share this sound.",
+            "Use a sixth chord for the I and IV and a dominant seventh for the V. The V7 will pull toward home while the sixth chords stay relaxed."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "F6",
+                "G7",
+                "C6"
+              ],
+              "caption": "I6, IV6, V7, I6: the highlife triad swapped for sixth chords.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 112
+            }
+          ]
+        },
+        {
+          "heading": "The six-nine chord",
+          "body": [
+            "A six-nine chord is a major triad with a sixth and a ninth and no seventh: C6/9 is C, E, G, A, D. It is open and settled, and it makes an excellent final chord.",
+            "Use it on the tonic at the end of a ii-V-I."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "C6/9",
+              "caption": "C six-nine: C, E, G, A, D.",
+              "octave": 4,
+              "pattern": "up"
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7",
+                "C6/9"
+              ],
+              "caption": "ii7, V7, I6/9: the classic ending.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 104
+            }
+          ]
+        },
+        {
+          "heading": "In a highlife turnaround",
+          "body": [
+            "Try C6, A7, Dm7, G7 as a turnaround at the end of a verse: I6, V7/ii, ii7, V7. The A7 gives a little spice.",
+            "Listen for sixths in the guitar and horn parts of highlife. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "A7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "I6, V7/ii, ii7, V7: a highlife turnaround.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 108
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "highlife",
+        "naija",
+        "sixth chords",
+        "6/9",
+        "turnaround"
+      ]
+    },
+    {
+      "id": "naija-highlife-turnarounds-and-walkups",
+      "title": "Highlife turnarounds and chromatic walk-ups",
+      "level": "advanced",
+      "summary": "End a highlife phrase with I-vi-ii-V and chromatic passing chords that lead the ear back to the top.",
+      "objectives": [
+        "Play I, vi, ii, V as a turnaround.",
+        "Add a diminished passing chord between I and ii.",
+        "Walk the bass up by half steps into a chorus."
+      ],
+      "prerequisites": [
+        "naija-highlife-sixths-and-six-nine",
+        "diminished-passing-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Round the cycle",
+          "body": [
+            "The turnaround is the little chord sequence at the end of a verse that sends the music back to the beginning. In highlife the most common are I, vi, ii, V7 and I, iii, vi, ii, V7, both walking round the circle of fifths.",
+            "Play each chord for half a bar and keep the bass moving."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Am",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "I, vi, ii7, V7, half a bar each.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5,
+              "tempo": 108
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Em",
+                "Am",
+                "Dm7",
+                "G7",
+                "C"
+              ],
+              "caption": "iii, vi, ii, V, I: the longer cycle.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5,
+              "tempo": 108
+            }
+          ]
+        },
+        {
+          "heading": "A diminished step",
+          "body": [
+            "Between C and Dm7 play C sharp diminished 7. It is a passing chord: its bass note climbs from C to C sharp to D. The ear hears a chromatic line rather than a chord change.",
+            "Do the same between F and G with F sharp diminished."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C#dim7",
+                "Dm7",
+                "G7",
+                "C"
+              ],
+              "caption": "I, #i dim7, ii7, V7, I.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100
+            }
+          ]
+        },
+        {
+          "heading": "Walk up to the chorus",
+          "body": [
+            "A bass line that climbs by half steps is a classic lift: C, C sharp, D, D sharp, E. Put a chord over each bass note, even a simple one, and the line will do the work.",
+            "Try it before the last chorus of a song. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C#dim7",
+                "Dm7",
+                "D#dim7",
+                "Em7",
+                "A7",
+                "Dm7",
+                "G7"
+              ],
+              "caption": "A chromatic walk-up I to iii with passing diminished chords, then a turnaround.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5,
+              "tempo": 100
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "highlife",
+        "naija",
+        "turnaround",
+        "diminished",
+        "chromatic bass"
+      ]
+    },
+    {
+      "id": "naija-highlife-sweet-thirds-and-planing",
+      "title": "Highlife sweet thirds and parallel sixths",
+      "level": "advanced",
+      "summary": "Play melodies in parallel thirds and sixths, the highlife guitar and horn habit, and plane chords up and down the scale.",
+      "objectives": [
+        "Harmonize a melody in parallel thirds and sixths.",
+        "Plane triads up and down a major scale.",
+        "Use planing for an intro or a link between verses."
+      ],
+      "prerequisites": [
+        "naija-highlife-basics-i-iv-v",
+        "parallel-voicings"
+      ],
+      "sections": [
+        {
+          "heading": "Thirds and sixths",
+          "body": [
+            "Highlife guitarists and horn sections love to play a line in two voices at a third or a sixth apart. The sound is warm and slightly sweet. On the piano, play the melody in the right hand and add a third below, or a sixth below, on every note.",
+            "With the melody C, D, E, F on top, a third below gives A, B, C, D: C with A, D with B, E with C, F with D."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "Dm",
+                "Em",
+                "F",
+                "G",
+                "Am"
+              ],
+              "caption": "Parallel triads climbing the scale: a ready-made highlife intro figure.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5,
+              "tempo": 110
+            }
+          ]
+        },
+        {
+          "heading": "Triad planing",
+          "body": [
+            "Planing means moving a chord shape up or down without changing its form. Play first-inversion triads up the scale, C/E, Dm/F, Em/G, F/A, and the top voice sings smoothly.",
+            "Use this as an intro, before the verse, or to link one phrase to another."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C/E",
+                "Dm/F",
+                "Em/G",
+                "F/A",
+                "G/B",
+                "C"
+              ],
+              "caption": "First-inversion triads climbing the scale.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": 0.5,
+              "tempo": 110
+            }
+          ]
+        },
+        {
+          "heading": "Listen for the guitar",
+          "body": [
+            "Many highlife records have two guitars playing in thirds and sixths. Listen to how the lower voice follows the upper without ever leaving the key. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "highlife",
+        "naija",
+        "parallel thirds",
+        "planing",
+        "melody"
+      ]
+    },
+    {
+      "id": "naija-highlife-slow-twelve-eight",
+      "title": "Slow highlife in 12/8",
+      "level": "advanced",
+      "summary": "Play the slow, swaying 12/8 highlife ballad with a rolling right hand and a warm bass.",
+      "objectives": [
+        "Count a bar of 12/8 as four beats of three.",
+        "Play a rolling triplet right hand over a steady bass.",
+        "Colour a slow highlife progression with a sixth and a minor iv."
+      ],
+      "prerequisites": [
+        "gospel-twelve-eight-ballad-feel",
+        "naija-highlife-basics-i-iv-v"
+      ],
+      "sections": [
+        {
+          "heading": "Four beats of three",
+          "body": [
+            "Slow highlife and juju ballads often sit in 12/8: four beats in a bar, each divided into three. Count '1-la-li, 2-la-li, 3-la-li, 4-la-li'. The bass falls on the main beats and the right hand rolls through each beat.",
+            "Start with C, F, C/G, G7: I, IV, I6/4, V7."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C/G",
+                "G7"
+              ],
+              "caption": "A slow highlife phrase in 12/8 with a rolling right hand.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                3,
+                3
+              ],
+              "time_signature": [
+                12,
+                8
+              ],
+              "vamp": "rolling12",
+              "tempo": 60,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The minor iv",
+          "body": [
+            "Replace the F with Fm for the last bar before the tonic, and the ear leans into home: C, F, Fm, C. This minor iv is one of the most affecting sounds in West African ballads.",
+            "Hold it for a full bar and let the bass walk."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "Fm",
+                "C/G",
+                "G7",
+                "C"
+              ],
+              "caption": "I, IV, iv, I6/4, V7, I in 12/8.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58
+            }
+          ]
+        },
+        {
+          "heading": "Colour it",
+          "body": [
+            "Add a sixth on the tonic and a ninth on the dominant. C6, F6, Fm6, C/G, G9, C6/9 turns a plain phrase into something with flavour. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "F6",
+                "Fm6",
+                "C/G",
+                "G9",
+                "C6/9"
+              ],
+              "caption": "The same phrase with sixths and a ninth.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                4,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                12,
+                8
+              ],
+              "tempo": 58
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "highlife",
+        "naija",
+        "12/8",
+        "ballad",
+        "minor iv"
+      ]
+    },
+    {
+      "id": "naija-highlife-horn-lines-and-brass-voicings",
+      "title": "Highlife horn lines and brass voicings",
+      "level": "advanced",
+      "summary": "Voice stacked sevenths and sixths on the piano the way a highlife horn section answers the guitar.",
+      "objectives": [
+        "Play a dominant 7th and a major 6th as horn-style stabs.",
+        "Use drop 2 voicings for a thicker, brass-like chord.",
+        "Answer a phrase with a short horn stab on the off-beat."
+      ],
+      "prerequisites": [
+        "drop-2-voicings",
+        "naija-highlife-sixths-and-six-nine"
+      ],
+      "sections": [
+        {
+          "heading": "Stabs and answers",
+          "body": [
+            "A highlife band often has trumpets and saxophones that answer the guitar with a short stacked chord on the off-beat. On the piano, play a seventh chord in both hands for a bar's worth of 'stab, rest, stab'.",
+            "Make the stab short and bright. Let the rest do the work."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C6",
+                "F7",
+                "C6",
+                "G7"
+              ],
+              "caption": "Short horn-style stabs: I6, IV7, I6, V7.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "drive",
+              "tempo": 116,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Drop 2 for the section sound",
+          "body": [
+            "Take a seventh chord in close position and drop the second note from the top down an octave. You get a wider, warmer chord, the same sound a four-piece horn section uses.",
+            "Practise on F7, Bb7 and C7."
+          ],
+          "examples": [
+            {
+              "type": "voicing",
+              "chords": [
+                "Cmaj7",
+                "F7",
+                "C6",
+                "G7"
+              ],
+              "recipe": "drop2",
+              "caption": "Drop 2 voicings: a horn-section sound from piano.",
+              "octave": 4,
+              "tempo": 100
+            }
+          ]
+        },
+        {
+          "heading": "Rhythm of the answer",
+          "body": [
+            "Play the stab on the 'and' of 2 and let it ring. Then answer yourself on the 'and' of 4 with a different chord. Listen for this call and response in highlife recordings. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "highlife",
+        "naija",
+        "horns",
+        "drop 2",
+        "stabs"
+      ]
+    },
+    {
+      "id": "naija-worship-i-v-vi-iv-in-six-eight",
+      "title": "Nigerian worship: I-V-vi-IV in 6/8",
+      "level": "advanced",
+      "summary": "Play the 6/8 worship loop heard in many Nigerian praise and worship sets, and build it from a whisper to a full voice.",
+      "objectives": [
+        "Play I, V, vi, IV in 6/8 with a rolling right hand.",
+        "Build the loop in layers: bass, pad, roll, full.",
+        "Add a sus chord and a slash bass for the last line of a chorus."
+      ],
+      "prerequisites": [
+        "gospel-six-eight-hymn-feel",
+        "worship-piano"
+      ],
+      "sections": [
+        {
+          "heading": "The loop that carries the room",
+          "body": [
+            "I, V, vi, IV is the most common worship loop in the world, and in Nigerian churches it is very often played in 6/8: two big beats, each divided into three. Count '1 2 3, 4 5 6' and let the bass fall on 1 and 4.",
+            "In E major the chords are E, B, C sharp minor, A. In C they are C, G, Am, F. Learn it in at least three keys so you can follow any singer."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "I, V, vi, IV in 6/8: bass on 1 and 4, right hand rolling through each group of three.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "vamp": "rolling",
+              "tempo": 66,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Growing a set",
+          "body": [
+            "Start with the bass note and a held chord. On the next pass add the rolling right hand. For the last chorus, double the bass in octaves and play the chords in both hands.",
+            "The chords never change. Everything the congregation feels comes from the layers."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F",
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "Two passes of the loop in 6/8. Play the first pass softly with the bass and a held chord, and the second with the roll and octaves.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "vamp": "rolling",
+              "tempo": 66
+            }
+          ]
+        },
+        {
+          "heading": "A tag for the chorus",
+          "body": [
+            "End a chorus with F, Fm, C/G, Gsus, G, C. The minor four is the sob in the voice; the sus resolves with the singer's final note.",
+            "Listen to Sinach's Way Maker, Mercy Chinwo's Excess Love and Nathaniel Bassey's Imela for the pace and mood of this style. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "F",
+                "Fm",
+                "C/G",
+                "Gsus",
+                "G",
+                "C"
+              ],
+              "caption": "A worship tag: IV, iv, I6/4, Vsus, V, I in 6/8.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                4,
+                3,
+                4,
+                3,
+                4
+              ],
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 60
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "worship",
+        "naija",
+        "6/8",
+        "I-V-vi-IV"
+      ]
+    },
+    {
+      "id": "naija-praise-and-highlife-gospel-shouts",
+      "title": "Praise breaks and highlife-gospel shouts",
+      "level": "advanced",
+      "summary": "Mix the bounce of highlife with the drive of a gospel praise break for the fast songs of a Nigerian service.",
+      "objectives": [
+        "Play a praise break with I7, IV7, I7, V7 and short, driven chords.",
+        "Add sixths and ninths to a highlife-style praise song.",
+        "Lead from a worship slow song into a fast praise song."
+      ],
+      "prerequisites": [
+        "gospel-shuffle-and-praise-break",
+        "naija-highlife-basics-i-iv-v"
+      ],
+      "sections": [
+        {
+          "heading": "Fast and bright",
+          "body": [
+            "After the slow worship comes the praise: tambourines, a quick tempo and a left hand that bounces. A Nigerian praise song often sits on I, IV and V and leans on highlife rhythm: short bass on 1 and 3, chords pushed on the off-beat.",
+            "Play C, F, C, G7 at 120 beats a minute with short right-hand chords."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "A highlife-flavoured praise vamp: short bass, short chords, off-beat push.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "shout",
+              "tempo": 124,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Colour and answer",
+          "body": [
+            "Raise the temperature by moving to ninth chords and then back: C9, F9, C9, G13. The same chords as a praise break, but with a tighter, more urban sound.",
+            "In the gap before the next line add a short highlife-style fill in thirds."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C9",
+                "F9",
+                "C9",
+                "G13"
+              ],
+              "caption": "The same praise break with ninths and a thirteenth on the V.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "drive",
+              "tempo": 124,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Changing gear",
+          "body": [
+            "Moving from a slow worship song to a fast praise song needs one clear signal. Hold the V chord for a bar, add a drum-like accent, then land on the new tempo on the next downbeat.",
+            "Listen to the praise sets of Frank Edwards, Tim Godfrey, Chioma Jesus and Nathaniel Bassey for gear changes. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G7",
+                "G7",
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "A V7 held two bars, then the praise vamp begins.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 116
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "praise",
+        "highlife",
+        "naija",
+        "shout"
+      ]
+    },
+    {
+      "id": "naija-yoruba-gospel-ballad-harmony",
+      "title": "Yoruba gospel ballad harmony",
+      "level": "advanced",
+      "summary": "Play the flowing, richly decorated harmony of Yoruba gospel ballads, with secondary dominants and passing chords.",
+      "objectives": [
+        "Use secondary dominants in a slow 6/8 ballad.",
+        "Add a diminished passing chord to a descending line.",
+        "Keep the melody forward while the left hand flows underneath."
+      ],
+      "prerequisites": [
+        "gospel-secondary-dominants-over-inversions",
+        "gospel-twelve-eight-ballad-feel"
+      ],
+      "sections": [
+        {
+          "heading": "A flowing line",
+          "body": [
+            "Yoruba gospel ballads are often built on a long, melodic vocal line with chords that move steadily underneath. The left hand plays a flowing bass in 6/8 or 12/8; the right hand adds colour with sevenths and passing chords.",
+            "A common phrase in C is C, E7, Am, G7/D, F: the E7 is the dominant of A minor and gives a lift."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "E7",
+                "Am",
+                "C/G",
+                "F",
+                "G7",
+                "C"
+              ],
+              "caption": "A ballad phrase with one secondary dominant, V7/vi.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                4,
+                3,
+                4,
+                3,
+                4
+              ],
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 58
+            }
+          ]
+        },
+        {
+          "heading": "Passing chords",
+          "body": [
+            "Between C and Dm7 add C sharp diminished 7, as in a highlife walk-up. In a descending line, play C, G/B, Bb7, Am7, Ab dim7 and G7 for a graceful drop.",
+            "Always sing the top line while you play."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G/B",
+                "Bb7",
+                "Am7",
+                "Abdim7",
+                "G7",
+                "C"
+              ],
+              "caption": "A descending bass line through passing chords.",
+              "octave": 4,
+              "key": "C major",
+              "octaves": [
+                4,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                6,
+                8
+              ],
+              "tempo": 56
+            }
+          ]
+        },
+        {
+          "heading": "The singer first",
+          "body": [
+            "The best Yoruba gospel accompaniment is invisible: it follows the singer, breathes with her and fills only the gaps. Play less than you think.",
+            "Listen to the ballads and worship of Tope Alabi, Yinka Ayefele's gospel work and many Yoruba choir records. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "yoruba",
+        "naija",
+        "ballad",
+        "passing chords"
+      ]
+    },
+    {
+      "id": "naija-igbo-and-pidgin-praise-medleys",
+      "title": "Praise medleys and key lifts in Nigerian churches",
+      "level": "advanced",
+      "summary": "Link songs in a medley with a pivot chord, then lift the key by a half step or a whole step on the last chorus.",
+      "objectives": [
+        "Link two songs with a V7 pivot.",
+        "Lift the key a whole step, then a half step, with the same vamp.",
+        "Plan a four-song medley that rises one step each time."
+      ],
+      "prerequisites": [
+        "gospel-key-change-up-a-whole-step",
+        "gospel-key-change-up-a-half-step"
+      ],
+      "sections": [
+        {
+          "heading": "Linking songs",
+          "body": [
+            "A Nigerian worship leader often chains songs: one flows into the next without a stop. The simplest link is a V7 of the new key. If the next song is in D, play A7 for two beats and begin the new song on D.",
+            "Practise the link with the old key's V chord: G7 into C, then A7 into D."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C",
+                "A7",
+                "D",
+                "G",
+                "A7",
+                "D"
+              ],
+              "caption": "Song one ends, A7 links to song two in D.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 96
+            }
+          ]
+        },
+        {
+          "heading": "The lift",
+          "body": [
+            "For the last chorus, lift the key a whole step: the same vamp, one step higher, and the room lifts with it. A half-step lift is more urgent and feels like a surprise.",
+            "Use the same left-hand pattern in both keys so only the pitch changes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G",
+                "D",
+                "G",
+                "D",
+                "A"
+              ],
+              "caption": "A four-bar vamp in C, then the same vamp a whole step higher in D.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pulse",
+              "tempo": 92
+            }
+          ]
+        },
+        {
+          "heading": "A rising set",
+          "body": [
+            "Plan a set that rises one step each song: C, D, E, then back to a restful key for the close. The ear feels the climb, and a final drop to a quiet key brings the room down gently.",
+            "Listen for lifts in the live worship albums of Nigerian ministers and in Frank Edwards, Tim Godfrey and Mercy Chinwo sets. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "modulation",
+        "naija",
+        "medley",
+        "key change"
+      ]
+    },
+    {
+      "id": "naija-minor-key-intercession-songs",
+      "title": "Minor-key intercession and prayer songs",
+      "level": "advanced",
+      "summary": "Play the slow, heartfelt minor-key songs used for prayer and intercession, with sus chords, slash chords and the minor iv.",
+      "objectives": [
+        "Play i, VI, III, VII and i, iv, V in a slow minor key.",
+        "Use slash chords for a descending bass.",
+        "Resolve a sus chord on the singer's last word."
+      ],
+      "prerequisites": [
+        "gospel-minor-key-harmony",
+        "slash-chords-and-pedal-points"
+      ],
+      "sections": [
+        {
+          "heading": "Slow and low",
+          "body": [
+            "Intercession and prayer songs often use a minor key at a slow tempo. The harmony is simple, the volume is low and long silences are normal. A pad on the piano with a soft root is enough.",
+            "Play Am, F, C, G at 60, one chord a bar."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "i, VI, III, VII in A minor, slow.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "pad",
+              "tempo": 60,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "A descending bass",
+          "body": [
+            "Make the bass fall by step: Am, Am/G, F/A, F, E7. Each chord keeps almost the same notes above, and the line underneath carries the sadness.",
+            "Finish on E7 and let the singer's line settle on A."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "Am/G",
+                "F/A",
+                "F",
+                "E7",
+                "Am"
+              ],
+              "caption": "A descending bass over A minor, ending with the dominant.",
+              "octave": 4,
+              "key": "A minor",
+              "octaves": [
+                4,
+                3,
+                3,
+                3,
+                3,
+                4
+              ],
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 60
+            }
+          ]
+        },
+        {
+          "heading": "Sus and release",
+          "body": [
+            "Before the last chord play Esus then E7. The held fourth gives a moment of waiting, and the release feels like an answer to the prayer.",
+            "Listen to the prayer and intercession tracks of Nigerian worship ministers. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "Dm",
+                "Esus",
+                "E7",
+                "Am"
+              ],
+              "caption": "i, iv, Vsus, V7, i: waiting and release.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 58
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "minor",
+        "naija",
+        "prayer",
+        "sus chords"
+      ]
+    },
+    {
+      "id": "naija-afro-gospel-crossover-groove",
+      "title": "Afro-gospel crossover grooves",
+      "level": "advanced",
+      "summary": "Play gospel songs with an Afrobeats groove: add9 chords, off-beat stabs and a laid-back bass.",
+      "objectives": [
+        "Play a gospel progression with an afro-pop groove.",
+        "Use add9 and sus chords in place of triads.",
+        "Switch between a worship pad and a groove stab."
+      ],
+      "prerequisites": [
+        "naija-afrobeats-extended-colours",
+        "worship-piano"
+      ],
+      "sections": [
+        {
+          "heading": "The groove under the message",
+          "body": [
+            "Many younger Nigerian gospel artists use the Afrobeats sound for praise songs: a laid-back bass, off-beat chord stabs and a bright, polished top line. The chords are the same worship chords, played with the Afrobeats feel.",
+            "Play Cadd9, G, Am7, Fadd9 with chords pushed to the off-beat."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cadd9",
+                "G",
+                "Am7",
+                "Fadd9"
+              ],
+              "caption": "I, V, vi7, IV with add9 colour and a laid-back push.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "laidback",
+              "tempo": 102,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Pad and groove",
+          "body": [
+            "Use a held pad for the verse and the stab for the chorus. The song is the same, but the groove tells the room it is time to move.",
+            "Practise swapping between the two patterns on the beat."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cadd9",
+                "G",
+                "Am7",
+                "Fadd9",
+                "Cadd9",
+                "G",
+                "Am7",
+                "Fadd9"
+              ],
+              "caption": "Four bars of pad, then four bars of groove stabs.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": [
+                "pad",
+                "pad",
+                "pad",
+                "pad",
+                "funk",
+                "funk",
+                "funk",
+                "funk"
+              ],
+              "tempo": 102
+            }
+          ]
+        },
+        {
+          "heading": "Listen for it",
+          "body": [
+            "Many current gospel releases by Nigerian artists mix praise and Afrobeats. Listen to how the chords stay simple and the rhythm does the work. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "gospel",
+        "afro-gospel",
+        "naija",
+        "add9",
+        "groove"
+      ]
+    },
+    {
+      "id": "naija-juju-and-fuji-keyboard-harmony",
+      "title": "Juju and fuji on the keyboard",
+      "level": "advanced",
+      "summary": "Fit the light, bright major-key harmony of juju and fuji around the talking drums and layered guitars.",
+      "objectives": [
+        "Play I, IV and V7 with a rolling right hand in a juju feel.",
+        "Leave space for the drums and answer the singer with short fills.",
+        "Use a dominant 7 on the I chord for a bluesy turn."
+      ],
+      "prerequisites": [
+        "naija-highlife-slow-twelve-eight",
+        "accompaniment-patterns"
+      ],
+      "sections": [
+        {
+          "heading": "Chords as a bed",
+          "body": [
+            "Juju, from I.K. Dairo to King Sunny Ade and Ebenezer Obey, and fuji, from Sikiru Ayinde Barrister to Wasiu Ayinde, are driven by talking drums, percussion and lead vocals. The harmony is a bed: a few major chords, often I, IV and V7, repeated through long songs.",
+            "On the keyboard, your job is to sit inside the rhythm. Play short chords on the off-beats and let the drums lead."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "I, IV, I, V7 in a juju-like rolling 12/8.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "vamp": "juju",
+              "tempo": 92,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "A bluesy turn",
+          "body": [
+            "Make the I chord a dominant seventh and the music leans toward IV: C7, F, C7, G7. The flat seven gives a bluesy, singing sound that fits the praise-singing style of juju.",
+            "Use short stabs, not held chords."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "F",
+                "C7",
+                "G7"
+              ],
+              "caption": "I7, IV, I7, V7 with a bluesy turn.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "vamp": "juju",
+              "tempo": 92,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Answer the singer",
+          "body": [
+            "Leave a gap after each vocal line and answer with a short run of two or three notes from the chord. The fill should end before the next line begins. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "juju",
+        "fuji",
+        "naija",
+        "12/8",
+        "fills"
+      ]
+    },
+    {
+      "id": "naija-band-chord-charts-and-transposing",
+      "title": "Reading Nigerian band charts and transposing to the singer",
+      "level": "advanced",
+      "summary": "Read number charts, transpose to the singer's key and plan a short set that moves from highlife through worship to Afrobeats.",
+      "objectives": [
+        "Write a progression as Nashville numbers and transpose it to three keys.",
+        "Plan a short set in a rising order of keys.",
+        "Mark a chart with vamp, tag and key-lift symbols for the band."
+      ],
+      "prerequisites": [
+        "transposition-and-nashville-numbers",
+        "gospel-vamp-and-the-lift"
+      ],
+      "sections": [
+        {
+          "heading": "Numbers travel",
+          "body": [
+            "A band in Lagos or Ibadan may play the same song in three different keys in a week, depending on who is singing. Write the progression as numbers and you can play it anywhere: 1, 5, 6m, 4 in C is C, G, Am, F; in E flat it is E flat, B flat, Cm, A flat.",
+            "Practise each loop in four keys, and say the numbers aloud as you play."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "1, 5, 6m, 4 in C.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 90
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Eb",
+                "Bb",
+                "Cm",
+                "Ab"
+              ],
+              "caption": "The same numbers in E flat.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 90
+            }
+          ]
+        },
+        {
+          "heading": "Three styles, one set",
+          "body": [
+            "A short set might begin with a highlife I-IV-V, move to a worship loop in 6/8, and close with an Afrobeats minor loop. Keep the keys close: C, then D, then Am, so the shifts are easy to hear and play.",
+            "Write each section's chart with the groove, the tempo and the vamp marked clearly."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G7",
+                "C",
+                "D",
+                "A",
+                "Bm",
+                "G",
+                "Am",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "Highlife in C, worship in D, Afrobeats loop in A minor.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "tempo": 100
+            }
+          ]
+        },
+        {
+          "heading": "Marks for the band",
+          "body": [
+            "Add simple symbols to the chart: a repeat sign for the vamp, a bracket for the tag, an arrow for the key lift. A singer who sees the chart can follow the plan; a band that can read it will not need to talk during the song.",
+            "Everyone plays better when the road map is clear. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "naija",
+        "transposition",
+        "band",
+        "nashville numbers",
+        "charts"
+      ]
+    },
+    {
+      "id": "naija-vamping-afrobeats-three-three-two",
+      "title": "Vamping: the Afrobeats 3-3-2 bass",
+      "level": "advanced",
+      "summary": "Vamp a real Afrobeats groove: a bass that lands on 1, the 'and' of 2 and 4, with chord stabs in the gaps.",
+      "objectives": [
+        "Count the 3 + 3 + 2 bass pattern and play it in the left hand.",
+        "Stab the chord in the gaps without covering the bass.",
+        "Build the vamp over eight bars, adding one layer at a time."
+      ],
+      "prerequisites": [
+        "naija-afrobeats-minor-loops",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "Count it first",
+          "body": [
+            "Count eight eighth notes: 1 and 2 and 3 and 4 and. The bass lands on the first, the fourth and the seventh: that is 3 + 3 + 2. In 4/4 it means beat 1, the 'and' of 2 and beat 4. Tap it with your left hand on your knee before you touch a key.",
+            "Now put root, root, fifth under it. The right hand stays silent on those beats. It speaks in the gaps, on beat 2, the 'and' of 3 and the 'and' of 4, with short stabs."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "F",
+                "C",
+                "G"
+              ],
+              "caption": "The Afrobeats vamp on i, VI, III, VII: bass in 3 + 3 + 2, short chord stabs in the gaps.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "afrobeats",
+              "tempo": 104,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Build it layer by layer",
+          "body": [
+            "A real vamp grows. Bar one is the bass alone. Bar two adds the held chord. Bar three adds the groove with its stabs. Bar four is the full groove. Then repeat the sequence on the next chord.",
+            "The loop below does exactly that on one chord and then the next: bass, pad, groove, groove."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "Am",
+                "Am",
+                "Am",
+                "F",
+                "F",
+                "F",
+                "F"
+              ],
+              "caption": "Four bars on Am built up in layers, then four bars on F with the full groove from the start.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": [
+                "bass",
+                "pad",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats"
+              ],
+              "tempo": 104
+            }
+          ]
+        },
+        {
+          "heading": "Dynamics make it real",
+          "body": [
+            "Keep the stabs short and the bass round. Play the verse at half volume, the chorus at full and the last bar of a phrase a touch louder, so the vamp breathes with the song.",
+            "Listen to how current Nigerian records leave a gap before the chorus and then land on beat 1 with the whole groove. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "afrobeats",
+        "naija",
+        "groove",
+        "bass"
+      ]
+    },
+    {
+      "id": "naija-vamping-fela-sixteenth-pocket",
+      "title": "Vamping: the Afrobeat sixteenth-note pocket",
+      "level": "advanced",
+      "summary": "Vamp one or two chords in a sixteenth-note groove, with a short, busy bass and chopped chords.",
+      "objectives": [
+        "Play a sixteenth-note bass that leaves space.",
+        "Chop the chord on the in-between beats.",
+        "Hold a two-chord vamp for sixteen bars and keep it alive."
+      ],
+      "prerequisites": [
+        "naija-fela-afrobeat-vamps",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "The pocket",
+          "body": [
+            "Classic Afrobeat grooves sit on sixteenths. Count 1 e & a 2 e & a. The bass plays short notes on 1, just after the 'and' of 1, on the 'and' of 2 and on 3 and 4, while the right hand chops the chord on the in-between beats. Nothing is held. Everything is short.",
+            "The groove only works if it is exact, so play it slowly first, around 90 beats a minute."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "Cm7",
+                "F9",
+                "F9"
+              ],
+              "caption": "A two-chord Afrobeat vamp, two bars on each, in the sixteenth-note pocket.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "afrobeat_fela",
+              "tempo": 104,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Keeping it alive",
+          "body": [
+            "A vamp that runs for ten minutes needs small changes. Every four bars, change one thing: add an octave in the bass, take a stab away, move the chord up a fourth, leave a bar of silence in the right hand.",
+            "Never change all of them at once. One change per phrase is plenty."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "Cm7",
+                "Cm7",
+                "Cm7",
+                "F9",
+                "F9",
+                "F9",
+                "F9"
+              ],
+              "caption": "Eight bars with the figure growing: bass, pad, then the full pocket groove.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": [
+                "bass",
+                "pad",
+                "afrobeat_fela",
+                "afrobeat_fela",
+                "afrobeat_fela",
+                "afrobeat_fela",
+                "afrobeat_fela",
+                "afrobeat_fela"
+              ],
+              "tempo": 104
+            }
+          ]
+        },
+        {
+          "heading": "Where to listen",
+          "body": [
+            "Study the grooves of Fela Kuti, Femi Kuti and Seun Kuti, and the Afrobeat-influenced bands in Lagos. Focus on the bass, then the keyboard, then the horns, one at a time. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "afrobeat",
+        "fela",
+        "naija",
+        "sixteenths"
+      ]
+    },
+    {
+      "id": "naija-vamping-highlife-bounce",
+      "title": "Vamping: the highlife bounce",
+      "level": "advanced",
+      "summary": "Vamp a highlife groove with a bouncing bass and guitar-like chord pairs, changing the answer every second bar.",
+      "objectives": [
+        "Play the root, fifth and octave bounce in the left hand.",
+        "Answer in the right hand with chord pairs on the off-beats.",
+        "Vary the second bar so the vamp never sounds the same twice."
+      ],
+      "prerequisites": [
+        "naija-highlife-basics-i-iv-v",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "The bounce",
+          "body": [
+            "A highlife bass does not sit still. It plays the root on 1, jumps to the fifth, comes back, then climbs to the octave and drops again, always a little ahead of the beat. The right hand answers like a rhythm guitar: two short chords close together on the off-beats.",
+            "Start with C and F in a four-bar loop. Play two bars of each."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "The highlife vamp on I, IV, I, V7: a bouncing bass with off-beat chord pairs.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "highlife",
+              "tempo": 116,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Change the second bar",
+          "body": [
+            "The vamp cycles through two different right-hand answers. The first bar plays chord pairs on the 'and' of 1 and 2 and again on 3. The second moves the pair later, on the 'and' of 2 and beat 3. Keep the bass identical in both bars and let the right hand do the talking.",
+            "Add a high note on top of the chord every fourth bar, as a lead guitar would."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C",
+                "F",
+                "F",
+                "C",
+                "C",
+                "G7",
+                "G7"
+              ],
+              "caption": "Two bars per chord so you hear both versions of the answer.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "highlife",
+              "tempo": 116
+            }
+          ]
+        },
+        {
+          "heading": "Highlife records",
+          "body": [
+            "Listen to Osita Osadebe, Celestine Ukwu, Victor Olaiya, Oliver De Coque and Sir Victor Uwaifo, and notice how the bass and guitar talk to each other. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "highlife",
+        "naija",
+        "bounce",
+        "bass"
+      ]
+    },
+    {
+      "id": "naija-vamping-juju-triplet-bounce",
+      "title": "Vamping: juju and fuji in 12/8",
+      "level": "advanced",
+      "summary": "Vamp the triplet bounce of juju and fuji: bass on the beat, octaves between, chords on the back of every triplet.",
+      "objectives": [
+        "Count 12/8 as four beats of three and place the bass.",
+        "Play the right hand on the second and third of each triplet.",
+        "Switch from the juju bounce to a shuffle for a bridge."
+      ],
+      "prerequisites": [
+        "naija-juju-and-fuji-keyboard-harmony",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "Triplets on the back",
+          "body": [
+            "In 12/8 each beat has three parts: 1-la-li. The bass plays the beat and the octave or fifth in the middle of it. The right hand plays on la and li, never on the beat. The result is a rocking, sleepy-but-moving feel like a talking drum answering a guitar.",
+            "Say '1-la-li 2-la-li 3-la-li 4-la-li' and play only the bass first."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "The juju vamp on I, IV, I, V7 in 12/8: bass on each beat, chords on the back of every triplet.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "vamp": "juju",
+              "tempo": 92,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "A bridge with a shuffle",
+          "body": [
+            "Change the figure for a bridge. The shuffle leaves out the middle of the triplet and sounds more like a long-short swing. Moving from juju to shuffle and back again keeps a long song from going stale.",
+            "Four bars of one, four bars of the other."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7",
+                "F",
+                "Fm",
+                "C",
+                "G7"
+              ],
+              "caption": "Four bars of the juju bounce, then four bars of the shuffle.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                12,
+                8
+              ],
+              "vamp": [
+                "juju",
+                "juju",
+                "juju",
+                "juju",
+                "shuffle",
+                "shuffle",
+                "shuffle",
+                "shuffle"
+              ],
+              "tempo": 92
+            }
+          ]
+        },
+        {
+          "heading": "Where to listen",
+          "body": [
+            "Listen to King Sunny Ade, Ebenezer Obey, I.K. Dairo, and fuji by Sikiru Ayinde Barrister and Wasiu Ayinde. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "juju",
+        "fuji",
+        "12/8",
+        "naija"
+      ]
+    },
+    {
+      "id": "naija-vamping-amapiano-log-drum-bass",
+      "title": "Vamping: the log-drum bass",
+      "level": "advanced",
+      "summary": "Vamp amapiano-style: a hopping bass under a soft chord, with two small pushes.",
+      "objectives": [
+        "Play a log-drum bass that hops between root, octave and fifth.",
+        "Keep the chord soft and push it twice a bar.",
+        "Lengthen each chord to two bars and let the groove breathe."
+      ],
+      "prerequisites": [
+        "naija-amapiano-influenced-grooves",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "Hop and hold",
+          "body": [
+            "The bass in amapiano records is a round, hopping line. Play the root on 1, jump to the octave, come back on the 'and' of 2, play the fifth late in the bar and finish with a tiny root. The chord underneath is soft and almost still.",
+            "That contrast, a busy bass under a calm chord, is the whole sound."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Dm9",
+                "Gm9",
+                "Gm9"
+              ],
+              "caption": "The amapiano vamp: two bars on Dm9, two on Gm9.",
+              "octave": 4,
+              "key": "D minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "amapiano",
+              "tempo": 112,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Two small pushes",
+          "body": [
+            "The chord is struck at the start of the bar very softly and then pushed twice, on the 'and' of 2 and on 4. Keep the pushes light so the bass stays on top.",
+            "Play with the soft pedal if your piano has one, or press the keys gently."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Dm9",
+                "Gm9",
+                "Gm9",
+                "Cmaj9",
+                "Cmaj9",
+                "Am9",
+                "Am9"
+              ],
+              "caption": "A longer amapiano-style loop: ii-V shapes held two bars each.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "amapiano",
+              "tempo": 112
+            }
+          ]
+        },
+        {
+          "heading": "Layer it",
+          "body": [
+            "Start with the bass only, add the chord, then the high melody figure. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "Dm9",
+                "Dm9",
+                "Dm9"
+              ],
+              "caption": "Four bars: bass alone, then pad, then the full vamp twice.",
+              "octave": 4,
+              "key": "D minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": [
+                "bass",
+                "pad",
+                "amapiano",
+                "amapiano"
+              ],
+              "tempo": 112
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "amapiano",
+        "naija",
+        "bass",
+        "groove"
+      ]
+    },
+    {
+      "id": "naija-vamping-worship-six-eight-lift",
+      "title": "Vamping: the 6/8 worship lift",
+      "level": "advanced",
+      "summary": "Vamp a worship song in 6/8 so that it starts as a whisper and lifts in four steps.",
+      "objectives": [
+        "Play the rolling vamp softly for the verse.",
+        "Move to the doubled-octave lift for the chorus.",
+        "End the lift on a V chord held for two bars before the key change."
+      ],
+      "prerequisites": [
+        "naija-worship-i-v-vi-iv-in-six-eight",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "Four steps up",
+          "body": [
+            "Step one is the bass alone on beat 1. Step two is the rolling right hand, root-third-fifth through each group of three. Step three is the lift: octave bass, doubled chords on both big beats, groups of three filled in. Step four is the same with the whole hand and the pedal down.",
+            "Each step is a bar or a phrase. The congregation hears the song rising before they know why."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "I, V, vi, IV in 6/8 with the rolling vamp for the verse.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "vamp": "rolling",
+              "tempo": 66,
+              "loop": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F"
+              ],
+              "caption": "The same loop with the lift: octaves in both hands for the chorus.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "vamp": "lift68",
+              "tempo": 70,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "A full climb",
+          "body": [
+            "Play the verse twice with the rolling figure, then lift for the chorus. At the end of the chorus hold G for two bars with the lift figure and then change key.",
+            "Practise the transition: the last bar of the lift should be the first bar of the new key's vamp."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "Am",
+                "F",
+                "C",
+                "G",
+                "Am",
+                "F",
+                "G",
+                "G"
+              ],
+              "caption": "Two verse bars, two chorus bars and a held V before the key change.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                6,
+                8
+              ],
+              "vamp": [
+                "rolling",
+                "rolling",
+                "rolling",
+                "rolling",
+                "lift68",
+                "lift68",
+                "lift68",
+                "lift68",
+                "lift68",
+                "lift68"
+              ],
+              "tempo": 68
+            }
+          ]
+        },
+        {
+          "heading": "Songs for it",
+          "body": [
+            "Many Nigerian worship songs follow this climb: Way Maker by Sinach, Excess Love by Mercy Chinwo and Imela by Nathaniel Bassey are good ones to study for how the room rises. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "worship",
+        "naija",
+        "6/8",
+        "lift"
+      ]
+    },
+    {
+      "id": "naija-vamping-praise-shout-and-stop-time",
+      "title": "Vamping: the praise shout and stop-time",
+      "level": "advanced",
+      "summary": "Vamp a fast praise break with hits on 1, the 'and' of 2 and 4, then drop out for stop-time and come back.",
+      "objectives": [
+        "Play the shout figure with octave bass and doubled chords.",
+        "Play stop-time: hit the chord and leave a gap.",
+        "Return to the full vamp together with the band."
+      ],
+      "prerequisites": [
+        "naija-praise-and-highlife-gospel-shouts",
+        "vamping-in-styles",
+        "vamping-building-and-endings"
+      ],
+      "sections": [
+        {
+          "heading": "Hit the three",
+          "body": [
+            "A real praise break is not a flat bounce. The accents fall on beat 1, the 'and' of 2 and beat 4, the same three hits the whole band lands on. The left hand plays octaves on each of them; the right hand doubles the top note of the chord and fills the gaps with lighter chords.",
+            "Play at 130 beats a minute with a big sound and short notes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "F7",
+                "C7",
+                "G7"
+              ],
+              "caption": "The shout vamp on I7, IV7, I7, V7: three big hits a bar, lighter chords between.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "shout",
+              "tempo": 128,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Stop-time",
+          "body": [
+            "In stop-time the band hits the chord on beat 1 and plays nothing until the next hit. It makes the room clap and gives the singer space to call. Play the chord for half a bar and then leave the other half empty in your head and hands.",
+            "The break below uses half-bar chords to show the shape: hit, gap, hit, gap."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C7",
+                "C7",
+                "F7",
+                "F7",
+                "C7",
+                "G7"
+              ],
+              "caption": "Half-bar hits for the stop-time, then the full vamp returns.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                1,
+                1
+              ],
+              "tempo": 128
+            }
+          ]
+        },
+        {
+          "heading": "Come back together",
+          "body": [
+            "After the break count one bar silently, then land on beat 1 with the whole vamp, louder than before. Practise the count with a metronome until it feels automatic.",
+            "Listen to the praise sets of Nigerian choirs and gospel artists for the break and the return. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "seventh_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "praise",
+        "gospel",
+        "naija",
+        "stop-time"
+      ]
+    },
+    {
+      "id": "naija-vamping-building-and-switching-grooves",
+      "title": "Vamping: building a set and switching grooves",
+      "level": "expert",
+      "summary": "Carry one chord loop through four grooves, highlife, Afrobeats, shout and worship, and plan the changes between them.",
+      "objectives": [
+        "Keep a loop and change only the figure.",
+        "Signal a change of groove with a V chord or a bar of bass alone.",
+        "Plan a set that builds from a highlife opening to a praise shout."
+      ],
+      "prerequisites": [
+        "naija-vamping-highlife-bounce",
+        "naija-vamping-afrobeats-three-three-two",
+        "naija-vamping-praise-shout-and-stop-time"
+      ],
+      "sections": [
+        {
+          "heading": "One loop, many grooves",
+          "body": [
+            "Nigerian bands often keep the same chords for a long time and change only the groove. A highlife bounce becomes an Afrobeats 3-3-2, then a praise shout, as the room heats up. The harmony is a constant; the figure is what moves.",
+            "Practise I, IV, I, V7 in each groove, four bars each, and listen to what changes and what stays."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7",
+                "C",
+                "F",
+                "C",
+                "G7",
+                "C",
+                "F",
+                "C",
+                "G7"
+              ],
+              "caption": "Four bars of highlife, four of Afrobeats, four of praise shout on the same chords.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": [
+                "highlife",
+                "highlife",
+                "highlife",
+                "highlife",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "shout",
+                "shout",
+                "shout",
+                "shout"
+              ],
+              "tempo": 112
+            }
+          ]
+        },
+        {
+          "heading": "Signals",
+          "body": [
+            "Change groove on a signal. A bar of bass alone says 'something is coming'. A held V chord says 'the next bar is new'. A bar of silence says 'everyone in together'. Choose one signal and use it every time so the band learns it.",
+            "Use the same signal to come back and to end."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "C",
+                "G7",
+                "G7",
+                "C",
+                "F",
+                "C",
+                "G7",
+                "C"
+              ],
+              "caption": "A groove change signalled by a held V7, then a strong ending.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "vamp": [
+                "highlife",
+                "highlife",
+                "highlife",
+                "highlife",
+                "bass",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "afrobeats",
+                "pad"
+              ],
+              "tempo": 112
+            }
+          ]
+        },
+        {
+          "heading": "Plan the set",
+          "body": [
+            "Open with a highlife vamp at 112, move to an Afrobeats groove at 104 for the middle, then lift to a praise shout at 128 for the close. End with a V7-I and a held chord.",
+            "Rehearse the signals more than the notes. Recordings differ in key and arrangement, so treat the songs named here as places to listen for the sound, then find the key by ear and check it against the chords on this page."
+          ],
+          "examples": []
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "vamping",
+        "naija",
+        "set",
+        "grooves",
+        "arranging"
+      ]
     }
   ]
 }

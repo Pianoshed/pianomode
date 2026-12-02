@@ -169,6 +169,104 @@ VAMPS: Final[dict[str, tuple[tuple[int, int], tuple[tuple[Hit, ...], ...], str]]
         ),
         "long-short swing: chords on the first and third of every triplet, the middle left out",
     ),
+    "highlife": (
+        (4, 4),
+        (
+            (  # bouncing bass answered by guitar-like chord pairs on the off-beats
+                ("L", "root", 0.0, 0.75, 88), ("L", "fifth", 1.0, 0.5, 74),
+                ("L", "root", 1.5, 0.5, 80), ("L", "octave", 2.5, 0.5, 78),
+                ("L", "fifth", 3.0, 0.5, 74), ("L", "root", 3.5, 0.5, 70),
+                ("R", "chord", 0.5, 0.3, 72), ("R", "chord", 1.0, 0.3, 66),
+                ("R", "chord", 2.0, 0.3, 74), ("R", "chord", 2.5, 0.3, 66),
+                ("R", "chord", 3.5, 0.3, 72),
+            ),
+            (
+                ("L", "root", 0.0, 0.75, 88), ("L", "fifth", 1.0, 0.5, 74),
+                ("L", "root", 1.5, 0.5, 80), ("L", "octave", 2.5, 0.5, 78),
+                ("L", "fifth", 3.0, 0.5, 74), ("L", "root", 3.5, 0.5, 70),
+                ("R", "chord", 0.5, 0.3, 72), ("R", "chord", 1.5, 0.3, 66),
+                ("R", "chord", 2.0, 0.3, 74), ("R", "chord", 3.0, 0.3, 70),
+                ("R", "chord", 3.5, 0.3, 72),
+            ),
+        ),
+        "bouncing root-fifth-octave bass with guitar-like chord pairs on the off-beats, a different answer each second bar",
+    ),
+    "afrobeats": (
+        (4, 4),
+        (
+            (  # 3 + 3 + 2 bass, chords stabbed in the gaps
+                ("L", "root", 0.0, 1.0, 90), ("L", "root", 1.5, 0.75, 82),
+                ("L", "fifth", 3.0, 0.75, 80),
+                ("R", "chord", 1.0, 0.25, 70), ("R", "chord", 2.5, 0.25, 72),
+                ("R", "chord", 3.5, 0.25, 68),
+            ),
+        ),
+        "bass in a 3 + 3 + 2 pattern (beat 1, the 'and' of 2, beat 4) with short chords stabbed in the gaps",
+    ),
+    "afrobeat_fela": (
+        (4, 4),
+        (
+            (  # sixteenth-note groove: short bass, chopped chords
+                ("L", "root", 0.0, 0.5, 92), ("L", "root", 0.75, 0.25, 74),
+                ("L", "fifth", 1.5, 0.25, 76), ("L", "root", 2.0, 0.5, 86),
+                ("L", "octave", 2.75, 0.25, 74), ("L", "root", 3.5, 0.25, 78),
+                ("R", "chord", 0.5, 0.2, 76), ("R", "chord", 1.25, 0.2, 70),
+                ("R", "chord", 2.5, 0.2, 76), ("R", "chord", 3.25, 0.2, 70),
+                ("R", "chord", 3.75, 0.2, 66),
+            ),
+        ),
+        "short sixteenth-note bass with chopped chords on the in-between beats, the pocket of classic Afrobeat",
+    ),
+    "amapiano": (
+        (4, 4),
+        (
+            (  # log-drum bass with a soft held chord and two pushes
+                ("L", "root", 0.0, 0.75, 88), ("L", "octave", 0.75, 0.5, 76),
+                ("L", "root", 1.5, 0.5, 80), ("L", "fifth", 2.5, 0.75, 78),
+                ("L", "root", 3.25, 0.5, 72),
+                ("R", "chord", 0.0, 1.0, 52), ("R", "chord", 1.5, 0.5, 66),
+                ("R", "chord", 3.0, 0.75, 64),
+            ),
+        ),
+        "log-drum style bass that hops between root, octave and fifth under a soft chord, with two small pushes",
+    ),
+    "shout": (
+        (4, 4),
+        (
+            (  # fast praise: accents on 1, the 'and' of 2 and 4
+                ("L", "root_octave", 0.0, 0.5, 96), ("L", "root_octave", 1.5, 0.5, 92),
+                ("L", "fifth", 2.0, 0.5, 80), ("L", "root_octave", 3.0, 0.5, 94),
+                ("R", "chord_top_octave", 0.0, 0.4, 92), ("R", "chord", 0.5, 0.3, 70),
+                ("R", "chord_top_octave", 1.5, 0.4, 92), ("R", "chord", 2.5, 0.3, 72),
+                ("R", "chord_top_octave", 3.0, 0.4, 94), ("R", "chord", 3.5, 0.3, 74),
+            ),
+        ),
+        "octave bass and doubled chords hit on beat 1, the 'and' of 2 and beat 4, answered by lighter chords",
+    ),
+    "juju": (
+        (12, 8),
+        (
+            (  # triplet bounce: bass on the beat, chord on the second and third of each triplet
+                ("L", "root", 0.0, 1.0, 86), ("L", "octave", 1.5, 0.75, 74),
+                ("L", "root", 3.0, 1.0, 84), ("L", "fifth", 4.5, 0.75, 74),
+                *[("R", "chord", 1.5 * g + off, 0.4, 70 if off == 0.5 else 62)
+                  for g in range(4) for off in (0.5, 1.0)],
+            ),
+        ),
+        "bass on every beat with the octave and fifth in between, chords on the second and third of each triplet",
+    ),
+    "lift68": (
+        (6, 8),
+        (
+            (  # a fuller worship figure than 'rolling': doubled octaves, chords on the lift
+                ("L", "root_octave", 0.0, 1.5, 88), ("L", "fifth", 1.5, 1.5, 76),
+                ("R", "chord_top_octave", 0.0, 0.5, 80), ("R", "chord", 0.5, 0.5, 64),
+                ("R", "chord", 1.0, 0.5, 64), ("R", "chord_top_octave", 1.5, 0.5, 78),
+                ("R", "chord", 2.0, 0.5, 66), ("R", "chord", 2.5, 0.5, 66),
+            ),
+        ),
+        "octave bass on 1 and fifth on 4, doubled chords on both big beats with the groups of three filled in",
+    ),
 }
 STYLES: Final = tuple(VAMPS)
 
