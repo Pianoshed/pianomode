@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { SOUND_IDS, SOUND_INFO, planLayers, velocityGain, voicePlan } from "./sounds";
 
 describe("sound plans", () => {
-  it("offers five sounds, each described", () => {
-    expect(SOUND_IDS).toHaveLength(5);
+  it("offers seven sounds, each described", () => {
+    expect(SOUND_IDS).toHaveLength(7);
     for (const id of SOUND_IDS) expect(SOUND_INFO[id].label.length).toBeGreaterThan(2);
   });
 
@@ -36,6 +36,24 @@ describe("sound plans", () => {
     expect(voicePlan("organ", 60, 90).decayTau).toBeNull();
     expect(voicePlan("strings", 60, 90).decayTau).toBeNull();
     expect(voicePlan("strings", 60, 90).attack).toBeGreaterThan(voicePlan("grand", 60, 90).attack * 10);
+  });
+
+  it("keeps strings, choir and brass soft: low cutoff, slow or gentle start, no harsh pure saws", () => {
+    for (const id of ["strings", "choir", "brass"] as const) {
+      const p = voicePlan(id, 60, 100);
+      expect(p.lowpass?.cutoff ?? 99999).toBeLessThan(3200);
+      expect(p.decayTau).toBeNull();
+      const saw = p.oscillators.filter((o) => o.type === "sawtooth").reduce((s, o) => s + o.gain, 0);
+      const all = p.oscillators.reduce((s, o) => s + o.gain, 0);
+      expect(saw / all).toBeLessThan(0.3);
+    }
+    expect(voicePlan("choir", 60, 90).attack).toBeGreaterThan(0.3);
+  });
+
+  it("gives bells inharmonic partials, including a hum below the pitch", () => {
+    const f = voicePlan("bells", 69, 90).oscillators.map((o) => o.frequency / 440);
+    expect(f).toContain(0.5);
+    expect(f.some((r) => Math.abs(r - 1.2) < 1e-9)).toBe(true);
   });
 
   it("drops partials that would be above the audible range", () => {
