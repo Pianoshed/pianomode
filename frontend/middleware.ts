@@ -2,20 +2,22 @@ import { NextResponse, type NextRequest } from "next/server";
 
 
 const GSI = "https://accounts.google.com/gsi/";
+const GTM = "https://www.googletagmanager.com";
+const GA = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
 
 function policy(nonce: string, strict: boolean): string {
   const script = strict
-    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${GSI}client`
-    : `script-src 'self' 'unsafe-inline' ${GSI}client`;
+    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${GSI}client ${GTM}`
+    : `script-src 'self' 'unsafe-inline' ${GSI}client ${GTM}`;
   return [
     "default-src 'self'",
     script,
     `style-src 'self' 'unsafe-inline' ${GSI}style`,
     `frame-src ${GSI}`,
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob: ${GA}`,
     "font-src 'self' data:",
     "media-src 'self' blob: data:",
-    `connect-src 'self' blob: ${GSI}`,
+    `connect-src 'self' blob: ${GSI} ${GA}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
