@@ -188,9 +188,14 @@ export function planLayers(layers: readonly Layer[], midi: number, velocity: num
     const plan = voicePlan(l.sound, midi, velocity, a4);
     const sum = plan.oscillators.reduce((s, o) => s + o.gain, 0) || 1;
     const scale = (l.gain * norm) / sum;
+    // Partials under 1.5% of the note's total are inaudible under the others; each one dropped is an
+    // oscillator and a gain node the browser does not have to run.
+    const audible = plan.oscillators.filter((o) => o.gain / sum >= 0.015);
+    const keptSum = audible.reduce((s, o) => s + o.gain, 0) || 1;
+    const fix = sum / keptSum;
     return {
       ...plan,
-      oscillators: plan.oscillators.map((o) => ({ ...o, gain: o.gain * scale })),
+      oscillators: audible.map((o) => ({ ...o, gain: o.gain * scale * fix })),
       peak: plan.peak * 1.5,
     };
   });

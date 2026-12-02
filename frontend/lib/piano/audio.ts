@@ -7,8 +7,15 @@ import { type Layer, type VoicePlan, planLayers } from "./sounds";
 const MAX_VOICES = 128;
 /** How far ahead (seconds) `scheduleAt` builds notes. Looping examples and vamps hold thousands of
  *  notes; building them all at once blew past MAX_VOICES and silenced the ones about to play. */
-const LOOKAHEAD = 2.5;
-const PUMP_MS = 200;
+const LOOKAHEAD = 1.5;
+/** Shorter ticks build fewer notes each time, so the page never freezes for a burst of them. */
+const PUMP_MS = 80;
+/** Oscillators are what cost CPU, not notes: a choir note is ten of them, a bell eight. Capping the
+ *  total keeps big chords and layered sounds from overloading the audio thread (crackle, lag). */
+const MAX_OSCILLATORS = 140;
+/** A decaying note is silent (-80 dB) after this many time constants; it is stopped then even if
+ *  the key is still held, instead of burning CPU on a note nobody can hear. */
+const SILENT_AFTER_TAU = 9;
 
 class Voice {
   private readonly oscillators: OscillatorNode[] = [];
@@ -16,6 +23,10 @@ class Voice {
   private ended = false;
   readonly midi: number;
   readonly when: number; // audio-clock second the note starts sounding
+  /** How many oscillators this note costs. */
+  get cost(): number {
+    return this.oscillators.length;
+  }
 
   constructor(
     private readonly ctx: AudioContext,
@@ -65,6 +76,10 @@ class Voice {
       }
       osc.start(when);
       this.oscillators.push(osc);
+    }
+    if (plan.decayTau !== null) {
+      const silent = when + plan.attack + plan.decayTau * SILENT_AFTER_TAU;
+      for (const o of this.oscillators) o.stop(silent);
     }
     const first = this.oscillators[0];
     if (first) first.onended = () => this.dispose();
@@ -193,7 +208,13 @@ export class PianoAudio {
     for (const v of voices) this.all.add(v);
     // Over the limit: let go of the oldest note that is already sounding. A note that has not
     // started yet is never the victim, or a long loop would silence the very notes about to play.
-    while (this.all.size > MAX_VOICES) {
+    const overBudget = (): boolean => {
+      if (this.all.size > MAX_VOICES) return true;
+      let total = 0;
+      for (const v of this.all) total += v.cost;
+      return total > MAX_OSCILLATORS;
+    };
+    while (overBudget()) {
       let victim: Voice | undefined;
       for (const v of this.all) {
         if (v.when <= ctx.currentTime + 0.01) {
