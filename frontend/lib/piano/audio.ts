@@ -4,13 +4,18 @@
 
 import { type Layer, type VoicePlan, planLayers } from "./sounds";
 
-const MAX_VOICES = 96;
+const MAX_VOICES = 128;
+/** How far ahead (seconds) `scheduleAt` builds notes. Looping examples and vamps hold thousands of
+ *  notes; building them all at once blew past MAX_VOICES and silenced the ones about to play. */
+const LOOKAHEAD = 2.5;
+const PUMP_MS = 200;
 
 class Voice {
   private readonly oscillators: OscillatorNode[] = [];
   private readonly releaseGain: GainNode;
   private ended = false;
   readonly midi: number;
+  readonly when: number; // audio-clock second the note starts sounding
 
   constructor(
     private readonly ctx: AudioContext,
@@ -21,6 +26,7 @@ class Voice {
     private readonly onEnded: (v: Voice) => void,
   ) {
     this.midi = midi;
+    this.when = when;
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, when);
     env.gain.linearRampToValueAtTime(plan.peak, when + plan.attack);
@@ -185,11 +191,19 @@ export class PianoAudio {
       (plan) => new Voice(ctx, out, plan, midi, when, (v) => this.forget(v)),
     );
     for (const v of voices) this.all.add(v);
+    // Over the limit: let go of the oldest note that is already sounding. A note that has not
+    // started yet is never the victim, or a long loop would silence the very notes about to play.
     while (this.all.size > MAX_VOICES) {
-      const oldest = this.all.values().next().value as Voice | undefined;
-      if (!oldest) break;
-      oldest.kill();
-      this.all.delete(oldest);
+      let victim: Voice | undefined;
+      for (const v of this.all) {
+        if (v.when <= ctx.currentTime + 0.01) {
+          victim = v;
+          break;
+        }
+      }
+      if (!victim) break;
+      victim.kill();
+      this.all.delete(victim);
     }
     return voices;
   }
@@ -245,22 +259,42 @@ export class PianoAudio {
   }
 
   /** Play notes at exact seconds after `origin` (an audio-clock time), so they line up with other
-   *  scheduled sounds such as the metronome. */
+   *  scheduled sounds such as the metronome. The notes are built a couple of seconds ahead of the
+   *  clock, not all at once, so a long or looping example sounds from its first note to its last. */
   scheduleAt(origin: number, notes: readonly TimedNoteSpec[], layers: readonly Layer[], velocity = 84): Playback {
     const ctx = this.ctx;
     if (!ctx) return { stop: () => undefined, seconds: 0 };
+    const sorted = [...notes].sort((x, y) => x.startSeconds - y.startSeconds);
     const voices: Voice[] = [];
     let end = 0;
-    for (const n of notes) {
-      const on = Math.max(ctx.currentTime, origin + n.startSeconds);
-      const off = on + n.durationSeconds * 0.96;
-      end = Math.max(end, off);
-      for (const v of this.start(n.midi, velocity, layers, on)) {
-        v.release(off);
-        voices.push(v);
+    for (const n of sorted) end = Math.max(end, origin + n.startSeconds + n.durationSeconds * 0.96);
+    let next = 0;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const pump = () => {
+      timer = undefined;
+      if (stopped) return;
+      const horizon = ctx.currentTime + LOOKAHEAD - origin;
+      while (next < sorted.length && sorted[next].startSeconds <= horizon) {
+        const n = sorted[next++];
+        const on = Math.max(ctx.currentTime, origin + n.startSeconds);
+        const off = on + n.durationSeconds * 0.96;
+        for (const v of this.start(n.midi, velocity, layers, on)) {
+          v.release(off);
+          voices.push(v);
+        }
       }
-    }
-    return { stop: () => voices.forEach((v) => v.kill()), seconds: end - ctx.currentTime };
+      if (next < sorted.length) timer = setTimeout(pump, PUMP_MS);
+    };
+    pump();
+    return {
+      stop: () => {
+        stopped = true;
+        if (timer !== undefined) clearTimeout(timer);
+        voices.forEach((v) => v.kill());
+      },
+      seconds: end - ctx.currentTime,
+    };
   }
 
   /** Play notes at beat positions. `tempo` is beats per minute. Returns a handle to cut it short. */
