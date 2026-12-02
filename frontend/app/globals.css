@@ -276,3 +276,18 @@ pre, table { max-width: 100%; }
 /* A note a hand has just left stays tinted for a moment, then settles to a faint trail. */
 @keyframes ks-ghost { from { opacity: 1; } to { opacity: 0.55; } }
 .ks-ghost { animation: ks-ghost 900ms ease-out both; }
+
+/* ===== Landing hero: floating chord names and the chord that changes under the keys ===== */
+@keyframes ks-float {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) rotate(var(--r, 0deg)); }
+  18% { opacity: var(--o, 0.22); }
+  80% { opacity: var(--o, 0.22); }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0px), -260px, 0) rotate(var(--r, 0deg)); }
+}
+.ks-float { position: absolute; opacity: 0; will-change: transform, opacity; animation: ks-float var(--d, 14s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes ks-chord-swap { from { opacity: 0; transform: translateY(10px); } }
+.ks-chord-swap { animation: ks-chord-swap 420ms var(--ks-ease) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .ks-float { animation: none !important; opacity: 0.12; transform: translateY(-60px); }
+  .ks-chord-swap { animation: none !important; }
+}

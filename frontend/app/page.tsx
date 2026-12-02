@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Check, Lock } from "lucide-react";
+import { Check, ChevronDown, Lock } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand, Tagline } from "@/components/Brand";
-import { KeyStrip } from "@/components/KeyStrip";
+import { ChordFloat } from "@/components/ChordFloat";
+import { HeroKeys } from "@/components/HeroKeys";
 import { NavIcon } from "@/components/NavIcon";
 import { LegalLinks } from "@/components/legal/LegalLinks";
 import { buttonStyles } from "@/components/ui/button";
@@ -14,11 +15,26 @@ import type { IconName } from "@/lib/nav";
 import { getCurrentUser } from "@/lib/user";
 
 export const metadata: Metadata = {
-  title: { absolute: "MyPianoBuddy: learn, practice, play piano" },
+  title: { absolute: "Piano Lessons Online, Chord Theory & Keyboard Training | MyPianoBuddy" },
   description:
-    "Chords, scales and melodies on an 88-key keyboard you can play. Start free, upgrade for the Practice Room, MIDI Studio, Audio Analyzer and every lesson.",
+    "Learn piano online: lessons, chord theory, scales and keyboard training on an 88-key piano you can play. Free to start, with logins for schools and music studios.",
+  keywords: [
+    "piano lessons online", "learn piano", "piano teaching", "piano training", "chord theory", "piano chords",
+    "keyboard training", "music theory", "chord progressions", "piano lessons Nigeria", "piano for schools", "music school software",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "MyPianoBuddy",
+    title: "Piano Lessons Online, Chord Theory & Keyboard Training",
+    description: "See every chord and scale on a keyboard you can play. Free to start. Logins for schools and music studios.",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image", title: "MyPianoBuddy: learn piano, chords and music theory online", description: "Lessons, chord theory and keyboard training you can play. Free to start." },
 };
 export const dynamic = "force-dynamic";
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mypianobuddy.com").replace(/\/$/, "");
 
 type Tool = { icon: IconName; name: string; benefit: string; free?: string; full?: string };
 
@@ -65,6 +81,21 @@ const ROWS: Row[] = [
   { name: "My Library", free: false, full: true },
 ];
 
+const FAQ: { q: string; a: string }[] = [
+  { q: "How do I learn piano chords online?", a: "Open the Interactive Piano, pick a chord such as C major or A minor, and its notes light up on an 88-key keyboard, with the left and right hand shown in different colours. The lessons then explain how chords are built and the progressions show how songs use them." },
+  { q: "Can I learn piano for free?", a: `Yes. The Interactive Piano is free for good, along with the first ${FREE_LESSONS} lessons and ${FREE_PROGRESSIONS} starter chord progressions. Subscribe only when you want every lesson, the Practice Room, MIDI Studio and Audio Analyzer.` },
+  { q: "Is MyPianoBuddy good for learning chord theory and music theory?", a: "Yes. Scales, intervals, chords and harmony each come with exercises, and everything is tied to the keyboard so you see what the theory looks like under your hands." },
+  { q: "Can I practise keyboard training on a real keyboard or piano?", a: "Yes. Play on screen, or connect a MIDI keyboard and the keys light up as you play. Use the Practice Room to loop a hard bar and slow it down." },
+  { q: "Can a school, music studio or teacher subscribe for everyone?", a: "Yes. The school opens one account, subscribes to an institution plan, and then creates a separate login for each learner or teacher from that account. The steps are in the section above." },
+];
+
+const INSTITUTION_STEPS: { title: string; body: string }[] = [
+  { title: "Open one account for the school", body: "Create a free account with the school's or studio's email. This is the main account. It is the one that pays and the one that manages everyone else, so use an email the school controls, not a student's." },
+  { title: "Choose an institution plan", body: "On the Subscription page pick the plan with enough places for your people, type the institution's name, and pay securely with Paystack. Each place is one login." },
+  { title: "Create a login for each person", body: "Open Institution logins from the menu and type one name per line. Every person gets their own Login ID and password. Copy them or download the list, and hand them out." },
+  { title: "Everyone signs in on their own", body: "People use the normal sign-in page and type their Login ID where the email goes. Each login has its own progress, and works on one device at a time." },
+];
+
 function Cell({ value, locked }: { value: string | boolean; locked?: boolean }) {
   if (value === true) return (<><Check aria-hidden className="h-5 w-5 text-success" /><span className="sr-only">Included</span></>);
   if (value === false) return (<><Lock aria-hidden className="h-4 w-4 text-muted" /><span className="sr-only">Not included</span></>);
@@ -96,13 +127,32 @@ export default async function LandingPage() {
   const individual = plans?.plans.find((p) => p.kind === "individual");
   const institutions = plans?.plans.filter((p) => p.kind === "institution") ?? [];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", name: "MyPianoBuddy", url: SITE },
+      {
+        "@type": "WebApplication",
+        name: "MyPianoBuddy",
+        url: SITE,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any (web browser)",
+        description: "Piano lessons, chord theory and keyboard training on an 88-key piano you can play.",
+        ...(individual ? { offers: { "@type": "Offer", price: String(individual.monthly_kobo / 100), priceCurrency: "NGN" } } : {}),
+      },
+      { "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    ],
+  };
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-6 py-6 sm:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header className="flex items-center justify-between gap-4">
         <Brand href="/" />
         <nav aria-label="Main" className="flex items-center gap-1 text-sm sm:gap-3">
           <a href="#tools" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Tools</a>
           <a href="#compare" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Free or full</a>
+          <a href="#schools" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Schools</a>
           <a href="#pricing" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Pricing</a>
           {mode === "guest" ? <Link href="/login" className="rounded-md px-2 py-2 font-medium hover:underline">Sign in</Link> : null}
           <Link href={primary.href} className={buttonStyles({ size: "md" })}>{primary.label}</Link>
@@ -110,31 +160,27 @@ export default async function LandingPage() {
       </header>
 
       <main className="flex-1">
-        <div className="pb-6 pt-14 sm:pt-20">
-          <h1 className="ks-rise max-w-[18ch] text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Stop guessing which keys. See them, hear them, play them.
-          </h1>
-          <p className="ks-rise ks-d1 mt-5 max-w-[56ch] text-lg text-muted">
-            MyPianoBuddy puts every chord, scale and melody on a keyboard you can play, with left and right hands colour-coded.
-            Learn what to press, then practise it until it sticks.
-          </p>
-          <div className="ks-rise ks-d2 mt-8 flex flex-wrap items-center gap-3">
-            <Link href={primary.href} className={buttonStyles({ size: "lg" })}>{primary.label}</Link>
-            <a href="#compare" className={buttonStyles({ variant: "secondary", size: "lg" })}>See what the full version adds</a>
+        <div className="relative isolate">
+          <ChordFloat />
+          <div className="relative pb-6 pt-14 sm:pt-20">
+            <h1 className="ks-rise max-w-[22ch] text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Learn piano online: chords, theory and keyboard training you can play.
+            </h1>
+            <p className="ks-rise ks-d1 mt-5 max-w-[60ch] text-lg text-muted">
+              MyPianoBuddy is a piano teaching and practice studio. Take piano lessons, learn chord theory and scales, and train on an 88-key
+              keyboard where every chord lights up with the left and right hands colour-coded.
+            </p>
+            <div className="ks-rise ks-d2 mt-8 flex flex-wrap items-center gap-3">
+              <Link href={primary.href} className={buttonStyles({ size: "lg" })}>{primary.label}</Link>
+              <a href="#schools" className={buttonStyles({ variant: "secondary", size: "lg" })}>For schools and studios</a>
+            </div>
+            {mode === "guest" ? <p className="ks-rise ks-d3 mt-3 text-sm text-muted">Free account. No card needed. Upgrade only when you want more.</p> : null}
           </div>
-          {mode === "guest" ? <p className="ks-rise ks-d3 mt-3 text-sm text-muted">Free account. No card needed. Upgrade only when you want more.</p> : null}
         </div>
 
-        <figure className="pb-4">
-          <KeyStrip octaves={3} highlight={[0, 4, 7]} animate className="h-40 w-full sm:h-56" />
-          <figcaption className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
-            <span className="font-semibold text-fg">C major: C, E, G</span>
-            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-hand-left" />Left hand</span>
-            <span className="inline-flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-hand-right" />Right hand</span>
-          </figcaption>
-        </figure>
+        <HeroKeys octaves={3} />
 
-        <Section id="tools" title="Start with the piano. Grow into a full practice studio." intro="The free version is a real starting point, not a demo. When you outgrow it, every tool you need is one upgrade away.">
+        <Section id="tools" title="Piano lessons, chord theory and keyboard training in one place" intro="The free version is a real starting point, not a demo. When you outgrow it, every tool you need is one upgrade away.">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
             <div className="rounded-xl border border-line bg-surface p-5 lg:col-span-2">
               <h3 className="text-lg font-bold">Free, always</h3>
@@ -192,6 +238,34 @@ export default async function LandingPage() {
           </div>
         </Section>
 
+        <Section id="schools" title="For schools, music studios and teachers: one account runs everyone's logins" intro="Do not share one password. The school opens a single main account, and from there creates a separate login for every learner and teacher.">
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {INSTITUTION_STEPS.map((st, n) => (
+              <li key={st.title} className="rounded-xl border border-line bg-surface p-5">
+                <p className="flex items-center gap-3 font-bold">
+                  <span aria-hidden className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-sm text-accent-fg">{n + 1}</span>
+                  {st.title}
+                </p>
+                <p className="mt-2 text-sm text-muted">{st.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 rounded-xl border border-accent bg-accent-soft p-5 text-sm">
+            <p className="font-semibold">The main account is the hub.</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+              <li>It sees every login, when each person last signed in, and how many places are left.</li>
+              <li>It can make a new password for anyone who forgets theirs.</li>
+              <li>It can close a login when someone leaves, which frees the place for the next person.</li>
+              <li>If the plan ends, all the logins stop working until it is renewed. You can move to a bigger plan at any time.</li>
+            </ul>
+          </div>
+          <div className="mt-6">
+            <Link href={mode === "guest" ? "/register" : "/subscription?reason=free_tier"} className={buttonStyles({ size: "lg" })}>
+              {mode === "guest" ? "Create the school's main account" : "Choose an institution plan"}
+            </Link>
+          </div>
+        </Section>
+
         <Section id="pricing" title="Pay by the month. No surprises." intro="Prepaid blocks of time. Nothing is charged by itself unless you switch on automatic renewal.">
           {plans ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -211,7 +285,7 @@ export default async function LandingPage() {
                 <div key={p.code} className="rounded-xl border border-line bg-surface p-5">
                   <h3 className="font-bold">{p.name}</h3>
                   <p className="mt-1"><span className="text-2xl font-extrabold">{formatNaira(p.monthly_kobo)}</span> <span className="text-sm text-muted">a month</span></p>
-                  <p className="mt-2 text-sm text-muted">For schools and studios: each person gets their own login with full access.</p>
+                  <p className="mt-2 text-sm text-muted">{p.seats ? `Up to ${p.seats} logins. ` : ""}Each person gets their own login with full access, all managed from one main account.</p>
                 </div>
               ))}
             </div>
@@ -219,6 +293,17 @@ export default async function LandingPage() {
             <Link href={buy.href} className={buttonStyles({ size: "lg" })}>{buy.label}</Link>
           )}
           <p className="mt-4 text-sm text-muted">Secure payment through Paystack. See the <Link href="/refunds" className="underline underline-offset-4">refund policy</Link>.</p>
+        </Section>
+
+        <Section id="faq" title="Questions people ask before they start">
+          <div className="divide-y divide-line rounded-xl border border-line bg-surface">
+            {FAQ.map((f) => (
+              <details key={f.q} className="ks-details group p-4">
+                <summary className="flex items-center justify-between gap-4 font-semibold">{f.q}<ChevronDown aria-hidden className="ks-chev h-4 w-4 shrink-0 text-muted" /></summary>
+                <p className="ks-details-body mt-2 max-w-[65ch] text-sm text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </Section>
 
         {mode !== "full" ? (
