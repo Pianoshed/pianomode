@@ -61,6 +61,7 @@ def user_to_read(user: User, session: Session, settings: Settings) -> UserRead:
         roles=sorted(user.role_names),
         email_verified=user.email_verified_at is not None,
         reminder_emails=user.reminder_emails,
+        marketing_emails=user.marketing_emails,
         two_factor_enabled=two_factor_service.is_enabled(user),
         two_factor_setup_needed=(
             Role.ADMIN in user.role_names
@@ -319,8 +320,11 @@ def update_me(
 def update_preferences(
     body: UpdatePreferencesRequest, user: CurrentUser, session: SessionDep, settings: SettingsDep
 ) -> UserRead:
-    """Turn the plan-ending reminder emails on or off."""
-    user.reminder_emails = body.reminder_emails
+    """Turn the plan-ending reminder emails and the marketing emails on or off."""
+    if body.reminder_emails is not None:
+        user.reminder_emails = body.reminder_emails
+    if body.marketing_emails is not None:
+        user.marketing_emails = body.marketing_emails
     session.commit()
     return user_to_read(user, session, settings)
 

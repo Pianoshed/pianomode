@@ -4,6 +4,7 @@ from datetime import date, datetime
 
 from sqlalchemy import Boolean, Date, DateTime, Enum, ForeignKey, Integer, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.sql import false as sa_false
 from sqlalchemy.sql import true as sa_true
 
 from app.models.base import Base, JsonType, TimestampMixin, utcnow
@@ -28,6 +29,11 @@ class User(Base, TimestampMixin):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     # Plan-ending reminder emails. People can turn them off in Account Settings.
     reminder_emails: Mapped[bool] = mapped_column(Boolean, default=True, server_default=sa_true())
+    # Marketing emails (news, offers). Opt-in: off until the person ticks the box at sign-up or in
+    # Account Settings. Separate from `reminder_emails`, which are about their own plan.
+    marketing_emails: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=sa_false()
+    )
     email_verified_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

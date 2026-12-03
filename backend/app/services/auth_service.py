@@ -147,6 +147,7 @@ def _apply_profile(user: User, profile: ProfileFields) -> None:
     user.terms_accepted_at = now
     is_minor = age_on(profile.date_of_birth, now.date()) < ADULT_AGE
     user.guardian_consent_at = now if is_minor and profile.guardian_consent else None
+    user.marketing_emails = profile.marketing_emails
 
 
 def _issue_token(

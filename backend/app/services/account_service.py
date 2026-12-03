@@ -97,6 +97,7 @@ def export_data(session: Session, user: User) -> dict[str, Any]:
             "created_at": _plain(user.created_at),
             "email_verified_at": _plain(user.email_verified_at),
             "plan_reminder_emails": user.reminder_emails,
+            "marketing_emails": user.marketing_emails,
             "two_factor_enabled": two_factor_service.is_enabled(user),
         },
         "subscription": (
@@ -217,6 +218,7 @@ def delete_account(
     user.password_hash = hash_password(new_token())  # nobody knows it
     user.is_active = False
     user.reminder_emails = False
+    user.marketing_emails = False
     user.email_verified_at = None
     user.deleted_at = now
     user.gender = None

@@ -26,6 +26,7 @@ class ProfileFields(BaseModel):
     city: Place | None = None
     accepted_terms: bool  # Terms and Privacy; must be true
     guardian_consent: bool = False  # required when the person is under 18
+    marketing_emails: bool = False  # optional tick-box; never required
 
 
 class RegisterRequest(ProfileFields):
@@ -96,7 +97,8 @@ class UpdateProfileRequest(BaseModel):
 
 
 class UpdatePreferencesRequest(BaseModel):
-    reminder_emails: bool
+    reminder_emails: bool | None = None
+    marketing_emails: bool | None = None
 
 
 class DeactivateRequest(BaseModel):
@@ -118,6 +120,7 @@ class UserRead(BaseModel):
     roles: list[Role]
     email_verified: bool
     reminder_emails: bool = True
+    marketing_emails: bool = False
     two_factor_enabled: bool = False
     # An administrator on a site that requires two-factor, who has not turned it on yet.
     two_factor_setup_needed: bool = False

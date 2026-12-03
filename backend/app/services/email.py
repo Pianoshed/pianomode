@@ -20,6 +20,8 @@ class EmailMessage:
     to: str
     subject: str
     body: str
+    html: str | None = None  # optional HTML version; `body` stays as the plain-text fallback
+    headers: dict[str, str] | None = None  # e.g. List-Unsubscribe
 
 
 class EmailSender(Protocol):
@@ -49,18 +51,18 @@ class ResendEmailSender:
         self._url = f"{base_url.rstrip('/')}/emails"
 
     def send(self, message: EmailMessage) -> None:
+        payload: dict[str, object] = {
+            "from": self._from,
+            "to": [message.to],
+            "subject": message.subject,
+            "text": message.body,
+        }
+        if message.html is not None:
+            payload["html"] = message.html
+        if message.headers:
+            payload["headers"] = message.headers
         try:
-            res = httpx.post(
-                self._url,
-                headers=self._headers,
-                json={
-                    "from": self._from,
-                    "to": [message.to],
-                    "subject": message.subject,
-                    "text": message.body,
-                },
-                timeout=15.0,
-            )
+            res = httpx.post(self._url, headers=self._headers, json=payload, timeout=15.0)
         except httpx.HTTPError as exc:
             logger.warning("Resend unreachable: %s", type(exc).__name__)
             raise EmailDeliveryError("Could not send the email. Try again shortly.") from exc

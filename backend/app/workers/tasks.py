@@ -1,8 +1,10 @@
+import uuid
+
 from celery.schedules import crontab
 
 from app.core.config import get_settings
 from app.core.db import get_session
-from app.services import expiry_service, maintenance_service, renewal_service
+from app.services import expiry_service, maintenance_service, marketing_service, renewal_service
 from app.services.email import build_sender
 from app.services.paystack import HttpPaystackClient
 from app.workers.celery_app import celery_app
@@ -13,6 +15,18 @@ def send_expiry_reminders() -> dict[str, int]:
     session = next(get_session())
     try:
         result = expiry_service.send_expiry_reminders(session, build_sender(), get_settings())
+    finally:
+        session.close()
+    return {"sent": result.sent, "failed": result.failed, "skipped": result.skipped}
+
+
+@celery_app.task(name="marketing.send_campaign")  # type: ignore[misc]
+def send_marketing_campaign(campaign_id: str) -> dict[str, int]:
+    session = next(get_session())
+    try:
+        result = marketing_service.send_campaign(
+            session, build_sender(), get_settings(), uuid.UUID(campaign_id)
+        )
     finally:
         session.close()
     return {"sent": result.sent, "failed": result.failed, "skipped": result.skipped}

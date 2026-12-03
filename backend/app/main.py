@@ -20,6 +20,7 @@ from app.api.routes import (
     lessons,
     lessons_admin,
     library,
+    marketing,
     movements,
     practice,
     scales_admin,
@@ -137,6 +138,8 @@ def create_app() -> FastAPI:
     app.include_router(two_factor.router)
     app.include_router(account.router)
     app.include_router(admin_users.router)
+    app.include_router(marketing.admin)
+    app.include_router(marketing.public)
     app.include_router(billing.router)
     app.include_router(billing.institution)
     app.include_router(billing.admin)

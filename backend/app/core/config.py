@@ -50,6 +50,10 @@ class Settings(BaseSettings):
     # Must be on a domain verified in Resend, e.g. "Piano Platform <hello@yourdomain.com>"
     email_from: str = "Piano Platform <onboarding@resend.dev>"
 
+    # Marketing campaigns: emails sent per second. Resend's default limit is about 2 a second, so
+    # stay at or under what your Resend plan allows or it will refuse the rest.
+    marketing_send_per_second: float = 2.0
+
     # Password hashing is deliberately heavy (about 19 MB of memory each). When many people sign in
     # at once, running them all together only multiplies memory use (found by scripts/loadtest.py:
     # 50 at once peaked near 1 GB), so each server process hashes this many at a time and the rest
