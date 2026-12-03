@@ -60,6 +60,8 @@ describe("navigation", () => {
   it("keeps Billing Admin for admins only", () => {
     expect(slugs(admin)).toContain("billing-admin");
     expect(slugs(admin)).toContain("people");
+    expect(slugs(admin)).toContain("marketing");
+    expect(slugs(educator)).not.toContain("marketing");
     expect(slugs(educator)).not.toContain("people");
     expect(slugs(educator)).not.toContain("billing-admin");
     expect(slugs(learner)).not.toContain("billing-admin");

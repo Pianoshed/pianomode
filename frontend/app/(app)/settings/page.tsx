@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ChangePasswordForm, DeactivateForm, ProfileForm } from "@/components/account/AccountForms";
 import { PageHeader } from "@/components/PageHeader";
 import { ChangeEmailForm, DataCard, DeleteAccountForm } from "@/components/account/EmailAndDataForms";
+import { MarketingForm } from "@/components/account/MarketingForm";
 import { ReminderForm } from "@/components/account/ReminderForm";
 import { TwoFactorForm } from "@/components/account/TwoFactorForm";
 import { Card } from "@/components/ui/Card";
@@ -16,6 +17,7 @@ type Identity = {
   email: string | null;
   login_id: string | null;
   reminder_emails?: boolean;
+  marketing_emails?: boolean;
   two_factor_enabled?: boolean;
   two_factor_setup_needed?: boolean;
 };
@@ -47,7 +49,10 @@ export default async function SettingsPage() {
         />
         {isSeat ? null : (
           <Card title="Emails">
-            <ReminderForm initial={identity.reminder_emails ?? true} />
+            <div className="space-y-4">
+              <ReminderForm initial={identity.reminder_emails ?? true} />
+              <MarketingForm initial={identity.marketing_emails ?? false} />
+            </div>
           </Card>
         )}
         {isSeat ? null : <ChangeEmailForm current={identity.email ?? ""} />}

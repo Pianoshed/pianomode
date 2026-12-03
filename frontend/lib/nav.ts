@@ -14,6 +14,7 @@ export type IconName =
   | "institution"
   | "billingAdmin"
   | "people"
+  | "marketing"
   | "settings"
   | "admin";
 
@@ -165,6 +166,13 @@ export const NAV_SECTIONS: readonly NavSection[] = [
         label: "People",
         icon: "people",
         summary: "Find an account, see its plan, close it, change roles and read the audit log.",
+        roles: ADMIN_ONLY,
+      },
+      {
+        slug: "marketing",
+        label: "Marketing Emails",
+        icon: "marketing",
+        summary: "Write an email and send it to subscribers or other groups who opted in.",
         roles: ADMIN_ONLY,
       },
       {

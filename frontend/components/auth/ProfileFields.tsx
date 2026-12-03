@@ -14,9 +14,10 @@ export type Profile = {
   city: string;
   guardian: boolean;
   terms: boolean;
+  marketing: boolean;
 };
 
-export const emptyProfile: Profile = { dateOfBirth: "", gender: "", country: "NG", region: "", city: "", guardian: false, terms: false };
+export const emptyProfile: Profile = { dateOfBirth: "", gender: "", country: "NG", region: "", city: "", guardian: false, terms: false, marketing: false };
 
 /** The sign-up details as the API expects them. */
 export function profileBody(p: Profile) {
@@ -28,6 +29,7 @@ export function profileBody(p: Profile) {
     city: p.city.trim() || null,
     accepted_terms: p.terms,
     guardian_consent: p.guardian,
+    marketing_emails: p.marketing,
   };
 }
 
@@ -94,6 +96,13 @@ export function ProfileFields({ value, onChange }: { value: Profile; onChange: (
         <span>
           I agree to the <Link href="/terms" className="underline underline-offset-4">Terms</Link> and have read the{" "}
           <Link href="/privacy" className="underline underline-offset-4">Privacy</Link> page.
+        </span>
+      </label>
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="marketing" className="mt-1 size-4" checked={value.marketing} onChange={(e) => set({ marketing: e.target.checked })} />
+        <span>
+          Send me news and offers by email (optional).
+          <span className="block text-muted">You can unsubscribe at any time.</span>
         </span>
       </label>
     </>

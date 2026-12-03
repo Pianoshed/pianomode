@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Building2,
   Library,
+  Megaphone,
   ListMusic,
   Piano,
   Repeat,
@@ -31,6 +32,7 @@ const ICONS: Record<IconName, typeof Piano> = {
   institution: Building2,
   billingAdmin: Wallet,
   people: Users,
+  marketing: Megaphone,
   settings: Settings,
   admin: ShieldCheck,
 };

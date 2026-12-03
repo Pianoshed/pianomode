@@ -58,6 +58,9 @@ export const adminSendReminders = () =>
 export const setReminderEmails = (on: boolean) =>
   api<unknown>("/api/v1/auth/me/preferences", { method: "PATCH", body: { reminder_emails: on } });
 
+export const setMarketingEmails = (on: boolean) =>
+  api<unknown>("/api/v1/auth/me/preferences", { method: "PATCH", body: { marketing_emails: on } });
+
 export const getCard = () => api<CardStatus>("/api/v1/billing/card");
 
 export const setAutoRenew = (enabled: boolean) =>

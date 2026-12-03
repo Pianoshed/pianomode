@@ -15,6 +15,7 @@ const ACTION_LABEL: Record<string, string> = {
   two_factor_reset: "Reset two-factor sign-in",
   payment_recorded: "Recorded a payment made outside Paystack",
   payment_refunded: "Refunded a payment (access taken back)",
+  marketing_email_sent: "Sent a marketing email",
   refund_needs_review: "A refund arrived that needs a person to check it",
 };
 
@@ -26,6 +27,8 @@ export function describeAction(a: Pick<AuditAction, "action" | "detail">): strin
   if (typeof d.role === "string") bits.push(d.role);
   if (typeof d.plan === "string") bits.push(`${d.plan}${typeof d.months === "number" ? `, ${d.months} ${d.period === "day" || d.period === "week" ? d.period : "month"}${d.months === 1 ? "" : "s"}` : ""}`);
   if (typeof d.reason === "string") bits.push(`reason: ${d.reason}`);
+  if (typeof d.subject === "string") bits.push(`\"${d.subject}\"`);
+  if (typeof d.recipients === "number") bits.push(`${d.recipients} people`);
   if (typeof d.reference === "string") bits.push(`ref ${d.reference}`);
   return bits.length ? `${base} (${bits.join("; ")})` : base;
 }
