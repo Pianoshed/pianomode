@@ -266,13 +266,18 @@ export default async function LandingPage() {
           </div>
         </Section>
 
-        <Section id="pricing" title="Pay by the month. No surprises." intro="Prepaid blocks of time. Nothing is charged by itself unless you switch on automatic renewal.">
+        <Section id="pricing" title="Pay by the day, week or month. No surprises." intro="Prepaid blocks of time. Nothing is charged by itself unless you switch on automatic renewal.">
           {plans ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {individual ? (
                 <div className="rounded-xl border border-accent bg-accent-soft p-5 sm:row-span-2">
                   <h3 className="text-lg font-bold">{individual.name}</h3>
                   <p className="mt-2"><span className="text-4xl font-extrabold">{formatNaira(individual.monthly_kobo)}</span> <span className="text-muted">a month</span></p>
+                  {individual.weekly_kobo != null || individual.daily_kobo != null ? (
+                    <p className="mt-1 text-sm text-muted">
+                      Or {[individual.weekly_kobo != null ? `${formatNaira(individual.weekly_kobo)} a week` : null, individual.daily_kobo != null ? `${formatNaira(individual.daily_kobo)} a day` : null].filter(Boolean).join(", or ")}.
+                    </p>
+                  ) : null}
                   <ul className="mt-4 space-y-2 text-sm">
                     {["Every lesson and progression, any key and time signature", "Practice Room, Music Theory and your Library", "MIDI Studio and Audio Analyzer"].map((t) => (
                       <li key={t} className="flex gap-2"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-success" />{t}</li>

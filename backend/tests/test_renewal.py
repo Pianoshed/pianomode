@@ -207,6 +207,34 @@ def test_a_plan_ending_tomorrow_is_renewed_once(
     assert again.charged == 0 and len(ps.charges) == 1
 
 
+def test_a_daily_or_weekly_pass_is_never_renewed_as_a_month(
+    client: TestClient,
+    make_user: Callable[..., User],
+    session_factory,
+    ps: FakePaystack,
+    outbox: InMemoryEmailSender,
+) -> None:
+    user = make_user("a@example.com")
+    add_plan(session_factory, "a@example.com", timedelta(hours=10))
+    with session_factory() as s:
+        s.add(
+            Payment(
+                reference="pp_day",
+                user_id=user.id,
+                plan_code="individual",
+                months=1,
+                period="day",
+                amount_kobo=2_000 * 100,
+                status="success",
+                paid_at=utcnow(),
+            )
+        )
+        s.commit()
+    r = run(session_factory, ps, outbox)
+    assert (r.charged, r.failed, r.skipped) == (0, 0, 1)
+    assert ps.charges == []
+
+
 @pytest.mark.parametrize(
     "ends_in",
     [timedelta(days=10), -timedelta(days=5)],

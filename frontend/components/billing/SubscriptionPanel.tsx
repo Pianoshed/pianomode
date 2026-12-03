@@ -7,8 +7,8 @@ import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { forgetCard, getCard, getInstitution, getUpgradeQuote, setAutoRenew, startCheckout } from "@/lib/billing/api";
-import { describeEntitlement, formatDate, formatNaira } from "@/lib/billing/format";
-import type { BillingStatus, CardStatus, Payment, PlansResponse } from "@/lib/billing/types";
+import { describeEntitlement, formatDate, formatNaira, maxUnits, PERIOD_LABEL, planPrice, unitsText } from "@/lib/billing/format";
+import type { BillingStatus, CardStatus, Payment, Period, PlansResponse } from "@/lib/billing/types";
 
 const STATUS_LABEL: Record<string, string> = { success: "Paid", pending: "Not completed", failed: "Failed", refunded: "Refunded" };
 
@@ -26,6 +26,7 @@ export function SubscriptionPanel({
   const { pending, error, run } = useAction();
   const [planCode, setPlanCode] = useState(plans.plans[0]?.code ?? "individual");
   const [months, setMonths] = useState(1);
+  const [period, setPeriod] = useState<Period>("month");
   const [institutionName, setInstitutionName] = useState("");
   const [renewAuto, setRenewAuto] = useState(false);
 
@@ -76,7 +77,18 @@ export function SubscriptionPanel({
   const plan = plans.plans.find((p) => p.code === planCode);
   const isInstitution = plan?.kind === "institution";
   const needsName = isInstitution && status.institution_role !== "owner";
-  const total = plan ? plan.monthly_kobo * months : 0;
+  // Institution plans are monthly only; a day or week pass is for the individual plan.
+  const effectivePeriod: Period = isInstitution ? "month" : period;
+  const unitPrice = plan ? planPrice(plan, effectivePeriod) : null;
+  const limit = maxUnits(plans, effectivePeriod);
+  const total = unitPrice !== null ? unitPrice * months : 0;
+  const showPeriods = !!plan && !isInstitution && (plan.daily_kobo != null || plan.weekly_kobo != null);
+
+  function pickPeriod(next: Period) {
+    setPeriod(next);
+    setMonths((m) => Math.min(m, maxUnits(plans, next)));
+    if (next !== "month") setRenewAuto(false); // automatic renewal charges a month
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -85,8 +97,9 @@ export function SubscriptionPanel({
       startCheckout({
         plan: plan.code,
         months,
+        period: effectivePeriod,
         ...(needsName ? { institution_name: institutionName } : {}),
-        ...(card?.available && renewAuto ? { save_card: true } : {}),
+        ...(card?.available && renewAuto && effectivePeriod === "month" ? { save_card: true } : {}),
       }),
     );
     if (r.ok) window.location.assign(r.data.authorization_url);
@@ -174,6 +187,31 @@ export function SubscriptionPanel({
               ))}
             </fieldset>
 
+            {showPeriods && plan ? (
+              <fieldset>
+                <legend className="mb-2 text-sm font-medium">How long</legend>
+                <div className="grid grid-cols-3 gap-3">
+                  {(["day", "week", "month"] as const).map((per) => {
+                    const kobo = planPrice(plan, per);
+                    if (kobo === null) return null;
+                    return (
+                      <label
+                        key={per}
+                        className={`flex cursor-pointer flex-col gap-1 rounded-lg border p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
+                          per === period ? "border-accent bg-accent-soft" : "border-line bg-surface hover:bg-surface-2"
+                        }`}
+                      >
+                        <input type="radio" name="period" value={per} checked={per === period} onChange={() => pickPeriod(per)} className="sr-only" />
+                        <span className="text-sm font-semibold">{PERIOD_LABEL[per]}</span>
+                        <span className="text-lg font-bold">{formatNaira(kobo)}</span>
+                        <span className="text-xs text-muted">per {per}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            ) : null}
+
             {needsName ? (
               <Field
                 label="Institution name"
@@ -186,18 +224,18 @@ export function SubscriptionPanel({
             ) : null}
 
             <Field
-              label="Months to pay for"
+              label={effectivePeriod === "day" ? "Days to pay for" : effectivePeriod === "week" ? "Weeks to pay for" : "Months to pay for"}
               type="number"
               inputMode="numeric"
               min={1}
-              max={plans.max_months}
+              max={limit}
               required
               value={months}
-              onChange={(e) => setMonths(Math.min(plans.max_months, Math.max(1, Number(e.target.value) || 1)))}
-              hint={`Each month adds 30 days. Up to ${plans.max_months} at a time.${card?.available ? "" : " Nothing is charged again automatically."}`}
+              onChange={(e) => setMonths(Math.min(limit, Math.max(1, Number(e.target.value) || 1)))}
+              hint={`Each ${effectivePeriod} adds ${effectivePeriod === "day" ? "1 day" : effectivePeriod === "week" ? "7 days" : "30 days"}. Up to ${limit} at a time.${card?.available && effectivePeriod === "month" ? "" : " Nothing is charged again automatically."}`}
             />
 
-            {card?.available ? (
+            {card?.available && effectivePeriod === "month" ? (
               <label className="flex items-start gap-3 text-sm">
                 <input
                   type="checkbox"
@@ -217,7 +255,7 @@ export function SubscriptionPanel({
               <p className="text-lg font-bold" aria-live="polite">
                 Total {formatNaira(total)}
               </p>
-              <button type="submit" disabled={pending || !plan} className={buttonStyles({ size: "lg" })}>
+              <button type="submit" disabled={pending || !plan || unitPrice === null} className={buttonStyles({ size: "lg" })}>
                 {pending ? "Opening Paystack…" : "Pay with Paystack"}
               </button>
             </div>
@@ -234,7 +272,7 @@ export function SubscriptionPanel({
             {payments.map((p) => (
               <li key={p.reference} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
                 <span>
-                  {p.kind === "upgrade" ? "Upgrade to " : p.kind === "renewal" ? "Automatic renewal: " : ""}{plans.plans.find((x) => x.code === p.plan_code)?.name ?? p.plan_code}{p.kind === "upgrade" ? "" : `, ${p.months} month${p.months === 1 ? "" : "s"}`}
+                  {p.kind === "upgrade" ? "Upgrade to " : p.kind === "renewal" ? "Automatic renewal: " : ""}{plans.plans.find((x) => x.code === p.plan_code)?.name ?? p.plan_code}{p.kind === "upgrade" ? "" : `, ${unitsText(p.months, p.period ?? "month")}`}
                 </span>
                 <span className="text-muted">
                   {formatNaira(p.amount_kobo)} · {STATUS_LABEL[p.status] ?? p.status} · {formatDate(p.paid_at ?? p.created_at)}

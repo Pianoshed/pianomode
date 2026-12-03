@@ -8,7 +8,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { changeRole, getAudit, getPerson, listPeople, personAction, refundPayment } from "@/lib/admin/api";
 import { KIND_LABEL, describeAction } from "@/lib/admin/format";
 import type { AuditAction, PersonDetail, PersonRow } from "@/lib/admin/types";
-import { describeEntitlement, formatDate, formatNaira } from "@/lib/billing/format";
+import { describeEntitlement, formatDate, formatNaira, unitsText } from "@/lib/billing/format";
 import { formatBytes } from "@/lib/library/format";
 
 const PAGE = 25;
@@ -179,7 +179,7 @@ export function PeopleAdmin() {
             <ul className="divide-y divide-line text-sm">
               {p.payments.map((x) => (
                 <li key={x.reference} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <span>{x.kind === "upgrade" ? "Upgrade" : `${x.months} month${x.months === 1 ? "" : "s"}`} · {x.plan_code} · {formatNaira(x.amount_kobo)} · {x.status === "success" ? "Paid" : x.status === "refunded" ? "Refunded" : x.status} · {formatDate(x.paid_at ?? x.created_at)}</span>
+                  <span>{x.kind === "upgrade" ? "Upgrade" : unitsText(x.months, x.period ?? "month")} · {x.plan_code} · {formatNaira(x.amount_kobo)} · {x.status === "success" ? "Paid" : x.status === "refunded" ? "Refunded" : x.status} · {formatDate(x.paid_at ?? x.created_at)}</span>
                   {x.status === "success" ? (
                     <button type="button" disabled={act.pending} className={buttonStyles({ variant: "ghost" })} onClick={() => {
                       const reason = window.prompt("Why is this being refunded? (kept in the audit log)");

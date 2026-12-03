@@ -24,7 +24,7 @@ export function describeAction(a: Pick<AuditAction, "action" | "detail">): strin
   const d = a.detail;
   const bits: string[] = [];
   if (typeof d.role === "string") bits.push(d.role);
-  if (typeof d.plan === "string") bits.push(`${d.plan}${typeof d.months === "number" ? `, ${d.months} month${d.months === 1 ? "" : "s"}` : ""}`);
+  if (typeof d.plan === "string") bits.push(`${d.plan}${typeof d.months === "number" ? `, ${d.months} ${d.period === "day" || d.period === "week" ? d.period : "month"}${d.months === 1 ? "" : "s"}` : ""}`);
   if (typeof d.reason === "string") bits.push(`reason: ${d.reason}`);
   if (typeof d.reference === "string") bits.push(`ref ${d.reference}`);
   return bits.length ? `${base} (${bits.join("; ")})` : base;

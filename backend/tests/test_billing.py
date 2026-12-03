@@ -172,6 +172,32 @@ def test_individual_payment_grants_30_days_per_month_and_stacks(
     assert end2 - end1 == timedelta(days=30)
 
 
+@pytest.mark.parametrize(
+    "period,units,price,days",
+    [("day", 1, 2_000, 1), ("day", 3, 2_000, 3), ("week", 1, 5_000, 7), ("week", 2, 5_000, 14)],
+)
+def test_daily_and_weekly_passes(
+    client: TestClient, make_user, sign_in, paystack: FakePaystack, session_factory,
+    period: str, units: int, price: int, days: int,
+) -> None:
+    make_user("a@example.com")
+    sign_in("a@example.com")
+    r = client.post(
+        "/api/v1/billing/checkout", json={"plan": "individual", "months": units, "period": period}
+    )
+    assert r.status_code == 200, r.text
+    assert r.json()["amount_kobo"] == units * price * KOBO
+    v = client.post("/api/v1/billing/verify", json={"reference": r.json()["reference"]})
+    assert v.json()["payment"]["period"] == period
+    end, _ = sub_end(session_factory, "a@example.com")
+    assert timedelta(days=days) - timedelta(minutes=5) < end - utcnow() <= timedelta(days=days)
+
+
+def test_plans_list_short_pass_prices(client: TestClient) -> None:
+    ind = next(p for p in client.get("/api/v1/billing/plans").json()["plans"] if p["code"] == "individual")
+    assert (ind["daily_kobo"], ind["weekly_kobo"]) == (2_000 * KOBO, 5_000 * KOBO)
+
+
 def test_first_payment_starts_a_30_day_plan(
     client: TestClient, make_user, sign_in, paystack, session_factory
 ) -> None:
@@ -240,7 +266,11 @@ def test_cannot_verify_someone_elses_payment(
     "body,code",
     [
         ({"plan": "gold"}, "invalid_plan"),
-        ({"plan": "individual", "months": 13}, "validation_error"),
+        ({"plan": "individual", "months": 13}, "invalid_plan"),
+        ({"plan": "individual", "months": 31, "period": "day"}, "validation_error"),
+        ({"plan": "individual", "months": 13, "period": "week"}, "invalid_plan"),
+        ({"plan": "institution_10", "period": "day", "institution_name": "X"}, "period_not_available"),
+        ({"plan": "individual", "period": "year"}, "validation_error"),
         ({"plan": "institution_10"}, "institution_name_required"),
     ],
 )

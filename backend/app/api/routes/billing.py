@@ -19,7 +19,7 @@ from app.schemas.errors import ErrorResponse
 from app.services import admin_service, billing_service, expiry_service, institution_service
 from app.services.email import EmailSender, get_email_sender
 from app.services.paystack import PaystackClient, get_paystack_client, signature_is_valid
-from app.services.plans import CURRENCY, MAX_MONTHS, PLANS
+from app.services.plans import CURRENCY, MAX_MONTHS, MAX_UNITS, PLANS
 
 logger = logging.getLogger("app.billing")
 HOUR = 3600
@@ -64,6 +64,7 @@ def _payment_out(p: Payment) -> s.PaymentOut:
         kind=p.kind,
         plan_code=p.plan_code,
         months=p.months,
+        period=p.period,  # type: ignore[arg-type]
         amount_kobo=p.amount_kobo,
         currency=p.currency,
         status=p.status,
@@ -82,9 +83,16 @@ def plans() -> s.PlansOut:
     return s.PlansOut(
         currency=CURRENCY,
         max_months=MAX_MONTHS,
+        max_units=MAX_UNITS,
         plans=[
             s.PlanOut(
-                code=p.code, name=p.name, kind=p.kind, seats=p.seats, monthly_kobo=p.monthly_kobo
+                code=p.code,
+                name=p.name,
+                kind=p.kind,
+                seats=p.seats,
+                monthly_kobo=p.monthly_kobo,
+                daily_kobo=p.daily_kobo,
+                weekly_kobo=p.weekly_kobo,
             )
             for p in PLANS.values()
         ],
@@ -127,6 +135,7 @@ def checkout(
         user=user,
         plan_code=body.plan,
         months=body.months,
+        period=body.period,
         institution_name=body.institution_name,
         client=client,
         settings=settings,
@@ -332,6 +341,7 @@ def grant(
         user=user,
         plan_code=body.plan,
         months=body.months,
+        period=body.period,
         institution_name=body.institution_name,
         settings=settings,
     )
@@ -343,6 +353,7 @@ def grant(
         reference=payment.reference,
         plan=body.plan,
         months=body.months,
+        period=body.period,
     )
     session.commit()
     return _payment_out(payment)

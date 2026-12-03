@@ -1,4 +1,4 @@
-import type { BillingStatus, Credential, Entitlement } from "@/lib/billing/types";
+import type { BillingStatus, Credential, Entitlement, Period, Plan, PlansResponse } from "@/lib/billing/types";
 
 /** Kobo (what the API and Paystack use) as naira: whole naira without decimals, otherwise two. */
 export function formatNaira(kobo: number): string {
@@ -25,6 +25,24 @@ export function formatDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos" });
+}
+
+export const PERIOD_LABEL: Record<Period, string> = { day: "Daily", week: "Weekly", month: "Monthly" };
+
+/** Kobo for one `period` of `plan`, or null when the plan is not sold that way. */
+export function planPrice(plan: Plan, period: Period): number | null {
+  const kobo = period === "day" ? plan.daily_kobo : period === "week" ? plan.weekly_kobo : plan.monthly_kobo;
+  return kobo ?? null;
+}
+
+/** "1 day", "3 days", "2 weeks", "1 month". */
+export function unitsText(n: number, period: Period = "month"): string {
+  return `${n} ${period}${n === 1 ? "" : "s"}`;
+}
+
+/** Most `period`s that can be bought at once. */
+export function maxUnits(plans: PlansResponse, period: Period): number {
+  return plans.max_units?.[period] ?? (period === "day" ? 30 : plans.max_months);
 }
 
 const days = (n: number) => `${n} day${n === 1 ? "" : "s"}`;

@@ -12,6 +12,7 @@ import type {
 export const startCheckout = (body: {
   plan: string;
   months: number;
+  period?: "day" | "week" | "month";
   institution_name?: string;
   save_card?: boolean;
 }) =>
@@ -45,7 +46,7 @@ export const getUpgradeQuote = (plan: string) =>
 export const adminLookup = (email: string) =>
   api<AdminLookup>(`/api/v1/admin/billing/lookup?email=${encodeURIComponent(email)}`);
 
-export const adminGrant = (body: { email: string; plan: string; months: number; institution_name?: string }) =>
+export const adminGrant = (body: { email: string; plan: string; months: number; period?: "day" | "week" | "month"; institution_name?: string }) =>
   api<Payment>("/api/v1/admin/billing/grant", { method: "POST", body });
 
 export const adminPayments = () => api<{ payments: AdminPayment[] }>("/api/v1/admin/billing/payments");

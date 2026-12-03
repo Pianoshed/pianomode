@@ -8,14 +8,15 @@ import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { adminGrant, adminLookup, adminPayments, adminSendReminders } from "@/lib/billing/api";
 import { refundCheck, refundPayment, refundWarning } from "@/lib/admin/api";
-import { describeEntitlement, formatDate, formatNaira, parseNairaToKobo } from "@/lib/billing/format";
-import type { AdminLookup, AdminPayment, PlansResponse } from "@/lib/billing/types";
+import { describeEntitlement, formatDate, formatNaira, maxUnits, parseNairaToKobo, planPrice, unitsText } from "@/lib/billing/format";
+import type { AdminLookup, AdminPayment, Period, PlansResponse } from "@/lib/billing/types";
 
 export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse; initialPayments: AdminPayment[] }) {
   const [email, setEmail] = useState("");
   const [found, setFound] = useState<AdminLookup | null>(null);
   const [planCode, setPlanCode] = useState(plans.plans[0]?.code ?? "individual");
   const [months, setMonths] = useState(1);
+  const [period, setPeriod] = useState<Period>("month");
   const [institutionName, setInstitutionName] = useState("");
   const [payments, setPayments] = useState(initialPayments);
   const [done, setDone] = useState<string | null>(null);
@@ -26,6 +27,9 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
 
   const plan = plans.plans.find((p) => p.code === planCode);
   const needsName = plan?.kind === "institution" && !found?.institution;
+  const effectivePeriod: Period = plan?.kind === "institution" ? "month" : period;
+  const unitPrice = plan ? planPrice(plan, effectivePeriod) : null;
+  const limit = maxUnits(plans, effectivePeriod);
 
   async function lookup(address = email) {
     const r = await find.run(() => adminLookup(address.trim()));
@@ -42,11 +46,12 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
   async function onGrant(e: FormEvent) {
     e.preventDefault();
     if (!plan || !found?.found) return;
-    const total = formatNaira(plan.monthly_kobo * months);
+    if (unitPrice === null) return;
+    const total = formatNaira(unitPrice * months);
     const who = found.user?.email ?? email;
-    if (!window.confirm(`Record ${total} (${plan.name}, ${months} month${months === 1 ? "" : "s"}) as received from ${who}? Their access starts now.`)) return;
+    if (!window.confirm(`Record ${total} (${plan.name}, ${unitsText(months, effectivePeriod)}) as received from ${who}? Their access starts now.`)) return;
     const r = await grant.run(() =>
-      adminGrant({ email: who, plan: plan.code, months, ...(needsName ? { institution_name: institutionName } : {}) }),
+      adminGrant({ email: who, plan: plan.code, months, period: effectivePeriod, ...(needsName ? { institution_name: institutionName } : {}) }),
     );
     if (!r.ok) return;
     setDone(`Recorded. ${who} now has ${plan.name} access.`);
@@ -151,15 +156,33 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
                   ))}
                 </select>
               </label>
-              <Field label="Months paid for" type="number" inputMode="numeric" min={1} max={plans.max_months} required value={months}
-                onChange={(e) => setMonths(Math.min(plans.max_months, Math.max(1, Number(e.target.value) || 1)))} />
+              {plan?.kind !== "institution" && (plan?.daily_kobo != null || plan?.weekly_kobo != null) ? (
+                <label className="block text-sm font-medium">
+                  Paid for by the
+                  <select
+                    value={period}
+                    onChange={(e) => {
+                      const next = e.target.value as Period;
+                      setPeriod(next);
+                      setMonths((m) => Math.min(m, maxUnits(plans, next)));
+                    }}
+                    className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg"
+                  >
+                    {plan?.daily_kobo != null ? <option value="day">Day ({formatNaira(plan.daily_kobo)})</option> : null}
+                    {plan?.weekly_kobo != null ? <option value="week">Week ({formatNaira(plan.weekly_kobo)})</option> : null}
+                    <option value="month">Month ({formatNaira(plan?.monthly_kobo ?? 0)})</option>
+                  </select>
+                </label>
+              ) : null}
+              <Field label={`${effectivePeriod === "day" ? "Days" : effectivePeriod === "week" ? "Weeks" : "Months"} paid for`} type="number" inputMode="numeric" min={1} max={limit} required value={months}
+                onChange={(e) => setMonths(Math.min(limit, Math.max(1, Number(e.target.value) || 1)))} />
             </div>
             {needsName ? (
               <Field label="Institution name" required maxLength={120} value={institutionName} onChange={(e) => setInstitutionName(e.target.value)}
                 hint="They become its manager and can then create the logins themselves." />
             ) : null}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-bold">Amount received: {plan ? formatNaira(plan.monthly_kobo * months) : ""}</p>
+              <p className="font-bold">Amount received: {plan && unitPrice !== null ? formatNaira(unitPrice * months) : ""}</p>
               <button type="submit" disabled={grant.pending} className={buttonStyles()}>
                 {grant.pending ? "Recording…" : "Record payment and give access"}
               </button>
@@ -189,7 +212,7 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
                 {payments.map((p) => (
                   <tr key={p.reference} className="border-t border-line">
                     <td className="py-2 pr-4">{p.name}<span className="block text-xs text-muted">{p.email}</span></td>
-                    <td className="py-2 pr-4">{plans.plans.find((x) => x.code === p.plan_code)?.name ?? p.plan_code}, {p.months}m</td>
+                    <td className="py-2 pr-4">{plans.plans.find((x) => x.code === p.plan_code)?.name ?? p.plan_code}, {unitsText(p.months, p.period ?? "month")}</td>
                     <td className="py-2 pr-4">{formatNaira(p.amount_kobo)}</td>
                     <td className="py-2 pr-4">{p.reference.startsWith("manual_") ? "Recorded by admin" : "Paystack"}</td>
                     <td className="py-2 pr-4">{p.status === "success" ? "Paid" : p.status === "pending" ? "Not completed" : p.status === "refunded" ? "Refunded" : "Failed"}

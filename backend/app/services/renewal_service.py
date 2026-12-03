@@ -3,6 +3,7 @@
 Rules (docs/adr/0016-automatic-renewal.md):
 - Opt-in only: a person is charged only if they ticked the box when paying by card, and can switch
   it off or forget the card on the Subscription page at any time.
+- Only for plans last bought by the month (a day or week pass never renews by itself).
 - One month at the current price of the same plan. The charge goes through the same Payment and
   `settle_payment` path as any other payment (so amounts are verified with Paystack, the receipt is
   sent, a refund is handled the same way), with kind "renewal".
@@ -65,6 +66,22 @@ def _due(sub: Subscription, now: datetime) -> bool:
         return False
     end = ensure_utc(sub.current_period_end)
     return now - LATE_LIMIT < end <= now + CHARGE_AHEAD
+
+
+def _last_paid_period(
+    session: Session, user: User, plan_code: str, inst_id: uuid.UUID | None
+) -> str:
+    """The period (day/week/month) of the newest paid purchase or renewal of this plan."""
+    stmt = select(Payment.period).where(
+        Payment.user_id == user.id,
+        Payment.plan_code == plan_code,
+        Payment.status == "success",
+        Payment.kind != "upgrade",
+    )
+    stmt = stmt.where(
+        Payment.institution_id.is_(None) if inst_id is None else Payment.institution_id == inst_id
+    )
+    return session.scalar(stmt.order_by(Payment.paid_at.desc()).limit(1)) or "month"
 
 
 def _tried_recently(
@@ -138,6 +155,10 @@ def run_renewals(
             plan = get_plan(sub.plan_code)
             assert plan is not None
             institution_id = inst.id if inst else None
+            if _last_paid_period(session, user, plan.code, institution_id) != "month":
+                # Daily and weekly passes never renew by themselves; renewal charges a month.
+                skipped += 1
+                continue
             if _tried_recently(session, user, plan.code, institution_id, now):
                 skipped += 1
                 continue

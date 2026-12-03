@@ -4,8 +4,12 @@ export type Plan = {
   kind: "individual" | "institution";
   seats: number | null;
   monthly_kobo: number;
+  /** Null when the plan is not sold by the day / week (institution plans). */
+  daily_kobo?: number | null;
+  weekly_kobo?: number | null;
 };
-export type PlansResponse = { currency: string; max_months: number; plans: Plan[] };
+export type Period = "day" | "week" | "month";
+export type PlansResponse = { currency: string; max_months: number; max_units?: Partial<Record<Period, number>>; plans: Plan[] };
 
 export type Entitlement = {
   has_access: boolean;
@@ -27,7 +31,9 @@ export type BillingStatus = {
 export type Payment = {
   reference: string;
   plan_code: string;
+  /** How many `period`s were bought (the name is historical). */
   months: number;
+  period?: Period;
   amount_kobo: number;
   currency: string;
   status: string;

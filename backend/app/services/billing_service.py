@@ -3,7 +3,8 @@
 Rules (docs/adr/0011-subscriptions.md):
 - Access = staff role, OR an institution seat whose institution is paid up, OR a paid individual
   period. There is no trial: a new account is on the free tier (app/services/free_tier.py).
-- Every payment is a prepaid block of `months` x 30 days. Paying again before the end adds to the
+- Every payment is a prepaid block of `months` x one period: a day, a week (7 days) or a month
+  (30 days). Only the individual plan is sold by the day and week. Paying again before the end adds to the
   end date. Nothing renews or charges by itself UNLESS the person ticked "renew automatically"
   and PIANO_AUTO_RENEWAL_ENABLED is on (app/services/renewal_service.py; ADR 0016).
 - The price is computed here from plans.py, never taken from the browser. Access is only granted
@@ -36,7 +37,7 @@ from app.models.billing import Institution, InstitutionSeat, Payment, SavedCard,
 from app.models.user import Role, User
 from app.services.email import EmailMessage, EmailSender
 from app.services.paystack import CardAuthorization, PaystackClient, PaystackError
-from app.services.plans import CURRENCY, MAX_MONTHS, TRIAL_PLAN, Plan, get_plan
+from app.services.plans import CURRENCY, MAX_UNITS, TRIAL_PLAN, Plan, get_plan, period_days
 
 logger = logging.getLogger("app.billing")
 
@@ -154,6 +155,7 @@ def create_checkout(
     client: PaystackClient,
     settings: Settings,
     save_card: bool = False,
+    period: str = "month",
 ) -> Checkout:
     if is_seat(session, user):
         raise ForbiddenError(
@@ -165,8 +167,7 @@ def create_checkout(
     plan = get_plan(plan_code)
     if plan is None:
         raise InvalidPlanError("That plan does not exist.")
-    if not 1 <= months <= MAX_MONTHS:
-        raise InvalidPlanError(f"Choose between 1 and {MAX_MONTHS} months.")
+    unit_price = _validated_price(plan, period, months)
 
     institution_id: uuid.UUID | None = None
     name: str | None = None
@@ -196,19 +197,34 @@ def create_checkout(
                 )
             _check_plan_change(session, inst, plan, utcnow())
 
-    amount = plan.monthly_kobo * months
+    amount = unit_price * months
     payment = Payment(
         reference=f"pp_{secrets.token_hex(14)}",
         user_id=user.id,
         plan_code=plan.code,
         months=months,
+        period=period,
         amount_kobo=amount,
         currency=CURRENCY,
         institution_name=name,
         institution_id=institution_id,
-        save_card=save_card and settings.auto_renewal_enabled,
+        # Automatic renewal charges one month, so it is only offered with a monthly payment.
+        save_card=save_card and settings.auto_renewal_enabled and period == "month",
     )
     return _start_payment(session, payment, user, client, settings)
+
+
+def _validated_price(plan: Plan, period: str, units: int) -> int:
+    """The price of one `period` of `plan`, after checking the period and the number of them."""
+    price = plan.price(period)
+    if price is None:
+        raise InvalidPlanError(
+            f"{plan.name} is not sold by the {period}.", code="period_not_available"
+        )
+    limit = MAX_UNITS[period]
+    if not 1 <= units <= limit:
+        raise InvalidPlanError(f"Choose between 1 and {limit} {period}s.")
+    return price
 
 
 def _start_payment(
@@ -227,6 +243,7 @@ def _start_payment(
             metadata={
                 "plan": payment.plan_code,
                 "months": payment.months,
+                "period": payment.period,
                 "kind": payment.kind,
                 "user_id": str(user.id),
             },
@@ -354,11 +371,18 @@ def _new_institution_code(session: Session) -> str:
     raise RuntimeError("could not allocate an institution code")
 
 
-def _extend(sub: Subscription, plan: Plan, months: int, settings: Settings, now: datetime) -> None:
+def _extend(
+    sub: Subscription,
+    plan: Plan,
+    units: int,
+    settings: Settings,
+    now: datetime,
+    period: str = "month",
+) -> None:
     """Add paid time. A trial or lapsed plan restarts from now; a running paid plan is extended."""
     running = ensure_utc(sub.current_period_end) > now and sub.plan_code != TRIAL_PLAN
     base = ensure_utc(sub.current_period_end) if running else now
-    sub.current_period_end = base + timedelta(days=settings.billing_period_days * months)
+    sub.current_period_end = base + timedelta(days=period_days(period, settings.billing_period_days) * units)
     sub.plan_code = plan.code
     sub.seats = plan.seats
 
@@ -393,7 +417,7 @@ def grant(
         if sub is None:
             sub = Subscription(user_id=payment.user_id, plan_code=plan.code, current_period_end=now)
             session.add(sub)
-        _extend(sub, plan, payment.months, settings, now)
+        _extend(sub, plan, payment.months, settings, now, payment.period)
         return
 
     inst = session.get(Institution, payment.institution_id) if payment.institution_id else None
@@ -410,7 +434,7 @@ def grant(
     if sub is None:
         sub = Subscription(institution_id=inst.id, plan_code=plan.code, current_period_end=now)
         session.add(sub)
-    _extend(sub, plan, payment.months, settings, now)
+    _extend(sub, plan, payment.months, settings, now, payment.period)
 
 
 def settle_payment(
@@ -481,13 +505,13 @@ def admin_grant(
     months: int,
     institution_name: str | None,
     settings: Settings,
+    period: str = "month",
 ) -> Payment:
     """Record a payment made outside Paystack (bank transfer, cash) and grant its access."""
     plan = get_plan(plan_code)
     if plan is None:
         raise InvalidPlanError("That plan does not exist.")
-    if not 1 <= months <= MAX_MONTHS:
-        raise InvalidPlanError(f"Choose between 1 and {MAX_MONTHS} months.")
+    unit_price = _validated_price(plan, period, months)
     inst = owned_institution(session, user) if plan.kind == "institution" else None
     name = inst.name if inst else _clean_name(institution_name)
     if plan.kind == "institution" and name is None:
@@ -500,7 +524,8 @@ def admin_grant(
         user_id=user.id,
         plan_code=plan.code,
         months=months,
-        amount_kobo=plan.monthly_kobo * months,
+        period=period,
+        amount_kobo=unit_price * months,
         currency=CURRENCY,
         status="success",
         paid_at=now,
@@ -539,16 +564,19 @@ def recent_payments(session: Session, limit: int = 30) -> list[tuple[Payment, Us
 # ---------------------------------------------------------------- receipts and refunds
 
 
+def _units(payment: Payment) -> str:
+    unit = payment.period if payment.period in ("day", "week") else "month"
+    return f"{payment.months} {unit}{'' if payment.months == 1 else 's'}"
+
+
 def _plan_label(payment: Payment) -> str:
     plan = get_plan(payment.plan_code)
     name = plan.name if plan else payment.plan_code
     if payment.kind == "upgrade":
         return f"Upgrade to {name}"
     if payment.kind == "renewal":
-        return (
-            f"Automatic renewal: {name}, {payment.months} month{'' if payment.months == 1 else 's'}"
-        )
-    return f"{name}, {payment.months} month{'' if payment.months == 1 else 's'}"
+        return f"Automatic renewal: {name}, {_units(payment)}"
+    return f"{name}, {_units(payment)}"
 
 
 def _naira(kobo: int) -> str:
@@ -637,7 +665,7 @@ def reverse_payment(
             code="bad_refund_amount",
         )
     partial = amount < left_kobo
-    total_days = settings.billing_period_days * payment.months
+    total_days = period_days(payment.period, settings.billing_period_days) * payment.months
     days_left = total_days - payment.refunded_days
     if partial:
         if payment.kind == "upgrade":

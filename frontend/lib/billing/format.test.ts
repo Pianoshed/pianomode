@@ -122,3 +122,24 @@ describe("a free account", () => {
     expect(subscribeLabel({ entitlement: free, can_purchase: true, institution_role: null })).toBe("Subscribe");
   });
 });
+
+import { maxUnits, planPrice, unitsText } from "@/lib/billing/format";
+
+describe("short passes", () => {
+  const plan = { code: "individual", name: "Individual", kind: "individual" as const, seats: null, monthly_kobo: 1_500_000, daily_kobo: 200_000, weekly_kobo: 500_000 };
+  it("prices a plan per period", () => {
+    expect(planPrice(plan, "day")).toBe(200_000);
+    expect(planPrice(plan, "week")).toBe(500_000);
+    expect(planPrice(plan, "month")).toBe(1_500_000);
+    expect(planPrice({ ...plan, daily_kobo: null, weekly_kobo: undefined }, "week")).toBeNull();
+  });
+  it("words the units", () => {
+    expect(unitsText(1, "day")).toBe("1 day");
+    expect(unitsText(2, "week")).toBe("2 weeks");
+    expect(unitsText(1)).toBe("1 month");
+  });
+  it("limits the units per period", () => {
+    expect(maxUnits({ currency: "NGN", max_months: 12, plans: [] }, "day")).toBe(30);
+    expect(maxUnits({ currency: "NGN", max_months: 12, max_units: { week: 8 }, plans: [] }, "week")).toBe(8);
+  });
+});

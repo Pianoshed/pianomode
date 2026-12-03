@@ -7,17 +7,23 @@ from pydantic import BaseModel, EmailStr, Field, StringConstraints
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 
 
+Period = Literal["day", "week", "month"]
+
+
 class PlanOut(BaseModel):
     code: str
     name: str
     kind: Literal["individual", "institution"]
     seats: int | None
     monthly_kobo: int
+    daily_kobo: int | None = None
+    weekly_kobo: int | None = None
 
 
 class PlansOut(BaseModel):
     currency: str
     max_months: int
+    max_units: dict[str, int] = {}
     plans: list[PlanOut]
 
 
@@ -41,7 +47,9 @@ class StatusOut(BaseModel):
 
 class CheckoutIn(BaseModel):
     plan: str = Field(min_length=1, max_length=32)
-    months: int = Field(default=1, ge=1, le=12)
+    # How many `period`s to buy (days, weeks or months; the limit per period is checked later).
+    months: int = Field(default=1, ge=1, le=30)
+    period: Period = "month"
     institution_name: Name | None = None
     save_card: bool = False  # "Renew automatically": keep the card (only if the server allows it)
 
@@ -60,6 +68,7 @@ class PaymentOut(BaseModel):
     reference: str
     plan_code: str
     months: int
+    period: Period = "month"
     amount_kobo: int
     currency: str
     status: str
@@ -81,7 +90,8 @@ class PaymentsOut(BaseModel):
 class AdminGrantIn(BaseModel):
     email: EmailStr
     plan: str = Field(min_length=1, max_length=32)
-    months: int = Field(default=1, ge=1, le=12)
+    months: int = Field(default=1, ge=1, le=30)
+    period: Period = "month"
     institution_name: Name | None = None
 
 

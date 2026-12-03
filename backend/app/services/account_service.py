@@ -107,6 +107,7 @@ def export_data(session: Session, user: User) -> dict[str, Any]:
                 "reference": p.reference,
                 "plan": p.plan_code,
                 "months": p.months,
+                "period": p.period,
                 "amount_naira": p.amount_kobo / 100,
                 "currency": p.currency,
                 "status": p.status,

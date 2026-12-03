@@ -80,7 +80,9 @@ class Payment(Base, TimestampMixin):
         Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
     plan_code: Mapped[str] = mapped_column(String(32))
-    months: Mapped[int] = mapped_column(Integer)
+    months: Mapped[int] = mapped_column(Integer)  # how many `period`s were bought
+    # "day" | "week" | "month": what one unit of `months` is. Older payments are all months.
+    period: Mapped[str] = mapped_column(String(5), default="month", server_default="month")
     amount_kobo: Mapped[int] = mapped_column(Integer)
     currency: Mapped[str] = mapped_column(String(3), default="NGN")
     status: Mapped[str] = mapped_column(String(16), default="pending")  # pending|success|failed
