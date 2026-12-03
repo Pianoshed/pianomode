@@ -9998,6 +9998,850 @@
       ],
       "category": "cadence",
       "lesson": "jazz-standards-progressions"
+    },
+    {
+      "id": "jazz_alt_ii_v7s9_i",
+      "name": "ii7–V7#9–Imaj7",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "standards"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A ii-V-I whose dominant carries a sharp nine. The sharp nine sits a half step above the major third, so the chord sounds bluesy and tense before it resolves.",
+      "practice": "Play the V7#9 with the third and the seventh in the left hand and the sharp nine on top. Listen for the clash, then let the top note fall to the third of the tonic chord.",
+      "chords": [
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7#9",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 8
+        }
+      ],
+      "category": "cadence",
+      "lesson": "jazz-alt-sharp-nine-ii-v-i"
+    },
+    {
+      "id": "jazz_alt_ii9_v7b13_imaj9",
+      "name": "ii9–V7b13–Imaj9",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "extended"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A ii-V-I in full colour. The flat thirteen on the dominant sits a half step above its fifth, and the nine on the ii and the I lets the top line fall smoothly: nine, flat thirteen, nine.",
+      "practice": "Keep the nine on top of the ii chord, move it to the flat thirteen on the V, and land on the nine of the tonic. Notice how few notes actually move.",
+      "chords": [
+        {
+          "triads": "ii",
+          "sevenths": "ii9",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b13",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj9",
+          "beats": 8
+        }
+      ],
+      "category": "cadence",
+      "lesson": "jazz-alt-flat-thirteen-ii-v-i"
+    },
+    {
+      "id": "jazz_alt_minor_iio_v7b9_i6",
+      "name": "iiø7–V7b9–i add6",
+      "mode": "minor",
+      "difficulty": "intermediate",
+      "styles": [
+        "jazz",
+        "altered",
+        "minor"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "The classic minor ii-V-i with a flat nine on the dominant, ending on a minor chord with an added sixth, which sounds warm and settled.",
+      "practice": "Play a half-diminished ii, a V7b9 and a tonic minor with the added sixth. Keep the three upper notes close and move each by the smallest step.",
+      "chords": [
+        {
+          "triads": "iiø",
+          "sevenths": "iiø7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b9",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "iadd6",
+          "beats": 8
+        }
+      ],
+      "category": "cadence",
+      "lesson": "jazz-alt-minor-ii-v-i-flat-nine"
+    },
+    {
+      "id": "jazz_alt_minor_iio_v7s9_i7_iv7",
+      "name": "iiø7–V7#9–i7–iv7",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "minor",
+        "blues"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A minor ii-V-i that does not stop: after the tonic comes the iv7, so the loop keeps turning. The sharp nine gives the V a blues edge.",
+      "practice": "Loop all four chords. Keep the sharp nine in the right hand's top voice and let it fall to the third of the tonic minor chord.",
+      "chords": [
+        {
+          "triads": "iiø",
+          "sevenths": "iiø7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7#9",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "i7",
+          "beats": 4
+        },
+        {
+          "triads": "iv",
+          "sevenths": "iv7",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-minor-loop-sharp-nine"
+    },
+    {
+      "id": "jazz_alt_minor_iio_v7b13_imaj7_i6",
+      "name": "iiø7–V7b13–i(maj7)–i add6",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "minor",
+        "line-cliche"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A minor ii-V-i with a flat thirteen, ending on a tonic that moves from a minor-major seventh to an added sixth over two bars.",
+      "practice": "On the tonic, keep the minor third and the fifth still and let the top note step from the major seventh down to the sixth.",
+      "chords": [
+        {
+          "triads": "iiø",
+          "sevenths": "iiø7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b13",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "i(maj7)",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "iadd6",
+          "beats": 4
+        }
+      ],
+      "category": "cadence",
+      "lesson": "jazz-alt-minor-flat-thirteen-resolution"
+    },
+    {
+      "id": "jazz_alt_turnaround_v7b13_of_ii",
+      "name": "Imaj7–V7b13/ii–ii7–V7#9",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "turnaround"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "The turnaround I-VI-ii-V with altered dominants. The VI chord is a dominant that points to the ii, and it carries a flat thirteen. The V that follows carries a sharp nine.",
+      "practice": "Play it as a loop. Keep the voices close so each altered note is only a step from the one before.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V/ii",
+          "sevenths": "V7b13/ii",
+          "beats": 4
+        },
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7#9",
+          "beats": 4
+        }
+      ],
+      "category": "turnaround",
+      "lesson": "jazz-alt-turnaround-with-altered-dominants"
+    },
+    {
+      "id": "jazz_alt_chain_iii_to_i",
+      "name": "iii7–V7#9/vi–vi7–V7b13/ii–ii7–V7alt–Imaj7",
+      "mode": "major",
+      "difficulty": "expert",
+      "styles": [
+        "jazz",
+        "altered",
+        "standards"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A chain down the cycle of fifths. Each minor seventh chord is followed by a dominant on its own root that resolves a fifth lower, and each dominant has a different alteration.",
+      "practice": "Play it slowly. Name each dominant's alteration before you play it, then try the whole chain without stopping.",
+      "chords": [
+        {
+          "triads": "iii",
+          "sevenths": "iii7",
+          "beats": 4
+        },
+        {
+          "triads": "V/vi",
+          "sevenths": "V7#9/vi",
+          "beats": 4
+        },
+        {
+          "triads": "vi",
+          "sevenths": "vi7",
+          "beats": 4
+        },
+        {
+          "triads": "V/ii",
+          "sevenths": "V7b13/ii",
+          "beats": 4
+        },
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 8
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-chain-of-altered-dominants"
+    },
+    {
+      "id": "jazz_alt_ii_v7sus4_v7s9_i",
+      "name": "ii7–V7sus4–V7#9–Imaj7",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "suspension"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "The dominant arrives suspended, then resolves its suspension into a sharp nine before the tonic. Tension is built in two stages.",
+      "practice": "Hold the suspended chord for two beats, then let the fourth fall to the third while the sharp nine appears on top.",
+      "chords": [
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7sus4",
+          "beats": 2
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7#9",
+          "beats": 2
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 8
+        }
+      ],
+      "category": "cadence",
+      "lesson": "jazz-alt-suspended-then-sharp-nine"
+    },
+    {
+      "id": "jazz_alt_ii_valt_bii_i",
+      "name": "ii7–V7alt–bII7#11–Imaj7",
+      "mode": "major",
+      "difficulty": "expert",
+      "styles": [
+        "jazz",
+        "altered",
+        "tritone-sub"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "An altered dominant followed by its tritone substitute with a sharp eleven, then home. The two dominants share the same two guide tones.",
+      "practice": "Find the third and seventh of the V7alt. Notice that they are the seventh and the third of the bII7, and keep them in your hand as the chord changes.",
+      "chords": [
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 2
+        },
+        {
+          "triads": "bII",
+          "sevenths": "bII7#11",
+          "beats": 2
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 8
+        }
+      ],
+      "category": "cadence",
+      "lesson": "jazz-alt-dominant-then-its-tritone"
+    },
+    {
+      "id": "jazz_alt_iv_sharp_ivo_v_i",
+      "name": "IVmaj7–#ivø7–V7b9–Imaj7",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "standards"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A rising bass line: IV, raised iv, V, I. The half-diminished chord on the raised fourth is the leading-tone chord of the V, so it leads upward into a dominant with a flat nine.",
+      "practice": "Play the bass line alone first: a step, a step, a step. Then add the chords above it.",
+      "chords": [
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj7",
+          "beats": 4
+        },
+        {
+          "triads": "#ivø",
+          "sevenths": "#ivø7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b9",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-rising-line-to-the-dominant"
+    },
+    {
+      "id": "jazz_alt_mediants_to_altered",
+      "name": "Imaj7–bIIImaj7–bVImaj7–V7alt",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "modern"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "Three major seventh chords on the tonic, the flat three and the flat six, then an altered dominant. The flat-three and flat-six chords share notes with their neighbours, so they glide away from home and the altered chord pulls you back.",
+      "practice": "Play the three major seventh chords in close position and find the notes that stay. Then drop into the altered chord and let it resolve to the first chord.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "bIII",
+          "sevenths": "bIIImaj7",
+          "beats": 4
+        },
+        {
+          "triads": "bVI",
+          "sevenths": "bVImaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-mediants-into-an-altered-dominant"
+    },
+    {
+      "id": "jazz_alt_minor_iio_valt_i7_vii7",
+      "name": "iiø7–V7alt–i7–VII7",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "minor",
+        "backdoor"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A minor ii-V-i, then a dominant on the flat seven that sets up the next trip round. The VII7 is a backdoor sound in a minor key.",
+      "practice": "Play the loop and notice how the VII7 makes the return to the half-diminished chord feel like a fresh start.",
+      "chords": [
+        {
+          "triads": "iiø",
+          "sevenths": "iiø7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "i7",
+          "beats": 4
+        },
+        {
+          "triads": "VII",
+          "sevenths": "VII7",
+          "beats": 4
+        }
+      ],
+      "category": "turnaround",
+      "lesson": "jazz-alt-minor-with-a-flat-seven-dominant"
+    },
+    {
+      "id": "jazz_alt_minor_i7_iv7_iio_v7b9",
+      "name": "i7–iv7–iiø7–V7b9",
+      "mode": "minor",
+      "difficulty": "intermediate",
+      "styles": [
+        "jazz",
+        "minor",
+        "standards"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A minor key walk through the tonic, the iv chord, the half-diminished ii and the dominant with a flat nine. It is the usual shape of the second half of a minor standard.",
+      "practice": "Play the chords in close position and look for the common notes between neighbours. There are more than you expect.",
+      "chords": [
+        {
+          "triads": "i",
+          "sevenths": "i7",
+          "beats": 4
+        },
+        {
+          "triads": "iv",
+          "sevenths": "iv7",
+          "beats": 4
+        },
+        {
+          "triads": "iiø",
+          "sevenths": "iiø7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b9",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-minor-cycle-with-flat-nine"
+    },
+    {
+      "id": "jazz_alt_minor_imaj7_iv7_vi_valt",
+      "name": "i(maj7)–iv7–VImaj7–V7alt",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "minor",
+        "line-cliche"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A minor loop with a bright major seventh chord on the sixth degree. The tonic starts with a minor-major seventh, and the altered dominant carries you home.",
+      "practice": "Play the minor-major seventh tonic with the top note on the major seventh. Let that note fall by step as the loop moves on.",
+      "chords": [
+        {
+          "triads": "i",
+          "sevenths": "i(maj7)",
+          "beats": 4
+        },
+        {
+          "triads": "iv",
+          "sevenths": "iv7",
+          "beats": 4
+        },
+        {
+          "triads": "VI",
+          "sevenths": "VImaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-minor-with-a-major-seventh-sixth"
+    },
+    {
+      "id": "jazz_alt_descending_dominants",
+      "name": "Imaj7–bVII7#11–bVImaj7–V7alt",
+      "mode": "major",
+      "difficulty": "expert",
+      "styles": [
+        "jazz",
+        "altered",
+        "lydian-dominant",
+        "modern"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A bass line that walks down by step: I, flat seven, flat six, V. The chord on the flat seven is a dominant with a sharp eleven, and the last chord is fully altered.",
+      "practice": "Play the bass line first, then add the chords. The top voice should move as little as possible.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "bVII",
+          "sevenths": "bVII7#11",
+          "beats": 4
+        },
+        {
+          "triads": "bVI",
+          "sevenths": "bVImaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-walking-down-to-an-altered-dominant"
+    },
+    {
+      "id": "jazz_alt_iii_vi13_ii_v7s9",
+      "name": "iii7–VI7b13–ii7–V7#9",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "turnaround",
+        "standards"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "The turnaround iii-VI-ii-V with a flat thirteen on the VI and a sharp nine on the V. It leads straight back to the tonic.",
+      "practice": "Play the four chords in a loop with a quiet bass. The altered notes should sound like decorations, not changes.",
+      "chords": [
+        {
+          "triads": "iii",
+          "sevenths": "iii7",
+          "beats": 4
+        },
+        {
+          "triads": "VI",
+          "sevenths": "VI7b13",
+          "beats": 4
+        },
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7#9",
+          "beats": 4
+        }
+      ],
+      "category": "turnaround",
+      "lesson": "jazz-alt-iii-vi-ii-v-with-colour"
+    },
+    {
+      "id": "jazz_alt_lydian_dominant_vamp",
+      "name": "IVmaj7–bVII7#11–Imaj7–bII7#11",
+      "mode": "major",
+      "difficulty": "expert",
+      "styles": [
+        "jazz",
+        "lydian-dominant",
+        "modal",
+        "vamp"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A vamp that alternates major seventh chords with two dominants that carry a sharp eleven. The bright colour of the sharp eleven runs through the loop.",
+      "practice": "Vamp on the loop with a steady bass. Let the sharp eleven on each dominant sing out above the chord.",
+      "chords": [
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj7",
+          "beats": 4
+        },
+        {
+          "triads": "bVII",
+          "sevenths": "bVII7#11",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "bII",
+          "sevenths": "bII7#11",
+          "beats": 4
+        }
+      ],
+      "category": "vamp",
+      "lesson": "jazz-alt-sharp-eleven-vamp"
+    },
+    {
+      "id": "jazz_alt_bridge_of_altered_dominants",
+      "name": "III7b13–VI7b13–II7#9–V7alt",
+      "mode": "major",
+      "difficulty": "expert",
+      "styles": [
+        "jazz",
+        "altered",
+        "standards",
+        "swing"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A bridge built from a chain of dominants, each a fifth below the last, each with its own alteration. It is the shape of the middle section of many swing tunes.",
+      "practice": "Play each dominant for two bars. Aim to move the top voice by the smallest step each time.",
+      "chords": [
+        {
+          "triads": "III",
+          "sevenths": "III7b13",
+          "beats": 8
+        },
+        {
+          "triads": "VI",
+          "sevenths": "VI7b13",
+          "beats": 8
+        },
+        {
+          "triads": "II",
+          "sevenths": "II7#9",
+          "beats": 8
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 8
+        }
+      ],
+      "category": "form",
+      "lesson": "jazz-alt-bridge-of-altered-dominants"
+    },
+    {
+      "id": "jazz_alt_ii_v_flat_nine_chain",
+      "name": "ii7–V7b9–iii7–VI7b9–ii7–V7b9–Imaj7",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "standards"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A string of dominants with a flat nine: the V, the VI and the V again. Each flat nine is a half step above its root and falls a half step onto a note of the next chord. The first V goes to the iii instead of the I, a mild surprise before the chain goes on.",
+      "practice": "Play the chain with two beats on each chord. Pay attention to the flat nine, which should fall in the top line.",
+      "chords": [
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 2
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b9",
+          "beats": 2
+        },
+        {
+          "triads": "iii",
+          "sevenths": "iii7",
+          "beats": 2
+        },
+        {
+          "triads": "VI",
+          "sevenths": "VI7b9",
+          "beats": 2
+        },
+        {
+          "triads": "ii",
+          "sevenths": "ii7",
+          "beats": 2
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b9",
+          "beats": 2
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-alt-chain-of-flat-nine-dominants"
+    },
+    {
+      "id": "jazz_alt_minor_i7_vi7_valt_i7",
+      "name": "i7–VI7–V7alt–i7",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "altered",
+        "minor",
+        "chromatic"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A minor turnaround where a dominant on the flat six slides down a half step to an altered dominant on the fifth, then home. The VI7 is the tritone substitute for the dominant of the V.",
+      "practice": "Play the VI7 and then slide the same shape down a half step for the altered dominant. Hear how little the notes change.",
+      "chords": [
+        {
+          "triads": "i",
+          "sevenths": "i7",
+          "beats": 4
+        },
+        {
+          "triads": "VI",
+          "sevenths": "VI7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7alt",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "i7",
+          "beats": 4
+        }
+      ],
+      "category": "turnaround",
+      "lesson": "jazz-alt-minor-slide-from-the-flat-six"
     }
   ]
 }

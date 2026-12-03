@@ -22583,6 +22583,3438 @@
         "grooves",
         "arranging"
       ]
+    },
+    {
+      "id": "jazz-alt-sharp-nine-ii-v-i",
+      "title": "The sharp nine ii-V-I",
+      "level": "advanced",
+      "summary": "Turn a plain ii-V-I into a bluesy one by adding a sharp nine to the dominant, and learn where that note wants to go.",
+      "objectives": [
+        "Spell a dominant seventh with a sharp nine.",
+        "Hear the clash between the major third and the sharp nine.",
+        "Resolve the sharp nine to the third of the tonic chord."
+      ],
+      "prerequisites": [
+        "altered-dominants",
+        "jazz-standards-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "What the sharp nine is",
+          "body": [
+            "A dominant seventh chord has a major third. Add the sharp nine and you have a note one half step above that third. Both notes sound together, which gives the chord its sharp, bluesy edge. The same pitch is a minor third above the root, so the chord seems to be major and minor at once.",
+            "Keep the chord short and let the top note do the talking. The third and the seventh carry the harmony; the sharp nine is the colour."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7#9",
+              "caption": "The dominant with a sharp nine.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Playing it in the ii-V-I",
+          "body": [
+            "In a ii-V-I the sharp nine is a tension that you place on the top of the V chord. On the way to the tonic it usually falls a half step or a whole step, ending on the third of the new chord.",
+            "Hold the ii chord for a bar, the V7#9 for a bar, and give the tonic two bars to settle."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7#9",
+                "Cmaj7"
+              ],
+              "caption": "The sharp nine on the dominant, then home.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 84,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Play it in every key you can. Start with keys where the dominant has few black keys under your hand, then move to the harder ones."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "C7#9",
+                "Fmaj7"
+              ],
+              "caption": "The same ii-V-I with a sharp nine in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 84,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "F7#9",
+                "Bbmaj7"
+              ],
+              "caption": "The same ii-V-I with a sharp nine in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 78,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm7",
+                "Bb7#9",
+                "Ebmaj7"
+              ],
+              "caption": "The same ii-V-I with a sharp nine in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 88,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "altered",
+        "extensions"
+      ],
+      "movement_template": "jazz_alt_ii_v7s9_i"
+    },
+    {
+      "id": "jazz-alt-flat-thirteen-ii-v-i",
+      "title": "The flat thirteen ii-V-I",
+      "level": "advanced",
+      "summary": "Colour the dominant with a flat thirteen and surround it with ninth chords for a smooth, modern ii-V-I.",
+      "objectives": [
+        "Spell a dominant with a flat thirteen.",
+        "Link ninth chords and a flat thirteen with small steps.",
+        "Follow the top line from the nine of the ii, to the flat thirteen, to the nine of the tonic."
+      ],
+      "prerequisites": [
+        "altered-dominants",
+        "voice-leading"
+      ],
+      "sections": [
+        {
+          "heading": "The flat thirteen",
+          "body": [
+            "The thirteenth of a dominant chord is the sixth note above its root. Lower it by a half step and it sits right beside the chord's own fifth, a bit like a raised fifth. In a V7b13 it usually falls a half step onto the nine of a major tonic.",
+            "The chord usually leaves out the fifth, since the flat thirteen replaces it."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7b13",
+              "caption": "The dominant with a flat thirteen.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Smooth top line",
+          "body": [
+            "Think of the top voice. The nine of the ii chord can fall to the flat thirteen of the V chord, which then falls to the nine of the tonic. Three chords, almost one note.",
+            "Hold the chords for as long as you like at first. Then bring in a gentle swing."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm9",
+                "G7b13",
+                "Cmaj9"
+              ],
+              "caption": "Ninth chords around a flat thirteen.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 80,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Practise it in a few keys and notice that the top-line idea works everywhere, even when the chords look new."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm9",
+                "F7b13",
+                "Bbmaj9"
+              ],
+              "caption": "A ii-V-I with a flat thirteen in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 80,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Am9",
+                "D7b13",
+                "Gmaj9"
+              ],
+              "caption": "A ii-V-I with a flat thirteen in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 74,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Em9",
+                "A7b13",
+                "Dmaj9"
+              ],
+              "caption": "A ii-V-I with a flat thirteen in D.",
+              "octave": 4,
+              "key": "D major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 84,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 5
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "altered",
+        "voicings"
+      ],
+      "movement_template": "jazz_alt_ii9_v7b13_imaj9"
+    },
+    {
+      "id": "jazz-alt-minor-ii-v-i-flat-nine",
+      "title": "The minor ii-V-i with a flat nine",
+      "level": "intermediate",
+      "summary": "Learn the minor ii-V-i with a flat nine on the dominant and a warm minor sixth tonic.",
+      "objectives": [
+        "Spell a half-diminished ii, a V7b9 and a minor chord with an added sixth.",
+        "Hear the flat nine as the colour of a minor key dominant.",
+        "Move between the three chords by the smallest steps."
+      ],
+      "prerequisites": [
+        "minor-key-progressions",
+        "seventh-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Three chords, one colour",
+          "body": [
+            "In a minor key the ii chord is half-diminished, the V chord is a dominant, and the tonic is minor. The flat nine on the V gives a darker pull than a plain V7, and it fits the minor mode well because the flat nine of the V is the flat six of the key.",
+            "End on a minor chord with an added sixth. It sounds rounder than a plain minor seventh and still feels like home."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bm7b5",
+                "E7b9",
+                "Am6"
+              ],
+              "caption": "The minor ii-V-i with a flat nine.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 76,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "The flat nine",
+          "body": [
+            "The flat nine is a half step above the root of the dominant. Play it softly and let it fall to the fifth of the tonic chord. Many players leave out the root and let the bass supply it."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7b9",
+              "caption": "The minor key dominant with a flat nine.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Take it through a few minor keys. Say each chord name aloud as you play it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7b5",
+                "G7b9",
+                "Cm6"
+              ],
+              "caption": "A minor ii-V-i with a flat nine in C minor.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 76,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "F#m7b5",
+                "B7b9",
+                "Em6"
+              ],
+              "caption": "A minor ii-V-i with a flat nine in E minor.",
+              "octave": 4,
+              "key": "E minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 70,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C#m7b5",
+                "F#7b9",
+                "Bm6"
+              ],
+              "caption": "A minor ii-V-i with a flat nine in B minor.",
+              "octave": 4,
+              "key": "B minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                2
+              ],
+              "tempo": 80,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "intermediate",
+          "goal": 4
+        },
+        {
+          "kind": "seventh_identify",
+          "difficulty": "intermediate",
+          "goal": 3
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "intermediate",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_minor_iio_v7b9_i6"
+    },
+    {
+      "id": "jazz-alt-minor-loop-sharp-nine",
+      "title": "A minor loop with a sharp nine",
+      "level": "advanced",
+      "summary": "Play a four-chord minor loop where a bluesy sharp nine on the dominant leads back to the tonic and on to the iv chord.",
+      "objectives": [
+        "Play a four-chord minor loop with a V7#9.",
+        "Hear the sharp nine as a blues colour in a minor key.",
+        "Move from the tonic minor seventh to the iv chord smoothly."
+      ],
+      "prerequisites": [
+        "minor-key-progressions",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "A loop with a blues edge",
+          "body": [
+            "The sharp nine is the same pitch as the minor third of the dominant, and it also belongs to the blues scale. In a minor key it feels at home, which is why it is such a common choice in minor jazz blues and ballads.",
+            "Let the loop run. When you reach the iv chord, the top voice can hold while the harmony shifts under it."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bm7b5",
+                "E7#9",
+                "Am7",
+                "Dm7"
+              ],
+              "caption": "A four-chord minor loop with a sharp nine.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 88,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Shaping the loop",
+          "body": [
+            "Try changing only your touch: softer on the ii, firmer on the V, relaxed on the tonic. The harmony stays the same but the loop breathes."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7#9",
+              "caption": "A dominant with a sharp nine in a minor key.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Move the loop to a new minor key every four times round."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7b5",
+                "A7#9",
+                "Dm7",
+                "Gm7"
+              ],
+              "caption": "The minor loop in D minor.",
+              "octave": 4,
+              "key": "D minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 88,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7b5",
+                "D7#9",
+                "Gm7",
+                "Cm7"
+              ],
+              "caption": "The minor loop in G minor.",
+              "octave": 4,
+              "key": "G minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 82,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "F#m7b5",
+                "B7#9",
+                "Em7",
+                "Am7"
+              ],
+              "caption": "The minor loop in E minor.",
+              "octave": 4,
+              "key": "E minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 92,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "altered",
+        "vamps"
+      ],
+      "movement_template": "jazz_alt_minor_iio_v7s9_i7_iv7"
+    },
+    {
+      "id": "jazz-alt-minor-flat-thirteen-resolution",
+      "title": "A minor resolution with a flat thirteen",
+      "level": "advanced",
+      "summary": "Resolve a flat thirteen dominant into a minor tonic that changes colour over two bars.",
+      "objectives": [
+        "Spell a V7b13 in a minor key.",
+        "Play a minor-major seventh and an added sixth on the tonic.",
+        "Keep the inner notes still while one voice moves."
+      ],
+      "prerequisites": [
+        "minor-chord-extensions",
+        "line-cliches-and-inner-voices"
+      ],
+      "sections": [
+        {
+          "heading": "A moving tonic",
+          "body": [
+            "When the tonic chord lasts for two bars you can make it move without leaving the harmony. The top note steps from the major seventh to the sixth, and the rest of the chord stays put.",
+            "The flat thirteen on the dominant before it is a note the tonic chord already has, its minor third, so the landing is smooth. Together they give a long, graceful landing."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bm7b5",
+                "E7b13",
+                "AmMaj7",
+                "Am6"
+              ],
+              "caption": "A flat thirteen dominant and a tonic that changes colour.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 72,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "The dominant",
+          "body": [
+            "Think of the V7b13 as a dominant with the sixth lowered. The lowered note sits between the fifth and the seventh, and the chord drops the fifth itself in most voicings."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7b13",
+              "caption": "The dominant with a flat thirteen in a minor key.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Play the whole cadence in a few minor keys, slowly, listening for the moving top note."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7b5",
+                "D7b13",
+                "GmMaj7",
+                "Gm6"
+              ],
+              "caption": "The cadence in G minor.",
+              "octave": 4,
+              "key": "G minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 72,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7b5",
+                "G7b13",
+                "CmMaj7",
+                "Cm6"
+              ],
+              "caption": "The cadence in C minor.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 66,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7b5",
+                "C7b13",
+                "FmMaj7",
+                "Fm6"
+              ],
+              "caption": "The cadence in F minor.",
+              "octave": 4,
+              "key": "F minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 76,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 5
+        },
+        {
+          "kind": "voice_leading_choice",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "altered",
+        "voicings"
+      ],
+      "movement_template": "jazz_alt_minor_iio_v7b13_imaj7_i6"
+    },
+    {
+      "id": "jazz-alt-turnaround-with-altered-dominants",
+      "title": "The turnaround with altered dominants",
+      "level": "advanced",
+      "summary": "Dress up the I-VI-ii-V turnaround with a flat thirteen on the VI and a sharp nine on the V.",
+      "objectives": [
+        "Play I-VI-ii-V as a loop.",
+        "Alter the VI dominant with a flat thirteen.",
+        "Alter the V dominant with a sharp nine."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "A turnaround",
+          "body": [
+            "A turnaround leads the ear from the end of a section back to its start. The most common one is I, VI, ii, V. The VI chord is usually a dominant seventh, because it resolves a fifth down to the ii.",
+            "Both dominants can be altered. A flat thirteen on the VI and a sharp nine on the V are a pair that sit well together."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "A7b13",
+                "Dm7",
+                "G7#9"
+              ],
+              "caption": "The turnaround with two altered dominants.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 90,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Listen to the line",
+          "body": [
+            "Follow the top voice through the loop. It should move in small steps, and each altered note should sound like a choice rather than an accident."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "A7b13",
+              "caption": "A secondary dominant with a flat thirteen.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Loop it in a few keys. A turnaround is only useful if you can play it anywhere."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Gmaj7",
+                "E7b13",
+                "Am7",
+                "D7#9"
+              ],
+              "caption": "The altered turnaround in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 90,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Ebmaj7",
+                "C7b13",
+                "Fm7",
+                "Bb7#9"
+              ],
+              "caption": "The altered turnaround in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Amaj7",
+                "F#7b13",
+                "Bm7",
+                "E7#9"
+              ],
+              "caption": "The altered turnaround in A.",
+              "octave": 4,
+              "key": "A major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 94,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "substitution",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "turnaround",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_turnaround_v7b13_of_ii"
+    },
+    {
+      "id": "jazz-alt-chain-of-altered-dominants",
+      "title": "A chain of altered dominants",
+      "level": "expert",
+      "summary": "Walk down the cycle of fifths with a different altered dominant at every step.",
+      "objectives": [
+        "Play a chain of secondary dominants down the cycle of fifths.",
+        "Use a sharp nine, a flat thirteen and a full altered dominant in one chain.",
+        "Name each chord's function as you play."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "altered-dominants",
+        "substitution-chains"
+      ],
+      "sections": [
+        {
+          "heading": "The cycle of fifths",
+          "body": [
+            "In this chain each minor seventh chord is followed by a dominant on the same root, and that dominant resolves a fifth lower. The iii turns into a dominant that leads to the vi, the vi turns into one that leads to the ii, and the ii leads to the V, which leads home.",
+            "Because each dominant is only passing through, you can alter it freely. The next chord will sort things out."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "E7#9",
+                "Am7",
+                "A7b13",
+                "Dm7",
+                "G7alt",
+                "Cmaj7"
+              ],
+              "caption": "A chain of dominants, each with its own colour.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 96,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Three alterations",
+          "body": [
+            "Here the first dominant has a sharp nine, the second has a flat thirteen, and the last is fully altered. Notice how the colour grows as the chain nears home."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7alt",
+              "caption": "A fully altered dominant.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "The chain is long, so try it in just a few keys and keep the tempo gentle."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "A7#9",
+                "Dm7",
+                "D7b13",
+                "Gm7",
+                "C7alt",
+                "Fmaj7"
+              ],
+              "caption": "The chain of altered dominants in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 96,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "D7#9",
+                "Gm7",
+                "G7b13",
+                "Cm7",
+                "F7alt",
+                "Bbmaj7"
+              ],
+              "caption": "The chain of altered dominants in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 90,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "G7#9",
+                "Cm7",
+                "C7b13",
+                "Fm7",
+                "Bb7alt",
+                "Ebmaj7"
+              ],
+              "caption": "The chain of altered dominants in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 100,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "expert",
+          "goal": 5
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "expert",
+          "goal": 4
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "altered",
+        "cycle"
+      ],
+      "movement_template": "jazz_alt_chain_iii_to_i"
+    },
+    {
+      "id": "jazz-alt-suspended-then-sharp-nine",
+      "title": "Suspended, then sharp nine",
+      "level": "advanced",
+      "summary": "Build a dominant in two stages: first suspended, then coloured with a sharp nine.",
+      "objectives": [
+        "Play a V7sus4 followed by a V7#9.",
+        "Resolve the suspended fourth to the third.",
+        "Time the two dominants within one bar."
+      ],
+      "prerequisites": [
+        "suspended-chords-in-progressions",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "Two stages",
+          "body": [
+            "A suspended dominant replaces the third with the fourth. It feels open and unresolved. When the fourth falls to the third the chord closes, and adding the sharp nine on top at the same moment makes that closing feel bright and edgy.",
+            "Give each stage two beats so the bar still adds up."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7sus4",
+                "G7#9",
+                "Cmaj7"
+              ],
+              "caption": "A suspended dominant that resolves into a sharp nine.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 82,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "The motion",
+          "body": [
+            "Listen for the half step falling from the fourth to the third. That small step is the whole drama of the bar."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7sus4",
+              "caption": "A suspended dominant.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Try the pair in a few keys, always starting with the suspended chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "F7sus4",
+                "F7#9",
+                "Bbmaj7"
+              ],
+              "caption": "The suspended and sharp nine cadence in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 82,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "D7sus4",
+                "D7#9",
+                "Gmaj7"
+              ],
+              "caption": "The suspended and sharp nine cadence in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 76,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "A7sus4",
+                "A7#9",
+                "Dmaj7"
+              ],
+              "caption": "The suspended and sharp nine cadence in D.",
+              "octave": 4,
+              "key": "D major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 86,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "cadence_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "suspension",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_ii_v7sus4_v7s9_i"
+    },
+    {
+      "id": "jazz-alt-dominant-then-its-tritone",
+      "title": "An altered dominant and its tritone",
+      "level": "expert",
+      "summary": "Play a dominant and its tritone substitute back to back, and hear how they share their two guide tones.",
+      "objectives": [
+        "Play V7alt followed by bII7#11 inside one bar.",
+        "Find the shared guide tones.",
+        "Resolve both into the tonic."
+      ],
+      "prerequisites": [
+        "tritone-substitution-in-practice",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "Shared guide tones",
+          "body": [
+            "A dominant seventh and the dominant seventh a tritone away have the same third and seventh, swapped. That is why one can stand in for the other. Playing them one after the other gives you two roots but almost no change in the middle of the chord.",
+            "The sharp eleven of the bII7 is the root of the V, so the original root is still ringing inside the substitute."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7alt",
+                "Db7#11",
+                "Cmaj7"
+              ],
+              "caption": "A dominant and its tritone in one bar.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 78,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "What moves",
+          "body": [
+            "Keep the middle of your hand still. The bass moves by a half step down to the tonic, and the shared notes ride on top."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "Db7#11",
+              "caption": "The tritone substitute with a sharp eleven.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Try it in a few keys and say both roots aloud as you play."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "A7alt",
+                "Eb7#11",
+                "Dmaj7"
+              ],
+              "caption": "The altered dominant and its tritone in D.",
+              "octave": 4,
+              "key": "D major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 78,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Bm7",
+                "E7alt",
+                "Bb7#11",
+                "Amaj7"
+              ],
+              "caption": "The altered dominant and its tritone in A.",
+              "octave": 4,
+              "key": "A major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 72,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "D7alt",
+                "Ab7#11",
+                "Gmaj7"
+              ],
+              "caption": "The altered dominant and its tritone in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                2
+              ],
+              "tempo": 82,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "substitution",
+          "difficulty": "expert",
+          "goal": 5
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "tritone",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_ii_valt_bii_i"
+    },
+    {
+      "id": "jazz-alt-rising-line-to-the-dominant",
+      "title": "A rising line to the dominant",
+      "level": "advanced",
+      "summary": "Use a half-diminished chord on the raised fourth to climb to the dominant, and keep the bass line smooth.",
+      "objectives": [
+        "Play a half-diminished chord on the raised fourth.",
+        "Hear it as the leading-tone chord of the V.",
+        "Keep the bass line rising by step."
+      ],
+      "prerequisites": [
+        "passing-chords-and-chromatic-bass",
+        "secondary-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "The raised fourth",
+          "body": [
+            "From the IV chord, the bass can climb a half step to the raised fourth and again to the V. The chord on the raised fourth is half-diminished. It is the leading-tone chord of the V, and its notes are the upper notes of a dominant ninth built on the second degree. The V7b9 that follows is the dominant of the whole key.",
+            "Because the bass moves by step, the harmony sounds inevitable even though the chords are not in the key."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Fmaj7",
+                "F#m7b5",
+                "G7b9",
+                "Cmaj7"
+              ],
+              "caption": "A bass line rising by step into the dominant.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 86,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The chord on the way",
+          "body": [
+            "Notice the dark colour of the half-diminished chord compared with the major seventh before it. It is a brief shadow before the dominant."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "F#m7b5",
+              "caption": "A half-diminished chord on the raised fourth.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Play it in a few keys. Start by finding the raised fourth, then the rest follows."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bbmaj7",
+                "Bm7b5",
+                "C7b9",
+                "Fmaj7"
+              ],
+              "caption": "The rising line in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 86,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Ebmaj7",
+                "Em7b5",
+                "F7b9",
+                "Bbmaj7"
+              ],
+              "caption": "The rising line in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 80,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Abmaj7",
+                "Am7b5",
+                "Bb7b9",
+                "Ebmaj7"
+              ],
+              "caption": "The rising line in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 90,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "chromatic",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_iv_sharp_ivo_v_i"
+    },
+    {
+      "id": "jazz-alt-mediants-into-an-altered-dominant",
+      "title": "Mediants into an altered dominant",
+      "level": "advanced",
+      "summary": "Glide through major seventh chords on the tonic, the flat three and the flat six, then pull everything home with an altered dominant.",
+      "objectives": [
+        "Play major seventh chords on the tonic, the flat three and the flat six.",
+        "Use an altered dominant to return to the tonic.",
+        "Find the notes that two neighbouring chords share."
+      ],
+      "prerequisites": [
+        "chromatic-mediants-in-film",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "Chords that glide",
+          "body": [
+            "The chord on the flat three shares a note with the tonic chord, and the chord on the flat six shares two notes with each of them. Because notes stay in place the moves feel smooth, even though the harmony leaves the key.",
+            "The altered dominant at the end is the way back. Its many altered notes are all close to notes of the tonic chord."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Ebmaj7",
+                "Abmaj7",
+                "G7alt"
+              ],
+              "caption": "Gliding major seventh chords and an altered return.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "One shape",
+          "body": [
+            "Play the three chords in close position and look at your hand. Notes that do not move are what hold the line together."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7alt",
+              "caption": "A fully altered dominant.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Loop it in a few keys and let the final chord always resolve."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bbmaj7",
+                "Dbmaj7",
+                "Gbmaj7",
+                "F7alt"
+              ],
+              "caption": "The mediant loop in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Gmaj7",
+                "Bbmaj7",
+                "Ebmaj7",
+                "D7alt"
+              ],
+              "caption": "The mediant loop in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 78,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Amaj7",
+                "Cmaj7",
+                "Fmaj7",
+                "E7alt"
+              ],
+              "caption": "The mediant loop in A.",
+              "octave": 4,
+              "key": "A major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 88,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "mediants",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_mediants_to_altered"
+    },
+    {
+      "id": "jazz-alt-minor-with-a-flat-seven-dominant",
+      "title": "A minor loop with a flat seven dominant",
+      "level": "advanced",
+      "summary": "Extend a minor ii-V-i with a dominant built on the flat seven, and hear how it makes the loop turn.",
+      "objectives": [
+        "Play a minor ii-V-i with an altered dominant.",
+        "Add a dominant seventh on the flat seven.",
+        "Loop the four chords without a gap."
+      ],
+      "prerequisites": [
+        "minor-key-progressions",
+        "backdoor-ii-v"
+      ],
+      "sections": [
+        {
+          "heading": "The flat seven dominant",
+          "body": [
+            "In a minor key a dominant seventh on the flat seven is the dominant of the relative major. Here it works as a backdoor sound: it can step down onto the tonic, and in a loop it leads on to the half-diminished chord.",
+            "Play it lightly. It is a passing shadow, not a destination."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Bm7b5",
+                "E7alt",
+                "Am7",
+                "G7"
+              ],
+              "caption": "A minor loop that turns on a flat seven dominant.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 80,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The turn",
+          "body": [
+            "The dominant on the flat seven shares three notes with the half-diminished ii, which is why the turn back to the start is so smooth. The loop should feel continuous, with no pause."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7alt",
+              "caption": "An altered dominant in a minor key.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Take the loop through a few minor keys."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7b5",
+                "G7alt",
+                "Cm7",
+                "Bb7"
+              ],
+              "caption": "The minor loop in C minor.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 80,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "F#m7b5",
+                "B7alt",
+                "Em7",
+                "D7"
+              ],
+              "caption": "The minor loop in E minor.",
+              "octave": 4,
+              "key": "E minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 74,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C#m7b5",
+                "F#7alt",
+                "Bm7",
+                "A7"
+              ],
+              "caption": "The minor loop in B minor.",
+              "octave": 4,
+              "key": "B minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "backdoor",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_minor_iio_valt_i7_vii7"
+    },
+    {
+      "id": "jazz-alt-minor-cycle-with-flat-nine",
+      "title": "A minor cycle with a flat nine",
+      "level": "intermediate",
+      "summary": "Play the four chords that often fill the second half of a minor jazz tune.",
+      "objectives": [
+        "Play i7, iv7, iiø7 and V7b9 in a loop.",
+        "Find common notes between neighbouring chords.",
+        "Hear the flat nine as the end of the loop."
+      ],
+      "prerequisites": [
+        "minor-key-progressions",
+        "seventh-chords"
+      ],
+      "sections": [
+        {
+          "heading": "Four minor key chords",
+          "body": [
+            "The tonic minor seventh is home. The iv minor seventh moves to the subdominant, and the half-diminished chord on the second degree turns toward the dominant. The V7b9 brings the loop back to the tonic.",
+            "Close position makes the common notes easy to see."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "Dm7",
+                "Bm7b5",
+                "E7b9"
+              ],
+              "caption": "The four chords of a minor jazz loop.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Common notes",
+          "body": [
+            "The iv chord and the half-diminished ii share three of their four notes. That is why moving between them feels so easy."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7b9",
+              "caption": "The dominant with a flat nine in a minor key.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Loop it in a few minor keys, and keep your hand shape the same."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "Gm7",
+                "Em7b5",
+                "A7b9"
+              ],
+              "caption": "The minor cycle in D minor.",
+              "octave": 4,
+              "key": "D minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "Cm7",
+                "Am7b5",
+                "D7b9"
+              ],
+              "caption": "The minor cycle in G minor.",
+              "octave": 4,
+              "key": "G minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 78,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "Am7",
+                "F#m7b5",
+                "B7b9"
+              ],
+              "caption": "The minor cycle in E minor.",
+              "octave": 4,
+              "key": "E minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 88,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "intermediate",
+          "goal": 4
+        },
+        {
+          "kind": "seventh_identify",
+          "difficulty": "intermediate",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "intermediate",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "progressions"
+      ],
+      "movement_template": "jazz_alt_minor_i7_iv7_iio_v7b9"
+    },
+    {
+      "id": "jazz-alt-minor-with-a-major-seventh-sixth",
+      "title": "A minor loop with a major seventh on the sixth",
+      "level": "advanced",
+      "summary": "Brighten a minor loop with a major seventh chord on the sixth degree and an altered dominant to close.",
+      "objectives": [
+        "Play a minor-major seventh tonic.",
+        "Play a major seventh chord on the sixth degree of a minor key.",
+        "Close the loop with an altered dominant."
+      ],
+      "prerequisites": [
+        "minor-chord-extensions",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "A minor key with light in it",
+          "body": [
+            "The chord on the sixth degree of a minor key is a major seventh chord. After the dark iv chord, it feels like a window opening. The altered dominant that follows pulls the ear back to the tonic.",
+            "Start with the minor-major seventh on the tonic. Its top note and its bass note are a half step apart."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "AmMaj7",
+                "Dm7",
+                "Fmaj7",
+                "E7alt"
+              ],
+              "caption": "A minor loop with a bright major seventh chord.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 78,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The altered chord",
+          "body": [
+            "Play the dominant with all its tensions altered. The ear hears the alterations as a stretched version of the tonic that it is about to reach."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7alt",
+              "caption": "A fully altered dominant.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Try the loop in a few minor keys."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "GmMaj7",
+                "Cm7",
+                "Ebmaj7",
+                "D7alt"
+              ],
+              "caption": "The minor loop in G minor.",
+              "octave": 4,
+              "key": "G minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 78,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "CmMaj7",
+                "Fm7",
+                "Abmaj7",
+                "G7alt"
+              ],
+              "caption": "The minor loop in C minor.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 72,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "FmMaj7",
+                "Bbm7",
+                "Dbmaj7",
+                "C7alt"
+              ],
+              "caption": "The minor loop in F minor.",
+              "octave": 4,
+              "key": "F minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 82,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_minor_imaj7_iv7_vi_valt"
+    },
+    {
+      "id": "jazz-alt-walking-down-to-an-altered-dominant",
+      "title": "Walking down to an altered dominant",
+      "level": "expert",
+      "summary": "Descend by step from the tonic to the dominant with a sharp eleven chord and a major seventh on the way.",
+      "objectives": [
+        "Play a bass line that descends by step to the dominant.",
+        "Play a dominant with a sharp eleven on the flat seven.",
+        "Resolve an altered dominant back to the tonic."
+      ],
+      "prerequisites": [
+        "passing-chords-and-chromatic-bass",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "A descending bass",
+          "body": [
+            "The bass walks down: the tonic, the flat seven, the flat six, the fifth. Each step is a whole step or a half step, so the line sounds natural even though the chords belong to different keys.",
+            "The dominant on the flat seven has a sharp eleven. That note belongs to a scale with a raised fourth, a Lydian dominant sound that is bright but a little odd."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "Bb7#11",
+                "Abmaj7",
+                "G7alt"
+              ],
+              "caption": "A bass line walking down by step.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 80,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The last step",
+          "body": [
+            "The altered dominant at the end completes the descent and sets up the tonic. The line has gone all the way round."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "Bb7#11",
+              "caption": "A dominant with a sharp eleven.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Walk it down in a few keys and always play the bass line alone first."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Gmaj7",
+                "F7#11",
+                "Ebmaj7",
+                "D7alt"
+              ],
+              "caption": "The descending line in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 80,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dmaj7",
+                "C7#11",
+                "Bbmaj7",
+                "A7alt"
+              ],
+              "caption": "The descending line in D.",
+              "octave": 4,
+              "key": "D major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 74,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fmaj7",
+                "Eb7#11",
+                "Dbmaj7",
+                "C7alt"
+              ],
+              "caption": "The descending line in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 84,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "chromatic",
+        "lydian dominant"
+      ],
+      "movement_template": "jazz_alt_descending_dominants"
+    },
+    {
+      "id": "jazz-alt-iii-vi-ii-v-with-colour",
+      "title": "iii-VI-ii-V with colour",
+      "level": "advanced",
+      "summary": "Colour the iii-VI-ii-V turnaround with two altered dominants and hear how it spins back to the tonic.",
+      "objectives": [
+        "Play iii-VI-ii-V as a loop.",
+        "Add a flat thirteen to the VI and a sharp nine to the V.",
+        "Connect the loop to a tonic chord."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "A longer turnaround",
+          "body": [
+            "Starting on the iii instead of the I gives the turnaround a little more road. The iii chord shares notes with the I, so you can use it as a substitute for the tonic when you want to keep moving.",
+            "Each chord resolves down a fifth to the next, a smooth chain of four."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Em7",
+                "A7b13",
+                "Dm7",
+                "G7#9"
+              ],
+              "caption": "A longer turnaround with two altered dominants.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 92,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Two alterations",
+          "body": [
+            "The flat thirteen on the VI and the sharp nine on the V are the two spice notes. Everything else stays plain."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "A7b13",
+              "caption": "A dominant with a flat thirteen.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Loop it in a few keys and stop on the tonic once you can hear it coming."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "D7b13",
+                "Gm7",
+                "C7#9"
+              ],
+              "caption": "The turnaround in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 92,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7b13",
+                "Cm7",
+                "F7#9"
+              ],
+              "caption": "The turnaround in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 86,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "C7b13",
+                "Fm7",
+                "Bb7#9"
+              ],
+              "caption": "The turnaround in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 96,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "turnaround",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_iii_vi13_ii_v7s9"
+    },
+    {
+      "id": "jazz-alt-sharp-eleven-vamp",
+      "title": "A vamp built on the sharp eleven",
+      "level": "expert",
+      "summary": "Vamp on a loop whose dominants carry a bright sharp eleven.",
+      "objectives": [
+        "Play dominants with a sharp eleven.",
+        "Vamp on a four-chord loop in a bossa feel.",
+        "Keep the sharp eleven on top."
+      ],
+      "prerequisites": [
+        "modal-harmony",
+        "vamping-basics"
+      ],
+      "sections": [
+        {
+          "heading": "The sharp eleven",
+          "body": [
+            "A dominant with a sharp eleven has a raised fourth above the root. That raised fourth gives the chord a floating, open quality. It is not a dominant that wants to resolve; it simply sounds good.",
+            "In this loop it appears twice, on the flat seven and on the flat two."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Fmaj7",
+                "Bb7#11",
+                "Cmaj7",
+                "Db7#11"
+              ],
+              "caption": "A bossa vamp with two sharp eleven dominants.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 96,
+              "lead": true,
+              "vamp": "bossa",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Feel",
+          "body": [
+            "A gentle bossa pulse keeps the loop moving without hurry. Let the right hand be light and the bass steady."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "Bb7#11",
+              "caption": "A dominant with a sharp eleven.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Move the vamp to a new key after every eight bars."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj7",
+                "F7#11",
+                "Gmaj7",
+                "Ab7#11"
+              ],
+              "caption": "The sharp eleven vamp in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 96,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Gmaj7",
+                "C7#11",
+                "Dmaj7",
+                "Eb7#11"
+              ],
+              "caption": "The sharp eleven vamp in D.",
+              "octave": 4,
+              "key": "D major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 90,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Bbmaj7",
+                "Eb7#11",
+                "Fmaj7",
+                "Gb7#11"
+              ],
+              "caption": "The sharp eleven vamp in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 100,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "extension_identify",
+          "difficulty": "expert",
+          "goal": 5
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "vamps",
+        "lydian dominant"
+      ],
+      "movement_template": "jazz_alt_lydian_dominant_vamp"
+    },
+    {
+      "id": "jazz-alt-bridge-of-altered-dominants",
+      "title": "A bridge of altered dominants",
+      "level": "expert",
+      "summary": "Play a four-dominant bridge in which every chord is altered and each leads to the next.",
+      "objectives": [
+        "Play four dominants descending by fifths.",
+        "Use a different alteration on each one.",
+        "Hold each chord for two bars."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "altered-dominants",
+        "substitution-chains"
+      ],
+      "sections": [
+        {
+          "heading": "The chain",
+          "body": [
+            "Dominant chords can follow one another around the cycle of fifths. Each one resolves into the next, so none of them has to rest. The four chords here are the III, the VI, the II and the V.",
+            "Because each chord is only passing through, you can alter it as you like."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "E7b13",
+                "A7b13",
+                "D7#9",
+                "G7alt"
+              ],
+              "caption": "A bridge of four altered dominants.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "tempo": 120,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": false
+            }
+          ]
+        },
+        {
+          "heading": "Four colours",
+          "body": [
+            "Try a flat thirteen, a flat thirteen, a sharp nine and then a full altered chord. The last one is the strongest, because it leads home."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7alt",
+              "caption": "A fully altered dominant.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Play the bridge in a few keys at a swing tempo."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "B7b13",
+                "E7b13",
+                "A7#9",
+                "D7alt"
+              ],
+              "caption": "The bridge in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "tempo": 120,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "G7b13",
+                "C7b13",
+                "F7#9",
+                "Bb7alt"
+              ],
+              "caption": "The bridge in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "tempo": 114,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "C#7b13",
+                "F#7b13",
+                "B7#9",
+                "E7alt"
+              ],
+              "caption": "The bridge in A.",
+              "octave": 4,
+              "key": "A major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "tempo": 124,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "expert",
+          "goal": 5
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "expert",
+          "goal": 4
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "expert",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "form",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_bridge_of_altered_dominants"
+    },
+    {
+      "id": "jazz-alt-chain-of-flat-nine-dominants",
+      "title": "A chain of flat nine dominants",
+      "level": "advanced",
+      "summary": "Link three dominants with a flat nine into one long, moving line.",
+      "objectives": [
+        "Play ii-V, iii-VI and ii-V in a row.",
+        "Use a flat nine on every dominant.",
+        "Follow the flat nine as a falling line."
+      ],
+      "prerequisites": [
+        "secondary-dominants",
+        "altered-dominants"
+      ],
+      "sections": [
+        {
+          "heading": "A flat nine on every dominant",
+          "body": [
+            "When every dominant carries a flat nine the sound becomes consistent: a dark, even colour with a clear pull. The flat nine is a half step above the root, so it often falls by a half step to the next chord's fifth.",
+            "Play each chord for two beats, so the chain moves quickly."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Dm7",
+                "G7b9",
+                "Em7",
+                "A7b9",
+                "Dm7",
+                "G7b9",
+                "Cmaj7"
+              ],
+              "caption": "A chain of dominants, all with a flat nine.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 94,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "A falling line",
+          "body": [
+            "Follow the top voice. It should fall a little with each dominant, giving you a line to sing along with."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "G7b9",
+              "caption": "A dominant with a flat nine.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Try the chain in a few keys at a moderate tempo."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "C7b9",
+                "Am7",
+                "D7b9",
+                "Gm7",
+                "C7b9",
+                "Fmaj7"
+              ],
+              "caption": "The chain of flat nine dominants in F.",
+              "octave": 4,
+              "key": "F major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 94,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "F7b9",
+                "Dm7",
+                "G7b9",
+                "Cm7",
+                "F7b9",
+                "Bbmaj7"
+              ],
+              "caption": "The chain of flat nine dominants in Bb.",
+              "octave": 4,
+              "key": "Bb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 88,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm7",
+                "Bb7b9",
+                "Gm7",
+                "C7b9",
+                "Fm7",
+                "Bb7b9",
+                "Ebmaj7"
+              ],
+              "caption": "The chain of flat nine dominants in Eb.",
+              "octave": 4,
+              "key": "Eb major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 98,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 5
+        },
+        {
+          "kind": "secondary_dominant",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "extension_identify",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "altered",
+        "cycle"
+      ],
+      "movement_template": "jazz_alt_ii_v_flat_nine_chain"
+    },
+    {
+      "id": "jazz-alt-minor-slide-from-the-flat-six",
+      "title": "A minor turnaround that slides from the flat six",
+      "level": "advanced",
+      "summary": "Slide from a dominant on the flat six to an altered dominant on the fifth and hear why it works.",
+      "objectives": [
+        "Play a dominant on the flat six in a minor key.",
+        "Slide it down a half step into an altered dominant.",
+        "Explain the move as a tritone substitution."
+      ],
+      "prerequisites": [
+        "tritone-substitution-in-practice",
+        "minor-key-progressions"
+      ],
+      "sections": [
+        {
+          "heading": "A hidden dominant",
+          "body": [
+            "The dominant seventh on the flat six is a tritone away from the dominant of the V. If you substitute it for that chord, it resolves down a half step to the V instead of down a fifth.",
+            "The result is a bass that falls by half steps, which is very smooth."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am7",
+                "F7",
+                "E7alt",
+                "Am7"
+              ],
+              "caption": "A dominant on the flat six sliding to an altered dominant.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 76,
+              "lead": true,
+              "vamp": "laidback",
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Sliding a shape",
+          "body": [
+            "Many players use the same hand shape for both dominants and simply move it. The notes change very little, but the harmony changes a lot."
+          ],
+          "examples": [
+            {
+              "type": "chord",
+              "symbol": "E7alt",
+              "caption": "An altered dominant in a minor key.",
+              "octave": 3
+            }
+          ]
+        },
+        {
+          "heading": "Other keys",
+          "body": [
+            "Play it in a few minor keys, and listen for the half step slide each time."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Gm7",
+                "Eb7",
+                "D7alt",
+                "Gm7"
+              ],
+              "caption": "The minor turnaround in G minor.",
+              "octave": 4,
+              "key": "G minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 76,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Cm7",
+                "Ab7",
+                "G7alt",
+                "Cm7"
+              ],
+              "caption": "The minor turnaround in C minor.",
+              "octave": 4,
+              "key": "C minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 70,
+              "lead": true
+            },
+            {
+              "type": "sequence",
+              "chords": [
+                "Fm7",
+                "Db7",
+                "C7alt",
+                "Fm7"
+              ],
+              "caption": "The minor turnaround in F minor.",
+              "octave": 4,
+              "key": "F minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "bars": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "tempo": 80,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "substitution",
+          "difficulty": "advanced",
+          "goal": 5
+        },
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 4
+        },
+        {
+          "kind": "modal_interchange",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "tags": [
+        "jazz",
+        "minor",
+        "tritone",
+        "altered"
+      ],
+      "movement_template": "jazz_alt_minor_i7_vi7_valt_i7"
     }
   ]
 }
