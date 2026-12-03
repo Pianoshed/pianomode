@@ -8,7 +8,7 @@ import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { adminGrant, adminLookup, adminPayments, adminSendReminders } from "@/lib/billing/api";
 import { refundCheck, refundPayment, refundWarning } from "@/lib/admin/api";
-import { describeEntitlement, formatDate, formatNaira, maxUnits, parseNairaToKobo, planPrice, unitsText } from "@/lib/billing/format";
+import { CURRENCY_NAME, currenciesOf, describeEntitlement, formatDate, formatMoney, maxUnits, parseNairaToKobo, planPrice, soldIn, unitsText } from "@/lib/billing/format";
 import type { AdminLookup, AdminPayment, Period, PlansResponse } from "@/lib/billing/types";
 
 export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse; initialPayments: AdminPayment[] }) {
@@ -18,6 +18,9 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
   const [months, setMonths] = useState(1);
   const [period, setPeriod] = useState<Period>("month");
   const [institutionName, setInstitutionName] = useState("");
+  const home = plans.currency || "NGN";
+  const currencies = currenciesOf(plans);
+  const [currency, setCurrency] = useState(home);
   const [payments, setPayments] = useState(initialPayments);
   const [done, setDone] = useState<string | null>(null);
   const [reminders, setReminders] = useState<string | null>(null);
@@ -28,7 +31,8 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
   const plan = plans.plans.find((p) => p.code === planCode);
   const needsName = plan?.kind === "institution" && !found?.institution;
   const effectivePeriod: Period = plan?.kind === "institution" ? "month" : period;
-  const unitPrice = plan ? planPrice(plan, effectivePeriod) : null;
+  const unitPrice = plan ? planPrice(plan, effectivePeriod, currency, home) : null;
+  const money = (minor: number) => formatMoney(minor, currency);
   const limit = maxUnits(plans, effectivePeriod);
 
   async function lookup(address = email) {
@@ -47,11 +51,11 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
     e.preventDefault();
     if (!plan || !found?.found) return;
     if (unitPrice === null) return;
-    const total = formatNaira(unitPrice * months);
+    const total = money(unitPrice * months);
     const who = found.user?.email ?? email;
     if (!window.confirm(`Record ${total} (${plan.name}, ${unitsText(months, effectivePeriod)}) as received from ${who}? Their access starts now.`)) return;
     const r = await grant.run(() =>
-      adminGrant({ email: who, plan: plan.code, months, period: effectivePeriod, ...(needsName ? { institution_name: institutionName } : {}) }),
+      adminGrant({ email: who, plan: plan.code, months, period: effectivePeriod, currency, ...(needsName ? { institution_name: institutionName } : {}) }),
     );
     if (!r.ok) return;
     setDone(`Recorded. ${who} now has ${plan.name} access.`);
@@ -73,11 +77,13 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
     }
     let amountKobo: number | undefined;
     if (part) {
-      const text = window.prompt("How much did you refund in Paystack, in naira? (for example 5000). Access is taken back in the same share of the plan's days.");
+      const cur = payments.find((x) => x.reference === reference)?.currency ?? home;
+      const text = window.prompt(`How much did you refund in Paystack, in ${CURRENCY_NAME[cur] ?? cur}? (for example 5000). Access is taken back in the same share of the plan's days.`);
       if (!text) return;
-      const kobo = parseNairaToKobo(text);
+      // Amounts are typed in whole units and cents/kobo, the same shape in every currency.
+      const kobo = parseNairaToKobo(text.replace(/[A-Za-z$₵]/g, ""));
       if (kobo === null) {
-        setDone("That is not an amount. Use naira, for example 5000 or 5,000.50.");
+        setDone(`That is not an amount. Use ${cur}, for example 5000 or 5,000.50.`);
         return;
       }
       amountKobo = kobo;
@@ -149,14 +155,38 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
                   onChange={(e) => setPlanCode(e.target.value)}
                   className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg"
                 >
-                  {plans.plans.map((p) => (
+                  {plans.plans.filter((p) => soldIn(p, currency, home)).map((p) => (
                     <option key={p.code} value={p.code}>
-                      {p.name} ({formatNaira(p.monthly_kobo)} / month)
+                      {p.name} ({money(planPrice(p, "month", currency, home) ?? 0)} / month)
                     </option>
                   ))}
                 </select>
               </label>
-              {plan?.kind !== "institution" && (plan?.daily_kobo != null || plan?.weekly_kobo != null) ? (
+              {currencies.length > 1 ? (
+                <label className="block text-sm font-medium">
+                  Currency received
+                  <select
+                    value={currency}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setCurrency(next);
+                      const cur = plans.plans.find((p) => p.code === planCode);
+                      if (cur && !soldIn(cur, next, home)) {
+                        const alt = plans.plans.find((p) => soldIn(p, next, home));
+                        if (alt) setPlanCode(alt.code);
+                      } else if (cur && period !== "month" && planPrice(cur, period, next, home) === null) {
+                        setPeriod("month");
+                      }
+                    }}
+                    className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg"
+                  >
+                    {currencies.map((c) => (
+                      <option key={c} value={c}>{c}{CURRENCY_NAME[c] ? ` (${CURRENCY_NAME[c]})` : ""}</option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
+              {plan && plan.kind !== "institution" && (planPrice(plan, "day", currency, home) !== null || planPrice(plan, "week", currency, home) !== null) ? (
                 <label className="block text-sm font-medium">
                   Paid for by the
                   <select
@@ -168,9 +198,9 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
                     }}
                     className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-fg"
                   >
-                    {plan?.daily_kobo != null ? <option value="day">Day ({formatNaira(plan.daily_kobo)})</option> : null}
-                    {plan?.weekly_kobo != null ? <option value="week">Week ({formatNaira(plan.weekly_kobo)})</option> : null}
-                    <option value="month">Month ({formatNaira(plan?.monthly_kobo ?? 0)})</option>
+                    {plan && planPrice(plan, "day", currency, home) !== null ? <option value="day">Day ({money(planPrice(plan, "day", currency, home) ?? 0)})</option> : null}
+                    {plan && planPrice(plan, "week", currency, home) !== null ? <option value="week">Week ({money(planPrice(plan, "week", currency, home) ?? 0)})</option> : null}
+                    <option value="month">Month ({money(plan ? planPrice(plan, "month", currency, home) ?? 0 : 0)})</option>
                   </select>
                 </label>
               ) : null}
@@ -182,12 +212,12 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
                 hint="They become its manager and can then create the logins themselves." />
             ) : null}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-bold">Amount received: {plan && unitPrice !== null ? formatNaira(unitPrice * months) : ""}</p>
+              <p className="font-bold">Amount received: {plan && unitPrice !== null ? money(unitPrice * months) : ""}</p>
               <button type="submit" disabled={grant.pending} className={buttonStyles()}>
                 {grant.pending ? "Recording…" : "Record payment and give access"}
               </button>
             </div>
-            <p className="text-sm text-muted">Only record money you have seen in your bank account. The amount follows the plan price; it cannot be edited.</p>
+            <p className="text-sm text-muted">Only record money you have seen in your bank account. The amount follows the plan price in the currency you pick; it cannot be edited.</p>
           </form>
         </Card>
       ) : null}
@@ -213,11 +243,11 @@ export function BillingAdmin({ plans, initialPayments }: { plans: PlansResponse;
                   <tr key={p.reference} className="border-t border-line">
                     <td className="py-2 pr-4">{p.name}<span className="block text-xs text-muted">{p.email}</span></td>
                     <td className="py-2 pr-4">{plans.plans.find((x) => x.code === p.plan_code)?.name ?? p.plan_code}, {unitsText(p.months, p.period ?? "month")}</td>
-                    <td className="py-2 pr-4">{formatNaira(p.amount_kobo)}</td>
+                    <td className="py-2 pr-4">{formatMoney(p.amount_kobo, p.currency)}</td>
                     <td className="py-2 pr-4">{p.reference.startsWith("manual_") ? "Recorded by admin" : "Paystack"}</td>
                     <td className="py-2 pr-4">{p.status === "success" ? "Paid" : p.status === "pending" ? "Not completed" : p.status === "refunded" ? "Refunded" : "Failed"}
                       {p.status === "success" && (p.refunded_kobo ?? 0) > 0 ? (
-                        <span className="block text-xs text-muted">{formatNaira(p.refunded_kobo ?? 0)} refunded</span>
+                        <span className="block text-xs text-muted">{formatMoney(p.refunded_kobo ?? 0, p.currency)} refunded</span>
                       ) : null}
                       {p.status === "success" ? (
                         <>

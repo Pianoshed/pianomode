@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { credentialsCsv, describeEntitlement, formatNaira, isFreeTier, parseNairaToKobo, parseNames, subscribeLabel } from "@/lib/billing/format";
-import type { BillingStatus, Entitlement } from "@/lib/billing/types";
+import { credentialsCsv, currenciesOf, describeEntitlement, formatMoney, formatNaira, isFreeTier, parseNairaToKobo, parseNames, planPrice, soldIn, subscribeLabel } from "@/lib/billing/format";
+import type { BillingStatus, Entitlement, Plan, PlansResponse } from "@/lib/billing/types";
 
 const ent = (o: Partial<Entitlement>): Entitlement => ({
   has_access: true,
@@ -141,5 +141,40 @@ describe("short passes", () => {
   it("limits the units per period", () => {
     expect(maxUnits({ currency: "NGN", max_months: 12, plans: [] }, "day")).toBe(30);
     expect(maxUnits({ currency: "NGN", max_months: 12, max_units: { week: 8 }, plans: [] }, "week")).toBe(8);
+  });
+});
+
+describe("multi-currency prices", () => {
+  const plan: Plan = {
+    code: "individual",
+    name: "Individual",
+    kind: "individual",
+    seats: null,
+    monthly_kobo: 1_500_000,
+    weekly_kobo: 500_000,
+    daily_kobo: 200_000,
+    prices: { USD: { month: 1000, week: 350, day: 150 } },
+  };
+  it("formats other currencies", () => {
+    expect(formatMoney(1000, "USD")).toBe("$10");
+    expect(formatMoney(350, "USD")).toBe("$3.50");
+    expect(formatMoney(1_500_000, "NGN")).toBe("₦15,000");
+    expect(formatMoney(130_000, "KES")).toBe("KSh 1,300");
+    expect(formatMoney(5_000, "XYZ")).toBe("XYZ 50");
+  });
+  it("reads the price for the chosen currency", () => {
+    expect(planPrice(plan, "month")).toBe(1_500_000);
+    expect(planPrice(plan, "week", "USD")).toBe(350);
+    expect(planPrice(plan, "day", "GHS")).toBeNull();
+  });
+  it("knows what is sold where", () => {
+    expect(soldIn(plan, "USD")).toBe(true);
+    expect(soldIn(plan, "GHS")).toBe(false);
+    expect(soldIn(plan, "NGN")).toBe(true);
+  });
+  it("lists the home currency first and survives an old API", () => {
+    const base = { currency: "NGN", max_months: 12, plans: [plan] } satisfies PlansResponse;
+    expect(currenciesOf(base)).toEqual(["NGN"]);
+    expect(currenciesOf({ ...base, currencies: ["USD", "NGN"] })).toEqual(["NGN", "USD"]);
   });
 });

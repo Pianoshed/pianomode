@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { forgetCard, getCard, getInstitution, getUpgradeQuote, setAutoRenew, startCheckout } from "@/lib/billing/api";
-import { describeEntitlement, formatDate, formatNaira, maxUnits, PERIOD_LABEL, planPrice, unitsText } from "@/lib/billing/format";
+import { CURRENCY_NAME, currenciesOf, describeEntitlement, formatDate, formatMoney, maxUnits, PERIOD_LABEL, planPrice, soldIn, unitsText } from "@/lib/billing/format";
 import type { BillingStatus, CardStatus, Payment, Period, PlansResponse } from "@/lib/billing/types";
 
 const STATUS_LABEL: Record<string, string> = { success: "Paid", pending: "Not completed", failed: "Failed", refunded: "Refunded" };
@@ -30,6 +30,29 @@ export function SubscriptionPanel({
   const [institutionName, setInstitutionName] = useState("");
   const [renewAuto, setRenewAuto] = useState(false);
 
+  // Which currency to pay in. Remembered in this browser; never trusted without checking it is on offer.
+  const home = plans.currency || "NGN";
+  const currencies = currenciesOf(plans);
+  const [currency, setCurrency] = useState(home);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("pay_currency");
+      if (saved && currencies.includes(saved)) setCurrency(saved);
+    } catch {
+      /* storage can be blocked; naira stays selected */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  function pickCurrency(next: string) {
+    setCurrency(next);
+    try {
+      window.localStorage.setItem("pay_currency", next);
+    } catch {
+      /* ignore */
+    }
+  }
+  const money = (minor: number, cur = currency) => formatMoney(minor, cur);
+
   // Automatic renewal is opt-in and only offered when the server has it switched on.
   const [card, setCard] = useState<CardStatus | null>(null);
   useEffect(() => {
@@ -51,7 +74,7 @@ export function SubscriptionPanel({
   }
 
   // An institution manager with a running plan can move up to a bigger one for the rest of the period.
-  const [upgrade, setUpgrade] = useState<{ plan: string; name: string; amount: number; days: number; seats: number } | null>(null);
+  const [upgrade, setUpgrade] = useState<{ plan: string; name: string; amount: number; days: number; seats: number; currency: string } | null>(null);
   useEffect(() => {
     if (status.institution_role !== "owner") return;
     let cancelled = false;
@@ -61,15 +84,18 @@ export function SubscriptionPanel({
       const cur = plans.plans.find((p) => p.code === inst.data.plan_code);
       const next = plans.plans.filter((p) => p.kind === "institution" && (p.seats ?? 0) > (cur?.seats ?? 0)).sort((a, b) => (a.seats ?? 0) - (b.seats ?? 0))[0];
       if (!cur || !next) return;
-      const q = await getUpgradeQuote(next.code);
-      if (q.ok && !cancelled) setUpgrade({ plan: next.code, name: next.name, amount: q.data.amount_kobo, days: q.data.days_left, seats: q.data.seats });
+      // An upgrade is quoted in the currency the plan is running in, falling back to naira.
+      let q = currency === home ? await getUpgradeQuote(next.code) : await getUpgradeQuote(next.code, currency);
+      if (!q.ok && currency !== home) q = await getUpgradeQuote(next.code);
+      if (q.ok && !cancelled) setUpgrade({ plan: next.code, name: next.name, amount: q.data.amount_kobo, days: q.data.days_left, seats: q.data.seats, currency: q.data.currency ?? home });
     })();
     return () => { cancelled = true; };
-  }, [status.institution_role, plans.plans]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status.institution_role, plans.plans, currency]);
 
   async function onUpgrade() {
     if (!upgrade) return;
-    const r = await run(() => startCheckout({ plan: upgrade.plan, months: 1 }));
+    const r = await run(() => startCheckout({ plan: upgrade.plan, months: 1, currency: upgrade.currency }));
     if (r.ok) window.location.assign(r.data.authorization_url);
   }
 
@@ -79,10 +105,22 @@ export function SubscriptionPanel({
   const needsName = isInstitution && status.institution_role !== "owner";
   // Institution plans are monthly only; a day or week pass is for the individual plan.
   const effectivePeriod: Period = isInstitution ? "month" : period;
-  const unitPrice = plan ? planPrice(plan, effectivePeriod) : null;
+  const unitPrice = plan ? planPrice(plan, effectivePeriod, currency, home) : null;
   const limit = maxUnits(plans, effectivePeriod);
   const total = unitPrice !== null ? unitPrice * months : 0;
-  const showPeriods = !!plan && !isInstitution && (plan.daily_kobo != null || plan.weekly_kobo != null);
+  const showPeriods = !!plan && !isInstitution && (planPrice(plan, "day", currency, home) !== null || planPrice(plan, "week", currency, home) !== null);
+
+  // Keep the choice valid when the currency changes: a plan or a period that is not sold in it is swapped for one that is.
+  useEffect(() => {
+    const current = plans.plans.find((p) => p.code === planCode);
+    if (current && !soldIn(current, currency, home)) {
+      const alt = plans.plans.find((p) => soldIn(p, currency, home));
+      if (alt) setPlanCode(alt.code);
+      return;
+    }
+    if (current && period !== "month" && planPrice(current, period, currency, home) === null) setPeriod("month");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currency]);
 
   function pickPeriod(next: Period) {
     setPeriod(next);
@@ -98,6 +136,7 @@ export function SubscriptionPanel({
         plan: plan.code,
         months,
         period: effectivePeriod,
+        currency,
         ...(needsName ? { institution_name: institutionName } : {}),
         ...(card?.available && renewAuto && effectivePeriod === "month" ? { save_card: true } : {}),
       }),
@@ -125,7 +164,7 @@ export function SubscriptionPanel({
             difference for the {upgrade.days} day{upgrade.days === 1 ? "" : "s"} left in this period, and the end date does not change.
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-lg font-bold">{formatNaira(upgrade.amount)}</p>
+            <p className="text-lg font-bold">{money(upgrade.amount, upgrade.currency)}</p>
             <button type="button" disabled={pending} onClick={() => void onUpgrade()} className={buttonStyles()}>
               {pending ? "Opening Paystack…" : "Upgrade with Paystack"}
             </button>
@@ -160,9 +199,28 @@ export function SubscriptionPanel({
         <Card title={status.entitlement.has_access && status.entitlement.source !== "trial" ? "Add time" : "Choose a plan"}>
           <form onSubmit={onSubmit} className="space-y-5">
             {error ? <Notice tone="error">{error}</Notice> : null}
+            {currencies.length > 1 ? (
+              <fieldset>
+                <legend className="mb-2 text-sm font-medium">Pay in</legend>
+                <div className="flex flex-wrap gap-2">
+                  {currencies.map((c) => (
+                    <label
+                      key={c}
+                      title={CURRENCY_NAME[c] ?? c}
+                      className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
+                        c === currency ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:bg-surface-2"
+                      }`}
+                    >
+                      <input type="radio" name="currency" value={c} checked={c === currency} onChange={() => pickCurrency(c)} className="sr-only" />
+                      {c}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ) : null}
             <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <legend className="sr-only">Plan</legend>
-              {plans.plans.map((p) => (
+              {plans.plans.filter((p) => soldIn(p, currency, home)).map((p) => (
                 <label
                   key={p.code}
                   className={`flex cursor-pointer flex-col gap-1 rounded-lg border p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
@@ -178,7 +236,7 @@ export function SubscriptionPanel({
                     className="sr-only"
                   />
                   <span className="text-sm font-semibold">{p.name}</span>
-                  <span className="text-2xl font-bold">{formatNaira(p.monthly_kobo)}</span>
+                  <span className="text-2xl font-bold">{planPrice(p, "month", currency, home) !== null ? money(planPrice(p, "month", currency, home) ?? 0) : "-"}</span>
                   <span className="text-sm text-muted">
                     per month
                     {p.seats ? `, up to ${p.seats} people each with their own login` : ", just for you"}
@@ -192,7 +250,7 @@ export function SubscriptionPanel({
                 <legend className="mb-2 text-sm font-medium">How long</legend>
                 <div className="grid grid-cols-3 gap-3">
                   {(["day", "week", "month"] as const).map((per) => {
-                    const kobo = planPrice(plan, per);
+                    const kobo = planPrice(plan, per, currency, home);
                     if (kobo === null) return null;
                     return (
                       <label
@@ -203,7 +261,7 @@ export function SubscriptionPanel({
                       >
                         <input type="radio" name="period" value={per} checked={per === period} onChange={() => pickPeriod(per)} className="sr-only" />
                         <span className="text-sm font-semibold">{PERIOD_LABEL[per]}</span>
-                        <span className="text-lg font-bold">{formatNaira(kobo)}</span>
+                        <span className="text-lg font-bold">{money(kobo)}</span>
                         <span className="text-xs text-muted">per {per}</span>
                       </label>
                     );
@@ -245,7 +303,7 @@ export function SubscriptionPanel({
                 />
                 <span className="max-w-[60ch]">
                   <strong>Renew automatically.</strong> If you pay by card, we keep it (we never see the number) and charge one month at the
-                  then-current price about a day before your plan ends. We email you before and after each charge. You can turn it off or
+                  then-current price, in the currency you last paid in, about a day before your plan ends. We email you before and after each charge. You can turn it off or
                   forget the card here at any time. Bank transfer and USSD payments cannot renew.
                 </span>
               </label>
@@ -253,7 +311,7 @@ export function SubscriptionPanel({
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-lg font-bold" aria-live="polite">
-                Total {formatNaira(total)}
+                Total {money(total)}
               </p>
               <button type="submit" disabled={pending || !plan || unitPrice === null} className={buttonStyles({ size: "lg" })}>
                 {pending ? "Opening Paystack…" : "Pay with Paystack"}
@@ -275,7 +333,7 @@ export function SubscriptionPanel({
                   {p.kind === "upgrade" ? "Upgrade to " : p.kind === "renewal" ? "Automatic renewal: " : ""}{plans.plans.find((x) => x.code === p.plan_code)?.name ?? p.plan_code}{p.kind === "upgrade" ? "" : `, ${unitsText(p.months, p.period ?? "month")}`}
                 </span>
                 <span className="text-muted">
-                  {formatNaira(p.amount_kobo)} · {STATUS_LABEL[p.status] ?? p.status} · {formatDate(p.paid_at ?? p.created_at)}
+                  {formatMoney(p.amount_kobo, p.currency)} · {STATUS_LABEL[p.status] ?? p.status} · {formatDate(p.paid_at ?? p.created_at)}
                 </span>
               </li>
             ))}

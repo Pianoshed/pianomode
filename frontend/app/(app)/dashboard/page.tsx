@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ApiStatus from "@/components/ApiStatus";
 import { PageHeader } from "@/components/PageHeader";
 import { ActivityBars } from "@/components/dashboard/ActivityBars";
 import { Card } from "@/components/ui/Card";
@@ -121,9 +120,6 @@ export default async function DashboardPage() {
             <EmptyState>You have started every lesson that is open to you. Finish the ones in progress, or revisit a lesson you practised.</EmptyState>
           )}
         </Card>
-      </div>
-      <div className="mt-8 text-muted">
-        <ApiStatus />
       </div>
     </>
   );

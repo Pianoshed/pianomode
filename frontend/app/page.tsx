@@ -5,10 +5,11 @@ import type { ReactNode } from "react";
 import { Brand, Tagline } from "@/components/Brand";
 import { ChordFloat } from "@/components/ChordFloat";
 import { HeroKeys } from "@/components/HeroKeys";
+import { PricingCards } from "@/components/PricingCards";
 import { NavIcon } from "@/components/NavIcon";
 import { LegalLinks } from "@/components/legal/LegalLinks";
 import { buttonStyles } from "@/components/ui/button";
-import { formatNaira, isFreeTier } from "@/lib/billing/format";
+import { currenciesOf, isFreeTier, planPrice } from "@/lib/billing/format";
 import { getBillingStatus, getPlans } from "@/lib/billing/server";
 import { FREE_LESSONS, FREE_PROGRESSIONS } from "@/lib/free-tier";
 import type { IconName } from "@/lib/nav";
@@ -125,7 +126,6 @@ export default async function LandingPage() {
   }[mode];
   const buy = mode === "guest" ? { href: "/register", label: "Create a free account to subscribe" } : { href: "/subscription?reason=free_tier", label: "Choose a plan" };
   const individual = plans?.plans.find((p) => p.kind === "individual");
-  const institutions = plans?.plans.filter((p) => p.kind === "institution") ?? [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -138,7 +138,14 @@ export default async function LandingPage() {
         applicationCategory: "EducationalApplication",
         operatingSystem: "Any (web browser)",
         description: "Piano lessons, chord theory and keyboard training on an 88-key piano you can play.",
-        ...(individual ? { offers: { "@type": "Offer", price: String(individual.monthly_kobo / 100), priceCurrency: "NGN" } } : {}),
+        ...(individual && plans
+          ? {
+              offers: currenciesOf(plans)
+                .map((c) => ({ c, minor: planPrice(individual, "month", c, plans.currency || "NGN") }))
+                .filter((o): o is { c: string; minor: number } => o.minor !== null)
+                .map((o) => ({ "@type": "Offer", price: String(o.minor / 100), priceCurrency: o.c })),
+            }
+          : {}),
       },
       { "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
@@ -268,32 +275,7 @@ export default async function LandingPage() {
 
         <Section id="pricing" title="Pay by the day, week or month. No surprises." intro="Prepaid blocks of time. Nothing is charged by itself unless you switch on automatic renewal.">
           {plans ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {individual ? (
-                <div className="rounded-xl border border-accent bg-accent-soft p-5 sm:row-span-2">
-                  <h3 className="text-lg font-bold">{individual.name}</h3>
-                  <p className="mt-2"><span className="text-4xl font-extrabold">{formatNaira(individual.monthly_kobo)}</span> <span className="text-muted">a month</span></p>
-                  {individual.weekly_kobo != null || individual.daily_kobo != null ? (
-                    <p className="mt-1 text-sm text-muted">
-                      Or {[individual.weekly_kobo != null ? `${formatNaira(individual.weekly_kobo)} a week` : null, individual.daily_kobo != null ? `${formatNaira(individual.daily_kobo)} a day` : null].filter(Boolean).join(", or ")}.
-                    </p>
-                  ) : null}
-                  <ul className="mt-4 space-y-2 text-sm">
-                    {["Every lesson and progression, any key and time signature", "Practice Room, Music Theory and your Library", "MIDI Studio and Audio Analyzer"].map((t) => (
-                      <li key={t} className="flex gap-2"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-success" />{t}</li>
-                    ))}
-                  </ul>
-                  <Link href={buy.href} className={`${buttonStyles({ size: "lg" })} mt-6 w-full`}>{buy.label}</Link>
-                </div>
-              ) : null}
-              {institutions.map((p) => (
-                <div key={p.code} className="rounded-xl border border-line bg-surface p-5">
-                  <h3 className="font-bold">{p.name}</h3>
-                  <p className="mt-1"><span className="text-2xl font-extrabold">{formatNaira(p.monthly_kobo)}</span> <span className="text-sm text-muted">a month</span></p>
-                  <p className="mt-2 text-sm text-muted">{p.seats ? `Up to ${p.seats} logins. ` : ""}Each person gets their own login with full access, all managed from one main account.</p>
-                </div>
-              ))}
-            </div>
+            <PricingCards plans={plans} buy={buy} />
           ) : (
             <Link href={buy.href} className={buttonStyles({ size: "lg" })}>{buy.label}</Link>
           )}

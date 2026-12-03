@@ -11,6 +11,28 @@ export function formatNaira(kobo: number): string {
   return `${sign}₦${whole}${rest ? `.${String(rest).padStart(2, "0")}` : ""}`;
 }
 
+const SYMBOL: Record<string, string> = { NGN: "₦", USD: "$", GHS: "GH₵", ZAR: "R", KES: "KSh " };
+export const CURRENCY_NAME: Record<string, string> = {
+  NGN: "Nigerian naira",
+  USD: "US dollars",
+  GHS: "Ghana cedis",
+  ZAR: "South African rand",
+  KES: "Kenyan shillings",
+};
+
+/** Minor units (kobo, cents, pesewas) in any currency: whole amounts without decimals, otherwise two. */
+export function formatMoney(minor: number, currency = "NGN"): string {
+  const code = (currency || "NGN").toUpperCase();
+  if (code === "NGN") return formatNaira(minor);
+  const sign = minor < 0 ? "-" : "";
+  const abs = Math.abs(Math.round(minor));
+  const whole = Math.floor(abs / 100)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const rest = abs % 100;
+  return `${sign}${SYMBOL[code] ?? `${code} `}${whole}${rest ? `.${String(rest).padStart(2, "0")}` : ""}`;
+}
+
 /** "5000", "₦5,000.50" or " 12.5 " as kobo. Null unless it is a positive amount with at most two decimals. */
 export function parseNairaToKobo(text: string): number | null {
   const cleaned = text.replace(/[₦,\s]/g, "");
@@ -29,10 +51,23 @@ export function formatDate(iso: string): string {
 
 export const PERIOD_LABEL: Record<Period, string> = { day: "Daily", week: "Weekly", month: "Monthly" };
 
-/** Kobo for one `period` of `plan`, or null when the plan is not sold that way. */
-export function planPrice(plan: Plan, period: Period): number | null {
+/** Minor units for one `period` of `plan` in `currency` (home currency when omitted), or null when the plan is not sold that way. */
+export function planPrice(plan: Plan, period: Period, currency = "NGN", home = "NGN"): number | null {
+  if (currency.toUpperCase() !== home.toUpperCase()) return plan.prices?.[currency.toUpperCase()]?.[period] ?? null;
   const kobo = period === "day" ? plan.daily_kobo : period === "week" ? plan.weekly_kobo : plan.monthly_kobo;
   return kobo ?? null;
+}
+
+/** The currencies a person may pay in, home currency first. Falls back to home only when the API sends no list. */
+export function currenciesOf(plans: PlansResponse): string[] {
+  const home = plans.currency || "NGN";
+  const list = plans.currencies?.length ? plans.currencies : [home];
+  return [home, ...list.filter((c) => c !== home)];
+}
+
+/** True when the plan has at least one price in `currency`. */
+export function soldIn(plan: Plan, currency: string, home = "NGN"): boolean {
+  return (["month", "week", "day"] as const).some((p) => planPrice(plan, p, currency, home) !== null);
 }
 
 /** "1 day", "3 days", "2 weeks", "1 month". */

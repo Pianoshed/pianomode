@@ -7,9 +7,20 @@ export type Plan = {
   /** Null when the plan is not sold by the day / week (institution plans). */
   daily_kobo?: number | null;
   weekly_kobo?: number | null;
+  /** Prices in the other enabled currencies, in that currency's minor unit: { USD: { month: 1000, week: 350 } }.
+   *  A period missing here is not sold in that currency. */
+  prices?: Record<string, Partial<Record<Period, number>>>;
 };
 export type Period = "day" | "week" | "month";
-export type PlansResponse = { currency: string; max_months: number; max_units?: Partial<Record<Period, number>>; plans: Plan[] };
+export type PlansResponse = {
+  /** The home currency (NGN). The *_kobo fields on each plan are in it. */
+  currency: string;
+  /** Everything a person may pay in, home currency first. */
+  currencies?: string[];
+  max_months: number;
+  max_units?: Partial<Record<Period, number>>;
+  plans: Plan[];
+};
 
 export type Entitlement = {
   has_access: boolean;
