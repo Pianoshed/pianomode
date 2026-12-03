@@ -1,7 +1,7 @@
 """Paystack client: start a checkout, verify a transaction, check a webhook signature.
 
 The client is a Protocol so tests (and local development without keys) can swap in a fake.
-Amounts are always kobo. Docs: https://paystack.com/docs/api/transaction/
+Amounts are always the currency's minor unit (kobo, cents, pesewas...). Docs: https://paystack.com/docs/api/transaction/
 """
 
 import hashlib
@@ -57,6 +57,7 @@ class PaystackClient(Protocol):
         *,
         email: str,
         amount_kobo: int,
+        currency: str,
         reference: str,
         callback_url: str,
         metadata: dict[str, Any],
@@ -69,6 +70,7 @@ class PaystackClient(Protocol):
         *,
         email: str,
         amount_kobo: int,
+        currency: str,
         reference: str,
         authorization_code: str,
         metadata: dict[str, Any],
@@ -109,6 +111,7 @@ class HttpPaystackClient:
         *,
         email: str,
         amount_kobo: int,
+        currency: str,
         reference: str,
         callback_url: str,
         metadata: dict[str, Any],
@@ -119,7 +122,7 @@ class HttpPaystackClient:
             json={
                 "email": email,
                 "amount": amount_kobo,
-                "currency": "NGN",
+                "currency": currency,
                 "reference": reference,
                 "callback_url": callback_url,
                 "metadata": metadata,
@@ -132,6 +135,7 @@ class HttpPaystackClient:
         *,
         email: str,
         amount_kobo: int,
+        currency: str,
         reference: str,
         authorization_code: str,
         metadata: dict[str, Any],
@@ -142,7 +146,7 @@ class HttpPaystackClient:
             json={
                 "email": email,
                 "amount": amount_kobo,
-                "currency": "NGN",
+                "currency": currency,
                 "reference": reference,
                 "authorization_code": authorization_code,
                 "metadata": metadata,

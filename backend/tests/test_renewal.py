@@ -48,11 +48,11 @@ class FakePaystack:
         self.charge_raises = False
         self.charges: list[tuple[str, int, str]] = []
 
-    def initialize(self, *, email, amount_kobo, reference, callback_url, metadata):  # type: ignore[no-untyped-def]
+    def initialize(self, *, email, amount_kobo, currency="NGN", reference, callback_url, metadata):  # type: ignore[no-untyped-def]
         self.amounts[reference] = amount_kobo
         return CheckoutSession(f"https://checkout.test/{reference}", "code")
 
-    def charge_authorization(self, *, email, amount_kobo, reference, authorization_code, metadata):  # type: ignore[no-untyped-def]
+    def charge_authorization(self, *, email, amount_kobo, currency="NGN", reference, authorization_code, metadata):  # type: ignore[no-untyped-def]
         if self.charge_raises:
             raise PaystackError("down")
         self.charges.append((reference, amount_kobo, authorization_code))

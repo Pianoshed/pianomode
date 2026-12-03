@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     # Billing (Paystack). Prices live in app/services/plans.py; amounts are in kobo.
     paystack_secret_key: str = ""
     paystack_base_url: str = "https://api.paystack.co"
+    # Currencies people may pay in, comma separated (NGN, USD, GHS, ZAR, KES). Only list a currency
+    # your Paystack account has enabled (Dashboard > Settings > Preferences), or its checkouts
+    # will be refused. NGN is always on.
+    paystack_currencies: str = "NGN,USD"
     # Retired. There is no trial any more: everyone who registers starts on the free tier and
     # subscribes to unlock the rest, whatever this is set to. Kept only so an old TRIAL_DAYS
     # setting in your hosting dashboard does not break start-up; you can delete it there.
@@ -76,6 +80,13 @@ class Settings(BaseSettings):
     # keys: see docs/adr/0016-automatic-renewal.md. Off = the checkbox is hidden and nothing is
     # charged by itself.
     auto_renewal_enabled: bool = False
+
+    @property
+    def enabled_currencies(self) -> list[str]:
+        from app.services.plans import CURRENCY, SUPPORTED_CURRENCIES
+
+        wanted = [c.strip().upper() for c in self.paystack_currencies.split(",") if c.strip()]
+        return [CURRENCY] + [c for c in dict.fromkeys(wanted) if c != CURRENCY and c in SUPPORTED_CURRENCIES]
 
     @property
     def admins_need_two_factor(self) -> bool:

@@ -18,10 +18,13 @@ class PlanOut(BaseModel):
     monthly_kobo: int
     daily_kobo: int | None = None
     weekly_kobo: int | None = None
+    # Prices in the other enabled currencies (minor units): {"USD": {"month": 1000, ...}}
+    prices: dict[str, dict[str, int]] = {}
 
 
 class PlansOut(BaseModel):
-    currency: str
+    currency: str  # the home currency; the *_kobo fields are in it
+    currencies: list[str] = []  # everything a person may pay in
     max_months: int
     max_units: dict[str, int] = {}
     plans: list[PlanOut]
@@ -50,6 +53,7 @@ class CheckoutIn(BaseModel):
     # How many `period`s to buy (days, weeks or months; the limit per period is checked later).
     months: int = Field(default=1, ge=1, le=30)
     period: Period = "month"
+    currency: str = Field(default="NGN", min_length=3, max_length=3)
     institution_name: Name | None = None
     save_card: bool = False  # "Renew automatically": keep the card (only if the server allows it)
 
@@ -57,7 +61,8 @@ class CheckoutIn(BaseModel):
 class CheckoutOut(BaseModel):
     reference: str
     authorization_url: str
-    amount_kobo: int
+    amount_kobo: int  # minor units of `currency`
+    currency: str = "NGN"
 
 
 class VerifyIn(BaseModel):
@@ -92,6 +97,7 @@ class AdminGrantIn(BaseModel):
     plan: str = Field(min_length=1, max_length=32)
     months: int = Field(default=1, ge=1, le=30)
     period: Period = "month"
+    currency: str = Field(default="NGN", min_length=3, max_length=3)
     institution_name: Name | None = None
 
 
@@ -169,6 +175,7 @@ class ReminderRunOut(BaseModel):
 
 class UpgradeQuoteOut(BaseModel):
     plan: str
+    currency: str = "NGN"
     amount_kobo: int
     days_left: int
     from_plan: str

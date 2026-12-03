@@ -108,7 +108,8 @@ def export_data(session: Session, user: User) -> dict[str, Any]:
                 "plan": p.plan_code,
                 "months": p.months,
                 "period": p.period,
-                "amount_naira": p.amount_kobo / 100,
+                "amount_naira": p.amount_kobo / 100,  # kept for older readers; see "amount"
+                "amount": p.amount_kobo / 100,
                 "currency": p.currency,
                 "status": p.status,
                 "created_at": _plain(p.created_at),

@@ -37,7 +37,15 @@ from app.models.billing import Institution, InstitutionSeat, Payment, SavedCard,
 from app.models.user import Role, User
 from app.services.email import EmailMessage, EmailSender
 from app.services.paystack import CardAuthorization, PaystackClient, PaystackError
-from app.services.plans import CURRENCY, MAX_UNITS, TRIAL_PLAN, Plan, get_plan, period_days
+from app.services.plans import (
+    CURRENCY,
+    MAX_UNITS,
+    TRIAL_PLAN,
+    Plan,
+    format_money,
+    get_plan,
+    period_days,
+)
 
 logger = logging.getLogger("app.billing")
 
@@ -138,6 +146,7 @@ class Checkout:
     reference: str
     authorization_url: str
     amount_kobo: int
+    currency: str = CURRENCY
 
 
 def _clean_name(name: str | None) -> str | None:
@@ -156,6 +165,7 @@ def create_checkout(
     settings: Settings,
     save_card: bool = False,
     period: str = "month",
+    currency: str = CURRENCY,
 ) -> Checkout:
     if is_seat(session, user):
         raise ForbiddenError(
@@ -167,7 +177,8 @@ def create_checkout(
     plan = get_plan(plan_code)
     if plan is None:
         raise InvalidPlanError("That plan does not exist.")
-    unit_price = _validated_price(plan, period, months)
+    currency = _validated_currency(currency, settings)
+    unit_price = _validated_price(plan, period, months, currency)
 
     institution_id: uuid.UUID | None = None
     name: str | None = None
@@ -193,7 +204,12 @@ def create_checkout(
             ):
                 # A bigger plan while one is running: pay the difference for the rest of the period.
                 return create_upgrade_checkout(
-                    session, user=user, plan_code=plan.code, client=client, settings=settings
+                    session,
+                    user=user,
+                    plan_code=plan.code,
+                    client=client,
+                    settings=settings,
+                    currency=currency,
                 )
             _check_plan_change(session, inst, plan, utcnow())
 
@@ -205,7 +221,7 @@ def create_checkout(
         months=months,
         period=period,
         amount_kobo=amount,
-        currency=CURRENCY,
+        currency=currency,
         institution_name=name,
         institution_id=institution_id,
         # Automatic renewal charges one month, so it is only offered with a monthly payment.
@@ -214,12 +230,20 @@ def create_checkout(
     return _start_payment(session, payment, user, client, settings)
 
 
-def _validated_price(plan: Plan, period: str, units: int) -> int:
-    """The price of one `period` of `plan`, after checking the period and the number of them."""
-    price = plan.price(period)
+def _validated_currency(currency: str, settings: Settings) -> str:
+    code = (currency or CURRENCY).upper()
+    if code not in settings.enabled_currencies:
+        raise InvalidPlanError(f"Payment in {code} is not available.", code="currency_not_available")
+    return code
+
+
+def _validated_price(plan: Plan, period: str, units: int, currency: str = CURRENCY) -> int:
+    """The price of one `period` of `plan` in `currency`, after checking period and quantity."""
+    price = plan.price(period, currency)
     if price is None:
+        where = "" if currency == CURRENCY else f" in {currency}"
         raise InvalidPlanError(
-            f"{plan.name} is not sold by the {period}.", code="period_not_available"
+            f"{plan.name} is not sold by the {period}{where}.", code="period_not_available"
         )
     limit = MAX_UNITS[period]
     if not 1 <= units <= limit:
@@ -238,6 +262,7 @@ def _start_payment(
         checkout = client.initialize(
             email=user.email,
             amount_kobo=payment.amount_kobo,
+            currency=payment.currency,
             reference=payment.reference,
             callback_url=f"{settings.public_web_url.rstrip('/')}/subscription/verify",
             metadata={
@@ -255,7 +280,9 @@ def _start_payment(
         raise ServiceUnavailableError(
             "Could not start the payment. Try again in a moment.", code="payment_unavailable"
         ) from exc
-    return Checkout(payment.reference, checkout.authorization_url, payment.amount_kobo)
+    return Checkout(
+        payment.reference, checkout.authorization_url, payment.amount_kobo, payment.currency
+    )
 
 
 # ---------------------------------------------------------------- upgrades
@@ -267,10 +294,16 @@ class UpgradeQuote:
     days_left: int
     from_plan: Plan
     to_plan: Plan
+    currency: str = CURRENCY
 
 
 def quote_upgrade(
-    session: Session, user: User, plan_code: str, settings: Settings, now: datetime | None = None
+    session: Session,
+    user: User,
+    plan_code: str,
+    settings: Settings,
+    now: datetime | None = None,
+    currency: str = CURRENCY,
 ) -> UpgradeQuote:
     """What it costs to move a running institution plan to a bigger one, for the rest of the period.
 
@@ -279,6 +312,7 @@ def quote_upgrade(
     end of the period (see `_check_plan_change`).
     """
     now = now or utcnow()
+    currency = _validated_currency(currency, settings)
     new = get_plan(plan_code)
     inst = owned_institution(session, user)
     sub = institution_subscription(session, inst.id) if inst else None
@@ -296,9 +330,14 @@ def quote_upgrade(
         raise ConflictError(
             "Your plan ends in under a day. Renew it on the bigger plan instead.", code="too_late"
         )
+    new_price, cur_price = new.price("month", currency), cur.price("month", currency)
+    if new_price is None or cur_price is None:
+        raise InvalidPlanError(
+            f"These plans are not both sold in {currency}.", code="period_not_available"
+        )
     period = timedelta(days=settings.billing_period_days).total_seconds()
-    amount = math.ceil((new.monthly_kobo - cur.monthly_kobo) * left.total_seconds() / period)
-    return UpgradeQuote(max(amount, 100), left.days, cur, new)
+    amount = math.ceil((new_price - cur_price) * left.total_seconds() / period)
+    return UpgradeQuote(max(amount, 100), left.days, cur, new, currency)
 
 
 def create_upgrade_checkout(
@@ -308,8 +347,9 @@ def create_upgrade_checkout(
     plan_code: str,
     client: PaystackClient,
     settings: Settings,
+    currency: str = CURRENCY,
 ) -> Checkout:
-    q = quote_upgrade(session, user, plan_code, settings)
+    q = quote_upgrade(session, user, plan_code, settings, currency=currency)
     inst = owned_institution(session, user)
     assert inst is not None
     payment = Payment(
@@ -318,7 +358,7 @@ def create_upgrade_checkout(
         plan_code=q.to_plan.code,
         months=0,
         amount_kobo=q.amount_kobo,
-        currency=CURRENCY,
+        currency=q.currency,
         institution_name=inst.name,
         institution_id=inst.id,
         kind="upgrade",
@@ -506,12 +546,14 @@ def admin_grant(
     institution_name: str | None,
     settings: Settings,
     period: str = "month",
+    currency: str = CURRENCY,
 ) -> Payment:
     """Record a payment made outside Paystack (bank transfer, cash) and grant its access."""
     plan = get_plan(plan_code)
     if plan is None:
         raise InvalidPlanError("That plan does not exist.")
-    unit_price = _validated_price(plan, period, months)
+    currency = (currency or CURRENCY).upper()
+    unit_price = _validated_price(plan, period, months, currency)
     inst = owned_institution(session, user) if plan.kind == "institution" else None
     name = inst.name if inst else _clean_name(institution_name)
     if plan.kind == "institution" and name is None:
@@ -526,7 +568,7 @@ def admin_grant(
         months=months,
         period=period,
         amount_kobo=unit_price * months,
-        currency=CURRENCY,
+        currency=currency,
         status="success",
         paid_at=now,
         institution_name=name,
@@ -579,11 +621,6 @@ def _plan_label(payment: Payment) -> str:
     return f"{name}, {_units(payment)}"
 
 
-def _naira(kobo: int) -> str:
-    whole, rest = divmod(kobo, 100)
-    return f"NGN {whole:,}" + (f".{rest:02d}" if rest else "")
-
-
 def _send_receipt(
     session: Session, sender: EmailSender, payment: Payment, settings: Settings
 ) -> None:
@@ -618,7 +655,7 @@ def _send_receipt(
                 body=(
                     "Thank you. Your payment was received.\n\n"
                     f"Item:       {_plan_label(payment)}\n"
-                    f"Amount:     {_naira(payment.amount_kobo)}\n"
+                    f"Amount:     {format_money(payment.amount_kobo, payment.currency)}\n"
                     f"Paid on:    {payment.paid_at:%d %B %Y}\n"
                     f"Reference:  {payment.reference}\n"
                     f"Access until: {until}\n\n"
@@ -761,6 +798,27 @@ def refund_check(
 # ---------------------------------------------------------------- saved card / auto-renewal
 
 MAX_FAILURES = 3  # failed renewals in a row before automatic renewal switches itself off
+
+
+def last_paid_currency(
+    session: Session, user_id: uuid.UUID, plan_code: str, institution_id: uuid.UUID | None
+) -> str:
+    """The currency of the newest paid purchase or renewal of this plan (NGN if none).
+
+    Automatic renewal charges the saved card in the currency it last paid in.
+    """
+    stmt = select(Payment.currency).where(
+        Payment.user_id == user_id,
+        Payment.plan_code == plan_code,
+        Payment.status == "success",
+        Payment.kind != "upgrade",
+    )
+    stmt = stmt.where(
+        Payment.institution_id.is_(None)
+        if institution_id is None
+        else Payment.institution_id == institution_id
+    )
+    return session.scalar(stmt.order_by(Payment.paid_at.desc()).limit(1)) or CURRENCY
 
 
 def get_card(session: Session, user_id: uuid.UUID) -> SavedCard | None:

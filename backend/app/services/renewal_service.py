@@ -31,7 +31,7 @@ from app.models.user import User
 from app.services import billing_service
 from app.services.email import EmailMessage, EmailSender
 from app.services.paystack import PaystackClient, PaystackError
-from app.services.plans import CURRENCY, TRIAL_PLAN, get_plan
+from app.services.plans import TRIAL_PLAN, get_plan
 
 logger = logging.getLogger("app.renewal")
 
@@ -162,13 +162,18 @@ def run_renewals(
             if _tried_recently(session, user, plan.code, institution_id, now):
                 skipped += 1
                 continue
+            currency = billing_service.last_paid_currency(session, user.id, plan.code, institution_id)
+            price = plan.price("month", currency)
+            if price is None:  # the plan is no longer sold in that currency
+                skipped += 1
+                continue
             payment = Payment(
                 reference=f"pp_{secrets.token_hex(14)}",
                 user_id=user.id,
                 plan_code=plan.code,
                 months=1,
-                amount_kobo=plan.monthly_kobo,
-                currency=CURRENCY,
+                amount_kobo=price,
+                currency=currency,
                 institution_name=inst.name if inst else None,
                 institution_id=institution_id,
                 kind="renewal",
@@ -179,6 +184,7 @@ def run_renewals(
                 client.charge_authorization(
                     email=user.email,
                     amount_kobo=payment.amount_kobo,
+                    currency=payment.currency,
                     reference=payment.reference,
                     authorization_code=code,
                     metadata={"plan": plan.code, "months": 1, "kind": "renewal"},

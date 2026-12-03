@@ -21,7 +21,8 @@ from app.models.base import ensure_utc, utcnow
 from app.models.billing import ExpiryNotice, Institution, SavedCard, Subscription
 from app.models.user import Role, User
 from app.services.email import EmailMessage, EmailSender
-from app.services.plans import TRIAL_PLAN, get_plan
+from app.services import billing_service
+from app.services.plans import TRIAL_PLAN, format_money, get_plan
 
 logger = logging.getLogger("app.expiry")
 
@@ -67,7 +68,7 @@ def _message(
     trial: bool,
     plan_name: str,
     web: str,
-    renews_on_card: tuple[str, int] | None = None,  # (last 4 digits, kobo) when it will auto-renew
+    renews_on_card: tuple[str, int, str] | None = None,  # (last4, minor units, currency)
 ) -> EmailMessage:
     when = f"{end:%d %B %Y}"
     link = f"{web.rstrip('/')}/subscription"
@@ -92,9 +93,8 @@ def _message(
             else "After that, lessons, practice and the studio tools lock until you pay again."
         )
     if renews_on_card is not None and kind != "expired":
-        last4, kobo = renews_on_card
-        whole, rest = divmod(kobo, 100)
-        amount = f"NGN {whole:,}" + (f".{rest:02d}" if rest else "")
+        last4, minor, currency = renews_on_card
+        amount = format_money(minor, currency)
         return EmailMessage(
             to=to,
             subject=f"Your Piano Platform plan renews in {days}",
@@ -157,15 +157,19 @@ def send_expiry_reminders(
             continue
         plan = get_plan(sub.plan_code)
         card = session.scalar(select(SavedCard).where(SavedCard.user_id == user.id))
-        renews = (
-            (card.last4, plan.monthly_kobo)
-            if card is not None
+        renews = None
+        if (
+            card is not None
             and card.auto_renew
             and settings.auto_renewal_enabled
             and plan is not None
             and not trial
-            else None
-        )
+        ):
+            cur = billing_service.last_paid_currency(
+                session, card.user_id, plan.code, sub.institution_id
+            )
+            price = plan.price("month", cur)
+            renews = (card.last4, price, cur) if price is not None else None
         message = _message(
             to=user.email,
             kind=kind,

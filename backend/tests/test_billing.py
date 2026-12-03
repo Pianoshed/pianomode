@@ -31,16 +31,25 @@ class FakePaystack:
 
     def __init__(self) -> None:
         self.initialized: dict[str, int] = {}
+        self.currencies: dict[str, str] = {}
         self.outcome: dict[str, tuple[str, int | None]] = {}
         self.fail_initialize = False
         self.fail_verify = False
 
     def initialize(
-        self, *, email: str, amount_kobo: int, reference: str, callback_url: str, metadata: dict
+        self,
+        *,
+        email: str,
+        amount_kobo: int,
+        currency: str = "NGN",
+        reference: str,
+        callback_url: str,
+        metadata: dict,
     ) -> CheckoutSession:
         if self.fail_initialize:
             raise PaystackError("down")
         self.initialized[reference] = amount_kobo
+        self.currencies[reference] = currency
         assert callback_url.endswith("/subscription/verify")
         return CheckoutSession(f"https://checkout.paystack.test/{reference}", "code")
 
@@ -52,7 +61,7 @@ class FakePaystack:
             reference,
             status,
             amount if amount is not None else self.initialized[reference],
-            "NGN",
+            self.currencies.get(reference, "NGN"),
             "Approved",
         )
 

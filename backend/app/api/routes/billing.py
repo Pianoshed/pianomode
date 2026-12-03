@@ -78,10 +78,12 @@ def _payment_out(p: Payment) -> s.PaymentOut:
 
 
 @router.get("/plans", response_model=s.PlansOut)
-def plans() -> s.PlansOut:
+def plans(settings: SettingsDep) -> s.PlansOut:
     """What is on sale. Public, so a sign-up page can show prices."""
+    enabled = settings.enabled_currencies
     return s.PlansOut(
         currency=CURRENCY,
+        currencies=enabled,
         max_months=MAX_MONTHS,
         max_units=MAX_UNITS,
         plans=[
@@ -93,6 +95,7 @@ def plans() -> s.PlansOut:
                 monthly_kobo=p.monthly_kobo,
                 daily_kobo=p.daily_kobo,
                 weekly_kobo=p.weekly_kobo,
+                prices={c: v for c, v in p.foreign.items() if c in enabled},
             )
             for p in PLANS.values()
         ],
@@ -136,6 +139,7 @@ def checkout(
         plan_code=body.plan,
         months=body.months,
         period=body.period,
+        currency=body.currency,
         institution_name=body.institution_name,
         client=client,
         settings=settings,
@@ -145,6 +149,7 @@ def checkout(
         reference=result.reference,
         authorization_url=result.authorization_url,
         amount_kobo=result.amount_kobo,
+        currency=result.currency,
     )
 
 
@@ -200,12 +205,17 @@ def delete_card(user: CurrentUser, session: SessionDep) -> Response:
     responses={409: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
 )
 def upgrade_quote(
-    plan: str, user: CurrentUser, session: SessionDep, settings: SettingsDep
+    plan: str,
+    user: CurrentUser,
+    session: SessionDep,
+    settings: SettingsDep,
+    currency: str = CURRENCY,
 ) -> s.UpgradeQuoteOut:
     """The price of moving a running institution plan to a bigger one for the rest of the period."""
-    q = billing_service.quote_upgrade(session, user, plan, settings)
+    q = billing_service.quote_upgrade(session, user, plan, settings, currency=currency)
     return s.UpgradeQuoteOut(
         plan=q.to_plan.code,
+        currency=q.currency,
         amount_kobo=q.amount_kobo,
         days_left=q.days_left,
         from_plan=q.from_plan.code,
@@ -342,6 +352,7 @@ def grant(
         plan_code=body.plan,
         months=body.months,
         period=body.period,
+        currency=body.currency,
         institution_name=body.institution_name,
         settings=settings,
     )
