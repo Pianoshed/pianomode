@@ -12,6 +12,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { currenciesOf, isFreeTier, planPrice } from "@/lib/billing/format";
 import { getBillingStatus, getPlans } from "@/lib/billing/server";
 import { FREE_LESSONS, FREE_PROGRESSIONS } from "@/lib/free-tier";
+import { lessonsPlus, progressionsPlus, togetherPlus } from "@/lib/library-stats";
 import type { IconName } from "@/lib/nav";
 import { getCurrentUser } from "@/lib/user";
 
@@ -82,7 +83,21 @@ const ROWS: Row[] = [
   { name: "My Library", free: false, full: true },
 ];
 
+const TOPICS: { name: string; body: string; level: string }[] = [
+  { name: "Triads", body: "Major, minor, diminished and augmented triads, their inversions, and how to play them in both hands.", level: "Beginner" },
+  { name: "Diatonic chords", body: "Build the chords of every major and minor key, name them with roman numerals, and hear how they pull toward home.", level: "Beginner to intermediate" },
+  { name: "Arpeggios and broken chords", body: "Roll a chord note by note: up, down and Alberti patterns that make accompaniment sound finished.", level: "Beginner to intermediate" },
+  { name: "Seventh chords and extensions", body: "Sevenths, ninths and thirteenths, with the voicings that keep your hands relaxed.", level: "Intermediate" },
+  { name: "Scales and modes", body: "Major, minor, pentatonic and blues scales, plus the modes, each played and lit up on the keys.", level: "All levels" },
+  { name: "Jazz and altered chords", body: "ii-V-I in every colour, tritone substitutions, sharp nines, flat thirteens and altered dominants.", level: "Advanced to expert" },
+  { name: "Gospel and worship", body: "Walk-ups, shouts, lifts and the chord movements that fill a church band.", level: "Intermediate to advanced" },
+  { name: "Highlife, Afrobeats and juju", body: "Vamps and grooves from Nigerian music, so you can sit in with a band.", level: "Intermediate to expert" },
+  { name: "Voicings and voice leading", body: "Drop-2, rootless and inner-voice moves that make chord changes sound smooth.", level: "Intermediate to advanced" },
+  { name: "Cadences and substitution", body: "How chords end phrases, and how to swap one chord for another without losing the tune.", level: "Intermediate to advanced" },
+];
+
 const FAQ: { q: string; a: string }[] = [
+  { q: "How often is new material added?", a: `The library is updated every day. Today it holds ${lessonsPlus()} lessons and ${progressionsPlus()} chord progressions, covering triads, diatonic chords, arpeggios, scales, jazz, gospel and Nigerian styles, and it keeps growing.` },
   { q: "How do I learn piano chords online?", a: "Open the Interactive Piano, pick a chord such as C major or A minor, and its notes light up on an 88-key keyboard, with the left and right hand shown in different colours. The lessons then explain how chords are built and the progressions show how songs use them." },
   { q: "Can I learn piano for free?", a: `Yes. The Interactive Piano is free for good, along with the first ${FREE_LESSONS} lessons and ${FREE_PROGRESSIONS} starter chord progressions. Subscribe only when you want every lesson, the Practice Room, MIDI Studio and Audio Analyzer.` },
   { q: "Is MyPianoBuddy good for learning chord theory and music theory?", a: "Yes. Scales, intervals, chords and harmony each come with exercises, and everything is tied to the keyboard so you see what the theory looks like under your hands." },
@@ -158,6 +173,7 @@ export default async function LandingPage() {
         <Brand href="/" />
         <nav aria-label="Main" className="flex items-center gap-1 text-sm sm:gap-3">
           <a href="#tools" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Tools</a>
+          <a href="#library" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Library</a>
           <a href="#compare" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Free or full</a>
           <a href="#schools" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Schools</a>
           <a href="#pricing" className="hidden rounded-md px-2 py-2 text-muted hover:text-fg sm:inline">Pricing</a>
@@ -186,6 +202,38 @@ export default async function LandingPage() {
         </div>
 
         <HeroKeys octaves={3} />
+
+        <Section
+          id="library"
+          title="A library that grows every day"
+          intro="New lessons and chord progressions are added daily, so there is always something new to learn. Everything is played on the keyboard, with examples you can hear."
+        >
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { n: lessonsPlus(), l: "lessons", d: "Each with examples to hear and practice questions that check what stuck." },
+              { n: progressionsPlus(), l: "chord progressions", d: "Voiced for both hands, in any key and time signature." },
+              { n: "Daily", l: "new additions", d: `Over ${togetherPlus()} lessons and progressions today, and more every day.` },
+            ].map((x, i) => (
+              <div key={x.l} className={`ks-rise ks-card rounded-xl border border-line bg-surface p-5 ${["ks-d1", "ks-d2", "ks-d3"][i]}`}>
+                <dt className="text-sm font-semibold text-muted">{x.l}</dt>
+                <dd className="mt-1 text-4xl font-extrabold tracking-tight text-accent">{x.n}</dd>
+                <dd className="mt-2 text-sm text-muted">{x.d}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="mt-10 text-xl font-bold">What you can learn</h3>
+          <p className="mt-1 max-w-[60ch] text-sm text-muted">From your first triad to altered dominants, in the order that makes sense.</p>
+          <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TOPICS.map((t, i) => (
+              <li key={t.name} className={`ks-pop ks-card rounded-xl border border-line bg-surface p-5 ${["ks-d1", "ks-d2", "ks-d3", "ks-d4"][i % 4]}`}>
+                <p className="font-semibold">{t.name}</p>
+                <p className="mt-1 text-sm text-muted">{t.body}</p>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent">{t.level}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-muted">The first {FREE_LESSONS} lessons and {FREE_PROGRESSIONS} starter progressions are free. A subscription opens the rest.</p>
+        </Section>
 
         <Section id="tools" title="Piano lessons, chord theory and keyboard training in one place" intro="The free version is a real starting point, not a demo. When you outgrow it, every tool you need is one upgrade away.">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">

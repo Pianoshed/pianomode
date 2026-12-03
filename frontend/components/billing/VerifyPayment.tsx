@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
+import { PlanReadyCue } from "@/components/billing/PlanReadyCue";
 import { verifyPayment } from "@/lib/billing/api";
 import type { Payment } from "@/lib/billing/types";
 
@@ -50,6 +51,7 @@ export function VerifyPayment({ reference }: { reference: string }) {
     return (
       <div className="space-y-4">
         <Notice tone="success">Payment received. Thank you.</Notice>
+        <PlanReadyCue reference={reference} />
         <div className="flex flex-wrap gap-3">
           <Link href={isInstitution ? "/institution" : "/dashboard"} className={buttonStyles()}>
             {isInstitution ? "Create logins for your people" : "Start playing"}

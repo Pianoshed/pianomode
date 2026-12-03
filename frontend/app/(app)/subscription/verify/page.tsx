@@ -3,8 +3,10 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { VerifyPayment } from "@/components/billing/VerifyPayment";
 import { Notice } from "@/components/ui/Notice";
+import { isValidReference } from "@/lib/billing/redirect";
 
-export const metadata: Metadata = { title: "Payment" };
+// The payment reference is in this page's address, so it must not travel in a Referer header or be indexed.
+export const metadata: Metadata = { title: "Payment", referrer: "no-referrer", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function VerifyPage({
@@ -13,7 +15,8 @@ export default async function VerifyPage({
   searchParams: Promise<{ reference?: string; trxref?: string }>;
 }) {
   const sp = await searchParams;
-  const reference = sp.reference ?? sp.trxref;
+  const candidate = sp.reference ?? sp.trxref;
+  const reference = isValidReference(candidate) ? candidate : undefined;
   return (
     <>
       <PageHeader title="Payment" />

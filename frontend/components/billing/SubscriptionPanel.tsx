@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { buttonStyles } from "@/components/ui/button";
 import { forgetCard, getCard, getInstitution, getUpgradeQuote, setAutoRenew, startCheckout } from "@/lib/billing/api";
+import { CHECKOUT_LINK_ERROR, safeCheckoutUrl } from "@/lib/billing/redirect";
 import { CURRENCY_NAME, currenciesOf, describeEntitlement, formatDate, formatMoney, maxUnits, PERIOD_LABEL, planPrice, soldIn, unitsText } from "@/lib/billing/format";
 import type { BillingStatus, CardStatus, Payment, Period, PlansResponse } from "@/lib/billing/types";
 
@@ -24,6 +25,15 @@ export function SubscriptionPanel({
   notice?: string;
 }) {
   const { pending, error, run } = useAction();
+  const [linkError, setLinkError] = useState<string | null>(null);
+
+  /** Go to Paystack only when the link really is Paystack's. */
+  function goToPaystack(url: unknown) {
+    setLinkError(null);
+    const safe = safeCheckoutUrl(url);
+    if (!safe) return setLinkError(CHECKOUT_LINK_ERROR);
+    window.location.assign(safe);
+  }
   const [planCode, setPlanCode] = useState(plans.plans[0]?.code ?? "individual");
   const [months, setMonths] = useState(1);
   const [period, setPeriod] = useState<Period>("month");
@@ -96,7 +106,7 @@ export function SubscriptionPanel({
   async function onUpgrade() {
     if (!upgrade) return;
     const r = await run(() => startCheckout({ plan: upgrade.plan, months: 1, currency: upgrade.currency }));
-    if (r.ok) window.location.assign(r.data.authorization_url);
+    if (r.ok) goToPaystack(r.data.authorization_url);
   }
 
   const text = describeEntitlement(status.entitlement);
@@ -141,7 +151,7 @@ export function SubscriptionPanel({
         ...(card?.available && renewAuto && effectivePeriod === "month" ? { save_card: true } : {}),
       }),
     );
-    if (r.ok) window.location.assign(r.data.authorization_url);
+    if (r.ok) goToPaystack(r.data.authorization_url);
   }
 
   return (
@@ -163,6 +173,7 @@ export function SubscriptionPanel({
             Need more people? Move up to <strong>{upgrade.name}</strong> ({upgrade.seats} logins) now. You pay only the
             difference for the {upgrade.days} day{upgrade.days === 1 ? "" : "s"} left in this period, and the end date does not change.
           </p>
+          {linkError ? <Notice tone="error">{linkError}</Notice> : null}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-lg font-bold">{money(upgrade.amount, upgrade.currency)}</p>
             <button type="button" disabled={pending} onClick={() => void onUpgrade()} className={buttonStyles()}>
@@ -198,7 +209,7 @@ export function SubscriptionPanel({
       ) : (
         <Card title={status.entitlement.has_access && status.entitlement.source !== "trial" ? "Add time" : "Choose a plan"}>
           <form onSubmit={onSubmit} className="space-y-5">
-            {error ? <Notice tone="error">{error}</Notice> : null}
+            {error ?? linkError ? <Notice tone="error">{error ?? linkError}</Notice> : null}
             {currencies.length > 1 ? (
               <fieldset>
                 <legend className="mb-2 text-sm font-medium">Pay in</legend>
