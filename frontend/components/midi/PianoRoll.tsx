@@ -70,7 +70,7 @@ export const PianoRoll = memo(function PianoRoll({ notes, view, selectedKey, onS
     for (let s = 0; s <= view.duration; s += step) g.fillRect(rollX(view, s), 0, 1, h);
     for (const n of notes) {
       const x = rollX(view, n.start_sec);
-      const width = Math.max(3, (n.end_sec - n.start_sec) * view.pxPerSec - 1);
+      const width = Math.max(4, (n.end_sec - n.start_sec) * view.pxPerSec - 1);
       const y = rollY(view, n.midi);
       g.fillStyle = n.hand === "L" ? left : n.hand === "R" ? right : muted;
       g.globalAlpha = n.handSource === "auto" ? 0.62 : 1; // suggestions are lighter than decisions

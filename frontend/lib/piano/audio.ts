@@ -4,7 +4,7 @@
 
 import { type Layer, type VoicePlan, planLayers } from "./sounds";
 
-const MAX_VOICES = 128;
+const MAX_VOICES = 192;
 /** How far ahead (seconds) `scheduleAt` builds notes. Looping examples and vamps hold thousands of
  *  notes; building them all at once blew past MAX_VOICES and silenced the ones about to play. */
 const LOOKAHEAD = 1.5;
@@ -12,7 +12,7 @@ const LOOKAHEAD = 1.5;
 const PUMP_MS = 80;
 /** Oscillators are what cost CPU, not notes: a choir note is ten of them, a bell eight. Capping the
  *  total keeps big chords and layered sounds from overloading the audio thread (crackle, lag). */
-const MAX_OSCILLATORS = 240;
+const MAX_OSCILLATORS = 400;
 /** A decaying note is silent (-80 dB) after this many time constants; it is stopped then even if
  *  the key is still held, instead of burning CPU on a note nobody can hear. */
 const SILENT_AFTER_TAU = 9;
@@ -51,16 +51,57 @@ class Voice {
     // The release lives on its own gain node, in series, so a note can be released at a time that
     // is already scheduled without having to know what the envelope's value will be then.
     this.releaseGain = ctx.createGain();
-    env.connect(this.releaseGain).connect(destination);
+    let tail: AudioNode = env;
+    let tremLfo: OscillatorNode | null = null;
+    if (plan.tremolo) {
+      // Loudness wobble: the node's gain swings between 1 - depth and 1 around its base value.
+      const trem = ctx.createGain();
+      trem.gain.value = 1 - plan.tremolo.depth / 2;
+      tremLfo = ctx.createOscillator();
+      tremLfo.frequency.value = plan.tremolo.rate;
+      const swing = ctx.createGain();
+      swing.gain.value = plan.tremolo.depth / 2;
+      tremLfo.connect(swing).connect(trem.gain);
+      env.connect(trem);
+      tail = trem;
+    }
+    tail.connect(this.releaseGain).connect(destination);
 
     let entry: AudioNode = env;
     if (plan.lowpass) {
       const filter = ctx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.value = plan.lowpass.cutoff;
       filter.Q.value = plan.lowpass.q;
+      if (plan.lowpass.from !== undefined && plan.lowpass.sweep) {
+        filter.frequency.setValueAtTime(plan.lowpass.from, when);
+        filter.frequency.linearRampToValueAtTime(plan.lowpass.cutoff, when + plan.lowpass.sweep);
+      } else filter.frequency.value = plan.lowpass.cutoff;
       filter.connect(env);
       entry = filter;
+    }
+    // One modulator serves every oscillator of the note (they all get the same signal), so a
+    // frequency-modulated note costs one extra oscillator, not one per partial.
+    let fmDepth: GainNode | null = null;
+    if (plan.fm) {
+      const mod = ctx.createOscillator();
+      mod.frequency.value = plan.fm.frequency;
+      fmDepth = ctx.createGain();
+      fmDepth.gain.setValueAtTime(plan.fm.depth, when);
+      fmDepth.gain.setTargetAtTime(0, when, plan.fm.decay);
+      mod.connect(fmDepth);
+      mod.start(when);
+      this.oscillators.push(mod);
+    }
+    let vibLfo: OscillatorNode | null = null;
+    let vibDepth: GainNode | null = null;
+    if (plan.vibrato) {
+      vibLfo = ctx.createOscillator();
+      vibLfo.frequency.value = plan.vibrato.rate;
+      vibDepth = ctx.createGain();
+      vibDepth.gain.setValueAtTime(0, when);
+      vibDepth.gain.setValueAtTime(0, when + plan.vibrato.delay);
+      vibDepth.gain.linearRampToValueAtTime(plan.vibrato.cents, when + plan.vibrato.delay + 0.45);
+      vibLfo.connect(vibDepth);
     }
     for (const o of plan.oscillators) {
       const osc = ctx.createOscillator();
@@ -70,18 +111,17 @@ class Voice {
       const g = ctx.createGain();
       g.gain.value = o.gain;
       osc.connect(g).connect(entry);
-      if (plan.fm) {
-        const mod = ctx.createOscillator();
-        mod.frequency.value = plan.fm.frequency;
-        const depth = ctx.createGain();
-        depth.gain.setValueAtTime(plan.fm.depth, when);
-        depth.gain.setTargetAtTime(0, when, plan.fm.decay);
-        mod.connect(depth).connect(osc.frequency);
-        mod.start(when);
-        this.oscillators.push(mod);
-      }
+      if (vibDepth) vibDepth.connect(osc.detune);
+      if (fmDepth) fmDepth.connect(osc.frequency);
       osc.start(when);
       this.oscillators.push(osc);
+    }
+    // The wobbles run on their own oscillators, started after the sound's own so that the first
+    // oscillator (whose end disposes the voice) is always one of the sound's.
+    for (const lfo of [vibLfo, tremLfo]) {
+      if (!lfo) continue;
+      lfo.start(when);
+      this.oscillators.push(lfo);
     }
     if (plan.decayTau !== null) {
       const silent = when + plan.attack + plan.decayTau * SILENT_AFTER_TAU;
@@ -217,8 +257,10 @@ export class PianoAudio {
     // started yet is never the victim, or a long loop would silence the very notes about to play.
     const overBudget = (): boolean => {
       if (this.all.size > MAX_VOICES) return true;
+      // Only notes sounding now count: ones scheduled a moment ahead are idle until their time and
+      // must not push a note that is meant to ring out of the budget.
       let total = 0;
-      for (const v of this.all) total += v.cost;
+      for (const v of this.all) if (v.when <= ctx.currentTime + 0.01) total += v.cost;
       return total > MAX_OSCILLATORS;
     };
     while (overBudget()) {
@@ -340,25 +382,16 @@ export class PianoAudio {
     };
   }
 
-  /** Play notes at beat positions. `tempo` is beats per minute. Returns a handle to cut it short. */
+  /** Play notes at beat positions. `tempo` is beats per minute. Returns a handle to cut it short.
+   *  This goes through `scheduleAt`, so a fast progression is built a moment at a time, as the clock
+   *  reaches it, instead of every note being created up front and fighting for the voice limit. */
   schedule(events: readonly ScheduledEvent[], tempo: number, layers: readonly Layer[], velocity = 84): Playback {
     const ctx = this.ctx;
     if (!ctx) return { stop: () => undefined, seconds: 0 };
     const spb = 60 / Math.min(400, Math.max(5, tempo)); // slow practice speeds go well below 20
-    const t0 = ctx.currentTime + 0.06;
-    const voices: Voice[] = [];
-    let end = 0;
-    for (const e of events) {
-      const on = t0 + e.start * spb;
-      const off = on + e.duration * spb * 0.96;
-      end = Math.max(end, off);
-      for (const midi of e.notes) {
-        for (const v of this.start(midi, velocity, layers, on)) {
-          v.release(off);
-          voices.push(v);
-        }
-      }
-    }
-    return { stop: () => voices.forEach((v) => v.kill()), seconds: end - ctx.currentTime };
+    const specs: TimedNoteSpec[] = events.flatMap((e) =>
+      e.notes.map((midi) => ({ midi, startSeconds: e.start * spb, durationSeconds: e.duration * spb })),
+    );
+    return this.scheduleAt(ctx.currentTime + 0.06, specs, layers, velocity);
   }
 }

@@ -278,8 +278,10 @@ export function makeRollView(notes: readonly Pick<NoteOut, "midi">[], duration: 
   const pitches = notes.map((n) => n.midi);
   const lowNote = pitches.length ? Math.min(...pitches) : 48;
   const highNote = pitches.length ? Math.max(...pitches) : 72;
-  let lo = Math.max(0, Math.floor(lowNote / 12) * 12);
-  let hi = Math.min(127, Math.floor(highNote / 12) * 12 + 11);
+  // One semitone of margin either side, so a note on the lowest or highest row of an octave is never
+  // flush against the edge of the roll (or cut by the outline drawn around a chosen note).
+  let lo = Math.max(0, Math.floor(Math.max(0, lowNote - (pitches.length ? 1 : 0)) / 12) * 12);
+  let hi = Math.min(127, Math.floor(Math.min(127, highNote + (pitches.length ? 1 : 0)) / 12) * 12 + 11);
   let up = true;
   while (hi - lo + 1 < MIN_ROLL_SEMITONES) {
     if (up && hi + 12 <= 127) hi += 12;
@@ -297,7 +299,7 @@ export function noteAtPoint<T extends Pick<NoteOut, "midi" | "start_sec" | "end_
   for (let i = notes.length - 1; i >= 0; i--) {
     const n = notes[i] as T;
     const nx = rollX(v, n.start_sec);
-    const w = Math.max(3, (n.end_sec - n.start_sec) * v.pxPerSec);
+    const w = Math.max(4, (n.end_sec - n.start_sec) * v.pxPerSec);
     const ny = rollY(v, n.midi);
     if (x >= nx && x <= nx + w && y >= ny && y < ny + v.rowH) return n;
   }

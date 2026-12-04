@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const GSI = "https://accounts.google.com/gsi/";
 const GTM = "https://www.googletagmanager.com";
-const GA = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const GA = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.g.doubleclick.net";
 
 function policy(nonce: string, strict: boolean): string {
   const script = strict

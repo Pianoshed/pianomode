@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { SOUND_IDS, SOUND_INFO, planLayers, velocityGain, voicePlan } from "./sounds";
 
 describe("sound plans", () => {
-  it("offers seven sounds, each described", () => {
-    expect(SOUND_IDS).toHaveLength(7);
+  it("offers ten sounds, each described", () => {
+    expect(SOUND_IDS).toHaveLength(10);
     for (const id of SOUND_IDS) expect(SOUND_INFO[id].label.length).toBeGreaterThan(2);
   });
 
@@ -38,22 +38,59 @@ describe("sound plans", () => {
     expect(voicePlan("strings", 60, 90).attack).toBeGreaterThan(voicePlan("grand", 60, 90).attack * 10);
   });
 
-  it("keeps strings, choir and brass soft: low cutoff, slow or gentle start, no harsh pure saws", () => {
-    for (const id of ["strings", "choir", "brass"] as const) {
-      const p = voicePlan(id, 60, 100);
-      expect(p.lowpass?.cutoff ?? 99999).toBeLessThan(3200);
-      expect(p.decayTau).toBeNull();
-      const saw = p.oscillators.filter((o) => o.type === "sawtooth").reduce((s, o) => s + o.gain, 0);
-      const all = p.oscillators.reduce((s, o) => s + o.gain, 0);
-      expect(saw / all).toBeLessThan(0.3);
-    }
-    expect(voicePlan("choir", 60, 90).attack).toBeGreaterThan(0.3);
+  it("keeps the choir soft: low cutoff, slow start, no harsh pure saws", () => {
+    const p = voicePlan("choir", 60, 100);
+    expect(p.lowpass?.cutoff ?? 99999).toBeLessThan(3200);
+    expect(p.decayTau).toBeNull();
+    expect(p.oscillators.some((o) => o.type === "sawtooth")).toBe(false);
+    expect(p.attack).toBeGreaterThan(0.3);
   });
 
-  it("gives bells inharmonic partials, including a hum below the pitch", () => {
+  it("makes strings bright and expressive: open filter, bowed swell and a vibrato that opens with playing", () => {
+    const soft = voicePlan("strings", 60, 40);
+    const hard = voicePlan("strings", 60, 120);
+    expect(hard.lowpass?.cutoff ?? 0).toBeGreaterThan(3500);
+    expect(hard.lowpass?.cutoff ?? 0).toBeGreaterThan(soft.lowpass?.cutoff ?? 0);
+    expect(hard.vibrato).toBeDefined();
+    expect(hard.attack).toBeLessThan(soft.attack);
+    expect(hard.attack).toBeGreaterThan(0.05);
+  });
+
+  it("gives brass a bloom: the filter starts closed and opens fast, with saws for the buzz", () => {
+    const p = voicePlan("brass", 60, 100);
+    expect(p.lowpass?.from ?? 99999).toBeLessThan(p.lowpass?.cutoff ?? 0);
+    expect(p.lowpass?.sweep ?? 9).toBeLessThan(0.25);
+    expect(p.lowpass?.cutoff ?? 99999).toBeLessThan(5500); // bright but not piercing
+    expect(p.oscillators.filter((o) => o.type === "sawtooth").length).toBeGreaterThanOrEqual(2);
+    expect(p.attack).toBeLessThan(0.1);
+  });
+
+  it("makes the Rhodes dark, chorused and unlike the grand piano", () => {
+    const r = voicePlan("rhodes", 60, 90);
+    const g = voicePlan("grand", 60, 90);
+    expect(r.fm).not.toBeNull();
+    expect(r.lowpass?.cutoff ?? 99999).toBeLessThan(3000);
+    const unison = r.oscillators.filter((o) => Math.abs(o.frequency - r.oscillators[0]!.frequency) < 1e-9);
+    expect(unison.length).toBeGreaterThanOrEqual(2); // detuned pair
+    expect(r.oscillators.length).toBeLessThan(g.oscillators.length);
+    expect(r.fm?.frequency).toBeCloseTo(r.oscillators[0]!.frequency, 6); // 1:1 mellow bark, not the tine of "electric"
+  });
+
+  it("tunes marimba and vibes with 1 : 4 : 10 bars, vibes ringing longer and with a tremolo", () => {
+    for (const id of ["marimba", "vibes"] as const) {
+      const ratios = voicePlan(id, 69, 90).oscillators.map((o) => o.frequency / 440);
+      expect(ratios).toContain(1);
+      expect(ratios.some((r) => Math.abs(r - 4) < 1e-9)).toBe(true);
+    }
+    expect(voicePlan("vibes", 60, 90).tremolo).toBeDefined();
+    expect(voicePlan("marimba", 60, 90).tremolo).toBeUndefined();
+    expect(voicePlan("vibes", 60, 90).decayTau ?? 0).toBeGreaterThan((voicePlan("marimba", 60, 90).decayTau ?? 0) * 2);
+  });
+
+  it("makes bells a tuned chime with no hum below the pitch", () => {
     const f = voicePlan("bells", 69, 90).oscillators.map((o) => o.frequency / 440);
-    expect(f).toContain(0.5);
-    expect(f.some((r) => Math.abs(r - 1.2) < 1e-9)).toBe(true);
+    expect(f).toContain(1);
+    expect(f.every((r) => r >= 1)).toBe(true);
   });
 
   it("drops partials that would be above the audible range", () => {
@@ -62,9 +99,9 @@ describe("sound plans", () => {
     expect(high.oscillators.length).toBeLessThan(8);
   });
 
-  it("uses frequency modulation for the electric piano only", () => {
-    expect(voicePlan("electric", 60, 90).fm).not.toBeNull();
-    for (const id of SOUND_IDS.filter((s) => s !== "electric")) expect(voicePlan(id, 60, 90).fm).toBeNull();
+  it("uses frequency modulation for the two electric pianos only", () => {
+    for (const id of ["electric", "rhodes"] as const) expect(voicePlan(id, 60, 90).fm).not.toBeNull();
+    for (const id of SOUND_IDS.filter((s) => s !== "electric" && s !== "rhodes")) expect(voicePlan(id, 60, 90).fm).toBeNull();
   });
 
   it("has finite, positive envelope values for every sound and key", () => {
