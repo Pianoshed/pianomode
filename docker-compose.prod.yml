@@ -83,7 +83,7 @@ services:
       redis: { condition: service_healthy }
 
   db:
-    image: postgres:16
+    image: postgres:19
     restart: unless-stopped
     logging: *logging
     environment:
@@ -112,7 +112,7 @@ services:
     # A backup of the database and of the saved-files folder every day at 02:00 UTC into ./backups,
     # keeping the last 14 days.
     # This is on the SAME server, so also copy ./backups somewhere else (docs/deployment.md).
-    image: postgres:16
+    image: postgres:19
     restart: unless-stopped
     logging: *logging
     environment:
