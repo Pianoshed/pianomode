@@ -45,6 +45,7 @@ from music_theory.meter import (
     pulse_length,
     valid_time_signature,
 )
+from music_theory.hands import HandVoicing, is_rich, split_hands, voice_progression
 from music_theory.identify import identify_chord
 from music_theory.notes import note_from_midi, parse_note
 from music_theory.roman import analyze_chord
@@ -121,6 +122,12 @@ class ExampleItem:
     notes: tuple[str, ...]  # spelled names, lowest first
     midi: tuple[int, ...]
     detail: str | None = None  # e.g. a Roman numeral or an interval name
+    left: tuple[int, ...] = ()  # the notes the left hand plays (a subset of `midi`)
+    right: tuple[int, ...] = ()  # ... and the right hand
+    left_notes: tuple[str, ...] = ()  # the same, spelled
+    right_notes: tuple[str, ...] = ()
+    two_hand: bool = False  # the engine voiced this for two hands (bass low, colour on top)
+    stack: tuple[int, ...] = ()  # the chord in root position, for the comping figures
 
 
 @dataclass(frozen=True)
@@ -131,6 +138,8 @@ class PlayStep:
     item: int  # index of the ExampleItem that is sounding
     bar: int | None = None  # with a time signature: the bar it starts in, from 1
     count: float | None = None  # ... and the pulse of that bar it starts on
+    left: tuple[int, ...] = ()  # which of `notes` the left hand plays
+    right: tuple[int, ...] = ()  # ... and which the right
 
 
 @dataclass(frozen=True)
@@ -216,6 +225,62 @@ def _voice_led(items: tuple[ExampleItem, ...]) -> tuple[ExampleItem, ...]:
         spelling = {m % 12: n for m, n in zip(it.midi, it.notes, strict=True)}
         out.append(
             ExampleItem(it.label, tuple(spelling[m % 12] for m in v), tuple(v), it.detail)
+        )
+    return tuple(out)
+
+
+# ------------------------------------------------------------------ hands
+
+
+def _spelled(item: ExampleItem, midis: tuple[int, ...]) -> tuple[str, ...]:
+    """Names for notes that are the same pitch classes as the item's own spelling."""
+    spelling = {m % 12: n for m, n in zip(item.midi, item.notes, strict=True)}
+    return tuple(spelling.get(m % 12) or str(note_from_midi(m).name) for m in midis)
+
+
+def _handed(item: ExampleItem, voicing: HandVoicing | None, *, two_hand: bool) -> ExampleItem:
+    """The item with its notes shared between the hands. With a voicing, the notes ARE that
+    voicing (bass low, colour on top); without, the notes stay where they are and are only
+    assigned to a hand."""
+    if voicing is None:
+        hv = split_hands(item.midi)
+        midi, notes = item.midi, item.notes
+    else:
+        hv = voicing
+        midi = hv.all
+        notes = _spelled(item, midi)
+    named = dict(zip(midi, notes, strict=True))
+    return ExampleItem(
+        label=item.label, notes=notes, midi=midi, detail=item.detail,
+        left=hv.left, right=hv.right,
+        left_notes=tuple(named[m] for m in hv.left), right_notes=tuple(named[m] for m in hv.right),
+        two_hand=two_hand, stack=item.stack or item.midi,
+    )  # fmt: skip
+
+
+def _two_hand(items: tuple[ExampleItem, ...]) -> tuple[ExampleItem, ...]:
+    """Re-voice chords for two hands, each led smoothly from the one before."""
+    stacks = [it.stack or it.midi for it in items]
+    voiced = voice_progression(stacks)
+    return tuple(_handed(it, v, two_hand=True) for it, v in zip(items, voiced, strict=True))
+
+
+def _ensure_hands(items: tuple[ExampleItem, ...]) -> tuple[ExampleItem, ...]:
+    return tuple(it if (it.left or it.right) else _handed(it, None, two_hand=False) for it in items)
+
+
+def _tag_steps(
+    steps: tuple[PlayStep, ...], items: tuple[ExampleItem, ...]
+) -> tuple[PlayStep, ...]:
+    """Say, for every sounding note, which hand plays it."""
+    out: list[PlayStep] = []
+    for st in steps:
+        it = items[st.item]
+        lset = set(it.left)
+        left = tuple(n for n in st.notes if n in lset)
+        right = tuple(n for n in st.notes if n not in lset)
+        out.append(
+            PlayStep(st.notes, st.start, st.duration, st.item, st.bar, st.count, left, right)
         )
     return tuple(out)
 
@@ -397,8 +462,11 @@ def _timing(
             )
         bar_no, count = bar_position(beat, num, den)
         steps_list.append(PlayStep(it.midi, round(beat, 4), round(length, 4), i, bar_no, count))
-        low = min(it.midi) - 12
-        chunks.append(Chunk(beat, length, (low if low >= 24 else min(it.midi),), it.midi, i))
+        if it.two_hand:
+            chunks.append(Chunk(beat, length, it.left, it.right, i, it.stack))
+        else:
+            low = min(it.midi) - 12
+            chunks.append(Chunk(beat, length, (low if low >= 24 else min(it.midi),), it.midi, i))
         beat += length
     feel = feel_of(num, den)
     meter = MeterInfo(
@@ -414,10 +482,11 @@ def _timing(
         groups=feel.groups,
         loop=loop,
     )
+    voiced = all(it.two_hand for it in items)
     if vamp:
-        made = vamp_comping(chunks, vamp, num, den)  # voice-leads the right hand itself
+        made = vamp_comping(chunks, vamp, num, den, voiced=voiced)  # else voice-leads the right hand
     elif comp == "meter" and pattern == "block":
-        made = comp_across_bars(lead_right_hands(chunks), num, den)
+        made = comp_across_bars(chunks if voiced else lead_right_hands(chunks), num, den)
     else:
         made = []
     comping = tuple(
@@ -461,8 +530,11 @@ def _build_voicing_example(spec: ExampleSpec, where: str) -> BuiltExample:
         )
         for v in voiced
     )
+    items = _ensure_hands(items)
     steps, tempo, meter, comping = _timing(d, items, where, 3.0 if n == 1 else 2.0)
-    return BuiltExample("sequence", spec.caption, items, steps, tempo, meter, comping)
+    return BuiltExample(
+        "sequence", spec.caption, items, _tag_steps(steps, items), tempo, meter, comping
+    )
 
 
 MIDI_MAX_NOTES: Final = 400
@@ -583,7 +655,11 @@ def _build_midi_example(spec: ExampleSpec, where: str) -> BuiltExample:
         loop=loop,
     )
     _ = unit
-    return BuiltExample("midi", spec.caption, tuple(items), tuple(steps), tempo, meter, tuple(comping))
+    items_t = _ensure_hands(tuple(items))
+    return BuiltExample(
+        "midi", spec.caption, items_t, _tag_steps(tuple(steps), items_t), tempo, meter,
+        tuple(comping),
+    )  # fmt: skip
 
 
 def build_example(spec: ExampleSpec) -> BuiltExample:
@@ -596,8 +672,9 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         tempo = d.get("tempo", 80)
         if isinstance(tempo, bool) or not isinstance(tempo, int) or not MIN_TEMPO <= tempo <= MAX_TEMPO:
             raise _bad(f"{where}: tempo must be {MIN_TEMPO} to {MAX_TEMPO}.", "invalid_example")
-        steps = _spread((PlayStep(item.midi, 0.0, 3.0, 0),), (item,), pattern, None, cycles)
-        return BuiltExample("chord", spec.caption, (item,), steps, tempo=tempo)
+        items1 = (_two_hand((item,)) if is_rich(item.midi) else _ensure_hands((item,)))
+        steps = _spread((PlayStep(items1[0].midi, 0.0, 3.0, 0),), items1, pattern, None, cycles)
+        return BuiltExample("chord", spec.caption, items1, _tag_steps(steps, items1), tempo=tempo)
     if spec.type == "sequence":
         key = None
         if "key" in d:
@@ -630,10 +707,13 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         lead = d.get("lead", False)
         if not isinstance(lead, bool):
             raise _bad(f"{where}: lead must be true or false.", "invalid_example")
-        if lead and "octaves" not in d:
-            items = _voice_led(items)
+        if "octaves" not in d and (lead or any(is_rich(it.midi) for it in items)):
+            items = _two_hand(items)  # bass in the left hand, spaced colour in the right
+        items = _ensure_hands(items)
         steps, tempo, meter, comping = _timing(d, items, where, 2.0)
-        return BuiltExample("sequence", spec.caption, items, steps, tempo, meter, comping)
+        return BuiltExample(
+            "sequence", spec.caption, items, _tag_steps(steps, items), tempo, meter, comping
+        )
     if spec.type == "voicing":
         return _build_voicing_example(spec, where)
     if spec.type == "midi":
@@ -655,7 +735,8 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
             for i, n in enumerate(notes)
         )
         steps = tuple(PlayStep(it.midi, i * 0.5, 0.5, i) for i, it in enumerate(items))
-        return BuiltExample("scale", spec.caption, items, steps, tempo=120)
+        items = _ensure_hands(items)
+        return BuiltExample("scale", spec.caption, items, _tag_steps(steps, items), tempo=120)
     if spec.type == "interval":
         try:
             low = parse_note(_need(d, "lower", str, where))
@@ -674,7 +755,8 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
             PlayStep((high.midi,), 1.0, 1.0, 0),
             PlayStep((low.midi, high.midi), 2.5, 2.0, 0),
         )
-        return BuiltExample("interval", spec.caption, (item,), steps, tempo=80)
+        items1 = _ensure_hands((item,))
+        return BuiltExample("interval", spec.caption, items1, _tag_steps(steps, items1), tempo=80)
     raise _bad(f"{where}: unknown example type {spec.type!r}.", "invalid_example")
 
 

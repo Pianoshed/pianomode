@@ -8,7 +8,7 @@ import { PianoKeyboard } from "@/components/piano/PianoKeyboard";
 import { prettyNote } from "@/components/piano/shared";
 import { buttonStyles } from "@/components/ui/button";
 import type { Example } from "@/lib/lessons/api";
-import { barOfItem, centreOfItem, eventsFor, exampleBeats, exampleRun, itemAtBeat, meterOf, overlayForItem } from "@/lib/lessons/lesson";
+import { barOfItem, centreOfItem, eventsFor, exampleBeats, exampleRun, hasRoll, itemAtBeat, meterOf, overlayAtBeat, overlayForItem } from "@/lib/lessons/lesson";
 import { countInPulseAt, pulsesOf } from "@/lib/movements/count";
 import { feelOf, feltTempoText, positionAt } from "@/lib/movements/meter";
 import { type SoundStyle, beatSeconds } from "@/lib/movements/playback";
@@ -51,6 +51,8 @@ export function ExamplePlayer({ example }: { example: Example }) {
   const [loop, setLoop] = useState(meter?.loop ?? false);
   const [sound, setSound] = useState<SoundStyle>((example.comping?.length ?? 0) > 0 ? "feel" : "block");
   const [pos, setPos] = useState<{ bar: number; pulse: number } | null>(null);
+  const [grooveBeat, setGrooveBeat] = useState<number | null>(null); // where the groove is, in beats, while it plays
+  const lastBeat = useRef(-1);
   const lastPos = useRef("");
   const liveRef = useRef({ tempo, metronome, countIn, loop, sound, layers: prefs.layers });
   liveRef.current = { tempo, metronome, countIn, loop, sound, layers: prefs.layers };
@@ -72,6 +74,8 @@ export function ExamplePlayer({ example }: { example: Example }) {
     stopSound();
     setPlaying(false);
     setPos(null);
+    setGrooveBeat(null);
+    lastBeat.current = -1;
     lastPos.current = "";
   }, [stopSound]);
   useEffect(() => stop, [stop]);
@@ -116,6 +120,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
           const n = countInPulseAt(shape, Math.max(0, beat + leadBeats));
           setPos((p) => (p?.bar === 0 && p.pulse === n ? p : { bar: 0, pulse: n }));
           setIndex(0);
+          setGrooveBeat(null);
           cur.raf = requestAnimationFrame(tick);
           return;
         }
@@ -126,6 +131,16 @@ export function ExamplePlayer({ example }: { example: Example }) {
         }
         const within = beat % m.total_beats;
         setIndex(itemAtBeat(example, within));
+        // Follow the groove note by note, but only when the groove itself is what is sounding.
+        if (liveRef.current.sound === "feel" && (example.comping?.length ?? 0) > 0) {
+          if (Math.abs(within - lastBeat.current) > 0.02) {
+            lastBeat.current = within;
+            setGrooveBeat(within);
+          }
+        } else if (lastBeat.current !== -1) {
+          lastBeat.current = -1;
+          setGrooveBeat(null);
+        }
         const here = positionAt(shape, within);
         const key = `${here.bar}:${here.pulse}`;
         if (key !== lastPos.current) {
@@ -195,7 +210,9 @@ export function ExamplePlayer({ example }: { example: Example }) {
   }, [mine, midi, keyDown, keyUp, stopMine]);
 
   const item = example.items[Math.min(index, example.items.length - 1)];
-  const overlay = useMemo(() => overlayForItem(example, index), [example, index]);
+  // While a groove plays, the keys show the notes sounding right now (each in its hand's colour);
+  // otherwise the chord of the selected part.
+  const overlay = useMemo(() => (grooveBeat === null ? overlayForItem(example, index) : overlayAtBeat(example, index, grooveBeat)), [example, index, grooveBeat]);
 
   // Every note of the example, both hands, so a phone can show at least three octaves around them.
   const range = useMemo(() => {
@@ -294,7 +311,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
         onKeyDown={(n, v) => keyDown(n, v, "pointer")}
         onKeyUp={(n) => keyUp(n, "pointer")}
       />
-      {example.type === "midi" ? <ExampleRoll example={example} activeItem={index} /> : null}
+      {hasRoll(example) ? <ExampleRoll example={example} activeItem={index} playhead={grooveBeat} /> : null}
       <figcaption className="mt-3 text-sm">{prettyNote(example.caption)}</figcaption>
       {meter && feel ? (
         <div className="mt-3 space-y-3 rounded-lg bg-surface-2 p-3">

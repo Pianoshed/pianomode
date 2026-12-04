@@ -268,6 +268,121 @@ VAMPS: Final[dict[str, tuple[tuple[int, int], tuple[tuple[Hit, ...], ...], str]]
         "octave bass on 1 and fifth on 4, doubled chords on both big beats with the groups of three filled in",
     ),
 }
+
+VAMPS.update(
+    {
+        "walking": (
+            (4, 4),
+            (
+                (  # bar 1: root, third, fifth, sixth climbing; bar 2: root, fifth, seventh, third
+                    ("L", "root", 0.0, 1.0, 82), ("L", "third", 1.0, 1.0, 72),
+                    ("L", "fifth", 2.0, 1.0, 76), ("L", "sixth", 3.0, 1.0, 72),
+                    ("R", "chord", 1.0, 0.8, 62), ("R", "chord", 3.0, 0.8, 62),
+                ),
+                (
+                    ("L", "root", 0.0, 1.0, 82), ("L", "fifth", 1.0, 1.0, 72),
+                    ("L", "seventh", 2.0, 1.0, 74), ("L", "third_up", 3.0, 1.0, 72),
+                    ("R", "chord", 1.0, 0.8, 62), ("R", "chord", 3.0, 0.8, 62),
+                ),
+            ),
+            "walking bass line in quarter notes (root, third, fifth, sixth, then root, fifth, seventh, third) under chords on 2 and 4",
+        ),
+        "stride": (
+            (4, 4),
+            (
+                (  # bass note on 1 and 3, a small left-hand chord (3rd + 7th) on 2 and 4
+                    ("L", "root", 0.0, 0.9, 84), ("L", "shell", 1.0, 0.8, 66),
+                    ("L", "fifth", 2.0, 0.9, 78), ("L", "shell", 3.0, 0.8, 66),
+                    ("R", "chord", 1.5, 0.5, 66), ("R", "chord", 3.5, 0.5, 66),
+                ),
+            ),
+            "oom-pah left hand: a bass note, then a small chord (third and seventh), repeated; the right hand answers on the off-beats",
+        ),
+        "broken_left": (
+            (4, 4),
+            (
+                (  # eighth-note broken chord in the left hand under a soft held right hand
+                    ("L", "root", 0.0, 0.5, 80), ("L", "fifth", 0.5, 0.5, 66),
+                    ("L", "octave", 1.0, 0.5, 72), ("L", "tenth", 1.5, 0.5, 66),
+                    ("L", "octave", 2.0, 0.5, 72), ("L", "fifth", 2.5, 0.5, 66),
+                    ("L", "tenth", 3.0, 0.5, 70), ("L", "octave", 3.5, 0.5, 66),
+                    ("R", "chord", 0.0, 4.0, 52),
+                ),
+                (
+                    ("L", "root", 0.0, 0.5, 80), ("L", "fifth", 0.5, 0.5, 66),
+                    ("L", "seventh", 1.0, 0.5, 72), ("L", "tenth", 1.5, 0.5, 66),
+                    ("L", "seventh", 2.0, 0.5, 72), ("L", "fifth", 2.5, 0.5, 66),
+                    ("L", "tenth", 3.0, 0.5, 70), ("L", "fifth", 3.5, 0.5, 66),
+                    ("R", "chord", 0.0, 4.0, 52),
+                ),
+            ),
+            "a flowing eighth-note left hand that climbs through the chord (root, fifth, octave, tenth), with the seventh added every second bar; the right hand holds the chord softly",
+        ),
+        "ballad_tenths": (
+            (4, 4),
+            (
+                (
+                    ("L", "root_tenth", 0.0, 2.0, 76), ("L", "root_seventh", 2.0, 2.0, 70),
+                    ("R", "chord", 1.0, 0.9, 62), ("R", "chord", 3.0, 0.9, 60),
+                ),
+                (
+                    ("L", "root_fifth", 0.0, 2.0, 76), ("L", "root_tenth", 2.0, 2.0, 70),
+                    ("R", "chord", 1.0, 0.9, 62), ("R", "chord", 2.5, 0.5, 56),
+                    ("R", "chord", 3.0, 0.9, 60),
+                ),
+            ),
+            "wide two-note left hand (root with its tenth or seventh) that changes every two beats under gentle right-hand chords",
+        ),
+        "flow68": (
+            (6, 8),
+            (
+                (
+                    ("L", "root", 0.0, 0.5, 80), ("L", "fifth", 0.5, 0.5, 66),
+                    ("L", "octave", 1.0, 0.5, 70), ("L", "tenth", 1.5, 0.5, 66),
+                    ("L", "octave", 2.0, 0.5, 68), ("L", "fifth", 2.5, 0.5, 62),
+                    ("R", "chord", 0.0, 3.0, 54),
+                ),
+                (
+                    ("L", "root", 0.0, 0.5, 80), ("L", "fifth", 0.5, 0.5, 66),
+                    ("L", "seventh", 1.0, 0.5, 70), ("L", "tenth", 1.5, 0.5, 66),
+                    ("L", "seventh", 2.0, 0.5, 68), ("L", "fifth", 2.5, 0.5, 62),
+                    ("R", "chord", 0.0, 3.0, 54),
+                ),
+            ),
+            "a rocking six-eight left hand arpeggio (root, fifth, octave, tenth), the seventh added every second bar, under a soft held chord",
+        ),
+    }
+)
+
+
+def _vary(name: str, left_b: tuple[Hit, ...]) -> None:
+    """Give a one-bar figure a second bar: same right hand, a different left-hand answer, so the
+    bass is not the same four hits forever."""
+    ts, bars, desc = VAMPS[name]
+    a = bars[0]
+    b = (*left_b, *(h for h in a if h[0] == "R"))
+    VAMPS[name] = (ts, (a, b), desc + "; the bass answers differently every second bar")
+
+
+_vary("pulse", (("L", "root", 0.0, 1.0, 80), ("L", "fifth", 1.0, 1.0, 70),
+                ("L", "octave", 2.0, 1.0, 74), ("L", "fifth", 3.0, 1.0, 70)))
+_vary("root_octave", (("L", "root", 0.0, 2.0, 80), ("L", "seventh", 2.0, 2.0, 70)))
+_vary("laidback", (("L", "root", 0.0, 1.5, 74), ("L", "fifth", 1.5, 1.5, 68),
+                   ("L", "third", 3.0, 1.0, 64)))
+_vary("bossa", (("L", "root", 0.0, 1.5, 78), ("L", "fifth", 1.5, 1.0, 72),
+                ("L", "octave", 3.0, 1.0, 70)))
+_vary("praise", (("L", "root_octave", 0.0, 1.0, 88), ("L", "fifth", 2.0, 1.0, 80),
+                 ("L", "seventh", 3.0, 1.0, 70)))
+_vary("drive", (("L", "root", 0.0, 1.0, 88), ("L", "third", 1.0, 1.0, 70),
+                ("L", "fifth", 2.0, 1.0, 80), ("L", "octave", 3.0, 1.0, 76)))
+_vary("funk", (("L", "root", 0.0, 0.5, 90), ("L", "root", 1.5, 0.5, 80),
+               ("L", "octave", 2.0, 0.5, 84), ("L", "fifth", 3.0, 0.5, 76)))
+_vary("afrobeats", (("L", "root", 0.0, 1.0, 90), ("L", "root", 1.5, 0.75, 82),
+                    ("L", "octave", 2.5, 0.5, 78), ("L", "fifth", 3.0, 0.75, 80)))
+_vary("amapiano", (("L", "root", 0.0, 0.75, 88), ("L", "fifth", 0.75, 0.5, 76),
+                   ("L", "root", 1.5, 0.5, 80), ("L", "octave", 2.5, 0.75, 78),
+                   ("L", "fifth", 3.25, 0.5, 72)))
+
 STYLES: Final = tuple(VAMPS)
 
 
@@ -334,7 +449,7 @@ def lead_voices(
     return out
 
 
-def lead_right_hands(chunks: Sequence[Chunk]) -> list[Chunk]:
+def lead_right_hands(chunks: Sequence[Chunk], voiced: bool = False) -> list[Chunk]:
     """The same chords with the right hand voice-led.
 
     The lesson engine builds every chord in root position at one octave, so a vamp over C, Am, F, G
@@ -342,10 +457,13 @@ def lead_right_hands(chunks: Sequence[Chunk]) -> list[Chunk]:
     here is re-voiced by `lead_voices`, kept a fourth or more above its bass note. Only the order
     of the notes and their octave change.
     """
+    if voiced:  # `hands.py` already spaced the chords for two hands: do not re-pack them
+        return list(chunks)
     floors = [c.left[0] + 5 if c.left else RH_LOW for c in chunks]
-    voiced = lead_voices([c.right for c in chunks], floors)
+    led = lead_voices([c.right for c in chunks], floors)
     return [
-        Chunk(c.beat, c.duration, c.left, v, c.index) for c, v in zip(chunks, voiced, strict=True)
+        Chunk(c.beat, c.duration, c.left, v, c.index, c.stack)
+        for c, v in zip(chunks, led, strict=True)
     ]
 
 
@@ -356,13 +474,55 @@ def _fifth(root: int, notes: Sequence[int]) -> int:
     return root + 7
 
 
-def vamp_comping(chunks: Sequence[Chunk], styles: Sequence[str], num: int, den: int) -> list[CompNote]:
+def _degree(c: Chunk, root: int, kinds: tuple[int, ...], fallback: int) -> int:
+    """The chord's third (3, 4) or seventh (10, 11) as a note above `root`, from the chord's own
+    notes; `fallback` semitones above the root if the chord lacks it."""
+    for m in c.stack or (*c.left, *c.right):
+        st = (m - root) % 12
+        if st in kinds:
+            return root + st
+    return root + fallback
+
+
+_LEFT_TOKENS: Final = (
+    "third", "third_up", "tenth", "seventh", "sixth", "shell", "root_tenth", "root_seventh",
+    "root_fifth",
+)
+
+
+def _left_notes(what: str, root: int, c: Chunk) -> list[int]:
+    """Left-hand note(s) for the figures that walk, break or widen a chord."""
+    third = _degree(c, root, (3, 4), 4)
+    seventh = _degree(c, root, (10, 11), 10)
+    fifth = root + 7
+    if what == "third":
+        return [third]
+    if what == "third_up":
+        return [third + 12]
+    if what == "tenth":
+        return [third + 12]
+    if what == "seventh":
+        return [seventh]
+    if what == "sixth":
+        return [root + 9]
+    if what == "shell":  # third and seventh together, an octave up: a small left-hand chord
+        return [third + 12, seventh + 12 if seventh + 12 <= root + 24 else seventh]
+    if what == "root_tenth":
+        return [root, third + 12]
+    if what == "root_seventh":
+        return [root, seventh]
+    return [root, fifth]  # root_fifth
+
+
+def vamp_comping(
+    chunks: Sequence[Chunk], styles: Sequence[str], num: int, den: int, voiced: bool = False
+) -> list[CompNote]:
     """The notes of a vamp: each chord gets its own figure, laid on the bar grid."""
     if not chunks:
         return []
     bar = bar_length(num, den)
     out: list[CompNote] = []
-    for c, style in zip(lead_right_hands(chunks), styles, strict=True):
+    for c, style in zip(lead_right_hands(chunks, voiced), styles, strict=True):
         patterns = VAMPS[style][1]
         root = c.left[0]
         tones = sorted(c.right)
@@ -378,7 +538,9 @@ def vamp_comping(chunks: Sequence[Chunk], styles: Sequence[str], num: int, den: 
                 dur = round((t1 - t) * 0.97, 4)
                 if dur <= EPS:
                     continue
-                if what == "root":
+                if what in _LEFT_TOKENS:
+                    notes = _left_notes(what, root, c)
+                elif what == "root":
                     notes = [root]
                 elif what == "fifth":
                     notes = [_fifth(root, tones)]

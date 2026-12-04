@@ -10000,6 +10000,142 @@
       "lesson": "jazz-standards-progressions"
     },
     {
+      "id": "neo_soul_minor_vi_iv_v_i",
+      "name": "VI–iv–V–i (neo-soul)",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "neo-soul",
+        "jazz",
+        "minor",
+        "rhodes"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A neo-soul minor loop. The major seventh on the flat six moves to a minor four with a ninth, then to an altered dominant and home to a minor ninth.",
+      "practice": "Keep the right hand on three notes and let the left hand carry the root and fifth. Listen for the flat thirteenth falling to the ninth.",
+      "chords": [
+        {
+          "triads": "VI",
+          "sevenths": "VImaj7",
+          "beats": 1
+        },
+        {
+          "triads": "iv",
+          "sevenths": "iv9",
+          "beats": 1
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b13",
+          "beats": 2
+        },
+        {
+          "triads": "i",
+          "sevenths": "i9",
+          "beats": 4
+        }
+      ],
+      "category": "loop",
+      "lesson": "neo-soul-rhodes-loop-in-f-minor"
+    },
+    {
+      "id": "jazz_minor_i11_iv9_i9_iii_vi_v7b9",
+      "name": "i11–iv9–i9–III–VI–V7(b9)",
+      "mode": "minor",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "minor",
+        "eleventh",
+        "flat nine"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A jazz-minor cycle on one home chord. Minor elevenths and ninths colour i and iv, the major seventh on III lifts, and VI to V7(b9) turns back.",
+      "practice": "Play i11, iv9 and i9 with almost the same right-hand notes, then the major chord on III, then the turnaround.",
+      "chords": [
+        {
+          "triads": "i",
+          "sevenths": "i11",
+          "beats": 4
+        },
+        {
+          "triads": "iv",
+          "sevenths": "iv9",
+          "beats": 4
+        },
+        {
+          "triads": "i",
+          "sevenths": "i9",
+          "beats": 4
+        },
+        {
+          "triads": "III",
+          "sevenths": "IIImaj7",
+          "beats": 4
+        },
+        {
+          "triads": "VI",
+          "sevenths": "VImaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7b9",
+          "beats": 2
+        },
+        {
+          "triads": "i",
+          "sevenths": "i9",
+          "beats": 2
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-minor-loop-with-elevenths-in-f-sharp-minor"
+    },
+    {
+      "id": "jazz_cafe_major_imaj9_ivmaj9_vimaj9",
+      "name": "Imaj9–IVmaj9–VImaj9 (jazz cafe)",
+      "mode": "major",
+      "difficulty": "advanced",
+      "styles": [
+        "jazz",
+        "lofi",
+        "major",
+        "borrowed"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A slow major loop of major ninth chords, closing on the flat six borrowed from the parallel minor.",
+      "practice": "Hold each chord for the full count and use the right hand's three notes to hear the ninth.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj9",
+          "beats": 16
+        },
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj9",
+          "beats": 8
+        },
+        {
+          "triads": "bVI",
+          "sevenths": "bVImaj9",
+          "beats": 8
+        }
+      ],
+      "category": "loop",
+      "lesson": "jazz-cafe-major-ninth-loop-in-f"
+    },
+    {
       "id": "jazz_alt_ii_v7s9_i",
       "name": "ii7–V7#9–Imaj7",
       "mode": "major",
@@ -10075,7 +10211,7 @@
       "id": "jazz_alt_minor_iio_v7b9_i6",
       "name": "iiø7–V7b9–i add6",
       "mode": "minor",
-      "difficulty": "intermediate",
+      "difficulty": "advanced",
       "styles": [
         "jazz",
         "altered",
@@ -10842,142 +10978,6 @@
       ],
       "category": "turnaround",
       "lesson": "jazz-alt-minor-slide-from-the-flat-six"
-    },
-    {
-      "id": "neo_soul_minor_vi_iv_v_i",
-      "name": "VI–iv–V–i (neo-soul)",
-      "mode": "minor",
-      "difficulty": "advanced",
-      "styles": [
-        "neo-soul",
-        "jazz",
-        "minor",
-        "rhodes"
-      ],
-      "time_signature": [
-        4,
-        4
-      ],
-      "explanation": "A neo-soul minor loop. The major seventh on the flat six moves to a minor four with a ninth, then to an altered dominant and home to a minor ninth.",
-      "practice": "Keep the right hand on three notes and let the left hand carry the root and fifth. Listen for the flat thirteenth falling to the ninth.",
-      "chords": [
-        {
-          "triads": "VI",
-          "sevenths": "VImaj7",
-          "beats": 1
-        },
-        {
-          "triads": "iv",
-          "sevenths": "iv9",
-          "beats": 1
-        },
-        {
-          "triads": "V",
-          "sevenths": "V7b13",
-          "beats": 2
-        },
-        {
-          "triads": "i",
-          "sevenths": "i9",
-          "beats": 4
-        }
-      ],
-      "category": "loop",
-      "lesson": "neo-soul-rhodes-loop-in-f-minor"
-    },
-    {
-      "id": "jazz_minor_i11_iv9_i9_iii_vi_v7b9",
-      "name": "i11–iv9–i9–III–VI–V7(b9)",
-      "mode": "minor",
-      "difficulty": "advanced",
-      "styles": [
-        "jazz",
-        "minor",
-        "eleventh",
-        "flat nine"
-      ],
-      "time_signature": [
-        4,
-        4
-      ],
-      "explanation": "A jazz-minor cycle on one home chord. Minor elevenths and ninths colour i and iv, the major seventh on III lifts, and VI to V7(b9) turns back.",
-      "practice": "Play i11, iv9 and i9 with almost the same right-hand notes, then the major chord on III, then the turnaround.",
-      "chords": [
-        {
-          "triads": "i",
-          "sevenths": "i11",
-          "beats": 4
-        },
-        {
-          "triads": "iv",
-          "sevenths": "iv9",
-          "beats": 4
-        },
-        {
-          "triads": "i",
-          "sevenths": "i9",
-          "beats": 4
-        },
-        {
-          "triads": "III",
-          "sevenths": "IIImaj7",
-          "beats": 4
-        },
-        {
-          "triads": "VI",
-          "sevenths": "VImaj7",
-          "beats": 4
-        },
-        {
-          "triads": "V",
-          "sevenths": "V7b9",
-          "beats": 2
-        },
-        {
-          "triads": "i",
-          "sevenths": "i9",
-          "beats": 2
-        }
-      ],
-      "category": "loop",
-      "lesson": "jazz-minor-loop-with-elevenths-in-f-sharp-minor"
-    },
-    {
-      "id": "jazz_cafe_major_imaj9_ivmaj9_vimaj9",
-      "name": "Imaj9–IVmaj9–VImaj9 (jazz cafe)",
-      "mode": "major",
-      "difficulty": "advanced",
-      "styles": [
-        "jazz",
-        "lofi",
-        "major",
-        "borrowed"
-      ],
-      "time_signature": [
-        4,
-        4
-      ],
-      "explanation": "A slow major loop of major ninth chords, closing on the flat six borrowed from the parallel minor.",
-      "practice": "Hold each chord for the full count and use the right hand's three notes to hear the ninth.",
-      "chords": [
-        {
-          "triads": "I",
-          "sevenths": "Imaj9",
-          "beats": 16
-        },
-        {
-          "triads": "IV",
-          "sevenths": "IVmaj9",
-          "beats": 8
-        },
-        {
-          "triads": "bVI",
-          "sevenths": "bVImaj9",
-          "beats": 8
-        }
-      ],
-      "category": "loop",
-      "lesson": "jazz-cafe-major-ninth-loop-in-f"
     }
   ]
 }

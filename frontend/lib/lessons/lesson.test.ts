@@ -182,3 +182,87 @@ describe("examples in a time signature", () => {
     expect(barOfItem({ play: [{ notes: [60], start: 0, duration: 2, item: 0 }] }, 0)).toBeNull();
   });
 });
+
+import { handsOf, hasRoll, rollNotes } from "./lesson";
+
+describe("two hands in an example", () => {
+  // C13 voiced for two hands: root and 7th low, 3rd and colour notes wide on top.
+  const c13 = {
+    label: "C13", notes: ["C3", "Bb3", "E4", "A4", "D5"], midi: [48, 58, 64, 69, 74], detail: null,
+    left: [48, 58], right: [64, 69, 74], left_notes: ["C3", "Bb3"], right_notes: ["E4", "A4", "D5"], two_hand: true,
+  };
+
+  it("marks each key with its hand, and the lowest note as the bass", () => {
+    const overlay = overlayForItem({ type: "sequence", items: [c13] }, 0)!;
+    expect(overlay.marks.get(48)).toMatchObject({ role: "root", hand: "L", bass: true });
+    expect(overlay.marks.get(58)).toMatchObject({ hand: "L" });
+    expect(overlay.marks.get(58)?.bass).toBeUndefined();
+    expect(overlay.marks.get(74)).toMatchObject({ hand: "R" });
+  });
+  it("draws no hand badges for a plain one-hand chord or an old response without hand data", () => {
+    const triad = { label: "C", notes: ["C4", "E4", "G4"], midi: [60, 64, 67], detail: null, left: [], right: [60, 64, 67], two_hand: false };
+    expect(handsOf(triad)).toBeNull();
+    expect(overlayForItem({ type: "chord", items: [triad] }, 0)!.marks.get(60)?.hand).toBeUndefined();
+    expect(handsOf({})).toBeNull();
+  });
+  it("shows hands when both hands have notes, even if the engine did not flag two_hand", () => {
+    expect(handsOf({ left: [48], right: [64, 67] })?.get(48)).toBe("L");
+  });
+
+  it("colours the roll from each step's own hands, not from a guess at middle C", () => {
+    // The left hand plays a 7th ABOVE middle C here: a split at 60 would call it the right hand.
+    const notes = rollNotes({ comping: [], play: [{ notes: [48, 62, 76], start: 0, duration: 2, item: 0, left: [48, 62], right: [76] }] });
+    expect(notes.map((n) => n.hand)).toEqual(["L", "L", "R"]);
+  });
+  it("falls back to the middle C split for an old response with no hand data", () => {
+    const notes = rollNotes({ comping: [], play: [{ notes: [48, 64], start: 0, duration: 1, item: 0 }] });
+    expect(notes.map((n) => n.hand)).toEqual(["L", "R"]);
+  });
+  it("uses the comping pattern's hands when there is one", () => {
+    const notes = rollNotes({
+      comping: [{ midi: 70, hand: "L", start_beat: 1, duration_beats: 1, chord_index: 2, velocity: 70 }],
+      play: [{ notes: [48], start: 0, duration: 4, item: 0 }],
+    });
+    expect(notes).toEqual([{ midi: 70, start: 1, length: 1, hand: "L", item: 2 }]);
+  });
+  it("shows a roll for clips, grooves and two-hand chords, but not a plain chord", () => {
+    const plain = { label: "C", notes: [], midi: [60], detail: null };
+    expect(hasRoll({ type: "chord", comping: [], items: [plain] })).toBe(false);
+    expect(hasRoll({ type: "midi", comping: [], items: [plain] })).toBe(true);
+    expect(hasRoll({ type: "sequence", comping: [{ midi: 48, hand: "L", start_beat: 0, duration_beats: 1, chord_index: 0, velocity: 78 }], items: [plain] })).toBe(true);
+    expect(hasRoll({ type: "sequence", comping: [], items: [c13] })).toBe(true);
+  });
+});
+
+import { overlayAtBeat, soundingAt } from "./lesson";
+
+describe("following a groove note by note", () => {
+  const comping = [
+    { midi: 48, hand: "L" as const, start_beat: 0, duration_beats: 1, chord_index: 0, velocity: 80 },
+    { midi: 52, hand: "L" as const, start_beat: 1, duration_beats: 1, chord_index: 0, velocity: 70 }, // the bass walks up
+    { midi: 64, hand: "R" as const, start_beat: 1, duration_beats: 0.5, chord_index: 0, velocity: 60 },
+  ];
+  const item = { label: "C", notes: ["C3", "E3", "E4"], midi: [48, 52, 64], detail: null };
+  const example = { type: "sequence" as const, items: [item], comping, play: [{ notes: [48, 52, 64], start: 0, duration: 4, item: 0 }] };
+  const rolls = rollNotes(example);
+
+  it("says what is sounding at a beat", () => {
+    expect(soundingAt(rolls, 0.5).map((n) => n.midi)).toEqual([48]);
+    expect(soundingAt(rolls, 1.2).map((n) => n.midi).sort()).toEqual([52, 64]);
+  });
+  it("keeps the last strike lit in the gap before the next one", () => {
+    expect(soundingAt(rolls, 1.7).map((n) => n.midi)).toEqual([52]); // the right-hand note has ended
+    expect(soundingAt(rolls, 3).map((n) => n.midi).sort()).toEqual([52, 64]); // nothing sounds, so the last strike stays lit
+  });
+  it("puts the hand that is playing on each key as the bass walks", () => {
+    const a = overlayAtBeat(example, 0, 0.5)!;
+    expect([...a.marks.keys()]).toEqual([48]);
+    const b = overlayAtBeat(example, 0, 1.2)!;
+    expect(b.marks.get(52)).toMatchObject({ hand: "L", bass: true });
+    expect(b.marks.get(64)).toMatchObject({ hand: "R" });
+    expect(b.marks.get(48)).toBeUndefined();
+  });
+  it("is just the chord when there is no groove", () => {
+    expect(overlayAtBeat({ ...example, comping: [] }, 0, 1.2)!.marks.size).toBe(3);
+  });
+});

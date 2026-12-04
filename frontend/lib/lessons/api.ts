@@ -7,8 +7,31 @@ export type Level = "beginner" | "intermediate" | "advanced" | "expert";
 export type LessonStatus = "not_started" | "in_progress" | "practised";
 export type ExampleType = "chord" | "scale" | "interval" | "sequence" | "voicing" | "midi";
 
-export type ExampleItem = { label: string; notes: string[]; midi: number[]; detail: string | null };
-export type PlayStep = { notes: number[]; start: number; duration: number; item: number; bar?: number | null; count?: number | null };
+/** `left` and `right` are subsets of `midi` (spelled in `left_notes` / `right_notes`). They are optional
+ *  so an older API response, which has no hand data, still type-checks and draws. */
+export type ExampleItem = {
+  label: string;
+  notes: string[];
+  midi: number[];
+  detail: string | null;
+  left?: number[];
+  right?: number[];
+  left_notes?: string[];
+  right_notes?: string[];
+  /** The engine voiced this chord for two hands (bass low, colour notes wide on top). */
+  two_hand?: boolean;
+};
+export type PlayStep = {
+  notes: number[];
+  start: number;
+  duration: number;
+  item: number;
+  bar?: number | null;
+  count?: number | null;
+  /** Which of `notes` each hand plays at this step. */
+  left?: number[];
+  right?: number[];
+};
 /** Set when the lesson gives an example a time signature: the bar, the click, how it is counted. */
 export type ExampleMeter = {
   time_signature: number[];

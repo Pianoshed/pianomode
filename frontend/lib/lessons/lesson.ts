@@ -42,6 +42,19 @@ const rootPc = (label: string): number | null => {
   return m ? nameToPc(m[0]) : null;
 };
 
+/** Which hand plays each note of an item, or null when the item should be drawn without hands: a
+ *  plain chord or scale a beginner plays with one hand does not need hand badges on every key. Hands
+ *  are shown when the engine voiced the item for two hands, or when both hands have notes. */
+export function handsOf(item: Pick<ExampleItem, "left" | "right" | "two_hand">): Map<number, "L" | "R"> | null {
+  const left = item.left ?? [];
+  const right = item.right ?? [];
+  if (!(item.two_hand || (left.length > 0 && right.length > 0))) return null;
+  const out = new Map<number, "L" | "R">();
+  for (const m of right) out.set(m, "R");
+  for (const m of left) out.set(m, "L"); // a note in both lists is the left hand's (the bass)
+  return out;
+}
+
 /** Marks for one item of an example. Chords mark their root; a scale marks the tonic. Keys are
  *  labelled with their spelled names (a lesson teaches the names; an exercise would not). */
 export function overlayForItem(example: Pick<Example, "type" | "items">, index: number): Overlay | null {
@@ -50,10 +63,17 @@ export function overlayForItem(example: Pick<Example, "type" | "items">, index: 
   const root = example.type === "scale" ? nameToPc(example.items[0]?.notes[0] ?? "") : example.type === "interval" || example.type === "midi" ? null : rootPc(item.label);
   const marks = new Map<number, Mark>();
   const spelling: Record<number, string> = {};
+  const hands = handsOf(item);
+  const lowest = Math.min(...item.midi);
   item.midi.forEach((m, i) => {
     const name = item.notes[i] ?? "";
     const pc = ((m % 12) + 12) % 12;
-    marks.set(m, { role: root !== null && pc === root ? "root" : "tone", label: name });
+    const hand = hands?.get(m);
+    marks.set(m, {
+      role: root !== null && pc === root ? "root" : "tone",
+      label: name,
+      ...(hand ? { hand, ...(m === lowest ? { bass: true } : {}) } : {}),
+    });
     if (name && spelling[pc] === undefined) spelling[pc] = name;
   });
   return { source: "chord", title: item.label, marks, spelling };
@@ -130,4 +150,69 @@ export function exampleRun(
     }
   }
   return { clicks, notes, leadSeconds: leadBeats * spb, passSeconds: meter.total_beats * spb, totalBeats: meter.total_beats };
+}
+
+// ------------------------------------------------------------------ the piano roll of an example
+
+export type RollNote = { midi: number; start: number; length: number; hand: "L" | "R"; item: number };
+
+/** The notes for an example's piano roll, each with its hand. The meter's comping pattern says the
+ *  hand of every note itself. Without one, each play step says which of its notes each hand plays
+ *  (`left` / `right`); only an old response with neither falls back to "below middle C is the left
+ *  hand". */
+export function rollNotes(example: Pick<Example, "comping" | "play">): RollNote[] {
+  if (example.comping?.length) {
+    return example.comping.map((n) => ({ midi: n.midi, start: n.start_beat, length: n.duration_beats, hand: n.hand, item: n.chord_index }));
+  }
+  return example.play.flatMap((p) => {
+    const left = new Set(p.left ?? []);
+    const right = new Set(p.right ?? []);
+    const known = left.size > 0 || right.size > 0;
+    return p.notes.map((midi) => ({
+      midi,
+      start: p.start,
+      length: p.duration,
+      hand: known ? (left.has(midi) ? "L" : "R") : midi < 60 ? "L" : "R",
+      item: p.item,
+    }));
+  });
+}
+
+/** Whether an example is worth a piano roll under its keyboard: an uploaded clip, a groove or
+ *  accompaniment (the roll is the only place its left-hand and right-hand rhythm can be seen), or a
+ *  chord the engine voiced for two hands. A plain chord or scale needs only the keyboard. */
+export const hasRoll = (example: Pick<Example, "type" | "comping" | "items">): boolean =>
+  example.type === "midi" || (example.comping?.length ?? 0) > 0 || example.items.some((i) => i.two_hand === true);
+
+/** The notes sounding at `beat`. Between hits (every note has ended, the next not yet struck) the
+ *  notes of the most recent strike stay, so a keyboard following the music does not blink empty. */
+export function soundingAt(notes: readonly RollNote[], beat: number): RollNote[] {
+  const on = notes.filter((n) => n.start <= beat + 1e-6 && beat < n.start + n.length - 1e-6);
+  if (on.length > 0) return on;
+  const started = notes.filter((n) => n.start <= beat + 1e-6);
+  if (started.length === 0) return [];
+  const last = Math.max(...started.map((n) => n.start));
+  return started.filter((n) => Math.abs(n.start - last) < 1e-6);
+}
+
+/** The keyboard marks for what is sounding at `beat` of a groove: each key carries the hand that is
+ *  playing it right now, so a walking bass visibly walks. Spelling and the root come from the chord
+ *  of `index`. Without a groove (no comping) this is the chord's own marks. */
+export function overlayAtBeat(example: Pick<Example, "type" | "items" | "comping" | "play">, index: number, beat: number): Overlay | null {
+  const base = overlayForItem(example, index);
+  if (!base || !example.comping?.length) return base;
+  const now = soundingAt(rollNotes(example), beat);
+  if (now.length === 0) return base;
+  const rootPc = [...base.marks.entries()].find(([, m]) => m.role === "root");
+  const rpc = rootPc ? ((rootPc[0] % 12) + 12) % 12 : null;
+  const item = example.items[index];
+  const lowest = Math.min(...now.map((n) => n.midi));
+  const marks = new Map<number, Mark>();
+  for (const n of [...now].sort((a, b) => (a.hand === "R" ? 1 : 0) - (b.hand === "R" ? 1 : 0))) {
+    const pc = ((n.midi % 12) + 12) % 12;
+    const at = item?.midi.indexOf(n.midi) ?? -1;
+    const label = (at >= 0 ? item?.notes[at] : undefined) ?? base.spelling[pc] ?? "";
+    marks.set(n.midi, { role: rpc !== null && pc === rpc ? "root" : "tone", label, hand: n.hand, ...(n.midi === lowest ? { bass: true } : {}) });
+  }
+  return { ...base, marks };
 }

@@ -127,7 +127,12 @@ def _movement_slug(session: Session, template_id: str | None) -> str | None:
 
 
 def _example(spec: lx.ExampleSpec) -> dict[str, Any]:
-    return dataclasses.asdict(lx.build_example(spec))
+    out = dataclasses.asdict(lx.build_example(spec))
+    # `stack` (the chord in root position) only feeds the comping figures the engine has already
+    # built; it is not part of the learner-facing item, and the response schema forbids extras.
+    for item in out.get("items", []):
+        item.pop("stack", None)
+    return out
 
 
 def build_detail(

@@ -95,7 +95,7 @@ P: list[dict] = [
         cap_home="Ninth chords around a flat thirteen.", cap_chord="The dominant with a flat thirteen.", cap_key="A ii-V-I with a flat thirteen in {k}.",
     ),
     dict(
-        id="jazz_alt_minor_iio_v7b9_i6", name="iiø7–V7b9–i add6", mode="minor", level="intermediate", category="cadence",
+        id="jazz_alt_minor_iio_v7b9_i6", name="iiø7–V7b9–i add6", mode="minor", level="advanced", category="cadence",
         styles=["jazz", "altered", "minor"], ts=[4, 4], tempo=76, vamp="laidback",
         chords=[("iiø", "iiø7", 4), ("V", "V7b9", 4), ("i", "iadd6", 8)],
         explanation="The classic minor ii-V-i with a flat nine on the dominant, ending on a minor chord with an added sixth, which sounds warm and settled.",

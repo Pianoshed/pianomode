@@ -94,6 +94,11 @@ export const VAMPS: { id: string; meter: string; label: string }[] = [
   { id: "rolling12", meter: "12/8", label: "Rolling 12/8" },
   { id: "shuffle", meter: "12/8", label: "Shuffle 12/8" },
   { id: "juju", meter: "12/8", label: "Juju 12/8" },
+  { id: "walking", meter: "4/4", label: "Walking bass, chords on 2 and 4" },
+  { id: "stride", meter: "4/4", label: "Stride: bass note, then a small left-hand chord" },
+  { id: "broken_left", meter: "4/4", label: "Flowing broken left hand" },
+  { id: "ballad_tenths", meter: "4/4", label: "Ballad: wide tenths in the left hand" },
+  { id: "flow68", meter: "6/8", label: "Flowing 6/8 left-hand arpeggio" },
 ];
 export const METERS = ["2/4", "3/4", "4/4", "5/4", "6/8", "7/8", "9/8", "12/8"];
 export const PATTERNS = ["block", "up", "down", "up_down", "down_up", "alberti", "one_five_three"];

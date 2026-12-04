@@ -210,6 +210,7 @@ class Chunk:
     left: tuple[int, ...]
     right: tuple[int, ...]
     index: int = 0
+    stack: tuple[int, ...] = ()  # the chord in root position, when the hands are already voiced
 
 
 def _bar_pattern(num: int, den: int) -> tuple[list[tuple[float, float]], list[tuple[float, float, int]]]:

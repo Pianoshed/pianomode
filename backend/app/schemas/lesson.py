@@ -12,6 +12,12 @@ class ExampleItemOut(Resp):
     notes: list[str]
     midi: list[int]
     detail: str | None
+    # which hand plays what: `left` and `right` are subsets of `midi` (spelled in *_notes)
+    left: list[int] = []
+    right: list[int] = []
+    left_notes: list[str] = []
+    right_notes: list[str] = []
+    two_hand: bool = False  # the engine voiced this chord for two hands
 
 
 class PlayStepOut(Resp):
@@ -21,6 +27,8 @@ class PlayStepOut(Resp):
     item: int
     bar: int | None = None  # with a time signature: the bar it starts in, and the pulse of it
     count: float | None = None
+    left: list[int] = []  # which of `notes` the left hand plays at this step
+    right: list[int] = []  # ... and the right hand
 
 
 class ClickMarkOut(Resp):
