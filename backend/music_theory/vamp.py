@@ -333,6 +333,76 @@ VAMPS.update(
             ),
             "wide two-note left hand (root with its tenth or seventh) that changes every two beats under gentle right-hand chords",
         ),
+        "naija_praise": (
+            (4, 4),
+            (
+                (  # measured from a Nigerian praise vamp: both hands land on the "a" before each
+                   # beat, on beat 4, and on the "e" of 2 and 3; beats 1, 2 and 3 stay empty
+                    ("L", "root", 0.75, 0.5, 88), ("L", "root", 1.25, 0.25, 68),
+                    ("L", "root", 1.75, 0.5, 86), ("L", "root", 2.25, 0.25, 68),
+                    ("L", "octave", 2.75, 0.25, 80), ("L", "root", 3.0, 0.5, 90),
+                    ("L", "root", 3.75, 0.25, 84),
+                    ("R", "chord", 0.75, 0.25, 74), ("R", "chord", 1.25, 0.25, 66),
+                    ("R", "chord", 1.75, 0.25, 74), ("R", "chord", 2.25, 0.25, 66),
+                    ("R", "chord", 2.75, 0.25, 62), ("R", "chord", 3.0, 0.5, 78),
+                    ("R", "chord", 3.75, 0.25, 72),
+                ),
+                (  # same rhythm, the bass answers with the fifth on the last hit of each half
+                    ("L", "root", 0.75, 0.5, 88), ("L", "root", 1.25, 0.25, 68),
+                    ("L", "root", 1.75, 0.5, 86), ("L", "root", 2.25, 0.25, 68),
+                    ("L", "fifth", 2.75, 0.25, 80), ("L", "root", 3.0, 0.5, 90),
+                    ("L", "fifth", 3.75, 0.25, 84),
+                    ("R", "chord", 0.75, 0.25, 74), ("R", "chord", 1.25, 0.25, 66),
+                    ("R", "chord", 1.75, 0.25, 74), ("R", "chord", 2.25, 0.25, 66),
+                    ("R", "chord", 2.75, 0.25, 62), ("R", "chord", 3.0, 0.5, 78),
+                    ("R", "chord", 3.75, 0.25, 72),
+                ),
+            ),
+            "Nigerian praise vamp: bass and chords anticipate every beat (the sixteenth before it), land on beat 4, and leave beats 1, 2 and 3 empty",
+        ),
+        "salsa": (
+            (4, 4),
+            (
+                (  # tumbao bass on the "and" of 2 and on 4; guajeo = broken chord tones
+                    ("L", "root", 1.5, 0.5, 86), ("L", "fifth", 3.0, 0.5, 90),
+                    ("R", "tone0", 0.5, 0.25, 66), ("R", "tone1", 1.0, 0.25, 64),
+                    ("R", "tone2", 1.5, 0.25, 78), ("R", "tone1", 2.0, 0.25, 64),
+                    ("R", "tone0", 2.5, 0.25, 66), ("R", "tone2", 3.0, 0.25, 78),
+                    ("R", "tone1", 3.5, 0.25, 64),
+                ),
+                (  # the same bass with a pickup into the next bar, the guajeo turned round
+                    ("L", "root", 1.5, 0.5, 86), ("L", "fifth", 3.0, 0.5, 90),
+                    ("L", "root", 3.5, 0.5, 72),
+                    ("R", "tone1", 0.5, 0.25, 64), ("R", "tone2", 1.0, 0.25, 78),
+                    ("R", "tone1", 1.5, 0.25, 64), ("R", "tone0", 2.0, 0.25, 66),
+                    ("R", "tone2", 2.5, 0.25, 78), ("R", "tone1", 3.0, 0.25, 64),
+                    ("R", "tone0", 3.5, 0.25, 66),
+                ),
+            ),
+            "salsa: a tumbao bass (the 'and' of 2 and beat 4) under a piano guajeo, broken chord tones in syncopated eighths, over two bars",
+        ),
+        "highlife_carib": (
+            (4, 4),
+            (
+                (  # a Caribbean-leaning highlife: bouncing bass, chords skipping on the off-beats
+                    ("L", "root", 0.0, 0.5, 88), ("L", "fifth", 1.0, 0.5, 72),
+                    ("L", "root", 1.5, 0.5, 80), ("L", "fifth", 2.5, 0.5, 74),
+                    ("L", "root", 3.0, 0.5, 84),
+                    ("R", "chord", 0.5, 0.25, 70), ("R", "chord", 1.25, 0.25, 62),
+                    ("R", "chord", 2.0, 0.25, 72), ("R", "chord", 2.75, 0.25, 62),
+                    ("R", "chord", 3.5, 0.25, 70),
+                ),
+                (
+                    ("L", "root", 0.0, 0.5, 88), ("L", "fifth", 1.0, 0.5, 72),
+                    ("L", "octave", 2.0, 0.5, 78), ("L", "fifth", 2.5, 0.5, 74),
+                    ("L", "root", 3.5, 0.5, 80),
+                    ("R", "chord", 0.5, 0.25, 70), ("R", "chord", 1.25, 0.25, 62),
+                    ("R", "chord", 2.0, 0.25, 72), ("R", "chord", 3.0, 0.25, 66),
+                    ("R", "chord", 3.75, 0.25, 68),
+                ),
+            ),
+            "highlife with a Caribbean lilt in 4/4: a bouncing root-fifth bass with the chords skipping on the off-beats, a different answer every second bar",
+        ),
         "flow68": (
             (6, 8),
             (

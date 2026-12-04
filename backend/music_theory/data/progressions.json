@@ -8069,6 +8069,128 @@
       "lesson": "three-chord-songs"
     },
     {
+      "id": "praise_i_v_iv_i",
+      "name": "I–V–IV–I (praise vamp)",
+      "mode": "major",
+      "difficulty": "intermediate",
+      "styles": [
+        "gospel",
+        "worship",
+        "vamp"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "The simplest praise vamp: the home chord, the dominant, the subdominant and home again, one chord a bar. The groove, not the harmony, does the work, because both hands play just before each beat.",
+      "practice": "Play the four chords with the praise vamp at about 141, both hands hitting on the 'a' of each beat and on beat 4. Change chord on beat 1 of each bar.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7",
+          "beats": 4
+        },
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj7",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        }
+      ],
+      "category": "vamp",
+      "lesson": "naija-vamping-praise-anticipation"
+    },
+    {
+      "id": "salsa_i_iv_v_iv",
+      "name": "I–IV–V–IV (salsa vamp)",
+      "mode": "major",
+      "difficulty": "intermediate",
+      "styles": [
+        "latin",
+        "salsa",
+        "vamp"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "A classic four-chord salsa loop. The tumbao bass lands before each chord and the piano guajeo breaks the chord into syncopated eighths.",
+      "practice": "Play the loop with the salsa vamp at about 100. Learn the bass alone, then add the guajeo, then play each chord for two bars to feel the whole cycle.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7",
+          "beats": 4
+        },
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj7",
+          "beats": 4
+        }
+      ],
+      "category": "vamp",
+      "lesson": "vamping-salsa-tumbao-and-guajeo"
+    },
+    {
+      "id": "caribbean_highlife_i_iv_v_i",
+      "name": "I–IV–V–I (Caribbean highlife)",
+      "mode": "major",
+      "difficulty": "intermediate",
+      "styles": [
+        "vamp",
+        "pop"
+      ],
+      "time_signature": [
+        4,
+        4
+      ],
+      "explanation": "Highlife's three main chords with a bouncing bass and chords that skip on the off-beats, a lighter, lilting feel in 4/4.",
+      "practice": "Play the loop with the highlife lilt vamp at about 108. Keep the bass bouncing between the root and fifth, and let the chords answer on the off-beats.",
+      "chords": [
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        },
+        {
+          "triads": "IV",
+          "sevenths": "IVmaj7",
+          "beats": 4
+        },
+        {
+          "triads": "V",
+          "sevenths": "V7",
+          "beats": 4
+        },
+        {
+          "triads": "I",
+          "sevenths": "Imaj7",
+          "beats": 4
+        }
+      ],
+      "category": "vamp",
+      "lesson": "naija-vamping-highlife-caribbean-lilt"
+    },
+    {
       "id": "ballad_i_v6_vi7_iv",
       "name": "Iadd9–V6–vi7–IVmaj7 (ballad)",
       "mode": "major",

@@ -22585,6 +22585,412 @@
       ]
     },
     {
+      "id": "naija-vamping-praise-anticipation",
+      "title": "Vamping: the Nigerian praise anticipation groove",
+      "level": "advanced",
+      "summary": "Vamp a Nigerian praise groove over I, V, IV where both hands hit just before every beat and leave the beat itself empty.",
+      "objectives": [
+        "Play both hands on the 'a' of each beat, the sixteenth note just before it, instead of on the beat.",
+        "Land on beat 4 and add light notes on the 'e' of 2 and 3 to keep the groove moving.",
+        "Change chord on beat 1 of the bar while the beat itself stays silent."
+      ],
+      "prerequisites": [
+        "naija-vamping-praise-shout-and-stop-time",
+        "vamping-in-styles"
+      ],
+      "sections": [
+        {
+          "heading": "The anticipation",
+          "body": [
+            "In this praise groove the hands do not play on beats 1, 2 and 3. They play a sixteenth note early, on the 'a' before each beat, and once on beat 4 itself. The bass and the right hand hit together, so the groove sounds like one push.",
+            "Count in sixteenths: 1 e & a, 2 e & a, 3 e & a, 4 e & a. Tap your foot on the beat and play only on the 'a' and on 4. The chord changes on beat 1 of each bar, but you play it a sixteenth early."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "G",
+                "F",
+                "C"
+              ],
+              "caption": "The praise vamp on I, V, IV, I: both hands anticipate each beat and leave the beat empty.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "naija_praise",
+              "tempo": 141,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Light notes in between",
+          "body": [
+            "Besides the 'a' of each beat, play a soft note on the 'e' of 2 and of 3. These are quieter than the hits on the 'a', and they keep the groove from sounding like four stabs.",
+            "Every second bar the bass answers with the fifth instead of the octave. The rhythm does not change, only the notes."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C",
+                "G",
+                "G",
+                "F",
+                "F",
+                "C",
+                "C"
+              ],
+              "caption": "Two bars on each chord so you hear the bass change its answer in the second bar.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "naija_praise",
+              "tempo": 141,
+              "lead": true
+            }
+          ]
+        },
+        {
+          "heading": "The same groove in G",
+          "body": [
+            "Move the whole pattern to another key and keep the rhythm exactly the same. Only the chord names change."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "D",
+                "C",
+                "G"
+              ],
+              "caption": "The same groove on I, V, IV, I in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "naija_praise",
+              "tempo": 141,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Open it up with sevenths and ninths",
+          "body": [
+            "Once the rhythm is steady, add a major seventh or ninth to the I and IV chords and a seventh to the V. Keep the top note smooth between chords, and play the extra notes softly so the groove stays clear."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Cmaj9",
+                "G7",
+                "Fmaj9",
+                "Cmaj9"
+              ],
+              "caption": "The praise vamp with ninths: the same rhythm, richer chords.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "naija_praise",
+              "tempo": 141,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "praise_i_v_iv_i",
+      "tags": [
+        "vamping",
+        "praise",
+        "naija",
+        "anticipation",
+        "sixteenth-notes"
+      ]
+    },
+    {
+      "id": "vamping-salsa-tumbao-and-guajeo",
+      "title": "Vamping: the salsa tumbao and guajeo",
+      "level": "advanced",
+      "summary": "Vamp a salsa groove: a tumbao bass that lands before the beat and a piano guajeo of broken chord tones in syncopated eighths.",
+      "objectives": [
+        "Play the tumbao bass on the 'and' of 2 and on beat 4.",
+        "Play the guajeo as broken chord tones in syncopated eighths.",
+        "Keep the two hands locked over a two-bar cycle."
+      ],
+      "prerequisites": [
+        "latin-bossa-and-montuno",
+        "vamping-in-styles"
+      ],
+      "sections": [
+        {
+          "heading": "The tumbao",
+          "body": [
+            "The tumbao bass leaves beat 1 empty. It plays on the 'and' of 2 and again on beat 4, so the bass always lands just before the next chord, and every second bar it adds a short note leading into the next bar.",
+            "Practise the bass alone first. Count 1 and 2 and 3 and 4 and, and play on the second 'and' and on 4."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G",
+                "F"
+              ],
+              "caption": "The salsa vamp on I, IV, V, IV: a tumbao bass under a broken-chord guajeo.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "salsa",
+              "tempo": 100,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "The guajeo",
+          "body": [
+            "The right hand does not play block chords. It breaks the chord into three notes and plays them in syncopated eighths, accenting the notes that line up with the bass. In the second bar the same notes are turned round."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "Am",
+                "Dm",
+                "E7",
+                "Am"
+              ],
+              "caption": "The same groove in a minor key on i, iv, V7, i.",
+              "octave": 4,
+              "key": "A minor",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "salsa",
+              "tempo": 104,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Hear the two-bar cycle",
+          "body": [
+            "The guajeo and the bass change every second bar, so play each chord for two bars to hear the whole pattern."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C",
+                "F",
+                "F",
+                "G",
+                "G",
+                "F",
+                "F"
+              ],
+              "caption": "Two bars on each chord so you hear both halves of the cycle.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "salsa",
+              "tempo": 100,
+              "lead": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "salsa_i_iv_v_iv",
+      "tags": [
+        "vamping",
+        "salsa",
+        "latin",
+        "tumbao",
+        "guajeo"
+      ]
+    },
+    {
+      "id": "naija-vamping-highlife-caribbean-lilt",
+      "title": "Vamping: highlife with a Caribbean lilt",
+      "level": "advanced",
+      "summary": "Vamp a highlife groove in 4/4 with a Caribbean lilt: a bouncing bass and chords that skip on the off-beats.",
+      "objectives": [
+        "Play the bouncing root and fifth bass.",
+        "Skip the chords on the off-beats so they answer the bass.",
+        "Change the second bar so the groove keeps moving."
+      ],
+      "prerequisites": [
+        "naija-highlife-basics-i-iv-v",
+        "naija-vamping-highlife-bounce"
+      ],
+      "sections": [
+        {
+          "heading": "The lilt",
+          "body": [
+            "This highlife is lighter and more bouncy than the standard bounce. The bass moves between the root and the fifth, and the chords skip on the off-beats, including the sixteenth after the 'and' of 2, which gives the groove its lilt."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "F",
+                "G",
+                "C"
+              ],
+              "caption": "The highlife lilt on I, IV, V, I: a bouncing bass with chords skipping on the off-beats.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "highlife_carib",
+              "tempo": 108,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        },
+        {
+          "heading": "Answer in the second bar",
+          "body": [
+            "In the second bar the bass jumps to the octave and the chords move to the 'and' of 3 and the last sixteenth. Play each chord for two bars to hear both answers."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "C",
+                "C",
+                "F",
+                "F",
+                "G",
+                "G",
+                "C",
+                "C"
+              ],
+              "caption": "Two bars on each chord so you hear both answers.",
+              "octave": 4,
+              "key": "C major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "highlife_carib",
+              "tempo": 108,
+              "lead": true
+            }
+          ]
+        },
+        {
+          "heading": "Try it in G",
+          "body": [
+            "Keep the rhythm and move the chords."
+          ],
+          "examples": [
+            {
+              "type": "sequence",
+              "chords": [
+                "G",
+                "C",
+                "D",
+                "G"
+              ],
+              "caption": "The same groove in G.",
+              "octave": 4,
+              "key": "G major",
+              "time_signature": [
+                4,
+                4
+              ],
+              "vamp": "highlife_carib",
+              "tempo": 108,
+              "lead": true,
+              "loop": true
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "kind": "progression_build",
+          "difficulty": "advanced",
+          "goal": 3
+        },
+        {
+          "kind": "roman_numeral",
+          "difficulty": "advanced",
+          "goal": 3
+        }
+      ],
+      "revision": 1,
+      "movement_template": "caribbean_highlife_i_iv_v_i",
+      "tags": [
+        "vamping",
+        "highlife",
+        "caribbean",
+        "naija",
+        "bounce"
+      ]
+    },
+    {
       "id": "neo-soul-rhodes-loop-in-f-minor",
       "title": "Neo-soul Rhodes loop in F minor: VI, iv, V and a major ending",
       "level": "advanced",

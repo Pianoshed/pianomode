@@ -34,9 +34,9 @@ DATA = Path(__file__).resolve().parent.parent / "music_theory" / "data" / "lesso
 # (vamp, tempo) by level for 4/4; gentler figures first for beginners.
 FOUR_FOUR = {
     "beginner": [("pulse", 84), ("root_octave", 80), ("laidback", 76), ("bossa", 92), ("pad", 72)],
-    "intermediate": [("drive", 104), ("bossa", 96), ("funk", 100), ("praise", 92), ("highlife", 108), ("laidback", 80)],
-    "advanced": [("funk", 104), ("montuno", 100), ("afrobeats", 102), ("amapiano", 110), ("highlife", 112), ("drive", 108)],
-    "expert": [("montuno", 108), ("afrobeat_fela", 104), ("amapiano", 112), ("funk", 98), ("shout", 112), ("afrobeats", 100)],
+    "intermediate": [("drive", 104), ("bossa", 96), ("funk", 100), ("praise", 92), ("highlife", 108), ("highlife_carib", 108), ("laidback", 80)],
+    "advanced": [("funk", 104), ("montuno", 100), ("afrobeats", 102), ("amapiano", 110), ("highlife", 112), ("salsa", 100), ("drive", 108)],
+    "expert": [("montuno", 108), ("afrobeat_fela", 104), ("amapiano", 112), ("funk", 98), ("shout", 112), ("salsa", 104), ("afrobeats", 100)],
 }
 SIX_EIGHT = [("rolling", 66), ("lift68", 60)]
 TWELVE_EIGHT = [("shuffle", 58), ("juju", 62), ("rolling12", 54)]
