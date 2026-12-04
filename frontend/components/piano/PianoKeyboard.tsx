@@ -1,7 +1,7 @@
 "use client";
 
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { type ViewSpan, chooseView, octaveView } from "@/lib/piano/fit";
+import { type ViewSpan, chooseView, fitToLit, octaveView } from "@/lib/piano/fit";
 import type { Guides, Hand } from "@/lib/movements/guides";
 import { keyFor } from "@/lib/piano/keys";
 import type { Mark, Overlay } from "@/lib/piano/highlight";
@@ -87,10 +87,22 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const view = useMemo(
-    () => (minOctaves && boxWidth > 0 && boxWidth < 700 ? octaveView(boxWidth, span ?? centreOn, minOctaves) : chooseView(boxWidth, preferred, span)),
-    [boxWidth, preferred, span, centreOn, minOctaves],
-  );
+  // The notes that are lit right now (both hands). The window is built so these are never cut off.
+  const marksNow = overlay?.marks;
+  const nextNow = guides?.next;
+  const litLow = useMemo(() => {
+    const all = [...(marksNow?.keys() ?? []), ...(nextNow ?? []).map((n) => n.midi)];
+    return all.length ? Math.min(...all) : undefined;
+  }, [marksNow, nextNow]);
+  const litHigh = useMemo(() => {
+    const all = [...(marksNow?.keys() ?? []), ...(nextNow ?? []).map((n) => n.midi)];
+    return all.length ? Math.max(...all) : undefined;
+  }, [marksNow, nextNow]);
+  const lit = useMemo<ViewSpan | null>(() => (litLow !== undefined && litHigh !== undefined ? { low: litLow, high: litHigh } : null), [litLow, litHigh]);
+  const view = useMemo(() => {
+    if (minOctaves && boxWidth > 0 && boxWidth < 700) return octaveView(boxWidth, span ?? centreOn ?? lit, minOctaves);
+    return fitToLit(chooseView(boxWidth, preferred, span), boxWidth, lit);
+  }, [boxWidth, preferred, span, centreOn, minOctaves, lit]);
   const keyWidth = view.keyWidth;
   const fitted = view.mode === "free" && boxWidth > 0 && boxWidth < 700;
   const windowed = view.mode !== "free";
@@ -117,13 +129,34 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
       el.scrollLeft = Math.max(0, startKey * keyWidth - (el.clientWidth - whitesShown * keyWidth) / 2);
       return;
     }
-    const lo = focusLow === undefined ? undefined : keyFor(focusLow);
-    const hi = focusHigh === undefined ? undefined : keyFor(focusHigh);
+    // Follow the chord, and make sure every lit note (both hands) is inside the window.
+    const low = Math.min(focusLow ?? litLow ?? 60, litLow ?? focusLow ?? 60);
+    const high = Math.max(focusHigh ?? litHigh ?? 60, litHigh ?? focusHigh ?? 60);
+    const lo = keyFor(low);
+    const hi = keyFor(high);
     if (!lo || !hi) return;
     const centre = ((lo.x + hi.x + hi.width) / 2) * keyWidth;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: Math.max(0, centre - el.clientWidth / 2), behavior: reduce ? "auto" : "smooth" });
-  }, [view.mode, keyWidth, startKey, whitesShown, focusLow, focusHigh]);
+  }, [view.mode, keyWidth, startKey, whitesShown, focusLow, focusHigh, litLow, litHigh]);
+
+  // At the chosen key size the lit notes can be off-screen: bring them into view (free mode only;
+  // the other two modes place the window themselves).
+  useEffect(() => {
+    const el = localScroll.current;
+    if (!el || view.mode !== "free" || litLow === undefined || litHigh === undefined) return;
+    const lo = keyFor(litLow);
+    const hi = keyFor(litHigh);
+    if (!lo || !hi) return;
+    const left = lo.x * keyWidth;
+    const right = (hi.x + hi.width) * keyWidth;
+    const margin = keyWidth * 1.5;
+    if (left - margin >= el.scrollLeft && right + margin <= el.scrollLeft + el.clientWidth) return;
+    const wide = right - left + margin * 2 > el.clientWidth;
+    const target = wide ? left - margin : (left + right) / 2 - el.clientWidth / 2;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: Math.max(0, target), behavior: reduce ? "auto" : "smooth" });
+  }, [view.mode, keyWidth, litLow, litHigh]);
 
   // Guides by key: a fading trail where a hand was, a ring where it goes next.
   const guideAt = useMemo(() => {

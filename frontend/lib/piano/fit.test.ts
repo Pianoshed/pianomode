@@ -26,7 +26,7 @@ describe("fitting the keys to the screen", () => {
   });
 });
 
-import { chooseView, whiteSpan } from "./fit";
+import { chooseView, fitToLit, whiteSpan } from "./fit";
 
 describe("a window onto the keyboard", () => {
   it("counts the white keys a span covers", () => {
@@ -69,5 +69,27 @@ describe("three octaves on a phone", () => {
     const wide = octaveView(360, { low: 28, high: 100 });
     if (wide.mode === "span") expect(wide.whites).toBeGreaterThan(21);
     expect(octaveView(360, null).mode).toBe("span");
+  });
+});
+
+describe("keeping every lit note on screen", () => {
+  it("narrows the keys when the lit notes are wider than the box", () => {
+    const free = chooseView(900, 38, null); // 38px keys: 23 white keys visible
+    const v = fitToLit(free, 900, { low: 36, high: 84 }); // C2 to C6: 29 white keys + padding
+    expect(v.mode).toBe("free");
+    expect(v.keyWidth).toBeLessThan(38);
+    expect(v.keyWidth * (whiteSpan({ low: 36, high: 84 }).whites + 2)).toBeLessThanOrEqual(900);
+  });
+  it("leaves the chosen size alone when the lit notes already fit", () => {
+    const free = chooseView(1200, 38, null);
+    expect(fitToLit(free, 1200, { low: 48, high: 72 })).toEqual(free);
+  });
+  it("never shrinks below the smallest readable key", () => {
+    expect(fitToLit({ mode: "free", keyWidth: 38 }, 300, { low: 21, high: 108 }).keyWidth).toBeGreaterThanOrEqual(22);
+  });
+  it("on a mid-size screen the follow window shows more than twelve keys", () => {
+    const v = chooseView(640, 38, { low: 24, high: 96 });
+    expect(v.mode).toBe("follow");
+    expect(v.keyWidth).toBeLessThan(640 / 12);
   });
 });

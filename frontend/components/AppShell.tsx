@@ -45,7 +45,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="min-w-0">
         <MobileBar sections={sections} userName={user.name} subscribe={subscribe} />
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 sm:py-10">
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
           {user.twoFactorSetupNeeded ? (
             <div className="mb-6">
               <Notice tone="error">

@@ -297,7 +297,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
   };
 
   return (
-    <figure className="my-4 rounded-xl border border-line bg-surface p-3" aria-label={example.caption}>
+    <figure className="my-6 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-label={example.caption}>
       <PianoKeyboard
         keyWidth={prefs.keyWidth}
         onFit={setFitW}
@@ -310,7 +310,7 @@ export function ExamplePlayer({ example }: { example: Example }) {
         onKeyDown={(n, v) => keyDown(n, v, "pointer")}
         onKeyUp={(n) => keyUp(n, "pointer")}
       />
-      <figcaption className="mt-3 text-sm">{prettyNote(example.caption)}</figcaption>
+      <figcaption className="mt-4 text-sm leading-relaxed">{prettyNote(example.caption)}</figcaption>
       {meter && feel ? (
         <div className="mt-3 space-y-3 rounded-lg bg-surface-2 p-3">
           <MeterStrip

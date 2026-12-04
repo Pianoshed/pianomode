@@ -27,7 +27,7 @@ import { keyFor } from "./keys";
 
 export type ViewSpan = { low: number; high: number };
 /** Keys narrower than this are too small to play or read, so we follow the music instead. */
-export const MIN_SPAN_KEY = 26;
+export const MIN_SPAN_KEY = 20;
 export const MAX_SPAN_KEY = 84;
 
 /** The white keys a span covers: where the first one starts (in white-key widths) and how many. */
@@ -73,6 +73,18 @@ export function chooseView(boxWidth: number, preferred: number, span: ViewSpan |
   const start = Math.max(0, Math.min(52 - whites, base.start - Math.floor((whites - base.whites) / 2)));
   const all = boxWidth / whites;
   if (all >= MIN_SPAN_KEY) return { mode: "span", keyWidth: Math.min(MAX_SPAN_KEY, Math.floor(all * 100) / 100), start, whites };
-  const window = boxWidth < NARROW_BELOW ? 9 : 12;
+  // Too wide to show at once. A phone follows a small window; anything wider shows as many keys as
+  // still read well (never fewer than 12), so both hands of one chord stay on screen together.
+  const window = boxWidth < NARROW_BELOW ? 9 : Math.max(12, Math.min(whites, Math.floor(boxWidth / MIN_SPAN_KEY)));
   return { mode: "follow", keyWidth: Math.max(KEY_WIDTH_MIN, Math.floor((boxWidth / window) * 100) / 100) };
+}
+
+/** Never let the notes that are lit run off the edge. When the keys are drawn at the chosen size and
+ *  the lit notes (both hands) are wider than the box, make the keys narrower so they all fit at once.
+ *  Only the key size changes; the mode stays "free" so the keyboard can still be swiped. */
+export function fitToLit(view: View, boxWidth: number, lit: ViewSpan | null | undefined, pad = 1): View {
+  if (view.mode !== "free" || !lit || !(boxWidth > 0)) return view;
+  const need = whiteSpan(lit).whites + pad * 2;
+  if (need * view.keyWidth <= boxWidth) return view;
+  return { mode: "free", keyWidth: Math.max(KEY_WIDTH_MIN, Math.floor((boxWidth / need) * 100) / 100) };
 }
