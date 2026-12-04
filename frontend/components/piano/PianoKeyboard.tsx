@@ -1,7 +1,6 @@
 "use client";
 
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { HandIcon } from "@/components/ui/HandIcon";
 import { type ViewSpan, chooseView, octaveView } from "@/lib/piano/fit";
 import type { Guides, Hand } from "@/lib/movements/guides";
 import { keyFor } from "@/lib/piano/keys";
@@ -227,6 +226,9 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
     const mark = marks?.get(k.midi);
     const pressed = held.has(k.midi);
     const label = noteLabel(k.midi, { ...labels, spelling });
+    // Lesson keys and two-hand voicings are drawn the plain way: filled in, with the note's name.
+    const simple = mark !== undefined && (overlay?.simple === true || mark.hand !== undefined);
+    const noteText = noteLabel(k.midi, { ...labels, mode: "names", spelling });
     const w = k.width * keyWidth;
     const h = k.black ? height * BLACK_HEIGHT : height;
     const dotSize = k.black ? Math.max(Math.min(10, w - 1), Math.min(20, w - 4)) : Math.max(Math.min(12, w - 1), Math.min(24, w - 8));
@@ -247,11 +249,12 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
         style={{ left: k.x * keyWidth, width: w, height: h, zIndex: k.black ? 2 : 1, filter: pressed ? (k.black ? "brightness(2.2)" : "brightness(0.86)") : undefined, transform: pressed ? "translateY(1px)" : undefined, transition: "filter 90ms ease-out, transform 90ms ease-out" }}
         className={`absolute top-0 select-none ${base} focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent`}
       >
-        {mark?.hand ? (
-          <>
-            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-b-[inherit]" style={{ background: `linear-gradient(to top, ${handAlpha(mark.hand, k.black ? 0.75 : 0.5)}, ${handAlpha(mark.hand, 0.12)} 75%, transparent)` }} />
-            <span aria-hidden className={`absolute inset-x-0 top-0 h-2.5 ${mark.hand === "L" ? "bg-hand-left" : "bg-hand-right"}`} />
-          </>
+        {simple && mark ? (
+          <span
+            aria-hidden
+            style={{ opacity: k.black ? 1 : 0.92 }}
+            className={`ks-pop pointer-events-none absolute inset-0 rounded-b-[inherit] ${mark.hand === "L" ? "bg-hand-left" : mark.hand === "R" ? "bg-hand-right" : "bg-dot"}`}
+          />
         ) : null}
         {!mark && guideAt.get(k.midi)?.prev ? (
           <span
@@ -267,25 +270,27 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
             style={{ width: dotSize, height: dotSize, borderColor: handColour(guideAt.get(k.midi)!.next!), opacity: 0.9 }}
           />
         ) : null}
-        {mark?.hand && w >= 14 ? (
-          <span
-            aria-hidden
-            style={{ color: `rgb(var(--${mark.hand === "L" ? "c-left" : "c-right"}))`, borderColor: `rgb(var(--${mark.hand === "L" ? "c-left" : "c-right"}))` }}
-            className={`ks-pop pointer-events-none absolute left-1/2 top-3.5 flex ${w >= 30 ? "h-6 w-6" : "h-[18px] w-[18px]"} -translate-x-1/2 items-center justify-center rounded-full border-[1.5px] bg-key-white shadow-sm`}
-          >
-            <HandIcon side={mark.hand} className={w >= 30 ? "h-4 w-4" : "h-3 w-3"} />
-          </span>
-        ) : null}
-        <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-col items-center gap-1">
-          {k.black && label ? <span className="text-[10px] font-semibold leading-none">{label}</span> : null}
-          {mark ? <Dot mark={mark} size={dotSize} bass={mark.bass === true} /> : null}
-          {!k.black && label ? <span className="text-[11px] font-semibold leading-none">{label}</span> : null}
-        </div>
+        {simple && mark ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex justify-center">
+            {w >= 14 ? (
+              // One clear label: the note's name. The root is the dark one.
+              <span className={`rounded-md px-1 py-0.5 ${w >= 30 ? "text-xs" : "text-[10px]"} font-bold leading-none shadow-sm ${mark.role === "root" ? "bg-key-ink text-key-white" : "bg-key-white text-key-ink"}`}>
+                {noteText || mark.label}
+              </span>
+            ) : null}
+          </div>
+        ) : (
+          <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-col items-center gap-1">
+            {k.black && label ? <span className="text-[10px] font-semibold leading-none">{label}</span> : null}
+            {mark ? <Dot mark={mark} size={dotSize} bass={mark.bass === true} /> : null}
+            {!k.black && label ? <span className="text-[11px] font-semibold leading-none">{label}</span> : null}
+          </div>
+        )}
       </div>
     );
   };
 
-  return (
+  const strip = (
     <div
       ref={setScroll}
       // Octave stops: a swipe settles with a C at the left edge. Scrolling past the end does not
@@ -349,6 +354,26 @@ export function PianoKeyboard({ keyWidth: preferred, held, overlay, labels, scro
       >
         {rendered.map(renderKey)}
       </div>
+    </div>
+  );
+
+  // A short key under the keys, only when the colours need explaining.
+  const shown = marks ? [...marks.values()] : [];
+  const hasLeft = shown.some((m) => m.hand === "L");
+  const hasRight = shown.some((m) => m.hand === "R");
+  const hasRoot = shown.some((m) => m.role === "root");
+  const showLegend = shown.length > 0 && (overlay?.simple === true || hasLeft || hasRight);
+  return (
+    <div>
+      {strip}
+      {showLegend ? (
+        <p aria-hidden className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+          {hasLeft ? <span className="inline-flex items-center gap-1.5"><span className="inline-block size-3 rounded-sm bg-hand-left" />Left hand</span> : null}
+          {hasRight ? <span className="inline-flex items-center gap-1.5"><span className="inline-block size-3 rounded-sm bg-hand-right" />Right hand</span> : null}
+          {!hasLeft && !hasRight ? <span className="inline-flex items-center gap-1.5"><span className="inline-block size-3 rounded-sm bg-dot" />Keys to press</span> : null}
+          {hasRoot ? <span className="inline-flex items-center gap-1.5"><span className="rounded bg-key-ink px-1 py-0.5 text-[10px] font-bold leading-none text-key-white">C</span>Root: the note the chord is named after</span> : null}
+        </p>
+      ) : null}
     </div>
   );
 }

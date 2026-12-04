@@ -394,6 +394,50 @@ def describe(style: str) -> str:
     return VAMPS[style][2]
 
 
+BASS_FLOOR: Final = 36  # no comping bass below C2: lower than that only rumbles on most speakers
+
+# How far above the root each colour tone sits, best first: the 13th and 9th say most about a
+# chord and sound cleanest, the natural 11th and the flat 9th clash the soonest.
+_TENSION_ORDER: Final = (9, 2, 6, 8, 3, 1, 5)
+
+
+def lift_bass(left: Sequence[int]) -> tuple[int, ...]:
+    """The left hand an octave up when its lowest note is below `BASS_FLOOR`, all notes together so
+    the intervals between them stay."""
+    return tuple(m + 12 for m in left) if left and min(left) < BASS_FLOOR else tuple(left)
+
+
+def thin_extensions(root: int, right: Sequence[int]) -> tuple[int, ...]:
+    """The right hand for a groove: with two or more colour tones (9th, 11th, 13th, altered notes)
+    on top of the chord, keep the lowest note and the single best colour tone. The plain fifth goes too.
+
+    A pianist comping a C13 over a groove plays the third and the 13th and leaves the rest: stabbing
+    the 9th, the 11th and the 13th together every beat sounds like a cluster. Chords with one colour
+    tone or none (triads, sevenths, a lone 9th) are left exactly as they are.
+    """
+    notes = sorted(right)
+    steps = {m: (m - root) % 12 for m in notes}
+    if not any(s in (3, 4) for s in steps.values()):
+        return tuple(notes)  # no third (a sus chord, or the third is in the other hand): leave it
+    major_third = any(s == 4 for s in steps.values())
+    fifth = any(s == 7 for s in steps.values())
+
+    def is_tension(s: int) -> bool:
+        if s in (1, 2, 5, 6, 9):
+            return True
+        # 3 is a flat third unless the chord also has a major third; 8 is a sharp 5 unless there is a 5.
+        return (s == 3 and major_third) or (s == 8 and fifth)
+
+    tensions = [m for m in notes if is_tension(steps[m])]
+    if len(tensions) < 2:
+        return tuple(notes)
+    best = min(tensions, key=lambda m: _TENSION_ORDER.index(steps[m]) if steps[m] in _TENSION_ORDER else 99)
+    # Keep every chord note that defines the chord (root, third, seventh) but not the plain fifth,
+    # which says nothing; add the one colour tone.
+    guide = [m for m in notes if m not in tensions and steps[m] != 7]
+    return tuple(sorted({*guide, best}))
+
+
 RH_LOW: Final = 55  # lowest note the right hand is led to (G3)
 RH_HIGH: Final = 81  # highest (A5)
 

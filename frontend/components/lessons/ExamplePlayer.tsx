@@ -2,13 +2,12 @@
 
 import { Check, Hand, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ExampleRoll } from "@/components/lessons/ExampleRoll";
 import { MeterStrip } from "@/components/movements/MeterStrip";
 import { PianoKeyboard } from "@/components/piano/PianoKeyboard";
 import { prettyNote } from "@/components/piano/shared";
 import { buttonStyles } from "@/components/ui/button";
 import type { Example } from "@/lib/lessons/api";
-import { barOfItem, centreOfItem, eventsFor, exampleBeats, exampleRun, hasRoll, itemAtBeat, meterOf, overlayAtBeat, overlayForItem } from "@/lib/lessons/lesson";
+import { barOfItem, centreOfItem, eventsFor, exampleBeats, exampleRun, itemAtBeat, meterOf, overlayAtBeat, overlayForItem } from "@/lib/lessons/lesson";
 import { countInPulseAt, pulsesOf } from "@/lib/movements/count";
 import { feelOf, feltTempoText, positionAt } from "@/lib/movements/meter";
 import { type SoundStyle, beatSeconds } from "@/lib/movements/playback";
@@ -311,7 +310,6 @@ export function ExamplePlayer({ example }: { example: Example }) {
         onKeyDown={(n, v) => keyDown(n, v, "pointer")}
         onKeyUp={(n) => keyUp(n, "pointer")}
       />
-      {hasRoll(example) ? <ExampleRoll example={example} activeItem={index} playhead={grooveBeat} /> : null}
       <figcaption className="mt-3 text-sm">{prettyNote(example.caption)}</figcaption>
       {meter && feel ? (
         <div className="mt-3 space-y-3 rounded-lg bg-surface-2 p-3">

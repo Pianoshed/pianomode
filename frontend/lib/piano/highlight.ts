@@ -21,6 +21,9 @@ export type Overlay = {
   marks: MarkMap;
   /** Note spellings by pitch class, so key labels agree with the chord or scale shown. */
   spelling: Readonly<Record<number, string>>;
+  /** Draw pressed keys the plain way for everyday learners: the key itself filled in, the note name
+   *  on it, nothing else. Without it (the chord and scale tools) each key also carries its interval. */
+  simple?: boolean;
 };
 
 const LETTER_PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

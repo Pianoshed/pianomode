@@ -62,6 +62,38 @@ describe("PianoKeyboard (server render)", () => {
     expect(html).toContain("right hand");
   });
 
+  it("draws a pressed key the plain way: the key filled in, its note name on it, and a short key", () => {
+    const overlay: Overlay = {
+      source: "chord",
+      title: "C13",
+      simple: true,
+      marks: new Map([
+        [48, { role: "root" as const, label: "C", hand: "L" as const, bass: true }],
+        [64, { role: "tone" as const, label: "E", hand: "R" as const }],
+      ]),
+      spelling: { 0: "C", 4: "E" },
+    };
+    const html = render(overlay);
+    expect(html).toContain("Left hand");
+    expect(html).toContain("Right hand");
+    expect(html).toContain("Root: the note the chord is named after");
+    // One name on a lit key, not a name plus an interval dot plus a hand icon.
+    expect(html).not.toContain("border-dashed");
+    expect(html).not.toContain("ks-pop pointer-events-none absolute left-1/2 top-3.5");
+  });
+
+  it("explains a one-hand lesson chord with a single swatch, without hand colours", () => {
+    const overlay: Overlay = { source: "chord", title: "C", simple: true, marks: new Map([[60, { role: "root" as const, label: "C" }], [64, { role: "tone" as const, label: "E" }]]), spelling: {} };
+    const html = render(overlay);
+    expect(html).toContain("Keys to press");
+    expect(html).not.toContain("Left hand");
+  });
+
+  it("shows no key for the chord and scale tools, which keep their interval dots", () => {
+    const overlay: Overlay = { source: "chord", title: "C", marks: new Map([[60, { role: "root" as const, label: "R" }]]), spelling: {} };
+    expect(render(overlay)).not.toContain("Keys to press");
+  });
+
   it("reports pressed keys to assistive technology", () => {
     const html = render(null, [60]);
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);

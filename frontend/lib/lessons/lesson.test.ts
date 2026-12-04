@@ -158,8 +158,8 @@ describe("examples in a time signature", () => {
   it("plays the comping pattern in feel style and the held chords in block style", () => {
     const feel = exampleRun(example, 60, { countIn: false, style: "feel" })!;
     expect(feel.notes).toEqual([
-      { midi: 48, startSeconds: 0, durationSeconds: 1 },
-      { midi: 60, startSeconds: 1, durationSeconds: 1 },
+      { midi: 48, startSeconds: 0, durationSeconds: 1, velocity: 78 },
+      { midi: 60, startSeconds: 1, durationSeconds: 1, velocity: 62 }, // each note keeps its own strength
     ]);
     const block = exampleRun(example, 60, { countIn: false, style: "block" })!;
     expect(block.notes).toHaveLength(6);
@@ -183,7 +183,7 @@ describe("examples in a time signature", () => {
   });
 });
 
-import { handsOf, hasRoll, rollNotes } from "./lesson";
+import { handsOf, rollNotes } from "./lesson";
 
 describe("two hands in an example", () => {
   // C13 voiced for two hands: root and 7th low, 3rd and colour notes wide on top.
@@ -224,13 +224,6 @@ describe("two hands in an example", () => {
       play: [{ notes: [48], start: 0, duration: 4, item: 0 }],
     });
     expect(notes).toEqual([{ midi: 70, start: 1, length: 1, hand: "L", item: 2 }]);
-  });
-  it("shows a roll for clips, grooves and two-hand chords, but not a plain chord", () => {
-    const plain = { label: "C", notes: [], midi: [60], detail: null };
-    expect(hasRoll({ type: "chord", comping: [], items: [plain] })).toBe(false);
-    expect(hasRoll({ type: "midi", comping: [], items: [plain] })).toBe(true);
-    expect(hasRoll({ type: "sequence", comping: [{ midi: 48, hand: "L", start_beat: 0, duration_beats: 1, chord_index: 0, velocity: 78 }], items: [plain] })).toBe(true);
-    expect(hasRoll({ type: "sequence", comping: [], items: [c13] })).toBe(true);
   });
 });
 

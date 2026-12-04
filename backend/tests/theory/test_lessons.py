@@ -101,6 +101,8 @@ def test_every_lesson_is_reachable_from_a_starting_lesson():
 def test_authored_data_contains_no_notes():
     """Notes come from the engine; the data only names chords, scales and intervals."""
     for _lesson_id, ex in all_examples():
+        if ex.type == "midi":
+            continue  # the one exception: an uploaded MIDI clip holds its own notes (lessons.py)
         assert "notes" not in ex.data and "midi" not in ex.data
 
 
@@ -193,8 +195,10 @@ def test_roman_numerals_in_the_lessons_are_the_engines_own():
 def test_tritone_substitute_shares_the_third_and_seventh_of_the_dominant():
     plain, sub = (example("substitution", i).items[1] for i in (0, 1))
     assert (plain.label, sub.label) == ("G7", "Db7")
-    third_and_seventh = lambda it: {m % 12 for m in it.midi[1::2]}  # noqa: E731
-    assert third_and_seventh(plain) == third_and_seventh(sub) == {11, 5}  # B and F
+    # The notes are voiced for two hands (bass and seventh low, colour on top), so look at which
+    # pitch classes sound rather than at their order.
+    pitch_classes = lambda it: {m % 12 for m in it.midi}  # noqa: E731
+    assert {11, 5} <= pitch_classes(plain) and {11, 5} <= pitch_classes(sub)  # B and F in both
 
 
 def test_extension_examples():

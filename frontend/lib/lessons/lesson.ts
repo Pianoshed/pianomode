@@ -76,7 +76,7 @@ export function overlayForItem(example: Pick<Example, "type" | "items">, index: 
     });
     if (name && spelling[pc] === undefined) spelling[pc] = name;
   });
-  return { source: "chord", title: item.label, marks, spelling };
+  return { source: "chord", title: item.label, marks, spelling, simple: true };
 }
 
 /** The example's playback in the form the audio engine takes. */
@@ -108,7 +108,7 @@ export function barOfItem(example: Pick<Example, "play">, item: number): number 
   return step?.bar ?? null;
 }
 
-export type TimedNote = { midi: number; startSeconds: number; durationSeconds: number };
+export type TimedNote = { midi: number; startSeconds: number; durationSeconds: number; velocity?: number };
 export type ExampleRun = {
   clicks: Click[]; // seconds from the start of the run, the count-in first
   notes: TimedNote[]; // seconds from the first beat of the music (after the count-in)
@@ -144,7 +144,8 @@ export function exampleRun(
   for (let k = 0; k < passes; k++) {
     const offset = k * meter.total_beats;
     if (comp.length) {
-      for (const e of comp) notes.push({ midi: e.midi, startSeconds: (offset + e.start_beat) * spb, durationSeconds: e.duration_beats * spb });
+      // Each note keeps the strength the arranger gave it: a firm bass, softer chords on top.
+      for (const e of comp) notes.push({ midi: e.midi, startSeconds: (offset + e.start_beat) * spb, durationSeconds: e.duration_beats * spb, velocity: e.velocity });
     } else {
       for (const p of example.play) for (const midi of p.notes) notes.push({ midi, startSeconds: (offset + p.start) * spb, durationSeconds: p.duration * spb });
     }
@@ -152,11 +153,12 @@ export function exampleRun(
   return { clicks, notes, leadSeconds: leadBeats * spb, passSeconds: meter.total_beats * spb, totalBeats: meter.total_beats };
 }
 
-// ------------------------------------------------------------------ the piano roll of an example
+// ------------------------------------------------------------------ the notes of a groove, with their hands
 
+/** A note of the example as the keyboard follows it. */
 export type RollNote = { midi: number; start: number; length: number; hand: "L" | "R"; item: number };
 
-/** The notes for an example's piano roll, each with its hand. The meter's comping pattern says the
+/** The notes of an example, each with its hand (the keyboard follows them while a groove plays). The meter's comping pattern says the
  *  hand of every note itself. Without one, each play step says which of its notes each hand plays
  *  (`left` / `right`); only an old response with neither falls back to "below middle C is the left
  *  hand". */
@@ -178,16 +180,13 @@ export function rollNotes(example: Pick<Example, "comping" | "play">): RollNote[
   });
 }
 
-/** Whether an example is worth a piano roll under its keyboard: an uploaded clip, a groove or
- *  accompaniment (the roll is the only place its left-hand and right-hand rhythm can be seen), or a
- *  chord the engine voiced for two hands. A plain chord or scale needs only the keyboard. */
-export const hasRoll = (example: Pick<Example, "type" | "comping" | "items">): boolean =>
-  example.type === "midi" || (example.comping?.length ?? 0) > 0 || example.items.some((i) => i.two_hand === true);
 
 /** The notes sounding at `beat`. Between hits (every note has ended, the next not yet struck) the
  *  notes of the most recent strike stay, so a keyboard following the music does not blink empty. */
+export const MIN_LIT = 0.5; // beats: even a short stab stays lit long enough to read
+
 export function soundingAt(notes: readonly RollNote[], beat: number): RollNote[] {
-  const on = notes.filter((n) => n.start <= beat + 1e-6 && beat < n.start + n.length - 1e-6);
+  const on = notes.filter((n) => n.start <= beat + 1e-6 && beat < n.start + Math.max(n.length, MIN_LIT) - 1e-6);
   if (on.length > 0) return on;
   const started = notes.filter((n) => n.start <= beat + 1e-6);
   if (started.length === 0) return [];
@@ -214,5 +213,5 @@ export function overlayAtBeat(example: Pick<Example, "type" | "items" | "comping
     const label = (at >= 0 ? item?.notes[at] : undefined) ?? base.spelling[pc] ?? "";
     marks.set(n.midi, { role: rpc !== null && pc === rpc ? "root" : "tone", label, hand: n.hand, ...(n.midi === lowest ? { bass: true } : {}) });
   }
-  return { ...base, marks };
+  return { ...base, marks, simple: true };
 }

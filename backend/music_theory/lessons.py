@@ -52,7 +52,15 @@ from music_theory.roman import analyze_chord
 from music_theory.scales import make_scale
 from music_theory.validation import parse_key
 from music_theory.vamp import STYLES as VAMP_STYLES
-from music_theory.vamp import lead_right_hands, lead_voices, style_meter, vamp_comping
+from music_theory.vamp import (
+    BASS_FLOOR,
+    lead_right_hands,
+    lead_voices,
+    lift_bass,
+    style_meter,
+    thin_extensions,
+    vamp_comping,
+)
 from music_theory.voicing_recipes import build_voicings
 
 LESSON_SCHEMA_VERSION: Final = 1
@@ -462,11 +470,15 @@ def _timing(
             )
         bar_no, count = bar_position(beat, num, den)
         steps_list.append(PlayStep(it.midi, round(beat, 4), round(length, 4), i, bar_no, count))
+        # The groove plays a lighter version of the chord than the one shown: the bass kept out of
+        # the rumble, and no more than one colour tone on top of the third.
         if it.two_hand:
-            chunks.append(Chunk(beat, length, it.left, it.right, i, it.stack))
+            left = lift_bass(it.left)
+            chunks.append(Chunk(beat, length, left, thin_extensions(it.left[0], it.right), i, it.stack))
         else:
             low = min(it.midi) - 12
-            chunks.append(Chunk(beat, length, (low if low >= 24 else min(it.midi),), it.midi, i))
+            left = (low if low >= BASS_FLOOR else min(it.midi),)
+            chunks.append(Chunk(beat, length, left, thin_extensions(left[0], it.midi), i))
         beat += length
     feel = feel_of(num, den)
     meter = MeterInfo(
@@ -672,7 +684,9 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         tempo = d.get("tempo", 80)
         if isinstance(tempo, bool) or not isinstance(tempo, int) or not MIN_TEMPO <= tempo <= MAX_TEMPO:
             raise _bad(f"{where}: tempo must be {MIN_TEMPO} to {MAX_TEMPO}.", "invalid_example")
-        items1 = (_two_hand((item,)) if is_rich(item.midi) else _ensure_hands((item,)))
+        # A single chord is taught as its spelling (root, third, fifth, ...), so its notes stay in
+        # that order; only the hands are assigned.
+        items1 = _ensure_hands((item,))
         steps = _spread((PlayStep(items1[0].midi, 0.0, 3.0, 0),), items1, pattern, None, cycles)
         return BuiltExample("chord", spec.caption, items1, _tag_steps(steps, items1), tempo=tempo)
     if spec.type == "sequence":
@@ -707,8 +721,11 @@ def build_example(spec: ExampleSpec) -> BuiltExample:
         lead = d.get("lead", False)
         if not isinstance(lead, bool):
             raise _bad(f"{where}: lead must be true or false.", "invalid_example")
-        if "octaves" not in d and (lead or any(is_rich(it.midi) for it in items)):
-            items = _two_hand(items)  # bass in the left hand, spaced colour in the right
+        # Voice-led, vamped or metered chords get the two-hand voicing (bass low, colour spaced on
+        # top); plain block chords keep the order the author wrote them in.
+        played = lead or bool(d.get("vamp")) or d.get("time_signature") is not None
+        if "octaves" not in d and (lead or (played and any(is_rich(it.midi) for it in items))):
+            items = _two_hand(items)
         items = _ensure_hands(items)
         steps, tempo, meter, comping = _timing(d, items, where, 2.0)
         return BuiltExample(

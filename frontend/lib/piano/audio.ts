@@ -25,6 +25,10 @@ class Voice {
   releasedAt = Infinity;
   readonly midi: number;
   readonly when: number; // audio-clock second the note starts sounding
+  /** How long this sound takes to die away once released. */
+  get releaseSeconds(): number {
+    return this.plan.release;
+  }
   /** How many oscillators this note costs. */
   get cost(): number {
     return this.oscillators.length;
@@ -120,7 +124,7 @@ class Voice {
 }
 
 export type ScheduledEvent = { notes: readonly number[]; start: number; duration: number };
-export type TimedNoteSpec = { midi: number; startSeconds: number; durationSeconds: number };
+export type TimedNoteSpec = { midi: number; startSeconds: number; durationSeconds: number; velocity?: number };
 export type Playback = { stop: () => void; seconds: number };
 
 export class PianoAudio {
@@ -315,8 +319,11 @@ export class PianoAudio {
         next++;
         const on = Math.max(ctx.currentTime, origin + n.startSeconds);
         const off = on + n.durationSeconds * 0.96;
-        for (const v of this.start(n.midi, velocity, layers, on)) {
-          v.release(off);
+        // A short note is damped quickly, as a pianist's staccato is. Without this every stab
+        // keeps ringing for the full release after its key is up, and a groove turns to mush.
+        const damp = Math.min(0.2, Math.max(0.06, n.durationSeconds * 0.5));
+        for (const v of this.start(n.midi, n.velocity ?? velocity, layers, on)) {
+          v.release(off, v.releaseSeconds <= 0.35 ? Math.min(v.releaseSeconds, damp) : v.releaseSeconds);
           voices.push(v);
         }
       }
