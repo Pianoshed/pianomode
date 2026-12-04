@@ -97,7 +97,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7
+    image: redis:8
     restart: unless-stopped
     logging: *logging
     command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
